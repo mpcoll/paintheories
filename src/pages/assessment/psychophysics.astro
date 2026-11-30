@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { url, cite, resolveRefs } from '../../lib/data';
 import { getInstruments, instrumentUrl } from '../../lib/assessment';
 
-const refs = await resolveRefs(['rolke2006', 'baron2017', 'yarnitsky2015', 'yarnitsky2010', 'price1977'].map((id) => ({ id, collection: 'references' as const })));
+const refs = await resolveRefs(['rolke2006', 'baron2017', 'yarnitsky2015', 'yarnitsky2010', 'price1977', 'price1983', 'rainville1997', 'rainville1999', 'yarnitsky1990', 'yarnitsky1994', 'defrin2006', 'grill2002'].map((id) => ({ id, collection: 'references' as const })));
 const r = Object.fromEntries(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
 const instruments = await getInstruments();
 const psych = instruments.filter((i) => i.data.category === 'psychophysical');
@@ -37,12 +37,64 @@ const y = (z: number) => T + ((zMax - Math.max(-zMax, Math.min(zMax, z))) * (H -
 const path = (z: number[]) => z.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
 ---
 
-<Base title="Psychophysics: QST, temporal summation and CPM" description="Quantitative sensory testing profiles, temporal summation and conditioned pain modulation: how pain sensitivity and its modulation are measured with controlled stimuli.">
+<Base title="Psychophysics of pain" description="How pain is measured with controlled stimuli: intensity and unpleasantness ratings, thresholds (method of limits and levels), quantitative sensory testing profiles, temporal summation, offset analgesia and conditioned pain modulation.">
   <header class="page-head">
     <p class="eyebrow">Pain Assessment · psychophysics</p>
     <h1>Psychophysics</h1>
-    <p class="lede">Psychophysical tests apply controlled stimuli (heat, cold, pinprick, pressure, vibration) and record what the person detects or finds painful. They show which sensory channels have lost or gained function, and how the nervous system amplifies or dampens pain.</p>
+    <p class="lede">Psychophysics relates a controlled stimulus (heat, cold, pinprick, pressure, vibration) to what the person reports. In the laboratory it measures how much a stimulus hurts and at what point it starts to hurt; in patients it shows which sensory channels have lost or gained function, and how the nervous system amplifies or dampens pain. The stimuli themselves are described on <a href={url('assessment/experimental/')}>Experimental pain models</a>.</p>
   </header>
+
+  <section class="rate">
+    <h2>Rating pain: intensity and unpleasantness</h2>
+    <div class="cols2">
+      <div class="prose">
+        <p>The most common laboratory measure is a rating after each stimulus, on a numeric or visual analogue scale. Two separate questions can be asked: how <em>intense</em> the sensation is, and how <em>unpleasant</em> it is. With heat stimuli of 43 to 51 °C for 5 seconds, sensory and affective visual analogue scales followed power functions with exponents of 2.1 and 3.8: unpleasantness rose more steeply with temperature than intensity did, with similar functions in chronic pain patients and volunteers <a href={r.price1983.href} title={r.price1983.title}>[{r.price1983.label}]</a>.</p>
+        <p>The two can also be pulled apart. Hypnotic suggestions changed the unpleasantness of noxious heat without changing its perceived intensity; activity in anterior cingulate cortex followed the change in unpleasantness, while primary somatosensory cortex activation was unaltered <a href={r.rainville1997.href} title={r.rainville1997.title}>[{r.rainville1997.label}]</a>. Suggestions aimed at the sensation changed intensity ratings, with secondary changes in unpleasantness <a href={r.rainville1999.href} title={r.rainville1999.title}>[{r.rainville1999.label}]</a>.</p>
+        <p class="go"><Fragment set:html={link('pain-intensity-and-unpleasantness-ratings', 'Intensity and unpleasantness ratings →')} /> · <Fragment set:html={link('continuous-pain-ratings', 'Continuous ratings →')} /></p>
+      </div>
+      <figure class="card dis" aria-label="Summary of dissociation experiments">
+        <table>
+          <thead><tr><th scope="col">Suggestion targets</th><th scope="col">Unpleasantness</th><th scope="col">Intensity</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unpleasantness</th><td><span class="chg">changes</span></td><td><span class="same">unchanged</span></td></tr>
+            <tr><th scope="row">Intensity</th><td><span class="chg2">follows</span></td><td><span class="chg">changes</span></td></tr>
+          </tbody>
+        </table>
+        <figcaption>Hypnotic modulation of noxious heat: the affective dimension can change on its own, the sensory dimension carries the affective one with it. <a href={r.rainville1997.href} title={r.rainville1997.title}>{r.rainville1997.label}</a>; <a href={r.rainville1999.href} title={r.rainville1999.title}>{r.rainville1999.label}</a>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="thr" id="thr">
+    <h2>Measuring a threshold: limits versus levels</h2>
+    <div class="cols2">
+      <div class="prose">
+        <p>In the <strong>method of limits</strong> the temperature rises steadily and the person presses a button the moment it becomes painful. The temperature keeps rising during their reaction time, so the reading is artefactually high, and the steeper the rise, the larger the artefact <a href={r.yarnitsky1990.href} title={r.yarnitsky1990.title}>[{r.yarnitsky1990.label}]</a>. In 16 volunteers, heat pain thresholds measured with reaction time were higher than those measured without it, and the difference grew with the rate of rise <a href={r.yarnitsky1990.href} title={r.yarnitsky1990.title}>[{r.yarnitsky1990.label}]</a>.</p>
+        <p>The <strong>method of levels</strong> avoids this: stimuli of preset temperature are given and the person says whether each was painful, so reaction time does not enter. For thermal detection thresholds it showed no bias between sessions and better repeatability than the method of limits <a href={r.yarnitsky1994.href} title={r.yarnitsky1994.title}>[{r.yarnitsky1994.label}]</a>. With the method of limits, heat pain thresholds rose from 42 °C on the chest to 44.5 °C on the foot; with the method of levels they did not differ between body regions <a href={r.defrin2006.href} title={r.defrin2006.title}>[{r.defrin2006.label}]</a>.</p>
+        <p class="go"><Fragment set:html={link('pain-threshold-and-tolerance', 'Pain threshold and tolerance →')} /></p>
+      </div>
+      <div class="card demo" data-pagefind-ignore>
+        <p class="demo-h">Reaction-time artefact</p>
+        <svg viewBox="0 0 320 190" class="tsvg" aria-labelledby="thr-t" role="img">
+          <title id="thr-t">Temperature ramp in the method of limits: the recorded threshold overshoots the moment pain begins by the ramp rate times the reaction time</title>
+          <line x1="40" x2="310" y1="160" y2="160" class="ax" /><line x1="40" x2="40" y1="12" y2="160" class="ax" />
+          <text x="34" y="164" class="tk" text-anchor="end">32</text>
+          <text x="34" y="20" class="tk" text-anchor="end">50</text>
+          <text x="12" y="90" class="tk" transform="rotate(-90 12 90)" text-anchor="middle">°C</text>
+          <text x="310" y="178" class="tk" text-anchor="end">time</text>
+          <line id="thr-true" x1="40" x2="310" class="truel" />
+          <text id="thr-true-l" x="306" class="tk tl" text-anchor="end">pain begins (set at 44 °C)</text>
+          <polyline id="thr-ramp" class="ramp" />
+          <rect id="thr-rt" class="rtband" />
+          <circle id="thr-stop" r="4.5" class="stop" />
+        </svg>
+        <label class="sl">Ramp rate <output id="thr-r-o">1.5</output> °C/s<input id="thr-r" type="range" min="0.5" max="5" step="0.5" value="1.5" /></label>
+        <label class="sl">Reaction time <output id="thr-t-o">0.6</output> s<input id="thr-t" type="range" min="0.2" max="1.2" step="0.1" value="0.6" /></label>
+        <p class="res2">Method of limits records <strong id="thr-lim">44.9 °C</strong>, <span id="thr-over">0.9 °C</span> above the onset of pain. Method of levels: <strong>44.0 °C</strong>, whatever the reaction time.</p>
+        <p class="fn">Illustrative numbers: the overshoot here is simply ramp rate × reaction time. Real thresholds also depend on ramp rate for other reasons: without reaction time, faster rises gave lower heat pain thresholds <a href={r.yarnitsky1990.href} title={r.yarnitsky1990.title}>[{r.yarnitsky1990.label}]</a>.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="qst">
     <h2>Quantitative sensory testing: a sensory profile</h2>
@@ -90,7 +142,8 @@ const path = (z: number[]) => z.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)
 
   <section class="dyn">
     <h2>Dynamic tests: amplification and inhibition</h2>
-    <div class="dgrid">
+    <p class="intro">These tests look at how pain changes over time or under a second stimulus, rather than at a single threshold.</p>
+    <div class="dgrid three">
       <div class="card dc">
         <svg viewBox="0 0 260 132" class="mini" aria-hidden="true">
           {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <rect x={18 + i * 23} y="98" width="7" height="12" class="stim" />)}
@@ -113,6 +166,18 @@ const path = (z: number[]) => z.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)
         <h3>Conditioned pain modulation</h3>
         <p>A test stimulus is rated alone, then during or after a second painful "conditioning" stimulus elsewhere on the body, such as a hand in cold water. Pain at one site is reduced by the second painful stimulus elsewhere: pain inhibits pain <a href={r.yarnitsky2010.href} title={r.yarnitsky2010.title}>[{r.yarnitsky2010.label}]</a>. A smaller reduction is read as less efficient endogenous inhibition. Protocols vary between laboratories, which led to consensus recommendations on how to test it <a href={r.yarnitsky2015.href} title={r.yarnitsky2015.title}>[{r.yarnitsky2015.label}]</a>.</p>
         <p class="go"><Fragment set:html={link('conditioned-pain-modulation', 'Conditioned pain modulation →')} /> · <a href={url('theories/')}>Theories of pain modulation</a></p>
+      </div>
+      <div class="card dc">
+        <svg viewBox="0 0 260 132" class="mini" aria-hidden="true">
+          <polyline points="10,110 40,40 120,40 128,30 150,30 158,40 240,40" class="stim2" />
+          <polyline points="10,118 46,62 120,62 130,48 150,48 160,96 240,92" class="resp" />
+          <text x="4" y="14" class="mt">temperature (grey), pain (blue)</text>
+          <text x="256" y="128" class="mt" text-anchor="end">time</text>
+          <text x="166" y="112" class="mt">−1 °C, pain drops</text>
+        </svg>
+        <h3>Offset analgesia</h3>
+        <p>When a noxious heat stimulus is lowered by 1 to 3 °C, pain falls far more than the temperature change predicts: in the first study, as much as 271% more than for an equal increase, and as much as for a drop to clearly innocuous temperatures <a href={r.grill2002.href} title={r.grill2002.title}>[{r.grill2002.label}]</a>. It is measured with continuous ratings.</p>
+        <p class="go"><Fragment set:html={link('offset-analgesia', 'Offset analgesia →')} /></p>
       </div>
     </div>
   </section>
@@ -172,6 +237,39 @@ const path = (z: number[]) => z.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)
     .arrh { fill: var(--ink-3); }
     .plist { padding-left: 1.1rem; display: grid; gap: .5rem; }
     .plist .muted { display: block; font-size: .86rem; }
+    .cols2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem 2rem; align-items: start; }
+    @media (max-width: 860px) { .cols2 { grid-template-columns: 1fr; } }
+    .cols2 .prose { max-width: none; }
+    .dis { padding: .9rem 1rem; margin: 0; }
+    .dis table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .dis th, .dis td { padding: .45rem .4rem; border-bottom: 1px solid var(--line); text-align: left; }
+    .dis thead th { font: 600 .7rem var(--font); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+    .chg, .chg2, .same { display: inline-block; font: 600 .76rem var(--font); padding: .08rem .45rem; border-radius: 6px; }
+    .chg { background: var(--accent); color: var(--bg); }
+    .chg2 { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); color: var(--ink); }
+    .same { border: 1px dashed var(--line-strong); color: var(--ink-3); }
+    .dis figcaption { font-size: .8rem; color: var(--ink-3); margin-top: .5rem; }
+    .dis a { text-decoration: none; }
+    .demo { padding: .9rem 1rem; }
+    .demo-h { font: 600 .72rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: 0 0 .3rem; }
+    .tsvg { width: 100%; height: auto; display: block; }
+    .ax { stroke: var(--ink-3); }
+    .tk { font: 500 10px var(--font); fill: var(--ink-3); }
+    .truel { stroke: var(--ev-support); stroke-dasharray: 4 3; }
+    .tl { fill: var(--ev-support); }
+    .ramp { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+    .rtband { fill: color-mix(in srgb, var(--ev-contra) 18%, transparent); }
+    .stop { fill: var(--ev-contra); }
+    .sl { display: grid; grid-template-columns: auto 1fr; gap: .1rem .4rem; font-size: .86rem; font-weight: 600; margin-top: .4rem; }
+    .sl output { font-family: var(--mono); }
+    .sl input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+    .res2 { font-size: .9rem; margin: .6rem 0 .3rem; }
+    .demo .fn a, .prose .go a { text-decoration: none; }
+    .rate, .thr { margin-bottom: 2.6rem; }
+    .dgrid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 960px) { .dgrid.three { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .dgrid.three { grid-template-columns: 1fr; } }
+    .stim2 { fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-dasharray: 3 2; }
   </style>
 
   <script>
@@ -182,5 +280,36 @@ const path = (z: number[]) => z.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)
       root.querySelectorAll<SVGGElement>('.prof').forEach((g) => (g.style.display = g.dataset.p === p ? '' : 'none'));
       root.querySelectorAll<HTMLElement>('.pd > span').forEach((s) => (s.hidden = s.dataset.p !== p));
     }));
+  </script>
+
+  <script>
+    const r = document.getElementById('thr-r') as HTMLInputElement | null;
+    const t = document.getElementById('thr-t') as HTMLInputElement | null;
+    if (r && t) {
+      const X0 = 40, X1 = 310, Y0 = 160, Y1 = 12, T0 = 32, TM = 50, TT = 44, tSpan = 16;
+      const xs = (sec: number) => X0 + (sec / tSpan) * (X1 - X0);
+      const ys = (deg: number) => Y0 - ((deg - T0) / (TM - T0)) * (Y0 - Y1);
+      const el = (id: string) => document.getElementById(id)!;
+      const tl = el('thr-true');
+      tl.setAttribute('y1', String(ys(TT))); tl.setAttribute('y2', String(ys(TT)));
+      el('thr-true-l').setAttribute('y', String(ys(TT) - 5));
+      function upd() {
+        const rate = +r!.value, rt = +t!.value;
+        const tOn = (TT - T0) / rate, tStop = tOn + rt, stopT = TT + rate * rt;
+        el('thr-r-o').textContent = rate.toFixed(1);
+        el('thr-t-o').textContent = rt.toFixed(1);
+        const pts = [[0, T0], [Math.min(tStop, tSpan), Math.min(T0 + rate * Math.min(tStop, tSpan), TM)]];
+        el('thr-ramp').setAttribute('points', pts.map(([a, b]) => `${xs(a).toFixed(1)},${ys(b).toFixed(1)}`).join(' '));
+        const rt0 = xs(Math.min(tOn, tSpan)), rt1 = xs(Math.min(tStop, tSpan));
+        const band = el('thr-rt');
+        band.setAttribute('x', String(rt0)); band.setAttribute('width', String(Math.max(0, rt1 - rt0)));
+        band.setAttribute('y', String(Y1)); band.setAttribute('height', String(Y0 - Y1));
+        const stop = el('thr-stop');
+        stop.setAttribute('cx', String(xs(Math.min(tStop, tSpan)))); stop.setAttribute('cy', String(ys(Math.min(stopT, TM))));
+        el('thr-lim').textContent = `${stopT.toFixed(1)} °C`;
+        el('thr-over').textContent = `${(stopT - TT).toFixed(1)} °C`;
+      }
+      r.addEventListener('input', upd); t.addEventListener('input', upd); upd();
+    }
   </script>
 </Base>

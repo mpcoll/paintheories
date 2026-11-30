@@ -15491,3 +15491,316 @@
   pages: 202-207
   doi: 10.1111/j.1529-8027.2010.00271.x
   source: crossref
+- id: price1983
+  type: article
+  authors:
+    - Price, D. D.
+    - McGrath, P. A.
+    - Rafii, A.
+    - Buckingham, B.
+  year: 1983
+  title: The validation of visual analogue scales as ratio scale measures for chronic and experimental pain
+  container: Pain
+  volume: "17"
+  issue: "1"
+  pages: 45-56
+  doi: 10.1016/0304-3959(83)90126-4
+  source: crossref
+- id: yarnitsky1990
+  type: article
+  authors:
+    - Yarnitsky, D.
+    - Ochoa, J. L.
+  year: 1990
+  title: "Studies of heat pain sensation in man: perception thresholds, rate of stimulus rise and reaction time"
+  container: Pain
+  volume: "40"
+  issue: "1"
+  pages: 85-91
+  doi: 10.1016/0304-3959(90)91055-n
+  source: crossref
+- id: yarnitsky1994
+  type: article
+  authors:
+    - Yarnitsky, D.
+    - Sprecher, E.
+  year: 1994
+  title: "Thermal testing: normative data and repeatability for various test algorithms"
+  container: Journal of the Neurological Sciences
+  volume: "125"
+  issue: "1"
+  pages: 39-45
+  doi: 10.1016/0022-510x(94)90239-9
+  source: crossref
+- id: yarnitsky1995
+  type: article
+  authors:
+    - Yarnitsky, D.
+    - Sprecher, E.
+    - Zaslansky, R.
+    - Hemli, J. A.
+  year: 1995
+  title: "Heat pain thresholds: normative data and repeatability"
+  container: Pain
+  volume: "60"
+  issue: "3"
+  pages: 329-332
+  doi: 10.1016/0304-3959(94)00132-x
+  source: crossref
+- id: defrin2006
+  type: article
+  authors:
+    - Defrin, R.
+    - Shachal-Shiffer, M.
+    - Hadgadg, M.
+    - Peretz, C.
+  year: 2006
+  title: "Quantitative Somatosensory Testing of Warm and Heat-Pain Thresholds: The Effect of Body Region and Testing Method"
+  container: The Clinical Journal of Pain
+  volume: "22"
+  issue: "2"
+  pages: 130-136
+  doi: 10.1097/01.ajp.0000154048.68273.d8
+  source: crossref
+- id: mitchell2004
+  type: article
+  authors:
+    - Mitchell, L. A.
+    - MacDonald, R. A. R.
+    - Brodie, E. E.
+  year: 2004
+  title: Temperature and the cold pressor test
+  container: The Journal of Pain
+  volume: "5"
+  issue: "4"
+  pages: 233-237
+  doi: 10.1016/j.jpain.2004.03.004
+  source: crossref
+- id: koenig2013
+  type: article
+  authors:
+    - Koenig, J.
+    - Jarczok, M. N.
+    - Ellis, R. J.
+    - Bach, C.
+    - Thayer, J. F.
+    - Hillecke, T. K.
+  year: 2013
+  title: Two-Week Test–Retest Stability of the Cold Pressor Task Procedure at two different Temperatures as a Measure of Pain Threshold and Tolerance
+  container: Pain Practice
+  volume: "14"
+  issue: "3"
+  doi: 10.1111/papr.12142
+  source: crossref
+- id: koyama2004
+  type: article
+  authors:
+    - Koyama, Y.
+    - Koyama, T.
+    - Kroncke, A. P.
+    - Coghill, R. C.
+  year: 2004
+  title: "Effects of stimulus duration on heat induced pain: the relationship between real-time and post-stimulus pain ratings"
+  container: Pain
+  volume: "107"
+  issue: "3"
+  pages: 256-266
+  doi: 10.1016/j.pain.2003.11.007
+  source: crossref
+- id: nickel2017
+  type: article
+  authors:
+    - Nickel, M. M.
+    - May, E. S.
+    - Tiemann, L.
+    - Postorino, M.
+    - Ta Dinh, S.
+    - Ploner, M.
+  year: 2017
+  title: Autonomic responses to tonic pain are more closely related to stimulus intensity than to pain intensity
+  container: Pain
+  volume: "158"
+  issue: "11"
+  pages: 2129-2136
+  doi: 10.1097/j.pain.0000000000001010
+  source: crossref
+- id: grill2002
+  type: article
+  authors:
+    - Grill, J. D.
+    - Coghill, R. C.
+  year: 2002
+  title: Transient Analgesia Evoked by Noxious Stimulus Offset
+  container: Journal of Neurophysiology
+  volume: "87"
+  issue: "4"
+  pages: 2205-2208
+  doi: 10.1152/jn.00730.2001
+  source: crossref
+- id: niesters2011
+  type: article
+  authors:
+    - Niesters, M.
+    - Hoitsma, E.
+    - Sarton, E.
+    - Aarts, L.
+    - Dahan, A.
+  year: 2011
+  title: Offset Analgesia in Neuropathic Pain Patients and Effect of Treatment with Morphine and Ketamine
+  container: Anesthesiology
+  volume: "115"
+  issue: "5"
+  pages: 1063-1071
+  doi: 10.1097/aln.0b013e31822fd03a
+  source: crossref
+- id: oudejans2015
+  type: article
+  authors:
+    - Oudejans, L. C. J.
+    - Smit, J. M.
+    - van Velzen, M.
+    - Dahan, A.
+    - Niesters, M.
+  year: 2015
+  title: The influence of offset analgesia on the onset and offset of pain in patients with fibromyalgia
+  container: Pain
+  volume: "156"
+  issue: "12"
+  pages: 2521-2527
+  doi: 10.1097/j.pain.0000000000000321
+  source: crossref
+- id: sandrini2005
+  type: article
+  authors:
+    - Sandrini, G.
+    - Serrao, M.
+    - Rossi, P.
+    - Romaniello, A.
+    - Cruccu, G.
+    - Willer, J. C.
+  year: 2005
+  title: The lower limb flexion reflex in humans
+  container: Progress in Neurobiology
+  volume: "77"
+  issue: "6"
+  pages: 353-395
+  doi: 10.1016/j.pneurobio.2005.11.003
+  source: crossref
+- id: rhudy2007
+  type: article
+  authors:
+    - Rhudy, J. L.
+    - France, C. R.
+  year: 2007
+  title: "Defining the nociceptive flexion reflex (NFR) threshold in human participants: A comparison of different scoring criteria"
+  container: Pain
+  volume: "128"
+  issue: "3"
+  pages: 244-253
+  doi: 10.1016/j.pain.2006.09.024
+  source: crossref
+- id: rhudy2011
+  type: article
+  authors:
+    - Rhudy, J. L.
+    - France, C. R.
+  year: 2011
+  title: Reliability and Validity of a Brief Method to Assess Nociceptive Flexion Reflex (NFR) Threshold
+  container: The Journal of Pain
+  volume: "12"
+  issue: "7"
+  pages: 782-791
+  doi: 10.1016/j.jpain.2011.01.002
+  source: crossref
+- id: loggia2011
+  type: article
+  authors:
+    - Loggia, M. L.
+    - Juneau, M.
+    - Bushnell, C. M.
+  year: 2011
+  title: "Autonomic responses to heat pain: Heart rate, skin conductance, and their relation to verbal ratings and stimulus intensity"
+  container: Pain
+  volume: "152"
+  issue: "3"
+  pages: 592-598
+  doi: 10.1016/j.pain.2010.11.032
+  source: crossref
+- id: chapman1999
+  type: article
+  authors:
+    - Chapman, C. R.
+    - Oka, S.
+    - Bradshaw, D. H.
+    - Jacobson, R. C.
+    - Donaldson, G. W.
+  year: 1999
+  title: "Phasic pupil dilation response to noxious stimulation in normal volunteers: Relationship to brain evoked potentials and pain report"
+  container: Psychophysiology
+  volume: "36"
+  issue: "1"
+  pages: 44-52
+  doi: 10.1017/s0048577299970373
+  source: crossref
+- id: kunz2018
+  type: article
+  authors:
+    - Kunz, M.
+    - Meixner, D.
+    - Lautenbacher, S.
+  year: 2018
+  title: Facial muscle movements encoding pain—a systematic review
+  container: Pain
+  volume: "160"
+  issue: "3"
+  pages: 535-549
+  doi: 10.1097/j.pain.0000000000001424
+  source: crossref
+- id: kunz2007
+  type: article
+  authors:
+    - Kunz, M.
+    - Scharmann, S.
+    - Hemmeter, U.
+    - Schepelmann, K.
+    - Lautenbacher, S.
+  year: 2007
+  title: The facial expression of pain in patients with dementia
+  container: Pain
+  volume: "133"
+  issue: "1"
+  pages: 221-228
+  doi: 10.1016/j.pain.2007.09.007
+  source: crossref
+- id: granovsky2016
+  type: article
+  authors:
+    - Granovsky, Y.
+    - Anand, P.
+    - Nakae, A.
+    - Nascimento, O.
+    - Smith, B.
+    - Sprecher, E.
+    - Valls-Solé, J.
+  year: 2016
+  title: Normative data for Aδ contact heat evoked potentials in adult population
+  container: Pain
+  volume: "157"
+  issue: "5"
+  pages: 1156-1163
+  doi: 10.1097/j.pain.0000000000000495
+  source: crossref
+- id: chen2001
+  type: article
+  authors:
+    - Chen, A. C. N.
+    - Niddam, D. M.
+    - Arendt-Nielsen, L.
+  year: 2001
+  title: Contact heat evoked potentials as a valid means to study nociceptive pathways in human subjects
+  container: Neuroscience Letters
+  volume: "316"
+  issue: "2"
+  pages: 79-82
+  doi: 10.1016/s0304-3940(01)02374-6
+  source: crossref
