@@ -1,0 +1,257 @@
+---
+import Base from '../../layouts/Base.astro';
+import LepFigure from '../../components/LepFigure.astro';
+import { url, cite, resolveRefs } from '../../lib/data';
+import { instrumentUrl } from '../../lib/assessment';
+
+const ids = ['inui2002', 'iannetti2008', 'hu2014', 'valentini2012', 'garcialarrea2003', 'mouraux2009', 'legrain2011', 'granovsky2016', 'granovsky2005', 'chen2001', 'mouraux2010', 'gross2007', 'zhang2012', 'hu2019', 'peng2014', 'schulz2015', 'nickel2017b', 'may2018', 'furman2018', 'furman2020', 'ploner2017'];
+const refs = await resolveRefs(ids.map((id) => ({ id, collection: 'references' })));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const C = (...ks: string[]) => ks.map((k) => rl.get(k)!);
+
+/** Time-frequency schematic. Positions are illustrative; each component lists the sources that describe it. */
+type Comp = { id: string; label: string; band: string; kind: 'up' | 'down' | 'erp'; x0: number; x1: number; refs: string[]; text: string };
+const BRIEF: Comp[] = [
+  { id: 'erp', label: 'Evoked potential (N1, N2, P2)', band: 'low', kind: 'erp', x0: 0.12, x1: 0.5, refs: ['iannetti2008', 'hu2014'], text: 'Phase-locked waves at low frequencies, visible in the average across trials: the N1 and the large vertex N2 and P2 (about 230 and 385 ms for Aδ input from the hand). Their size follows perceived intensity when stimuli are isolated, but shrinks with repetition, when the link with pain breaks down.' },
+  { id: 'ab', label: 'Alpha and beta suppression (ERD)', band: 'alphabeta', kind: 'down', x0: 0.3, x1: 1.0, refs: ['iannetti2008', 'peng2014'], text: 'A decrease of ongoing power after the stimulus, notably in the alpha band. It is not phase-locked, so it appears only in time-frequency analyses of single trials. Transient painful stimuli suppress alpha oscillations, and attention modulates such responses.' },
+  { id: 'gamma', label: 'Gamma synchronization over S1 (ERS)', band: 'gamma', kind: 'up', x0: 0.15, x1: 0.35, refs: ['gross2007', 'zhang2012', 'hu2019'], text: 'A brief increase of gamma power (60 to 95 Hz in MEG) in primary somatosensory cortex. It follows stimulus and pain intensity, is stronger for perceived than unperceived stimuli of equal intensity, still predicts pain when saliency is reduced by repetition, and is the only response found to predict pain sensitivity across people.' },
+];
+const SUSTAINED: Comp[] = [
+  { id: 's-ab', label: 'Sensorimotor alpha and beta suppression', band: 'alphabeta', kind: 'down', x0: 0.05, x1: 0.95, refs: ['nickel2017b', 'peng2014'], text: 'During minutes of painful heat, alpha and beta power over contralateral sensorimotor cortex decreases, and the decrease follows the stimulus intensity rather than the pain rating.' },
+  { id: 's-gamma', label: 'Medial prefrontal gamma', band: 'gamma', kind: 'up', x0: 0.05, x1: 0.95, refs: ['schulz2015', 'nickel2017b', 'may2018'], text: 'Gamma oscillations over medial prefrontal cortex follow the continuous pain rating rather than the stimulus, independent of the stimulated side. In chronic back pain, ongoing pain intensity was associated with prefrontal beta and gamma, not with sensorimotor alpha or beta.' },
+];
+const BANDS = [
+  { id: 'gamma', label: 'Gamma', hz: '60–100 Hz' },
+  { id: 'alphabeta', label: 'Alpha / beta', hz: '8–30 Hz' },
+  { id: 'low', label: 'Delta / theta', hz: '1–8 Hz' },
+];
+const W = 640, H = 300, L = 108, R = 14, T = 92, rowH = 58, B = H - T - rowH * 3;
+const px = (f: number) => L + f * (W - L - R);
+const rowY = (band: string) => T + BANDS.findIndex((b) => b.id === band) * rowH;
+// Upper trace: brief = averaged ERP; sustained = stimulus vs rating time courses (illustrative).
+const erpPath = (() => {
+  const g = (t: number, c: number, w: number, a: number) => a * Math.exp(-((t - c) ** 2) / (2 * w * w));
+  return Array.from({ length: 121 }, (_, i) => { const t = i / 120; const v = g(t, 0.17, 0.02, -0.3) + g(t, 0.23, 0.03, -0.8) + g(t, 0.38, 0.05, 1); return `${i ? 'L' : 'M'}${px(t).toFixed(1)},${(52 - v * 30).toFixed(1)}`; }).join(' ');
+})();
+const stimPath = `M${px(0)},74 L${px(0.03)},30 L${px(0.4)},30 L${px(0.45)},44 L${px(0.7)},44 L${px(0.75)},30 L${px(0.97)},30 L${px(1)},74`;
+const ratePath = (() => Array.from({ length: 101 }, (_, i) => { const t = i / 100; const v = t < 0.05 ? t / 0.05 * 0.5 : 0.5 + 0.35 * Math.sin(t * 9) * (1 - t * 0.3) + 0.15 * t; return `${i ? 'L' : 'M'}${px(t).toFixed(1)},${(74 - Math.min(1, v) * 40).toFixed(1)}`; }).join(' '))();
+const allComps = [...BRIEF.map((c) => ({ ...c, mode: 'brief' })), ...SUSTAINED.map((c) => ({ ...c, mode: 'sustained' }))];
+
+const table = [
+  { r: 'Laser-evoked potentials (N1, N2, P2)', s: 'Brief laser heat (Aδ, C)', t: 'N2 about 230 ms, P2 about 385 ms (Aδ, hand); C-fibre waves near 830 and 974 ms', w: 'N1 from contralateral S1; N2 and P2 from operculum and cingulate', tr: 'Perceived intensity of isolated stimuli; strongly reduced by repetition and largely multimodal (salience)', k: ['hu2014', 'valentini2012', 'garcialarrea2003', 'iannetti2008', 'mouraux2009'], i: 'laser-evoked-potentials' },
+  { r: 'Contact heat evoked potentials', s: 'Fast-heating contact thermode', t: 'Aδ responses; C-fibre responses from glabrous skin', w: 'Vertex', tr: 'Conduction in heat-sensitive pathways; normative data in adults', k: ['chen2001', 'granovsky2005', 'granovsky2016'], i: 'contact-heat-evoked-potentials' },
+  { r: 'Intra-epidermal electrical stimulation ERPs', s: 'Low-intensity intra-epidermal current', t: 'Conduction velocity about 15 m/s, like laser input', w: 'Vertex', tr: 'Selective Aδ nociceptor input without heating the skin', k: ['inui2002', 'mouraux2010'], i: '' },
+  { r: 'Gamma ERS', s: 'Brief laser heat', t: '60–95 Hz (MEG)', w: 'Over S1 (central electrodes)', tr: 'Pain intensity, including after repetition, and pain sensitivity between people (modest r)', k: ['gross2007', 'zhang2012', 'hu2019'], i: '' },
+  { r: 'Alpha and beta ERD', s: 'Brief and tonic heat', t: '8–30 Hz, sustained during tonic stimulation', w: 'Contralateral sensorimotor cortex', tr: 'Stimulus intensity more than pain; modulated by attention', k: ['peng2014', 'nickel2017b'], i: '' },
+  { r: 'Prefrontal gamma', s: 'Tonic heat over minutes; ongoing clinical pain', t: '60–90 Hz, following the rating over minutes', w: 'Medial prefrontal cortex', tr: 'Subjective intensity of ongoing pain, dissociated from the stimulus', k: ['schulz2015', 'nickel2017b', 'may2018'], i: '' },
+  { r: 'Peak alpha frequency (rest)', s: 'None (pain-free rest before testing)', t: '8–12 Hz peak', w: 'Sensorimotor cortex', tr: 'Sensitivity to prolonged pain models across people and visits', k: ['furman2018', 'furman2020'], i: '' },
+];
+---
+
+<Base title="EEG of pain" description="EEG measures of pain: laser- and contact heat-evoked potentials, time-frequency responses (alpha and beta suppression, gamma synchronization) to brief and sustained painful stimuli, and resting markers such as peak alpha frequency.">
+  <header class="page-head">
+    <p class="eyebrow">Pain Assessment · EEG</p>
+    <h1>EEG of pain</h1>
+    <p class="lede">EEG records the brain's electrical activity with millisecond resolution, from electrodes on the scalp. Painful stimuli produce two kinds of response: waves locked in time and phase to the stimulus, which survive averaging (evoked potentials), and changes in the power of ongoing rhythms that are not phase-locked and need time-frequency analysis. Brief and sustained pain produce strikingly different patterns.</p>
+  </header>
+
+  <section class="two-k prose">
+    <div class="card k">
+      <h2>Evoked (phase-locked)</h2>
+      <p>Average many trials aligned to stimulus onset: activity with the same timing and phase on every trial remains, the rest cancels out. The result is a waveform of peaks such as N1, N2 and P2, measured by latency and amplitude.</p>
+    </div>
+    <div class="card k">
+      <h2>Induced (time-frequency)</h2>
+      <p>Decompose each trial into frequencies over time, then average power. Increases (event-related synchronization, ERS) and decreases (desynchronization, ERD) appear even when their phase varies from trial to trial, and so would cancel in an average. Both kinds of response were analysed together in laser studies <a href={C('iannetti2008')[0].href} title={C('iannetti2008')[0].title}>[{C('iannetti2008')[0].label}]</a>.</p>
+    </div>
+  </section>
+
+  <section class="tf card" id="tf" data-mode="brief" data-pagefind-ignore>
+    <div class="tf-bar">
+      <h2>What a painful stimulus does to the EEG</h2>
+      <div class="seg" role="tablist" aria-label="Stimulus duration">
+        <button type="button" role="tab" data-m="brief" aria-selected="true">Brief laser pulse</button>
+        <button type="button" role="tab" data-m="sustained" aria-selected="false">Sustained heat (minutes)</button>
+      </div>
+    </div>
+    <div class="tf-grid">
+      <svg viewBox={`0 0 ${W} ${H}`} class="tfsvg" role="img" aria-labelledby="tf-t">
+        <title id="tf-t">Schematic time-frequency picture of EEG responses to brief and sustained painful stimuli</title>
+        <g class="m-brief">
+          <text x={L - 8} y={40} class="rl" text-anchor="end">Average</text>
+          <text x={L - 8} y={53} class="rs" text-anchor="end">(evoked)</text>
+          <line x1={L} x2={W - R} y1={52} y2={52} class="base" />
+          <path d={erpPath} class="erpw" />
+          <text x={px(0.23) - 4} y={84} class="pk" text-anchor="middle">N2</text>
+          <text x={px(0.38)} y={14} class="pk" text-anchor="middle">P2</text>
+        </g>
+        <g class="m-sustained">
+          <text x={L - 8} y={38} class="rl" text-anchor="end">Stimulus</text>
+          <text x={L - 8} y={62} class="rl rate" text-anchor="end">Pain rating</text>
+          <path d={stimPath} class="stim" />
+          <path d={ratePath} class="rate-l" />
+        </g>
+        {BANDS.map((b) => (
+          <g>
+            <rect x={L} y={rowY(b.id)} width={W - L - R} height={rowH - 6} class="row" />
+            <text x={L - 8} y={rowY(b.id) + rowH / 2 - 4} class="rl" text-anchor="end">{b.label}</text>
+            <text x={L - 8} y={rowY(b.id) + rowH / 2 + 9} class="rs" text-anchor="end">{b.hz}</text>
+          </g>
+        ))}
+        {allComps.map((c) => (
+          <g class={`comp m-${c.mode} ${c.kind}`} data-c={c.id} tabindex="0" role="button" aria-label={c.label}>
+            {c.kind === 'erp'
+              ? <rect x={px(c.x0)} y={rowY(c.band) + 6} width={px(c.x1) - px(c.x0)} height={rowH - 18} rx="8" class="blob" />
+              : <ellipse cx={(px(c.x0) + px(c.x1)) / 2} cy={rowY(c.band) + (rowH - 6) / 2} rx={(px(c.x1) - px(c.x0)) / 2} ry={(rowH - 18) / 2} class="blob" />}
+            {(() => {
+              const lab = `${c.kind === 'up' ? '▲ ' : c.kind === 'down' ? '▼ ' : ''}${c.label}`;
+              const fits = lab.length * 6 + 16 < px(c.x1) - px(c.x0);
+              return <text x={fits ? (px(c.x0) + px(c.x1)) / 2 : px(c.x1) + 6} y={rowY(c.band) + (rowH - 6) / 2 + 4} text-anchor={fits ? 'middle' : 'start'} class="bl">{lab}</text>;
+            })()}
+          </g>
+        ))}
+        <line x1={L} x2={W - R} y1={T + rowH * 3 - 2} y2={T + rowH * 3 - 2} class="axis" />
+        <g class="m-brief">{[0, 0.25, 0.5, 0.75, 1].map((f) => <text x={px(f)} y={H - 8} class="tk" text-anchor={f === 1 ? 'end' : 'middle'}>{(f * 1000).toFixed(0)} ms</text>)}</g>
+        <g class="m-sustained">{[0, 0.2, 0.4, 0.6, 0.8, 1].map((f) => <text x={px(f)} y={H - 8} class="tk" text-anchor={f === 1 ? 'end' : 'middle'}>{(f * 10).toFixed(0)} min</text>)}</g>
+      </svg>
+      <div class="tf-panel" aria-live="polite">
+        {allComps.map((c, n) => (
+          <div class="cp" data-c={c.id} hidden={n !== 0}>
+            <p class="cp-h">{c.label}</p>
+            <p>{c.text}</p>
+            <p class="refl">{c.refs.map((k, i) => { const r = rl.get(k)!; return <>{i > 0 && '; '}<a href={r.href} title={r.title}>{r.label}</a></>; })}</p>
+          </div>
+        ))}
+        <p class="legend"><span class="lk up"></span>power increase <span class="lk down"></span>power decrease <span class="lk erp"></span>evoked wave</p>
+        <p class="fn">Schematic: positions and shapes are illustrative, not data. Select a component.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose sec">
+    <h2>Evoked potentials to brief stimuli</h2>
+    <p>Brief radiant laser pulses activate Aδ and C nociceptors without touching the skin and evoke a typical sequence of waves. The earliest, the N1, is generated largely in contralateral primary somatosensory cortex <a href={C('valentini2012')[0].href} title={C('valentini2012')[0].title}>[{C('valentini2012')[0].label}]</a>; the sources most consistently found for the scalp responses lie in the parietal operculum (SII region) and anterior cingulate cortex <a href={C('garcialarrea2003')[0].href} title={C('garcialarrea2003')[0].title}>[{C('garcialarrea2003')[0].label}]</a>. Later responses to the slower C-fibre input can be detected even when an Aδ response precedes them, with suitable signal processing <a href={C('hu2014')[0].href} title={C('hu2014')[0].title}>[{C('hu2014')[0].label}]</a>.</p>
+  </section>
+  <LepFigure />
+
+  <section class="prose sec">
+    <h3>Pain or salience?</h3>
+    <p>LEP amplitudes correlate with pain ratings, which led some to treat them as a direct readout of pain. But when identical pulses are repeated at a constant interval, the N1, N2, P2 and gamma ERS all shrink and their relation with pain ratings breaks down <a href={C('iannetti2008')[0].href} title={C('iannetti2008')[0].title}>[{C('iannetti2008')[0].label}]</a>. Most of the LEP can be explained by multimodal activity, also evoked by salient auditory and visual stimuli, plus somatosensory activity that is not specific to nociception <a href={C('mouraux2009')[0].href} title={C('mouraux2009')[0].title}>[{C('mouraux2009')[0].label}]</a>. This led to the view that the network these responses come from detects and orients toward salient events <a href={C('legrain2011')[0].href} title={C('legrain2011')[0].title}>[{C('legrain2011')[0].label}]</a>. LEPs remain valuable clinically to show whether nociceptive pathways conduct; see <a href={instrumentUrl('laser-evoked-potentials')}>Laser-evoked potentials</a> and the <a href={url('theories/salience-detection-account/')}>salience detection account</a>.</p>
+    <h3>Other ways to evoke them</h3>
+    <p>Fast contact thermodes evoke <a href={instrumentUrl('contact-heat-evoked-potentials')}>contact heat evoked potentials</a> <a href={C('chen2001')[0].href} title={C('chen2001')[0].title}>[{C('chen2001')[0].label}]</a>, with normative values available <a href={C('granovsky2016')[0].href} title={C('granovsky2016')[0].title}>[{C('granovsky2016')[0].label}]</a>; on the glabrous palm the responses are carried by C fibres <a href={C('granovsky2005')[0].href} title={C('granovsky2005')[0].title}>[{C('granovsky2005')[0].label}]</a>. Low-intensity intra-epidermal electrical stimulation activates Aδ nociceptors selectively and evokes responses with a conduction velocity similar to laser input <a href={C('inui2002')[0].href} title={C('inui2002')[0].title}>[{C('inui2002')[0].label}]</a>; <a href={C('mouraux2010')[0].href} title={C('mouraux2010')[0].title}>[{C('mouraux2010')[0].label}]</a>.</p>
+  </section>
+
+  <section class="prose sec">
+    <h2>Oscillations: brief versus sustained pain</h2>
+    <p><strong>Brief stimuli.</strong> Selective nociceptive stimuli induce gamma oscillations between 60 and 95 Hz in primary somatosensory cortex that vary with stimulus and pain intensity, and are stronger for perceived than unperceived stimuli of equal intensity <a href={C('gross2007')[0].href} title={C('gross2007')[0].title}>[{C('gross2007')[0].label}]</a>. Unlike the evoked waves, gamma over S1 still predicted pain intensity when saliency was reduced by repetition <a href={C('zhang2012')[0].href} title={C('zhang2012')[0].title}>[{C('zhang2012')[0].label}]</a>, and it was the only measure that predicted pain sensitivity across individuals as well as within them <a href={C('hu2019')[0].href} title={C('hu2019')[0].title}>[{C('hu2019')[0].label}]</a>. Brief painful stimuli also suppress alpha activity <a href={C('peng2014')[0].href} title={C('peng2014')[0].title}>[{C('peng2014')[0].label}]</a>.</p>
+    <p><strong>Sustained stimuli.</strong> Over minutes, the picture changes. During 5 minutes of attended tonic heat, alpha power over contralateral central electrodes fell persistently and gamma power rose widely, both correlated with pain, and attention affected the two differently <a href={C('peng2014')[0].href} title={C('peng2014')[0].title}>[{C('peng2014')[0].label}]</a>. With continuous ratings during tonic heat, subjective pain was encoded by gamma oscillations in medial prefrontal cortex, differently from both stimulus intensity and brief pain <a href={C('schulz2015')[0].href} title={C('schulz2015')[0].title}>[{C('schulz2015')[0].label}]</a>. Over 10 minutes, stimulus intensity was encoded by alpha and beta decreases in sensorimotor areas and pain intensity by medial prefrontal gamma, independent of the stimulated side <a href={C('nickel2017b')[0].href} title={C('nickel2017b')[0].title}>[{C('nickel2017b')[0].label}]</a>. In 31 people with chronic back pain rating their ongoing pain, pain intensity was associated with prefrontal beta and gamma, not with sensorimotor alpha or beta <a href={C('may2018')[0].href} title={C('may2018')[0].title}>[{C('may2018')[0].label}]</a>. One framework relates these rhythms to the routing of information and the signalling of predictions and prediction errors <a href={C('ploner2017')[0].href} title={C('ploner2017')[0].title}>[{C('ploner2017')[0].label}]</a>.</p>
+  </section>
+
+  <section class="prose sec">
+    <h2>Resting markers: peak alpha frequency</h2>
+    <p>The frequency at which alpha power peaks, recorded at rest before any pain, predicted how much people later hurt in a prolonged capsaicin-heat model: slower peak alpha frequency went with more pain <a href={C('furman2018')[0].href} title={C('furman2018')[0].title}>[{C('furman2018')[0].label}]</a>. The relationship held for two prolonged pain models and across visits about 8 weeks apart, and identified the most pain-sensitive people in an independent dataset <a href={C('furman2020')[0].href} title={C('furman2020')[0].title}>[{C('furman2020')[0].label}]</a>. Whether it predicts who develops chronic pain is still a hypothesis; the evidence so far comes from healthy volunteers in laboratory models.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Summary of EEG responses</h2>
+    <div class="tw">
+      <table class="sumt">
+        <thead><tr><th scope="col">Response</th><th scope="col">Stimulus</th><th scope="col">Timing or frequency</th><th scope="col">Where</th><th scope="col">What it tracks</th><th scope="col">Sources</th></tr></thead>
+        <tbody>
+          {table.map((r) => (
+            <tr>
+              <th scope="row">{r.i ? <a href={instrumentUrl(r.i)}>{r.r}</a> : r.r}</th>
+              <td>{r.s}</td><td>{r.t}</td><td>{r.w}</td><td>{r.tr}</td>
+              <td class="refl">{r.k.map((k, i) => { const x = rl.get(k)!; return <>{i > 0 && '; '}<a href={x.href} title={x.title}>{x.label}</a></>; })}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prose sec">
+    <h2>Practical points</h2>
+    <ul>
+      <li><strong>Repetition and expectation.</strong> Evoked responses habituate when stimuli are predictable <a href={C('iannetti2008')[0].href} title={C('iannetti2008')[0].title}>[{C('iannetti2008')[0].label}]</a>; vary intervals and locations, and report them.</li>
+      <li><strong>Within versus between people.</strong> Many measures track pain within a person but not across people; for brief laser pain, gamma ERS did both, with modest between-person correlations <a href={C('hu2019')[0].href} title={C('hu2019')[0].title}>[{C('hu2019')[0].label}]</a>.</li>
+      <li><strong>Artefacts.</strong> Scalp gamma overlaps with muscle activity and eye movements, so topography and ocular recordings are needed to interpret it, as done for the laser gamma marker <a href={C('hu2019')[0].href} title={C('hu2019')[0].title}>[{C('hu2019')[0].label}]</a>.</li>
+      <li><strong>Stimulus versus pain.</strong> Sustained designs with continuous ratings can separate brain activity that follows the stimulus from activity that follows the pain <a href={C('nickel2017b')[0].href} title={C('nickel2017b')[0].title}>[{C('nickel2017b')[0].label}]</a>; see <a href={instrumentUrl('continuous-pain-ratings')}>Continuous pain ratings</a>.</li>
+    </ul>
+    <p>Brain imaging methods, sources of these responses and multivariate pain signatures are on the <a href={url('biology/imaging/')}>Neuroimaging</a> page.</p>
+  </section>
+
+  <script type="application/json" id="tf-first" set:html={JSON.stringify({ brief: BRIEF[0].id, sustained: SUSTAINED[0].id })} />
+
+  <style>
+    .two-k { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: none; margin-bottom: 1.6rem; }
+    @media (max-width: 760px) { .two-k { grid-template-columns: 1fr; } }
+    .k { padding: .9rem 1.1rem; }
+    .k h2 { margin: 0 0 .3rem; font-size: 1.05rem; }
+    .k p { margin: 0; font-size: .92rem; }
+    .tf { padding: 1rem 1.1rem; margin-bottom: 2.2rem; }
+    .tf-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; }
+    .tf-bar h2 { margin: 0; font-size: 1.1rem; }
+    .seg { display: flex; gap: .3rem; flex-wrap: wrap; }
+    .seg button { font: 500 .84rem var(--font); padding: .3rem .7rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+    .seg button[aria-selected='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .tf-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem 1.4rem; margin-top: .6rem; align-items: start; }
+    @media (max-width: 860px) { .tf-grid { grid-template-columns: minmax(0, 1fr); } }
+    .tfsvg { width: 100%; height: auto; display: block; }
+    .tf[data-mode='brief'] .m-sustained, .tf[data-mode='sustained'] .m-brief { display: none; }
+    .row { fill: var(--surface-2); }
+    .rl { font: 600 11px var(--font); fill: var(--ink-2); }
+    .rl.rate { fill: var(--d2); }
+    .rs { font: 500 10px var(--font); fill: var(--ink-3); }
+    .tk, .pk { font: 500 10.5px var(--font); fill: var(--ink-3); }
+    .pk { font-weight: 600; fill: var(--ink-2); }
+    .base, .axis { stroke: var(--line-strong); }
+    .erpw { fill: none; stroke: var(--ink); stroke-width: 2; }
+    .stim { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 4 3; }
+    .rate-l { fill: none; stroke: var(--d2); stroke-width: 2.2; }
+    .comp { cursor: pointer; outline: none; }
+    .comp .blob { stroke-width: 1.5; transition: opacity .15s; }
+    .comp.up .blob { fill: color-mix(in srgb, var(--ev-contra) 32%, var(--surface)); stroke: var(--ev-contra); }
+    .comp.down .blob { fill: color-mix(in srgb, var(--d1) 30%, var(--surface)); stroke: var(--d1); }
+    .comp.erp .blob { fill: color-mix(in srgb, var(--ink-3) 22%, var(--surface)); stroke: var(--ink-3); }
+    .comp:hover .blob, .comp:focus .blob, .comp.on .blob { stroke-width: 3; }
+    .bl { font: 600 10.5px var(--font); fill: var(--ink); }
+    .tf-panel { font-size: .9rem; }
+    .cp-h { font-weight: 650; margin: 0 0 .3rem; }
+    .cp p { margin: 0 0 .4rem; }
+    .refl { font-size: .8rem; color: var(--ink-3); }
+    .refl a, .sec a, .k a, .sumt a { text-decoration: none; }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; font-size: .78rem; color: var(--ink-3); margin: .6rem 0 .2rem; }
+    .lk { display: inline-block; width: 14px; height: 10px; border-radius: 5px; border: 1.5px solid; margin-left: .3rem; }
+    .lk.up { background: color-mix(in srgb, var(--ev-contra) 32%, var(--surface)); border-color: var(--ev-contra); }
+    .lk.down { background: color-mix(in srgb, var(--d1) 30%, var(--surface)); border-color: var(--d1); }
+    .lk.erp { background: color-mix(in srgb, var(--ink-3) 22%, var(--surface)); border-color: var(--ink-3); border-radius: 3px; }
+    .fn { font-size: .78rem; color: var(--ink-3); font-style: italic; margin: 0; }
+    .sec { margin-bottom: 1.8rem; }
+    .prose.sec { max-width: 50rem; }
+    .tw { overflow-x: auto; }
+    .sumt { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .86rem; line-height: 1.45; }
+    .sumt th, .sumt td { border-bottom: 1px solid var(--line); padding: .5rem .5rem; text-align: left; vertical-align: top; }
+    .sumt thead th { font: 600 .7rem var(--font); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+    .sumt tbody th { font-weight: 600; width: 13rem; }
+  </style>
+
+  <script>
+    const root = document.getElementById('tf')!;
+    const first = JSON.parse(document.getElementById('tf-first')!.textContent!);
+    const show = (id: string) => {
+      root.querySelectorAll<HTMLElement>('.cp').forEach((p) => (p.hidden = p.dataset.c !== id));
+      root.querySelectorAll('.comp').forEach((g) => g.classList.toggle('on', (g as SVGGElement).dataset.c === id));
+    };
+    root.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => b.addEventListener('click', () => {
+      root.dataset.mode = b.dataset.m!;
+      root.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      show(first[b.dataset.m!]);
+    }));
+    root.querySelectorAll<SVGGElement>('.comp').forEach((g) => {
+      g.addEventListener('click', () => show(g.dataset.c!));
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(g.dataset.c!); } });
+    });
+    show(first.brief);
+  </script>
+</Base>

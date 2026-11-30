@@ -16453,3 +16453,128 @@
   pages: e13309
   doi: 10.1371/journal.pone.0013309
   source: crossref
+- id: ploner2017
+  type: article
+  authors:
+    - Ploner, M.
+    - Sorg, C.
+    - Gross, J.
+  year: 2017
+  title: Brain Rhythms of Pain
+  container: Trends in Cognitive Sciences
+  volume: "21"
+  issue: "2"
+  pages: 100-110
+  doi: 10.1016/j.tics.2016.12.001
+  source: crossref
+- id: schulz2015
+  type: article
+  authors:
+    - Schulz, E.
+    - May, E. S.
+    - Postorino, M.
+    - Tiemann, L.
+    - Nickel, M. M.
+    - Witkovsky, V.
+    - Schmidt, P.
+    - Gross, J.
+    - Ploner, M.
+  year: 2015
+  title: Prefrontal Gamma Oscillations Encode Tonic Pain in Humans
+  container: Cerebral Cortex
+  volume: "25"
+  issue: "11"
+  pages: 4407-4414
+  doi: 10.1093/cercor/bhv043
+  source: crossref
+- id: peng2014
+  type: article
+  authors:
+    - Peng, W.
+    - Hu, L.
+    - Zhang, Z.
+    - Hu, Y.
+  year: 2014
+  title: Changes of Spontaneous Oscillatory Activity to Tonic Heat Pain
+  container: PLoS ONE
+  volume: "9"
+  issue: "3"
+  pages: e91052
+  doi: 10.1371/journal.pone.0091052
+  source: crossref
+- id: may2018
+  type: article
+  authors:
+    - May, E. S.
+    - Nickel, M. M.
+    - Ta Dinh, S.
+    - Tiemann, L.
+    - Heitmann, H.
+    - Voth, I.
+    - Tölle, T. R.
+    - Gross, J.
+    - Ploner, M.
+  year: 2018
+  title: Prefrontal gamma oscillations reflect ongoing pain intensity in chronic back pain patients
+  container: Human Brain Mapping
+  volume: "40"
+  issue: "1"
+  pages: 293-305
+  doi: 10.1002/hbm.24373
+  source: crossref
+- id: nickel2017b
+  type: article
+  authors:
+    - Nickel, M. M.
+    - May, E. S.
+    - Tiemann, L.
+    - Schmidt, P.
+    - Postorino, M.
+    - Ta Dinh, S.
+    - Gross, J.
+    - Ploner, M.
+  year: 2017
+  title: Brain oscillations differentially encode noxious stimulus intensity and pain intensity
+  container: NeuroImage
+  volume: "148"
+  pages: 141-147
+  doi: 10.1016/j.neuroimage.2017.01.011
+  source: crossref
+- id: furman2018
+  type: article
+  authors:
+    - Furman, A. J.
+    - Meeker, T. J.
+    - Rietschel, J. C.
+    - Yoo, S.
+    - Muthulingam, J.
+    - Prokhorenko, M.
+    - Keaser, M. L.
+    - Goodman, R. N.
+    - Mazaheri, A.
+    - Seminowicz, D. A.
+  year: 2018
+  title: Cerebral peak alpha frequency predicts individual differences in pain sensitivity
+  container: NeuroImage
+  volume: "167"
+  pages: 203-210
+  doi: 10.1016/j.neuroimage.2017.11.042
+  source: crossref
+- id: furman2020
+  type: article
+  authors:
+    - Furman, A. J.
+    - Prokhorenko, M.
+    - Keaser, M. L.
+    - Zhang, J.
+    - Chen, S.
+    - Mazaheri, A.
+    - Seminowicz, D. A.
+  year: 2020
+  title: Sensorimotor Peak Alpha Frequency Is a Reliable Biomarker of Prolonged Pain Sensitivity
+  container: Cerebral Cortex
+  volume: "30"
+  issue: "12"
+  pages: 6069-6082
+  doi: 10.1093/cercor/bhaa124
+  source: crossref

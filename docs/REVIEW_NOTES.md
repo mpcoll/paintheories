@@ -188,3 +188,9 @@ Experimental paradigms (src/data/pain-paradigms.yaml):
 - Theory and mechanism links are judgement.
 - Expected-results graphs (`expected` in pain-paradigms.yaml) use invented values that show only the direction and pattern of the cited findings; each is labelled "Schematic: expected pattern, not data". Check that each pattern matches how you would teach it (for example the placebo conditioning curve keeps part of the effect at test; the fear conditioning graph has no extinction phase because meulders2011 reports acquisition).
 - Emotion and social paradigms added 2026-11-30 from abstracts: rhudy2005, roy2009 (pictures), roy2008 (music), villemure2003 (odours), rhudy2000 (fear vs anxiety), younger2010 (partner pictures; Master et al. 2009 has no abstract available, so it is not cited). Pain models are linked only where the abstract names the stimulus.
+
+EEG page (/assessment/eeg/, 2026-11-30):
+- The time-frequency figure is schematic: positions, widths and the sustained-mode stimulus and rating curves are invented to show the pattern; component descriptions follow the abstracts cited in each.
+- Alpha/beta ERD to brief stimuli is described from peng2014 (alpha suppression, stated in its introduction) and iannetti2008 (ERD analysed); no latency or band limits are claimed.
+- Peak alpha frequency rests on furman2018 and furman2020 (same group; prolonged pain models in healthy volunteers). No independent replication is cited yet.
+- Ploner & May 2018 (Pain, EEG/MEG review) was not added: no abstract available to check.

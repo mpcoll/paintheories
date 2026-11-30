@@ -50,12 +50,13 @@ const treatmentsSub: [string, string, boolean][] = [
 ];
 const inAssessment = is('assessment/');
 const assessmentSub: [string, string, boolean][] = [
-  ['assessment/', 'Overview', inAssessment && !['core-outcomes', 'meaningful-change', 'experimental', 'paradigms', 'psychophysics'].some((p) => is(`assessment/${p}/`))],
+  ['assessment/', 'Overview', inAssessment && !['core-outcomes', 'meaningful-change', 'experimental', 'paradigms', 'psychophysics', 'eeg'].some((p) => is(`assessment/${p}/`))],
   ['assessment/core-outcomes/', 'Core outcomes', is('assessment/core-outcomes/')],
   ['assessment/meaningful-change/', 'Meaningful change', is('assessment/meaningful-change/')],
   ['assessment/experimental/', 'Pain models', is('assessment/experimental/')],
   ['assessment/paradigms/', 'Paradigms', is('assessment/paradigms/')],
   ['assessment/psychophysics/', 'Psychophysics', is('assessment/psychophysics/')],
+  ['assessment/eeg/', 'EEG', is('assessment/eeg/')],
 ];
 const conditionsSub: [string, string, boolean][] = [
   ['conditions/', 'Overview', inConditions && !['prevalence', 'classification', 'descriptors', 'crosswalk'].some((p) => is(`conditions/${p}/`))],

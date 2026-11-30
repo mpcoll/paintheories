@@ -131,3 +131,5 @@ without a DOI are marked `source: manual`.
 - Psychophysics: intensity vs unpleasantness, method of limits vs levels demo, offset analgesia.
 - `/assessment/paradigms/` (added 2026-11-30): 10 paradigms in five families (expectation and suggestion, associative learning, instrumental learning and relief, social learning, attention) with phase diagrams, sourced findings, cautions and the theories they test.
 - Possible next: more paradigms (open-label placebo, extinction and generalization of pain-related fear, reversal learning, social modulation by others' pain), thermal grill, heat/capsaicin model as its own entry, EEG and fMRI markers beyond evoked potentials.
+
+- `/assessment/eeg/` (added 2026-11-30): evoked responses (LEPs, CHEPs, intra-epidermal ERPs; pain versus salience), oscillations to brief stimuli (S1 gamma ERS, alpha ERD) and sustained pain (sensorimotor alpha/beta for stimulus, medial prefrontal gamma for pain; chronic back pain), resting peak alpha frequency. Placed in Assessment for now; could move to Biology next to Neuroimaging.
