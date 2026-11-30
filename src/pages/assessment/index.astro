@@ -13,6 +13,7 @@ const byCat = cats.map((c) => ({ key: c, items: instruments.filter((i) => i.data
 const popAttr = (i: (typeof instruments)[number]) => i.data.populations.join(' ');
 const setAttr = (i: (typeof instruments)[number]) => i.data.settings.join(' ');
 const nModels = (await getCollection('painModels')).length;
+const nParadigms = (await getCollection('painParadigms')).length;
 const nSet = (k: string) => instruments.filter((i) => (i.data.settings as string[]).includes(k)).length;
 ---
 
@@ -34,10 +35,11 @@ const nSet = (k: string) => instruments.filter((i) => (i.data.settings as string
       </nav>
     </section>
     <section class="side-c card">
-      <p class="side-h">Experimental assessment <span>{nSet('experimental')} measures · {nModels} pain models</span></p>
+      <p class="side-h">Experimental assessment <span>{nSet('experimental')} measures · {nModels} pain models · {nParadigms} paradigms</span></p>
       <p class="side-d">Controlled painful stimuli in the laboratory and the responses they evoke: ratings, thresholds, reflexes, autonomic and brain responses.</p>
       <nav class="jump" aria-label="Experimental assessment">
         <a class="jc" href={url('assessment/experimental/')}><strong>Experimental pain models</strong><span>Heat, cold, pressure, ischaemia, capsaicin, saline and more: what each models.</span></a>
+        <a class="jc" href={url('assessment/paradigms/')}><strong>Experimental paradigms</strong><span>Placebo, nocebo, cues, conditioning, relief learning, distraction: designs that change pain.</span></a>
         <a class="jc" href={url('assessment/psychophysics/')}><strong>Psychophysics</strong><span>Thresholds, ratings, sensory profiles, summation and modulation.</span></a>
         <a class="jc" href={url('assessment/?setting=experimental')}><strong>Experimental measures</strong><span>The map below, filtered to the laboratory.</span></a>
       </nav>

@@ -1,0 +1,246 @@
+# Experimental paradigms that manipulate pain (collection `painParadigms`, schema in src/content.config.ts).
+# Vocabulary PARADIGM_FAMILIES in src/data/assessment-taxonomy.ts. Every finding cites the source that reports it.
+
+- id: placebo-suggestion
+  name: Placebo analgesia by verbal suggestion
+  family: expectation
+  summary: An inert treatment, such as a cream, is applied with the suggestion that it relieves pain. Pain under the treatment is compared with pain at a control site or session. Isolates the contribution of expectation.
+  manipulation: What the person is told about an inert treatment.
+  phases:
+    - label: Baseline
+      detail: Painful stimuli without treatment.
+    - label: Suggestion
+      detail: Inert treatment presented as an analgesic.
+    - label: Test
+      detail: Identical stimuli at treated and control sites.
+  readouts: Pain intensity and unpleasantness ratings, expected pain, brain responses.
+  measures: [pain-intensity-and-unpleasantness-ratings, numeric-rating-scale]
+  models: [ischemic-pain]
+  findings:
+    - text: Placebo analgesia was related to decreased activity in pain-sensitive regions, including thalamus, insula and anterior cingulate cortex, and to increased prefrontal activity while pain was anticipated.
+      refs: [wager2004]
+    - text: In ischaemic arm pain, placebo responses evoked by expectation cues were completely blocked by the opioid antagonist naloxone.
+      refs: [amanzio1999]
+    - text: Naloxone reduced behavioural and neural placebo effects, including responses in the periaqueductal grey and rostral ventromedial medulla, and abolished placebo-induced coupling between rostral anterior cingulate cortex and periaqueductal grey.
+      refs: [eippert2009]
+    - text: Placebo and opioid analgesia both increased activity in rostral anterior cingulate cortex, which covaried with brainstem activity.
+      refs: [petrovic2002]
+  cautions: Ratings alone cannot tell whether a placebo changes the experience or only how people report it, a question the early imaging studies set out to address. Verbal suggestion alone produced smaller effects than conditioning or observation in direct comparisons.
+  cautionRefs: [wager2004, voudouris1990, colloca2009]
+  theories: [expectancy-placebo-analgesia, predictive-processing]
+  mechanisms: [expectation, descending-modulation]
+
+- id: placebo-conditioning
+  name: Placebo analgesia by conditioning
+  family: conditioning
+  summary: During training, the inert treatment or cue is paired with a covertly lowered stimulus, so that the person experiences relief. At test the stimulus is back at its original level. Combines learning with expectation.
+  manipulation: Covert reduction of stimulus intensity whenever the inert treatment or cue is present during training.
+  phases:
+    - label: Baseline
+      detail: Stimuli at the test intensity.
+    - label: Conditioning
+      detail: Treatment or cue paired with a covertly lowered stimulus.
+    - label: Test
+      detail: Treatment or cue with the stimulus restored to baseline.
+  readouts: Pain ratings, expected pain, desire for relief, remembered pain.
+  measures: [pain-intensity-and-unpleasantness-ratings, numeric-rating-scale, visual-analogue-scale]
+  models: [contact-heat, electrical-stimulation, ischemic-pain]
+  findings:
+    - text: In a comparison of combined, expectancy-only and conditioning-only manipulations, conditioning was more powerful than verbal expectancy in producing a placebo response.
+      refs: [voudouris1990]
+    - text: Placebo effects on sensory and affective pain were graded by how much the stimulus had been surreptitiously lowered during conditioning, yet were strongly associated with expectancy and not with desire for relief.
+      refs: [price1999]
+    - text: Conditioning with morphine produced a naloxone-reversible placebo response; conditioning with the non-opioid ketorolac alone produced a naloxone-insensitive one. Expectation triggers endogenous opioids, whereas conditioning activates the specific system that was conditioned.
+      refs: [amanzio1999]
+  cautions: The training phase needs deception about stimulus intensity. Because conditioning also shapes expectations, the two are hard to separate; measuring expected pain at test helps.
+  cautionRefs: [price1999]
+  theories: [classical-conditioning-model, expectancy-placebo-analgesia]
+  mechanisms: [associative-learning, expectation]
+
+- id: nocebo
+  name: Nocebo hyperalgesia
+  family: expectation
+  summary: The person is told that a treatment or cue will increase pain, sometimes after conditioning in which it was paired with stronger stimuli. Pain then rises above a no-treatment control. The mirror image of placebo analgesia.
+  manipulation: Verbal suggestion of worsening, alone or with conditioning.
+  phases:
+    - label: Baseline
+      detail: Non-painful or mildly painful stimuli.
+    - label: Suggestion or conditioning
+      detail: Cue or treatment presented as making pain worse.
+    - label: Test
+      detail: Identical stimuli with the cue or treatment.
+  readouts: Pain ratings, including whether non-painful stimuli become painful.
+  measures: [numeric-rating-scale, pain-intensity-and-unpleasantness-ratings]
+  models: [electrical-stimulation]
+  findings:
+    - text: Verbal suggestions of pain increase alone turned tactile stimuli into pain and low-intensity painful stimuli into high-intensity pain; adding conditioning produced similar effects, unlike placebo analgesia, where conditioning adds to suggestion.
+      refs: [colloca2008]
+    - text: Across 10 studies with a no-treatment control, the nocebo effect in pain was moderate to large (lowest g = 0.62, highest g = 1.03) and highly variable, and larger when suggestion was combined with conditioning.
+      refs: [petersen2014]
+  cautions: Deliberately increasing pain demands particular care in consent and debriefing. Effects vary widely between studies and people, so individual results are hard to predict.
+  cautionRefs: [petersen2014]
+  theories: [expectancy-placebo-analgesia, predictive-processing]
+  mechanisms: [expectation, associative-learning]
+
+- id: predictive-cues
+  name: Predictive cues
+  family: expectation
+  summary: Cues signal whether the next stimulus will be mildly or highly painful, and on some trials the same stimulus follows either cue. The difference in ratings to identical stimuli measures how much expectation shapes pain on each trial.
+  manipulation: Cues associated with high or low pain, with occasional mismatched trials at a common intensity.
+  phases:
+    - label: Learning
+      detail: Cues paired with low or high stimulus intensities.
+    - label: Test
+      detail: Identical stimuli after high and low cues.
+  readouts: Trial-by-trial expected pain, pain ratings, brain and physiological responses.
+  measures: [pain-intensity-and-unpleasantness-ratings, continuous-pain-ratings, autonomic-responses]
+  models: [contact-heat]
+  findings:
+    - text: Cues predicting high pain increased pain reports and heat-evoked responses in most pain-processing regions; anterior cingulate cortex, anterior insula and thalamus mediated the cue effects, which were in turn mediated by anticipatory activity in medial orbitofrontal cortex and ventral striatum.
+      refs: [atlas2010]
+    - text: Reported pain and neural pain responses assimilated toward cue-based expectations, and pain responses predicted subsequent expectations, a self-reinforcing loop with a confirmation bias in learning.
+      refs: [jepma2018]
+    - text: Anticipation of pain activated sites in medial frontal lobe, insula and cerebellum distinct from, but close to, those for pain itself.
+      refs: [ploghaus1999]
+  cautions: Expectations update from trial to trial, and updating is biased toward confirming the cue, so the effect of a cue can change over an experiment. Anticipation has its own neural correlates, so designs must separate the anticipation period from the stimulus.
+  cautionRefs: [jepma2018, ploghaus1999]
+  theories: [predictive-processing, expectancy-placebo-analgesia]
+  mechanisms: [expectation, prediction-error]
+
+- id: pain-fear-conditioning
+  name: Pain-related fear conditioning
+  family: conditioning
+  summary: A neutral stimulus or movement is followed by a painful stimulus, while a similar one is not. Fear, startle and avoidance responses to the pain-predicting cue show how fear of pain and of movement is acquired.
+  manipulation: Pairing a cue or movement (CS+) with pain, and a comparison cue or movement (CS−) with no pain.
+  phases:
+    - label: Habituation
+      detail: Cues or movements without pain.
+    - label: Acquisition
+      detail: CS+ followed by pain, CS− not.
+    - label: Extinction
+      detail: Both without pain (in many designs).
+  readouts: Fear and pain-expectancy ratings, eyeblink startle, skin conductance, movement onset latency.
+  measures: [autonomic-responses]
+  models: [electrical-stimulation]
+  findings:
+    - text: When one joystick movement direction was followed by a painful electrocutaneous stimulus and the other was not, fear of movement-related pain ratings and eyeblink startle were higher for the pain-predicting movement, and participants were slower to start it.
+      refs: [meulders2011]
+  cautions: Fear ratings, startle and avoidance measure what is learned about the cue, not the pain itself; separate pain ratings are needed to know whether the painful stimulus was experienced differently.
+  cautionRefs: []
+  theories: [fear-avoidance-model, classical-conditioning-model]
+  mechanisms: [fear-learning, avoidance-behaviour]
+
+- id: relief-learning
+  name: Pain relief learning
+  family: instrumental
+  summary: During ongoing pain, cues or actions predict relief. Learning is modelled with reinforcement learning, linking prediction errors and uncertainty to brain signals and to the level of ongoing pain.
+  manipulation: Cues (Pavlovian) or actions (instrumental) that lead to relief of tonic pain with some probability.
+  phases:
+    - label: Tonic pain
+      detail: Ongoing experimental pain.
+    - label: Learning
+      detail: Cues or choices followed by relief with some probability.
+    - label: Modelling
+      detail: Trial-by-trial fits of a reinforcement learning model.
+  readouts: Choices, relief expectations, pain ratings, skin conductance, brain responses.
+  measures: [continuous-pain-ratings, autonomic-responses]
+  models: []
+  findings:
+    - text: People in prolonged experimental pain could be conditioned to predict relief, following reward-learning theory, with learning signals in amygdala and midbrain mirrored by opposite aversion-like signals in lateral orbitofrontal and anterior cingulate cortex.
+      refs: [seymour2005]
+    - text: When people learned to terminate tonic pain, prediction errors appeared in dorsal putamen, and an uncertainty signal in pregenual anterior cingulate cortex both controlled the learning rate and parametrically modulated the level of tonic pain.
+      refs: [zhang2018]
+  cautions: Conclusions depend on the computational model chosen and on how well it fits each person's data; model comparison and parameter recovery are part of the analysis.
+  cautionRefs: []
+  theories: [reinforcement-learning-account, motivation-decision-model]
+  mechanisms: [prediction-error, reward-motivation]
+
+- id: operant-pain-conditioning
+  name: Operant conditioning of pain perception
+  family: instrumental
+  summary: Changes in how a person rates or adjusts painful stimuli are reinforced, for example with feedback, to test whether pain sensitivity itself can be shaped by its consequences.
+  manipulation: Reinforcing either increased sensitization or habituation in short-term pain responses.
+  phases:
+    - label: Baseline
+      detail: Repeated stimuli with a behavioural measure of sensitization.
+    - label: Shaping
+      detail: Reinforcement of increased sensitization or of habituation.
+    - label: Test
+      detail: Sensitivity measured again.
+  readouts: Behavioural adjustment of stimulus intensity, pain ratings, awareness of the contingency.
+  measures: [pain-intensity-and-unpleasantness-ratings]
+  models: []
+  findings:
+    - text: Operant discrimination training that reinforced short-term sensitization produced up or down changes in sensitivity within an hour, without participants being aware of the reinforcement contingencies.
+      refs: [holzl2005]
+  cautions: Reinforcement can change how pain is reported as well as how it is felt; designs in which participants are unaware of the contingency reduce but do not remove this problem.
+  cautionRefs: []
+  theories: [operant-model, fear-avoidance-model]
+  mechanisms: [operant-reinforcement]
+
+- id: observational-placebo
+  name: Observational learning of placebo analgesia
+  family: social
+  summary: The person first watches someone else (a confederate) appear to benefit from a treatment or cue, then receives the same treatment with identical stimuli.
+  manipulation: Observing a demonstrator report less pain when a cue is present.
+  phases:
+    - label: Observation
+      detail: A demonstrator reports less pain with the cue.
+    - label: Test
+      detail: The participant receives stimuli with and without the cue.
+  readouts: Pain ratings, empathy questionnaires, heart rate.
+  measures: [numeric-rating-scale, autonomic-responses]
+  models: []
+  findings:
+    - text: Observing a demonstrator's apparent benefit produced substantial placebo analgesia, positively correlated with empathy scores and similar to that produced by first-hand conditioning, whereas verbal suggestion alone produced significantly smaller effects.
+      refs: [colloca2009]
+  cautions: Uses deception about the demonstrator, which must be justified and debriefed.
+  cautionRefs: [colloca2009]
+  theories: [expectancy-placebo-analgesia, social-communication-model]
+  mechanisms: [associative-learning, expectation]
+
+- id: hypnotic-suggestion
+  name: Hypnotic suggestion
+  family: expectation
+  summary: Under hypnosis, suggestions target either the unpleasantness or the intensity of a painful stimulus, which can separate the affective and sensory dimensions of pain.
+  manipulation: Suggestions to increase or decrease unpleasantness or intensity.
+  phases:
+    - label: Induction
+      detail: Hypnotic induction.
+    - label: Suggestion
+      detail: Increase or decrease unpleasantness, or intensity.
+    - label: Test
+      detail: Painful stimulus with separate ratings.
+  readouts: Separate intensity and unpleasantness ratings, heart rate, brain responses.
+  measures: [pain-intensity-and-unpleasantness-ratings, autonomic-responses]
+  models: []
+  findings:
+    - text: Suggestions altered the unpleasantness of noxious stimuli without changing perceived intensity; anterior cingulate activity changed with unpleasantness while primary somatosensory cortex was unaltered.
+      refs: [rainville1997]
+    - text: Modulation of unpleasantness was largely independent of intensity, the heart-rate increase correlated with unpleasantness but not intensity, and suggestions aimed at the sensation changed intensity with secondary changes in unpleasantness.
+      refs: [rainville1999]
+  cautions: Responses depend on hypnotic suggestibility, which varies between people.
+  cautionRefs: []
+  theories: [three-dimensional-model]
+  mechanisms: [expectation, pain-appraisal]
+
+- id: attentional-distraction
+  name: Attentional distraction
+  family: attention
+  summary: Pain is compared while the person performs a demanding task and a less demanding control task, to measure how withdrawing attention changes pain and its neural processing.
+  manipulation: Cognitive load of a concurrent task.
+  phases:
+    - label: Task
+      detail: Demanding versus easy version of the same task.
+    - label: Stimulation
+      detail: Identical painful stimuli during both versions.
+  readouts: Pain ratings, task performance, brain responses.
+  measures: [pain-intensity-and-unpleasantness-ratings]
+  models: []
+  findings:
+    - text: Pain intensity was lower during the more demanding interference version of a counting Stroop task than during the neutral version; affective anterior cingulate and orbitofrontal regions were more active and many pain-related areas less active during distraction.
+      refs: [bantick2002]
+  cautions: Task difficulty changes arousal and expectation as well as attention, so control tasks need to be matched as closely as possible.
+  cautionRefs: []
+  theories: [neurocognitive-attention-model, interruptive-function-model]
+  mechanisms: [attention-to-pain]

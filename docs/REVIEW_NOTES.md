@@ -180,3 +180,9 @@ Experimental pain models (src/data/pain-models.yaml):
 - Muscle fibre statements for DOMS and NGF in mizumura2024 rest on rat data; that key is cited for pressure pain only.
 - Simone 1989 abstract reports odd hyperalgesia durations; capsaicin time course taken from lamotte1991.
 - Newham 1983 (DOMS) was not used (no abstract available); DOMS rests on bajaj2001 and gravennielsen2003.
+
+Experimental paradigms (src/data/pain-paradigms.yaml):
+- Findings are taken from abstracts (all keys except colloca2008, colloca2009 and petersen2014 were already in the bibliography from the Theories module). Full texts not read.
+- "Pain models used" is filled only where the abstract names the stimulus (ischaemic arm pain, iontophoretic or electrocutaneous stimulation, heat). Hot-water immersion (Rainville) has no matching model entry.
+- Cautions without a citation are methodological statements written by us; review the wording.
+- Theory and mechanism links are judgement.

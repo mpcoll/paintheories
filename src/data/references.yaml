@@ -16319,3 +16319,48 @@
   pages: 1511-1516
   doi: 10.1097/00001756-199905140-00022
   source: crossref
+- id: colloca2008
+  type: article
+  authors:
+    - Colloca, L.
+    - Sigaudo, M.
+    - Benedetti, F.
+  year: 2008
+  title: The role of learning in nocebo and placebo effects
+  container: Pain
+  volume: "136"
+  issue: "1"
+  pages: 211-218
+  doi: 10.1016/j.pain.2008.02.006
+  source: crossref
+- id: colloca2009
+  type: article
+  authors:
+    - Colloca, L.
+    - Benedetti, F.
+  year: 2009
+  title: Placebo analgesia induced by social observational learning
+  container: Pain
+  volume: "144"
+  issue: "1"
+  pages: 28-34
+  doi: 10.1016/j.pain.2009.01.033
+  source: crossref
+- id: petersen2014
+  type: article
+  authors:
+    - Petersen, G. L.
+    - Finnerup, N. B.
+    - Colloca, L.
+    - Amanzio, M.
+    - Price, D. D.
+    - Jensen, T. S.
+    - Vase, L.
+  year: 2014
+  title: "The magnitude of nocebo effects in pain: A meta-analysis"
+  container: Pain
+  volume: "155"
+  issue: "8"
+  pages: 1426-1434
+  doi: 10.1016/j.pain.2014.04.016
+  source: crossref

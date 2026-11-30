@@ -34,6 +34,7 @@ const openQuestions = (await getCollection('gaps'))
   .filter((g) => g.data.predictions.some((p) => p.theory.id === theory.id))
   .sort((a, b) => a.data.order - b.data.order);
 const met = computeMetrics(all).get(theory.id)!;
+const paradigmsLinked = (await getCollection('painParadigms')).filter((p) => p.data.theories.some((x) => x.id === theory.id)).sort((a, b) => a.data.name.localeCompare(b.data.name));
 const instrumentsLinked = (await getCollection('instruments')).filter((i) => i.data.theories.some((x) => x.id === theory.id)).sort((a, b) => a.data.title.localeCompare(b.data.title));
 const treatmentsLinked = (await getCollection('treatments')).filter((t) => t.data.theories.some((x) => x.id === theory.id)).sort((a, b) => a.data.title.localeCompare(b.data.title));
 const imagingFindings = (await getCollection('imagingFindings')).filter((f) => f.data.theories.some((x) => x.id === theory.id)).sort((a, b) => a.data.year - b.data.year);
@@ -132,6 +133,12 @@ const reviewLabel = { stub: 'Stub — only the basic facts are filled in.', draf
         <section class="card">
           <h2>Treatments it motivates</h2>
           <ul>{treatmentsLinked.map((t) => <li><a href={url(`treatments/${t.id}/`)}>{t.data.title}</a></li>)}</ul>
+        </section>
+      )}
+      {paradigmsLinked.length > 0 && (
+        <section class="card">
+          <h2>Tested with paradigms</h2>
+          <ul>{paradigmsLinked.map((p) => <li><a href={url(`assessment/paradigms/#p-${p.id}`)}>{p.data.name}</a></li>)}</ul>
         </section>
       )}
       {instrumentsLinked.length > 0 && (

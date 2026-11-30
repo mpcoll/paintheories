@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 import { KINDS, DOMAINS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS, EVIDENCE_DIRECTIONS, EVIDENCE_METHODS, keys } from './data/taxonomy';
 import { FAMILIES, REGIONS, DESCRIPTORS, DESCRIPTOR_ROLES } from './data/conditions-taxonomy';
 import { MODALITIES, TARGETS, GROUPS, EFFECT_SIZES, CERTAINTY, RECOMMENDATIONS, GUIDELINES } from './data/treatments-taxonomy';
-import { CATEGORIES, CONSTRUCTS, POPULATIONS, SETTINGS, IMMPACT_DOMAINS, PROPERTY_KINDS, AVAILABILITY, MODEL_MODALITIES, MODEL_TISSUES, MODEL_USES } from './data/assessment-taxonomy';
+import { CATEGORIES, CONSTRUCTS, POPULATIONS, SETTINGS, IMMPACT_DOMAINS, PROPERTY_KINDS, AVAILABILITY, MODEL_MODALITIES, MODEL_TISSUES, MODEL_USES, PARADIGM_FAMILIES } from './data/assessment-taxonomy';
 
 /**
  * Bibliography. One shared list so that a paper cited by several theories is
@@ -421,4 +421,24 @@ const painModels = defineCollection({
   }),
 });
 
-export const collections = { references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments, painModels };
+const painParadigms = defineCollection({
+  loader: file('src/data/pain-paradigms.yaml'),
+  schema: z.object({
+    name: z.string(),
+    family: z.enum(keys(PARADIGM_FAMILIES)),
+    summary: z.string().max(320),
+    manipulation: z.string(),
+    phases: z.array(z.object({ label: z.string(), detail: z.string() })).min(1),
+    readouts: z.string(),
+    measures: z.array(reference('instruments')).default([]),
+    models: z.array(reference('painModels')).default([]),
+    findings: z.array(z.object({ text: z.string(), refs: z.array(reference('references')).min(1) })).min(1),
+    cautions: z.string(),
+    cautionRefs: z.array(reference('references')).default([]),
+    theories: z.array(reference('theories')).default([]),
+    mechanisms: z.array(reference('mechanisms')).default([]),
+    review: z.enum(['stub', 'draft', 'reviewed']).default('draft'),
+  }),
+});
+
+export const collections = { references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments, painModels, painParadigms };

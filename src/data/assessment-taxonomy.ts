@@ -102,3 +102,13 @@ export const MODEL_USES = {
   sensitization: { label: 'Sensitization', description: 'Induced hyperalgesia and allodynia lasting minutes to days.' },
   modulation: { label: 'Endogenous modulation', description: 'Used as a conditioning stimulus or to probe inhibition and facilitation.' },
 } as const satisfies Vocab;
+
+/* ---- Experimental paradigms (/assessment/paradigms/) ---- */
+
+export const PARADIGM_FAMILIES = {
+  expectation: { label: 'Expectation and suggestion', description: 'Pain changes because of what the person is told or led to expect.' },
+  conditioning: { label: 'Associative learning', description: 'Pain or fear changes after cues or contexts have been paired with pain or with its relief.' },
+  instrumental: { label: 'Instrumental learning and relief', description: 'Actions are reinforced by pain relief, or pain reports by their consequences.' },
+  social: { label: 'Social learning', description: 'Pain changes after observing others.' },
+  attention: { label: 'Attention', description: 'Pain changes when attention is directed toward or away from it.' },
+} as const satisfies Vocab;

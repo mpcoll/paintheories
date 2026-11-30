@@ -1,0 +1,140 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, cite, resolveRefs } from '../../lib/data';
+import { getInstruments, instrumentUrl } from '../../lib/assessment';
+import { PARADIGM_FAMILIES } from '../../data/assessment-taxonomy';
+
+const FAM_ORDER = Object.keys(PARADIGM_FAMILIES) as (keyof typeof PARADIGM_FAMILIES)[];
+const ORDER = ['placebo-suggestion', 'nocebo', 'predictive-cues', 'hypnotic-suggestion', 'placebo-conditioning', 'pain-fear-conditioning', 'relief-learning', 'operant-pain-conditioning', 'observational-placebo', 'attentional-distraction'];
+const rank = (id: string) => (ORDER.indexOf(id) + 1 || 99);
+const paradigms = (await getCollection('painParadigms')).sort((a, b) => FAM_ORDER.indexOf(a.data.family) - FAM_ORDER.indexOf(b.data.family) || rank(a.id) - rank(b.id));
+const fams = FAM_ORDER.filter((f) => paradigms.some((p) => p.data.family === f));
+const instName = new Map((await getInstruments()).map((i) => [i.id, i.data.title]));
+const modelName = new Map((await getCollection('painModels')).map((m) => [m.id, m.data.name]));
+const thIds = [...new Set(paradigms.flatMap((p) => p.data.theories.map((t) => t.id)))];
+const theories = new Map(thIds.length ? ((await getEntries(thIds.map((id) => ({ collection: 'theories' as const, id })))) as any[]).map((t) => [t.id, t.data.shortTitle ?? t.data.title]) : []);
+const mIds = [...new Set(paradigms.flatMap((p) => p.data.mechanisms.map((t) => t.id)))];
+const mechs = new Map(mIds.length ? ((await getEntries(mIds.map((id) => ({ collection: 'mechanisms' as const, id })))) as any[]).map((m) => [m.id, m.data.title]) : []);
+const refIds = [...new Set([...paradigms.flatMap((p) => [...p.data.findings.flatMap((f) => f.refs), ...p.data.cautionRefs].map((r) => r.id)), 'petersen2014', 'price1999', 'wager2004', 'colloca2009'])];
+const refs = await resolveRefs(refIds.map((id) => ({ id, collection: 'references' })));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const R = (id: string) => rl.get(id)!;
+const famSlot = (f: string) => `--c: var(--d${FAM_ORDER.indexOf(f as any) + 1})`;
+const byTheory = thIds.map((t) => ({ id: t, name: theories.get(t) ?? t, items: paradigms.filter((p) => p.data.theories.some((x) => x.id === t)) })).sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name));
+---
+
+<Base title="Experimental pain paradigms" description="Laboratory paradigms that change pain: placebo and nocebo, predictive cues, pain-related fear conditioning, relief learning, operant conditioning, observational learning, hypnosis and distraction, with designs, findings and the theories they test.">
+  <header class="page-head">
+    <p class="eyebrow">Pain Assessment · experimental</p>
+    <h1>Experimental paradigms</h1>
+    <p class="lede">Pain models create pain; paradigms change it. Holding the stimulus constant while changing what people expect, what they have learned, what they attend to or what they see others experience shows how much of pain is built by the brain from more than the input. These designs are the main tests of learning, expectation and modulation theories.</p>
+  </header>
+
+  <nav class="fams" aria-label="Paradigm families" data-pagefind-ignore>
+    {fams.map((f) => (
+      <div class="fam" style={famSlot(f)}>
+        <p class="fam-h"><i></i>{PARADIGM_FAMILIES[f].label}</p>
+        <p class="fam-d">{PARADIGM_FAMILIES[f].description}</p>
+        <ul>{paradigms.filter((p) => p.data.family === f).map((p) => <li><a href={`#p-${p.id}`}>{p.data.name}</a></li>)}</ul>
+      </div>
+    ))}
+  </nav>
+
+  <section class="plist">
+    {paradigms.map((p) => {
+      const d = p.data;
+      return (
+        <article class="card pc" id={`p-${p.id}`} style={famSlot(d.family)}>
+          <p class="pc-eb"><i></i>{PARADIGM_FAMILIES[d.family].label}</p>
+          <h2>{d.name}</h2>
+          <p class="sum">{d.summary}</p>
+          <ol class="phases" aria-label="Design">
+            {d.phases.map((ph) => <li><strong>{ph.label}</strong><span>{ph.detail}</span></li>)}
+          </ol>
+          <div class="pc-grid">
+            <div>
+              <h3>What is manipulated</h3>
+              <p>{d.manipulation}</p>
+              <h3>What is measured</h3>
+              <p>{d.readouts}{d.measures.length > 0 && <> See {d.measures.map((x, i) => <>{i > 0 && ', '}<a href={instrumentUrl(x.id)}>{instName.get(x.id) ?? x.id}</a></>)}.</>}</p>
+              {d.models.length > 0 && <><h3>Pain models used</h3><p>{d.models.map((x, i) => <>{i > 0 && ', '}<a href={url(`assessment/experimental/#m-${x.id}`)}>{modelName.get(x.id) ?? x.id}</a></>)}</p></>}
+            </div>
+            <div>
+              <h3>Key findings</h3>
+              <ul class="finds">
+                {d.findings.map((f) => <li>{f.text} <span class="refl">{f.refs.map((r, i) => <>{i > 0 && '; '}<a href={R(r.id).href} title={R(r.id).title}>{R(r.id).label}</a></>)}</span></li>)}
+              </ul>
+              <h3>Watch out for</h3>
+              <p class="caut">{d.cautions}{d.cautionRefs.length > 0 && <> <span class="refl">{d.cautionRefs.map((r, i) => <>{i > 0 && '; '}<a href={R(r.id).href} title={R(r.id).title}>{R(r.id).label}</a></>)}</span></>}</p>
+            </div>
+          </div>
+          <p class="links">
+            {d.theories.length > 0 && <span><span class="lk">Tests</span> {d.theories.map((t, i) => <>{i > 0 && ', '}<a href={url(`theories/${t.id}/`)}>{theories.get(t.id) ?? t.id}</a></>)}</span>}
+            {d.mechanisms.length > 0 && <span><span class="lk">Mechanisms</span> {d.mechanisms.map((m, i) => <>{i > 0 && ', '}<a href={url(`mechanisms/${m.id}/`)}>{mechs.get(m.id) ?? m.id}</a></>)}</span>}
+          </p>
+          {d.review !== 'reviewed' && <p class="draft">Draft</p>}
+        </article>
+      );
+    })}
+  </section>
+
+  <section class="prose design">
+    <h2>Reading paradigm studies</h2>
+    <ul>
+      <li><strong>Compare with no treatment.</strong> A placebo or nocebo effect is the difference from a no-treatment control rather than from baseline, because ratings can change over a session for other reasons. A meta-analysis of nocebo effects in pain included only studies with such a control <a href={R('petersen2014').href} title={R('petersen2014').title}>[{R('petersen2014').label}]</a>.</li>
+      <li><strong>Measure expectations.</strong> In a conditioning paradigm, placebo effects were strongly associated with expected pain relief, not with desire for relief <a href={R('price1999').href} title={R('price1999').title}>[{R('price1999').label}]</a>; asking about expectations shows whether a manipulation worked and how.</li>
+      <li><strong>Report and experience.</strong> A change in ratings may reflect compliance with the experimenter rather than a change in pain; brain and physiological measures were brought in partly to address this <a href={R('wager2004').href} title={R('wager2004').title}>[{R('wager2004').label}]</a>.</li>
+      <li><strong>Deception and debriefing.</strong> Covert stimulus changes and simulated demonstrators <a href={R('colloca2009').href} title={R('colloca2009').title}>[{R('colloca2009').label}]</a> need ethical justification and a debriefing.</li>
+    </ul>
+  </section>
+
+  <section class="th">
+    <h2>Theories these paradigms test</h2>
+    <ul class="thl">
+      {byTheory.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.name}</a><span>{t.items.map((p, i) => <>{i > 0 && ' · '}<a href={`#p-${p.id}`}>{p.data.name}</a></>)}</span></li>)}
+    </ul>
+  </section>
+
+  <style>
+    .fams { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; margin: 0 0 2rem; }
+    .fam { border-top: 3px solid var(--c); background: var(--surface); border-radius: 0 0 10px 10px; padding: .7rem .9rem; box-shadow: var(--shadow, none); border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .fam-h { font: 600 .95rem var(--font); margin: 0; display: flex; align-items: center; gap: .4rem; }
+    .fam-h i, .pc-eb i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+    .fam-d { font-size: .8rem; color: var(--ink-3); margin: .2rem 0 .4rem; }
+    .fam ul { margin: 0; padding-left: 1rem; font-size: .86rem; }
+    .fam a { text-decoration: none; }
+    .plist { display: grid; gap: 1.2rem; margin-bottom: 2.4rem; }
+    .pc { padding: 1.1rem 1.2rem; position: relative; scroll-margin-top: 5rem; border-left: 4px solid var(--c); }
+    .pc:target { outline: 2px solid var(--accent); }
+    .pc-eb { padding-right: 4.5rem; font: 600 .7rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: 0; display: flex; align-items: center; gap: .35rem; }
+    .pc h2 { margin: .25rem 0 .3rem; font-size: 1.3rem; }
+    .sum { margin: 0 0 .8rem; max-width: 52rem; }
+    .phases { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 0; counter-reset: ph; }
+    .phases li { position: relative; flex: 1 1 150px; min-width: 0; background: color-mix(in srgb, var(--c) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); padding: .45rem .7rem .45rem 1.1rem; margin-right: 14px; border-radius: 6px; display: grid; gap: .1rem; counter-increment: ph; }
+    .phases li::before { content: counter(ph); position: absolute; left: -.55rem; top: .45rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--c); color: var(--bg); font: 700 .66rem/1.1rem var(--font); text-align: center; }
+    .phases li:not(:last-child)::after { content: '→'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: .85rem; }
+    .phases li:first-child { margin-left: .55rem; }
+    .phases strong { font-size: .84rem; }
+    .phases span { font-size: .8rem; color: var(--ink-2); }
+    @media (max-width: 640px) { .phases { flex-direction: column; } .phases li { flex: none; margin-left: .55rem; margin-right: 0; } .phases li:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.05rem; transform: none; } .phases { gap: .9rem; } }
+    .pc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: .2rem 2rem; }
+    @media (max-width: 820px) { .pc-grid { grid-template-columns: minmax(0, 1fr); } }
+    .pc h3 { font: 600 .72rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: .6rem 0 .25rem; }
+    .pc p, .finds { font-size: .92rem; }
+    .pc-grid p { margin: 0; }
+    .finds { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; }
+    .refl { font-size: .8rem; color: var(--ink-3); }
+    .pc a, .design a, .thl a { text-decoration: none; }
+    .caut { color: var(--ink-2); }
+    .links { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin: .9rem 0 0; padding-top: .6rem; border-top: 1px solid var(--line); font-size: .86rem; }
+    .lk { font: 600 .7rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin-right: .2rem; }
+    .draft { position: absolute; top: .9rem; right: 1rem; margin: 0; font: 600 .66rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); border: 1px dashed var(--line-strong); padding: .05rem .4rem; border-radius: 5px; }
+    .design { max-width: 52rem; margin-bottom: 2rem; }
+    .thl { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+    .thl li { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .2rem 1rem; padding: .35rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+    @media (max-width: 640px) { .thl li { grid-template-columns: minmax(0, 1fr); } }
+    .thl li > a { font-weight: 600; }
+    .thl span { color: var(--ink-3); }
+  </style>
+</Base>
