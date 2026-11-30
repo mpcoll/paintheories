@@ -6,6 +6,7 @@ summary: A 9-item self-report screening questionnaire for a neuropathic pain com
 category: self-report
 constructs: [neuropathic, quality]
 populations: [adults]
+settings: [clinical]
 format:
   items: 9
   time: About 5 minutes

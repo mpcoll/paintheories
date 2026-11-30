@@ -15491,3 +15491,831 @@
   pages: 202-207
   doi: 10.1111/j.1529-8027.2010.00271.x
   source: crossref
+- id: price1983
+  type: article
+  authors:
+    - Price, D. D.
+    - McGrath, P. A.
+    - Rafii, A.
+    - Buckingham, B.
+  year: 1983
+  title: The validation of visual analogue scales as ratio scale measures for chronic and experimental pain
+  container: Pain
+  volume: "17"
+  issue: "1"
+  pages: 45-56
+  doi: 10.1016/0304-3959(83)90126-4
+  source: crossref
+- id: yarnitsky1990
+  type: article
+  authors:
+    - Yarnitsky, D.
+    - Ochoa, J. L.
+  year: 1990
+  title: "Studies of heat pain sensation in man: perception thresholds, rate of stimulus rise and reaction time"
+  container: Pain
+  volume: "40"
+  issue: "1"
+  pages: 85-91
+  doi: 10.1016/0304-3959(90)91055-n
+  source: crossref
+- id: yarnitsky1994
+  type: article
+  authors:
+    - Yarnitsky, D.
+    - Sprecher, E.
+  year: 1994
+  title: "Thermal testing: normative data and repeatability for various test algorithms"
+  container: Journal of the Neurological Sciences
+  volume: "125"
+  issue: "1"
+  pages: 39-45
+  doi: 10.1016/0022-510x(94)90239-9
+  source: crossref
+- id: yarnitsky1995
+  type: article
+  authors:
+    - Yarnitsky, D.
+    - Sprecher, E.
+    - Zaslansky, R.
+    - Hemli, J. A.
+  year: 1995
+  title: "Heat pain thresholds: normative data and repeatability"
+  container: Pain
+  volume: "60"
+  issue: "3"
+  pages: 329-332
+  doi: 10.1016/0304-3959(94)00132-x
+  source: crossref
+- id: defrin2006
+  type: article
+  authors:
+    - Defrin, R.
+    - Shachal-Shiffer, M.
+    - Hadgadg, M.
+    - Peretz, C.
+  year: 2006
+  title: "Quantitative Somatosensory Testing of Warm and Heat-Pain Thresholds: The Effect of Body Region and Testing Method"
+  container: The Clinical Journal of Pain
+  volume: "22"
+  issue: "2"
+  pages: 130-136
+  doi: 10.1097/01.ajp.0000154048.68273.d8
+  source: crossref
+- id: mitchell2004
+  type: article
+  authors:
+    - Mitchell, L. A.
+    - MacDonald, R. A. R.
+    - Brodie, E. E.
+  year: 2004
+  title: Temperature and the cold pressor test
+  container: The Journal of Pain
+  volume: "5"
+  issue: "4"
+  pages: 233-237
+  doi: 10.1016/j.jpain.2004.03.004
+  source: crossref
+- id: koenig2013
+  type: article
+  authors:
+    - Koenig, J.
+    - Jarczok, M. N.
+    - Ellis, R. J.
+    - Bach, C.
+    - Thayer, J. F.
+    - Hillecke, T. K.
+  year: 2013
+  title: Two-Week Test–Retest Stability of the Cold Pressor Task Procedure at two different Temperatures as a Measure of Pain Threshold and Tolerance
+  container: Pain Practice
+  volume: "14"
+  issue: "3"
+  doi: 10.1111/papr.12142
+  source: crossref
+- id: koyama2004
+  type: article
+  authors:
+    - Koyama, Y.
+    - Koyama, T.
+    - Kroncke, A. P.
+    - Coghill, R. C.
+  year: 2004
+  title: "Effects of stimulus duration on heat induced pain: the relationship between real-time and post-stimulus pain ratings"
+  container: Pain
+  volume: "107"
+  issue: "3"
+  pages: 256-266
+  doi: 10.1016/j.pain.2003.11.007
+  source: crossref
+- id: nickel2017
+  type: article
+  authors:
+    - Nickel, M. M.
+    - May, E. S.
+    - Tiemann, L.
+    - Postorino, M.
+    - Ta Dinh, S.
+    - Ploner, M.
+  year: 2017
+  title: Autonomic responses to tonic pain are more closely related to stimulus intensity than to pain intensity
+  container: Pain
+  volume: "158"
+  issue: "11"
+  pages: 2129-2136
+  doi: 10.1097/j.pain.0000000000001010
+  source: crossref
+- id: grill2002
+  type: article
+  authors:
+    - Grill, J. D.
+    - Coghill, R. C.
+  year: 2002
+  title: Transient Analgesia Evoked by Noxious Stimulus Offset
+  container: Journal of Neurophysiology
+  volume: "87"
+  issue: "4"
+  pages: 2205-2208
+  doi: 10.1152/jn.00730.2001
+  source: crossref
+- id: niesters2011
+  type: article
+  authors:
+    - Niesters, M.
+    - Hoitsma, E.
+    - Sarton, E.
+    - Aarts, L.
+    - Dahan, A.
+  year: 2011
+  title: Offset Analgesia in Neuropathic Pain Patients and Effect of Treatment with Morphine and Ketamine
+  container: Anesthesiology
+  volume: "115"
+  issue: "5"
+  pages: 1063-1071
+  doi: 10.1097/aln.0b013e31822fd03a
+  source: crossref
+- id: oudejans2015
+  type: article
+  authors:
+    - Oudejans, L. C. J.
+    - Smit, J. M.
+    - van Velzen, M.
+    - Dahan, A.
+    - Niesters, M.
+  year: 2015
+  title: The influence of offset analgesia on the onset and offset of pain in patients with fibromyalgia
+  container: Pain
+  volume: "156"
+  issue: "12"
+  pages: 2521-2527
+  doi: 10.1097/j.pain.0000000000000321
+  source: crossref
+- id: sandrini2005
+  type: article
+  authors:
+    - Sandrini, G.
+    - Serrao, M.
+    - Rossi, P.
+    - Romaniello, A.
+    - Cruccu, G.
+    - Willer, J. C.
+  year: 2005
+  title: The lower limb flexion reflex in humans
+  container: Progress in Neurobiology
+  volume: "77"
+  issue: "6"
+  pages: 353-395
+  doi: 10.1016/j.pneurobio.2005.11.003
+  source: crossref
+- id: rhudy2007
+  type: article
+  authors:
+    - Rhudy, J. L.
+    - France, C. R.
+  year: 2007
+  title: "Defining the nociceptive flexion reflex (NFR) threshold in human participants: A comparison of different scoring criteria"
+  container: Pain
+  volume: "128"
+  issue: "3"
+  pages: 244-253
+  doi: 10.1016/j.pain.2006.09.024
+  source: crossref
+- id: rhudy2011
+  type: article
+  authors:
+    - Rhudy, J. L.
+    - France, C. R.
+  year: 2011
+  title: Reliability and Validity of a Brief Method to Assess Nociceptive Flexion Reflex (NFR) Threshold
+  container: The Journal of Pain
+  volume: "12"
+  issue: "7"
+  pages: 782-791
+  doi: 10.1016/j.jpain.2011.01.002
+  source: crossref
+- id: loggia2011
+  type: article
+  authors:
+    - Loggia, M. L.
+    - Juneau, M.
+    - Bushnell, C. M.
+  year: 2011
+  title: "Autonomic responses to heat pain: Heart rate, skin conductance, and their relation to verbal ratings and stimulus intensity"
+  container: Pain
+  volume: "152"
+  issue: "3"
+  pages: 592-598
+  doi: 10.1016/j.pain.2010.11.032
+  source: crossref
+- id: chapman1999
+  type: article
+  authors:
+    - Chapman, C. R.
+    - Oka, S.
+    - Bradshaw, D. H.
+    - Jacobson, R. C.
+    - Donaldson, G. W.
+  year: 1999
+  title: "Phasic pupil dilation response to noxious stimulation in normal volunteers: Relationship to brain evoked potentials and pain report"
+  container: Psychophysiology
+  volume: "36"
+  issue: "1"
+  pages: 44-52
+  doi: 10.1017/s0048577299970373
+  source: crossref
+- id: kunz2018
+  type: article
+  authors:
+    - Kunz, M.
+    - Meixner, D.
+    - Lautenbacher, S.
+  year: 2018
+  title: Facial muscle movements encoding pain—a systematic review
+  container: Pain
+  volume: "160"
+  issue: "3"
+  pages: 535-549
+  doi: 10.1097/j.pain.0000000000001424
+  source: crossref
+- id: kunz2007
+  type: article
+  authors:
+    - Kunz, M.
+    - Scharmann, S.
+    - Hemmeter, U.
+    - Schepelmann, K.
+    - Lautenbacher, S.
+  year: 2007
+  title: The facial expression of pain in patients with dementia
+  container: Pain
+  volume: "133"
+  issue: "1"
+  pages: 221-228
+  doi: 10.1016/j.pain.2007.09.007
+  source: crossref
+- id: granovsky2016
+  type: article
+  authors:
+    - Granovsky, Y.
+    - Anand, P.
+    - Nakae, A.
+    - Nascimento, O.
+    - Smith, B.
+    - Sprecher, E.
+    - Valls-Solé, J.
+  year: 2016
+  title: Normative data for Aδ contact heat evoked potentials in adult population
+  container: Pain
+  volume: "157"
+  issue: "5"
+  pages: 1156-1163
+  doi: 10.1097/j.pain.0000000000000495
+  source: crossref
+- id: chen2001
+  type: article
+  authors:
+    - Chen, A. C. N.
+    - Niddam, D. M.
+    - Arendt-Nielsen, L.
+  year: 2001
+  title: Contact heat evoked potentials as a valid means to study nociceptive pathways in human subjects
+  container: Neuroscience Letters
+  volume: "316"
+  issue: "2"
+  pages: 79-82
+  doi: 10.1016/s0304-3940(01)02374-6
+  source: crossref
+- id: olesen2012
+  type: article
+  authors:
+    - Olesen, A. E.
+    - Andresen, T.
+    - Staahl, C.
+    - Drewes, A. M.
+  year: 2012
+  title: Human Experimental Pain Models for Assessing the Therapeutic Efficacy of Analgesic Drugs
+  container: Pharmacological Reviews
+  volume: "64"
+  issue: "3"
+  pages: 722-779
+  doi: 10.1124/pr.111.005447
+  source: crossref
+- id: plaghki2003
+  type: article
+  authors:
+    - Plaghki, L.
+    - Mouraux, A.
+  year: 2003
+  title: How do we selectively activate skin nociceptors with a high power infrared laser? Physiology and biophysics of laser stimulation
+  container: Neurophysiologie Clinique/Clinical Neurophysiology
+  volume: "33"
+  issue: "6"
+  pages: 269-277
+  doi: 10.1016/j.neucli.2003.10.003
+  source: crossref
+- id: arendtnielsen2003
+  type: article
+  authors:
+    - Arendt-Nielsen, L.
+    - Chen, A. C. N.
+  year: 2003
+  title: Lasers and other thermal stimulators for activation of skin nociceptors in humans
+  container: Neurophysiologie Clinique/Clinical Neurophysiology
+  volume: "33"
+  issue: "6"
+  pages: 259-268
+  doi: 10.1016/j.neucli.2003.10.005
+  source: crossref
+- id: granovsky2005
+  type: article
+  authors:
+    - Granovsky, Y.
+    - Matre, D.
+    - Sokolik, A.
+    - Lorenz, J.
+    - Casey, K. L.
+  year: 2005
+  title: "Thermoreceptive innervation of human glabrous and hairy skin: a contact heat evoked potential analysis"
+  container: Pain
+  volume: "115"
+  issue: "3"
+  pages: 238-247
+  doi: 10.1016/j.pain.2005.02.017
+  source: crossref
+- id: modir2010
+  type: chapter
+  authors:
+    - Modir, J. G.
+    - Wallace, M. S.
+  year: 2010
+  title: "Human Experimental Pain Models 2: The Cold Pressor Model"
+  container: Methods in Molecular Biology
+  pages: 165-168
+  publisher: Humana Press
+  doi: 10.1007/978-1-60327-323-7_13
+  source: crossref
+- id: vonbaeyer2005
+  type: article
+  authors:
+    - von Baeyer, C. L.
+    - Piira, T.
+    - Chambers, C. T.
+    - Trapanotto, M.
+    - Zeltzer, L. K.
+  year: 2005
+  title: Guidelines for the cold pressor task as an experimental pain stimulus for use with children
+  container: The Journal of Pain
+  volume: "6"
+  issue: "4"
+  pages: 218-227
+  doi: 10.1016/j.jpain.2005.01.349
+  source: crossref
+- id: klement1992
+  type: article
+  authors:
+    - Klement, W.
+    - Arndt, J. O.
+  year: 1992
+  title: The role of nociceptors of cutaneous veins in the mediation of cold pain in man.
+  container: The Journal of Physiology
+  volume: "449"
+  issue: "1"
+  pages: 73-83
+  doi: 10.1113/jphysiol.1992.sp019075
+  source: crossref
+- id: koppert2001
+  type: article
+  authors:
+    - Koppert, W.
+    - Dern, S. K.
+    - Sittl, R.
+    - Albrecht, S.
+    - Schüttler, J.
+    - Schmelz, M.
+  year: 2001
+  title: A New Model of Electrically Evoked Pain and Hyperalgesia in Human Skin
+  container: Anesthesiology
+  volume: "95"
+  issue: "2"
+  pages: 395-402
+  doi: 10.1097/00000542-200108000-00022
+  source: crossref
+- id: inui2002
+  type: article
+  authors:
+    - Inui, K.
+    - Tran, T. D.
+    - Hoshiyama, M.
+    - Kakigi, R.
+  year: 2002
+  title: Preferential stimulation of Aδ fibers by intra-epidermal needle electrode in humans
+  container: Pain
+  volume: "96"
+  issue: "3"
+  pages: 247-252
+  doi: 10.1016/s0304-3959(01)00453-5
+  source: crossref
+- id: mouraux2010
+  type: article
+  authors:
+    - Mouraux, A.
+    - Iannetti, G. D.
+    - Plaghki, L.
+  year: 2010
+  title: Low intensity intra-epidermal electrical stimulation can activate Aδ-nociceptors selectively
+  container: Pain
+  volume: "150"
+  issue: "1"
+  pages: 199-207
+  doi: 10.1016/j.pain.2010.04.026
+  source: crossref
+- id: polianskis2001
+  type: article
+  authors:
+    - Polianskis, R.
+    - Graven-Nielsen, T.
+    - Arendt-Nielsen, L.
+  year: 2001
+  title: Computer-controlled pneumatic pressure algometry—a new technique for quantitative sensory testing
+  container: European Journal of Pain
+  volume: "5"
+  issue: "3"
+  pages: 267-277
+  doi: 10.1053/eujp.2001.0245
+  source: crossref
+- id: polianskis2002
+  type: article
+  authors:
+    - Polianskis, R.
+    - Graven-Nielsen, T.
+    - Arendt-Nielsen, L.
+  year: 2002
+  title: Pressure-pain function in desensitized and hypersensitized muscle and skin assessed by cuff algometry
+  container: The Journal of Pain
+  volume: "3"
+  issue: "1"
+  pages: 28-37
+  doi: 10.1054/jpai.2002.27140
+  source: crossref
+- id: gravennielsen2015
+  type: article
+  authors:
+    - Graven-Nielsen, T.
+    - Vaegter, H. B.
+    - Finocchietti, S.
+    - Handberg, G.
+    - Arendt-Nielsen, L.
+  year: 2015
+  title: Assessment of musculoskeletal pain sensitivity and temporal summation by cuff pressure algometry
+  container: Pain
+  volume: "156"
+  issue: "11"
+  pages: 2193-2202
+  doi: 10.1097/j.pain.0000000000000294
+  source: crossref
+- id: moore1979
+  type: article
+  authors:
+    - Moore, P. A.
+    - Duncan, G. H.
+    - Scott, D. S.
+    - Gregg, J. M.
+    - Ghia, J. N.
+  year: 1979
+  title: "The submaximal effort tourniquet test: Its use in evaluating experimental and chronic pain"
+  container: Pain
+  volume: "6"
+  issue: "3"
+  pages: 375-382
+  doi: 10.1016/0304-3959(79)90055-1
+  source: crossref
+- id: segerdahl2004
+  type: article
+  authors:
+    - Segerdahl, M.
+    - Karelov, A.
+  year: 2004
+  title: Experimentally induced ischaemic pain in healthy humans is attenuated by the adenosine receptor antagonist theophylline
+  container: Acta Physiologica Scandinavica
+  volume: "180"
+  issue: "3"
+  pages: 301-306
+  doi: 10.1046/j.0001-6772.2003.01239.x
+  source: crossref
+- id: tuveson2006
+  type: article
+  authors:
+    - Tuveson, B.
+    - Leffler, A.
+    - Hansson, P.
+  year: 2006
+  title: Time dependant differences in pain sensitivity during unilateral ischemic pain provocation in healthy volunteers
+  container: European Journal of Pain
+  volume: "10"
+  issue: "3"
+  pages: 225-225
+  doi: 10.1016/j.ejpain.2005.03.010
+  source: crossref
+- id: gravennielsen1997
+  type: article
+  authors:
+    - Graven-Nielsen, T.
+    - Arendt-Nielsen, L.
+    - Svensson, P.
+    - Jensen, T. S.
+  year: 1997
+  title: Quantification of local and referred muscle pain in humans after sequential i.m. injections of hypertonic saline
+  container: Pain
+  volume: "69"
+  issue: "1"
+  pages: 111-117
+  doi: 10.1016/s0304-3959(96)03243-5
+  source: crossref
+- id: gravennielsen2003
+  type: article
+  authors:
+    - Graven-Nielsen, T.
+    - Arendt-Nielsen, L.
+  year: 2003
+  title: Induction and assessment of muscle pain, referred pain, and muscular hyperalgesia
+  container: Current Pain and Headache Reports
+  volume: "7"
+  issue: "6"
+  pages: 443-451
+  doi: 10.1007/s11916-003-0060-y
+  source: crossref
+- id: tuveson2003
+  type: article
+  authors:
+    - Tuveson, B.
+    - Lindblom, U.
+    - Fruhstorfer, H.
+  year: 2003
+  title: Experimental muscle pain provokes long-lasting alterations of thermal sensitivity in the referred pain area
+  container: European Journal of Pain
+  volume: "7"
+  issue: "1"
+  pages: 73-79
+  doi: 10.1016/s1090-3801(02)00059-9
+  source: crossref
+- id: smith2023
+  type: article
+  authors:
+    - Smith, S. A.
+    - Norbury, R.
+    - Hunt, A. J.
+    - Mauger, A. R.
+  year: 2023
+  title: Intra- and interindividual reliability of muscle pain induced by an intramuscular injection of hypertonic saline injection into the quadriceps
+  container: European Journal of Pain
+  volume: "27"
+  issue: "10"
+  pages: 1216-1225
+  doi: 10.1002/ejp.2151
+  source: crossref
+- id: thunberg2005
+  type: article
+  authors:
+    - Thunberg, J.
+    - Lyskov, E.
+    - Korotkov, A.
+    - Ljubisavljevic, M.
+    - Pakhomov, S.
+    - Katayeva, G.
+    - Radovanovic, S.
+    - Medvedev, S.
+    - Johansson, H.
+  year: 2005
+  title: Brain processing of tonic muscle pain induced by infusion of hypertonic saline
+  container: European Journal of Pain
+  volume: "9"
+  issue: "2"
+  pages: 185-194
+  doi: 10.1016/j.ejpain.2004.05.003
+  source: crossref
+- id: simone1989
+  type: article
+  authors:
+    - Simone, D. A.
+    - Baumann, T. K.
+    - LaMotte, R. H.
+  year: 1989
+  title: Dose-dependent pain and mechanical hyperalgesia in humans after intradermal injection of capsaicin
+  container: Pain
+  volume: "38"
+  issue: "1"
+  pages: 99-107
+  doi: 10.1016/0304-3959(89)90079-1
+  source: crossref
+- id: klein2004
+  type: article
+  authors:
+    - Klein, T.
+    - Magerl, W.
+    - Hopf, H. C.
+    - Sandkühler, J.
+    - Treede, R. D.
+  year: 2004
+  title: Perceptual Correlates of Nociceptive Long-Term Potentiation and Long-Term Depression in Humans
+  container: The Journal of Neuroscience
+  volume: "24"
+  issue: "4"
+  pages: 964-971
+  doi: 10.1523/jneurosci.1222-03.2004
+  source: crossref
+- id: pfau2011
+  type: article
+  authors:
+    - Pfau, D. B.
+    - Klein, T.
+    - Putzer, D.
+    - Pogatzki-Zahn, E. M.
+    - Treede, R. D.
+    - Magerl, W.
+  year: 2011
+  title: Analysis of hyperalgesia time courses in humans after painful electrical high-frequency stimulation identifies a possible transition from early to late LTP-like pain plasticity
+  container: Pain
+  volume: "152"
+  issue: "7"
+  pages: 1532-1539
+  doi: 10.1016/j.pain.2011.02.037
+  source: crossref
+- id: hoffmann1999
+  type: article
+  authors:
+    - Hoffmann, R. T.
+    - Schmelz, M.
+  year: 1999
+  title: Time course of UVA- and UVB-induced inflammation and hyperalgesia in human skin
+  container: European Journal of Pain
+  volume: "3"
+  issue: "2"
+  pages: 131-139
+  doi: 10.1053/eujp.1998.0106
+  source: crossref
+- id: bishop2009
+  type: article
+  authors:
+    - Bishop, T.
+    - Ballard, A.
+    - Holmes, H.
+    - Young, A. R.
+    - McMahon, S. B.
+  year: 2009
+  title: "Ultraviolet-B induced inflammation of human skin: Characterisation and comparison with traditional models of hyperalgesia"
+  container: European Journal of Pain
+  volume: "13"
+  issue: "5"
+  pages: 524-532
+  doi: 10.1016/j.ejpain.2008.06.006
+  source: crossref
+- id: bajaj2001
+  type: article
+  authors:
+    - Bajaj, P.
+    - Graven-Nielsen, T.
+    - Arendt-Nielsen, L.
+  year: 2001
+  title: "Post-exercise muscle soreness after eccentric exercise: psychophysical effects and implications on mean arterial pressure"
+  container: Scandinavian Journal of Medicine &amp; Science in Sports
+  volume: "11"
+  issue: "5"
+  pages: 266-273
+  doi: 10.1034/j.1600-0838.2001.110503.x
+  source: crossref
+- id: mizumura2024
+  type: article
+  authors:
+    - Mizumura, K.
+    - Taguchi, T.
+  year: 2024
+  title: "Neurochemical mechanism of muscular pain: Insight from the study on delayed onset muscle soreness"
+  container: The Journal of Physiological Sciences
+  volume: "74"
+  issue: "1"
+  pages: "4"
+  doi: 10.1186/s12576-023-00896-y
+  source: crossref
+- id: svensson2003
+  type: article
+  authors:
+    - Svensson, P.
+    - Cairns, B. E.
+    - Wang, K.
+    - Arendt-Nielsen, L.
+  year: 2003
+  title: Injection of nerve growth factor into human masseter muscle evokes long-lasting mechanical allodynia and hyperalgesia
+  container: Pain
+  volume: "104"
+  issue: "1"
+  pages: 241-247
+  doi: 10.1016/s0304-3959(03)00012-5
+  source: crossref
+- id: rukwied2010
+  type: article
+  authors:
+    - Rukwied, R.
+    - Mayer, A.
+    - Kluschina, O.
+    - Obreja, O.
+    - Schley, M.
+    - Schmelz, M.
+  year: 2010
+  title: NGF induces non-inflammatory localized and lasting mechanical and thermal hypersensitivity in human skin
+  container: Pain
+  volume: "148"
+  issue: "3"
+  pages: 407-413
+  doi: 10.1016/j.pain.2009.11.022
+  source: crossref
+- id: andersen2008
+  type: article
+  authors:
+    - Andersen, H.
+    - Arendt-Nielsen, L.
+    - Svensson, P.
+    - Danneskiold-Samsøe, B.
+    - Graven-Nielsen, T.
+  year: 2008
+  title: Spatial and temporal aspects of muscle hyperalgesia induced by nerve growth factor in humans
+  container: Experimental Brain Research
+  volume: "191"
+  issue: "3"
+  pages: 371-382
+  doi: 10.1007/s00221-008-1531-5
+  source: crossref
+- id: ritchie1973
+  type: article
+  authors:
+    - Ritchie, J.
+  year: 1973
+  title: Pain from distension of the pelvic colon by inflating a balloon in the irritable colon syndrome
+  container: Gut
+  volume: "14"
+  issue: "2"
+  pages: 125-132
+  doi: 10.1136/gut.14.2.125
+  source: crossref
+- id: drewes2002
+  type: article
+  authors:
+    - Drewes, A. M.
+    - Schipper, K. P.
+    - Dimcevski, G.
+    - Petersen, P.
+    - Andersen, O. K.
+    - Gregersen, H.
+    - Arendt-Nielsen, L.
+  year: 2002
+  title: "Multimodal assessment of pain in the esophagus: a new experimental model"
+  container: American Journal of Physiology-Gastrointestinal and Liver Physiology
+  volume: "283"
+  issue: "1"
+  pages: G95-G103
+  doi: 10.1152/ajpgi.00496.2001
+  source: crossref
+- id: whitehead1997
+  type: article
+  authors:
+    - Whitehead, W. E.
+    - Delvaux, M.
+  year: 1997
+  title: Standardization of Barostat Procedures for Testing Smooth Muscle Tone and Sensory Thresholds in the Gastrointestinal Tract
+  container: Digestive Diseases and Sciences
+  volume: "42"
+  issue: "2"
+  pages: 223-241
+  doi: 10.1023/a:1018885028501
+  source: crossref
+- id: petersen1999
+  type: article
+  authors:
+    - Petersen, K. L.
+    - Rowbotham, M. C.
+  year: 1999
+  title: "A new human experimental pain model: the heat/capsaicin sensitization model"
+  container: NeuroReport
+  volume: "10"
+  issue: "7"
+  pages: 1511-1516
+  doi: 10.1097/00001756-199905140-00022
+  source: crossref

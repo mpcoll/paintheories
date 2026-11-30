@@ -6,6 +6,7 @@ summary: A five-item observational scale for people with advanced dementia who c
 category: observational
 constructs: [behaviour]
 populations: [dementia]
+settings: [clinical]
 format:
   items: 5
   time: A few minutes of observation

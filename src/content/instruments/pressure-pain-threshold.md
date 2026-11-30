@@ -5,7 +5,8 @@ aliases: [Pressure algometry, Pressure pain detection threshold]
 summary: The lowest pressure at which a steadily increasing blunt pressure, applied with an algometer, is felt as painful. It is measured over muscle or other deep tissue, at a painful site or at remote sites to look for widespread hyperalgesia, and is part of the DFNS QST battery.
 category: psychophysical
 constructs: [sensory]
-populations: [adults]
+populations: [healthy, adults]
+settings: [clinical, experimental]
 format:
   time: A few minutes per site (several trials)
   scale: Force per area (for example kPa, N/cm² or kg/cm²), usually the mean of repeated trials at a fixed rate of increase

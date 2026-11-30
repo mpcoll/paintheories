@@ -10,12 +10,14 @@ export const CATEGORIES = {
   'self-report': { label: 'Self-report', description: 'Questionnaires and rating scales completed by the person in pain.' },
   observational: { label: 'Observation', description: 'Scales completed by an observer, for people who cannot self-report.' },
   psychophysical: { label: 'Psychophysics', description: 'Standardised stimuli and the person\'s responses: thresholds, summation, modulation.' },
+  physiological: { label: 'Reflex and autonomic', description: 'Bodily responses to a painful stimulus: nociceptive reflexes, skin conductance, heart rate, pupil size.' },
   neurophysiological: { label: 'Neurophysiology', description: 'Recordings of nerve or brain responses.' },
 } as const satisfies Vocab;
 
 /** What an instrument measures (columns of the "what can be measured" map). */
 export const CONSTRUCTS = {
   intensity: { label: 'Pain intensity', description: 'How much it hurts.' },
+  unpleasantness: { label: 'Pain unpleasantness', description: 'How unpleasant or bothersome the pain is, rated separately from its intensity.' },
   quality: { label: 'Pain quality', description: 'What the pain feels like (burning, shooting, aching).' },
   interference: { label: 'Function and interference', description: 'How pain affects daily activities, work and roles.' },
   emotional: { label: 'Emotional functioning', description: 'Mood, distress and pain-related affect.' },
@@ -25,11 +27,19 @@ export const CONSTRUCTS = {
   neuropathic: { label: 'Neuropathic features', description: 'Screening for a neuropathic component.' },
   sensory: { label: 'Sensory profile', description: 'Detection and pain thresholds, gain or loss of function.' },
   modulation: { label: 'Pain modulation', description: 'Endogenous facilitation and inhibition, such as temporal summation and conditioned pain modulation.' },
+  nociceptive: { label: 'Evoked physiological response', description: 'Reflex, autonomic or brain responses evoked by a noxious stimulus.' },
   behaviour: { label: 'Observed pain behaviour', description: 'Facial expression, vocalisation, body movement.' },
   global: { label: 'Overall improvement', description: 'The person\'s global rating of change.' },
 } as const satisfies Vocab;
 
+/** Where an instrument is mainly used. */
+export const SETTINGS = {
+  clinical: { label: 'Clinical', description: 'Assessing patients in care or in clinical trials.' },
+  experimental: { label: 'Experimental', description: 'Measuring responses to controlled painful stimuli in the laboratory.' },
+} as const satisfies Vocab;
+
 export const POPULATIONS = {
+  healthy: { label: 'Healthy volunteers', description: 'Healthy adults taking part in laboratory studies.' },
   adults: { label: 'Adults', description: 'Adults able to self-report.' },
   children: { label: 'Children', description: 'Children and adolescents.' },
   'older-adults': { label: 'Older adults', description: 'Older adults, including those with mild cognitive impairment.' },
@@ -63,4 +73,32 @@ export const AVAILABILITY = {
   licensed: { label: 'Licensed', description: 'Requires a licence, which may involve a fee.' },
   method: { label: 'Method, no licence', description: 'A test procedure rather than a proprietary instrument: no licence applies, but it needs equipment and trained staff.' },
   unclear: { label: 'Check terms', description: 'We could not confirm the terms of use.' },
+} as const satisfies Vocab;
+
+/* ---- Experimental pain models (/assessment/experimental/) ---- */
+
+export const MODEL_MODALITIES = {
+  heat: { label: 'Heat', description: 'Contact thermode or radiant (laser) heat.' },
+  cold: { label: 'Cold', description: 'Cold water or a cold thermode.' },
+  mechanical: { label: 'Mechanical', description: 'Pressure, pinprick or stretch.' },
+  electrical: { label: 'Electrical', description: 'Current applied through the skin or into it.' },
+  radiation: { label: 'Ultraviolet', description: 'Ultraviolet B irradiation of a small skin area.' },
+  chemical: { label: 'Chemical', description: 'Substances applied to or injected into tissue.' },
+  ischemic: { label: 'Ischaemic', description: 'Restricted blood flow during exercise.' },
+  exercise: { label: 'Exercise', description: 'Unaccustomed exercise that leaves the muscle sore.' },
+  visceral: { label: 'Visceral', description: 'Distension or chemical stimulation of hollow organs.' },
+} as const satisfies Vocab;
+
+export const MODEL_TISSUES = {
+  skin: { label: 'Skin', description: 'Cutaneous pain.' },
+  muscle: { label: 'Muscle and deep tissue', description: 'Deep somatic pain from muscle, fascia, tendon or bone.' },
+  viscera: { label: 'Viscera', description: 'Pain from internal organs.' },
+} as const satisfies Vocab;
+
+/** What the model is used to study. */
+export const MODEL_USES = {
+  phasic: { label: 'Brief (phasic) pain', description: 'Short stimuli of seconds or less.' },
+  tonic: { label: 'Sustained (tonic) pain', description: 'Pain lasting minutes, closer to ongoing clinical pain.' },
+  sensitization: { label: 'Sensitization', description: 'Induced hyperalgesia and allodynia lasting minutes to days.' },
+  modulation: { label: 'Endogenous modulation', description: 'Used as a conditioning stimulus or to probe inhibition and facilitation.' },
 } as const satisfies Vocab;

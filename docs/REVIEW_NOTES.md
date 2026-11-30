@@ -157,3 +157,26 @@ Psychological, screening and neuropathic entries (batch b):
 - Örebro cut-off: linton2011 says "a cutoff of 50", the developers' guide ">50"; both reported as written.
 - Availability: Örebro free (developer FAQ: free copies for research or clinical use); painDETECT licensed (IQVIA: licence agreement required for all use, fee waiver possible for academic use); TSK, FABQ, PSEQ, CPAQ, CSI, STarT Back, DN4 and LANSS unclear (no terms page found; Mapi ePROVIDE was under maintenance). Re-check ePROVIDE when it is back.
 - Theory links are judgement: fear-avoidance-model (TSK, FABQ, Örebro), psychological-flexibility-model (CPAQ), cognitive-behavioural-model (PSEQ), central-sensitization and nociplastic-pain (CSI), biopsychosocial-model (STarT Back, Örebro).
+
+## Experimental pain assessment (2026-11-30)
+
+Experimental measures (batch d):
+- Key years follow Crossref: kunz2018 (print Pain 160, 2019), koenig2013 (print Pain Practice 14, 2014).
+- yarnitsky1990: abstract only (full text closed); no ramp rates or magnitudes. The threshold demo on /assessment/psychophysics/ uses illustrative numbers (onset fixed at 44 °C, overshoot = rate × reaction time) and says so.
+- Method of levels described as "stimuli of preset intensity, yes/no": our wording; sources call it reaction-time-free (yarnitsky1994, defrin2006).
+- defrin2006 sample given as "20 patients" (condition not named in the abstract).
+- rhudy2011 reliability values come from the PMC author manuscript; Study 2 sample size not confirmed. rhudy2007, koenig2013 and yarnitsky1995 quoted as worded (no coefficients in the abstracts).
+- Facial expression: dementia population rests on kunz2007 and the kunz2018 review; FACS terms unclear (paulekman.com blocked automated access).
+- Offset analgesia includes children because niesters2011 tested ages 6 to 80; linked to fibromyalgia only.
+- CHEP sentence "shows whether the heat-activated Aδ pathways conduct, not how much it hurts" is inferred by analogy with LEPs.
+- Units in format.scale (µS, bpm, mm or % of baseline) are standard units, not from the abstracts.
+- Mechanism and theory links on these entries are judgement.
+
+Experimental pain models (src/data/pain-models.yaml):
+- The research agent was stopped partway; contact heat, laser heat, cold pressor, electrical stimulation and pressure pain are its entries, the rest were written from the abstracts listed in each item's refs.
+- Durations placed by order of magnitude where the sources give none: laser heat, cold pressor, pressure pain, the lower end of ischaemic pain, visceral distension.
+- "Laser heat involves no contact" and "electrical stimulation bypasses transduction" follow from how the methods work; no abstract states them.
+- UVB uses a new modality "Ultraviolet" (radiation).
+- Muscle fibre statements for DOMS and NGF in mizumura2024 rest on rat data; that key is cited for pressure pain only.
+- Simone 1989 abstract reports odd hyperalgesia durations; capsaicin time course taken from lamotte1991.
+- Newham 1983 (DOMS) was not used (no abstract available); DOMS rests on bajaj2001 and gravennielsen2003.

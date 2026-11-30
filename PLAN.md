@@ -123,3 +123,10 @@ without a DOI are marked `source: manual`.
 - `/assessment/psychophysics/`: DFNS QST profile demo (illustrative z-scores shaped after the Baron 2017 clusters), temporal summation, conditioned pain modulation.
 - Instrument pages; links from conditions, theories and mechanisms; instruments.json export.
 - Next: owner review (review: draft); possible additions: imaging markers of pain (link to /biology/imaging/ signatures), paediatric self-report, ecological momentary assessment, PROMIS profiles.
+
+### Experimental side (added 2026-11-30)
+
+- `/assessment/experimental/`: 13 human experimental pain models (contact and laser heat, cold pressor, electrical, pressure, ischaemic, hypertonic saline, capsaicin, HFS, UVB, DOMS, NGF, visceral distension) on a duration × tissue figure with model cards.
+- 8 experimental measures: intensity and unpleasantness ratings, threshold and tolerance, continuous ratings, offset analgesia, nociceptive flexion reflex, autonomic responses, facial expression, CHEPs. New category "Reflex and autonomic", constructs unpleasantness and evoked physiological response, population healthy volunteers, `settings` on every instrument and a setting filter on the overview.
+- Psychophysics: intensity vs unpleasantness, method of limits vs levels demo, offset analgesia.
+- Possible next: paradigms that manipulate pain (placebo and nocebo conditioning, expectation cues, pain learning), thermal grill, heat/capsaicin model as its own entry, EEG and fMRI markers beyond evoked potentials.

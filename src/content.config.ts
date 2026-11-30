@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 import { KINDS, DOMAINS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS, EVIDENCE_DIRECTIONS, EVIDENCE_METHODS, keys } from './data/taxonomy';
 import { FAMILIES, REGIONS, DESCRIPTORS, DESCRIPTOR_ROLES } from './data/conditions-taxonomy';
 import { MODALITIES, TARGETS, GROUPS, EFFECT_SIZES, CERTAINTY, RECOMMENDATIONS, GUIDELINES } from './data/treatments-taxonomy';
-import { CATEGORIES, CONSTRUCTS, POPULATIONS, IMMPACT_DOMAINS, PROPERTY_KINDS, AVAILABILITY } from './data/assessment-taxonomy';
+import { CATEGORIES, CONSTRUCTS, POPULATIONS, SETTINGS, IMMPACT_DOMAINS, PROPERTY_KINDS, AVAILABILITY, MODEL_MODALITIES, MODEL_TISSUES, MODEL_USES } from './data/assessment-taxonomy';
 
 /**
  * Bibliography. One shared list so that a paper cited by several theories is
@@ -381,6 +381,7 @@ const instruments = defineCollection({
     category: z.enum(keys(CATEGORIES)),
     constructs: z.array(z.enum(keys(CONSTRUCTS))).min(1),
     populations: z.array(z.enum(keys(POPULATIONS))).min(1),
+    settings: z.array(z.enum(keys(SETTINGS))).min(1),
     format: z.object({ items: z.number().int().positive().optional(), time: z.string(), scale: z.string() }),
     properties: z
       .array(z.object({ kind: z.enum(keys(PROPERTY_KINDS)), value: z.string(), population: z.string().optional(), refs: z.array(reference('references')).min(1) }))
@@ -397,4 +398,27 @@ const instruments = defineCollection({
   }),
 });
 
-export const collections = { references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments };
+const painModels = defineCollection({
+  loader: file('src/data/pain-models.yaml'),
+  schema: z.object({
+    name: z.string(),
+    aliases: z.array(z.string()).default([]),
+    summary: z.string().max(300),
+    modality: z.enum(keys(MODEL_MODALITIES)),
+    tissue: z.enum(keys(MODEL_TISSUES)),
+    uses: z.array(z.enum(keys(MODEL_USES))).min(1),
+    /** Typical duration of the pain or of its after-effects, in seconds [shortest, longest]; used to place it on the figure. */
+    duration: z.tuple([z.number().positive(), z.number().positive()]),
+    durationNote: z.string(),
+    procedure: z.string(),
+    fibres: z.string(),
+    measures: z.array(reference('instruments')).default([]),
+    strengths: z.string(),
+    limits: z.string(),
+    refs: z.array(reference('references')).min(1),
+    mechanisms: z.array(reference('mechanisms')).default([]),
+    review: z.enum(['stub', 'draft', 'reviewed']).default('draft'),
+  }),
+});
+
+export const collections = { references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments, painModels };

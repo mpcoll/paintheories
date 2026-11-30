@@ -6,6 +6,7 @@ summary: A 16-item questionnaire on beliefs about how physical activity and work
 category: self-report
 constructs: [cognitive]
 populations: [adults]
+settings: [clinical]
 format:
   items: 16
   time: About 5 minutes

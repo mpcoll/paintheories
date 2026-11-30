@@ -5,7 +5,8 @@ aliases: [DFNS QST protocol, Standardised quantitative sensory testing]
 summary: A standardised battery of thermal and mechanical stimuli that measures detection and pain thresholds, pain sensitivity and pain summation, giving a profile of sensory gain and loss. The DFNS protocol tests 13 parameters in about 30 minutes per body region and compares them with reference values for region, age and sex.
 category: psychophysical
 constructs: [sensory]
-populations: [adults]
+populations: [healthy, adults]
+settings: [clinical, experimental]
 format:
   time: About 30 minutes per test area
   scale: Thermal and mechanical detection and pain thresholds, stimulus-response functions and the wind-up ratio, expressed as z-scores against reference values for body region, age and sex

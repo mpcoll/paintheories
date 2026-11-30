@@ -23,7 +23,7 @@ export function instrumentRecord(i: Instrument) {
   const d = i.data;
   return {
     id: i.id, title: d.title, short: d.short, aliases: d.aliases, summary: d.summary, category: d.category,
-    constructs: d.constructs, populations: d.populations, format: d.format,
+    constructs: d.constructs, populations: d.populations, settings: d.settings, format: d.format,
     properties: d.properties.map((p) => ({ kind: p.kind, value: p.value, population: p.population ?? null, refs: p.refs.map((r) => r.id) })),
     immpact: d.immpact ? { domain: d.immpact.domain, note: d.immpact.note, refs: d.immpact.refs.map((r) => r.id) } : null,
     availability: d.availability,

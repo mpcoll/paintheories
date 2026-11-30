@@ -6,6 +6,7 @@ summary: A 25-item questionnaire on somatic and emotional symptoms that its deve
 category: self-report
 constructs: [symptoms, emotional]
 populations: [adults]
+settings: [clinical]
 format:
   items: 25
   time: About 5 to 10 minutes

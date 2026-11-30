@@ -5,7 +5,8 @@ aliases: [Visual analog scale, Pain VAS, 100 mm VAS]
 summary: The person marks pain intensity on a line, usually 100 mm long, between two verbal anchors such as "no pain" and "worst pain imaginable"; the score is the distance from the no-pain end. Long used in pain research, with scores that correspond well to the 0 to 10 NRS, but with more missing data and more difficulty for some groups.
 category: self-report
 constructs: [intensity]
-populations: [adults]
+populations: [healthy, adults]
+settings: [clinical, experimental]
 format:
   items: 1
   time: Under a minute

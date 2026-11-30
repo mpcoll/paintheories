@@ -1,0 +1,191 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, cite, resolveRefs } from '../../lib/data';
+import { getInstruments, instrumentUrl } from '../../lib/assessment';
+import { MODEL_MODALITIES, MODEL_TISSUES, MODEL_USES } from '../../data/assessment-taxonomy';
+
+const models = (await getCollection('painModels')).sort((a, b) => a.data.duration[0] - b.data.duration[0]);
+const instruments = await getInstruments();
+const instName = new Map(instruments.map((i) => [i.id, i.data.title]));
+const mechIds = [...new Set(models.flatMap((m) => m.data.mechanisms.map((x) => x.id)))];
+const mechs = new Map(mechIds.length ? ((await getEntries(mechIds.map((id) => ({ collection: 'mechanisms' as const, id })))) as any[]).map((m) => [m.id, m.data.title]) : []);
+const refs = await resolveRefs([...new Set(models.flatMap((m) => m.data.refs.map((r) => r.id)))].map((id) => ({ id, collection: 'references' })));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const USE_ORDER = Object.keys(MODEL_USES) as (keyof typeof MODEL_USES)[];
+const TISSUE_ORDER = (Object.keys(MODEL_TISSUES) as (keyof typeof MODEL_TISSUES)[]).filter((t) => models.some((m) => m.data.tissue === t));
+const usesPresent = USE_ORDER.filter((u) => models.some((m) => m.data.uses.includes(u)));
+const useSlot = (u: string) => `--c: var(--d${USE_ORDER.indexOf(u as any) + 1})`;
+
+// Figure: log time on x, tissue bands on y; greedy row packing inside each band.
+const W = 900, L = 150, R = 16, T = 34, rowH = 22, bandPad = 10;
+const tMin = 0.01, tMax = 60 * 86400;
+const lx = (sec: number) => L + ((Math.log10(Math.max(tMin, Math.min(tMax, sec))) - Math.log10(tMin)) / (Math.log10(tMax) - Math.log10(tMin))) * (W - L - R);
+const charW = 6.4;
+type Placed = { m: (typeof models)[number]; x1: number; x2: number; row: number; labelRight: boolean };
+const bands: { tissue: string; y: number; h: number; items: Placed[] }[] = [];
+let y = T;
+for (const t of TISSUE_ORDER) {
+  const rows: number[] = [];
+  const items: Placed[] = [];
+  for (const m of models.filter((x) => x.data.tissue === t)) {
+    const x1 = lx(m.data.duration[0]), x2 = Math.max(lx(m.data.duration[1]), x1 + 6);
+    const lw = m.data.name.length * charW + 8;
+    const labelRight = x2 + lw < W - R;
+    const end = labelRight ? x2 + lw : x2;
+    const start = labelRight ? x1 : x1 - lw;
+    let row = rows.findIndex((r) => r < start - 6);
+    if (row === -1) { rows.push(end); row = rows.length - 1; } else rows[row] = end;
+    items.push({ m, x1, x2, row, labelRight });
+  }
+  const h = rows.length * rowH + bandPad * 2;
+  bands.push({ tissue: t, y, h, items });
+  y += h;
+}
+const H = y + 40;
+const ticks: [number, string][] = [[0.01, '10 ms'], [1, '1 s'], [60, '1 min'], [3600, '1 h'], [86400, '1 day'], [7 * 86400, '1 week'], [60 * 86400, '2 months']];
+---
+
+<Base title="Experimental pain models" description="Human experimental pain models (heat, cold, pressure, electrical, ischaemic, chemical, exercise and visceral): how pain is induced, what each models, the fibres it engages, what is measured, and its limits.">
+  <header class="page-head">
+    <p class="eyebrow">Pain Assessment · experimental</p>
+    <h1>Experimental pain models</h1>
+    <p class="lede">In the laboratory, pain is created on purpose: a controlled stimulus of known intensity, timing and location, given to a volunteer who can stop it. Models differ in which tissue and fibres they engage, how long the pain lasts and whether they leave the system sensitized. Choosing one is choosing which aspect of clinical pain you want to approximate.</p>
+  </header>
+
+  {models.length === 0 ? <p class="muted">Models are being added.</p> : <>
+  <section class="card figc" id="pm" data-pagefind-ignore>
+    <div class="fbar">
+      <h2>{models.length} models by duration and tissue</h2>
+      <div class="uses" role="group" aria-label="Highlight by use">
+        <button type="button" data-u="" aria-pressed="true">All</button>
+        {usesPresent.map((u) => <button type="button" data-u={u} aria-pressed="false" style={useSlot(u)} title={MODEL_USES[u].description}><i></i>{MODEL_USES[u].label}</button>)}
+      </div>
+    </div>
+    <div class="fwrap">
+      <svg viewBox={`0 0 ${W} ${H}`} class="pmsvg" role="img" aria-labelledby="pm-t">
+        <title id="pm-t">Experimental pain models placed by how long the pain or induced hyperalgesia lasts (log scale, 10 ms to 2 months) and the tissue they target</title>
+        {ticks.map(([s, lab], n) => <><line x1={lx(s)} x2={lx(s)} y1={T - 6} y2={H - 34} class="gl" /><text x={lx(s)} y={H - 18} class="tick" text-anchor={n === ticks.length - 1 ? 'end' : 'middle'}>{lab}</text></>)}
+        <text x={L + (W - L - R) / 2} y={H - 2} class="axl" text-anchor="middle">How long the pain (or induced hyperalgesia) lasts, log scale</text>
+        {bands.map((b, n) => (
+          <g>
+            {n % 2 === 0 && <rect x={L} y={b.y} width={W - L - R} height={b.h} class="band" />}
+            <text x={L - 10} y={b.y + b.h / 2 + 4} class="bl" text-anchor="end">{MODEL_TISSUES[b.tissue as keyof typeof MODEL_TISSUES].label}</text>
+            {b.items.map((it) => {
+              const cy = b.y + bandPad + it.row * rowH + rowH / 2;
+              return (
+                <a href={`#m-${it.m.id}`} class="mk" data-uses={it.m.data.uses.join(' ')} style={useSlot(it.m.data.uses[0])}>
+                  <title>{`${it.m.data.name}: ${it.m.data.durationNote}`}</title>
+                  <rect x={it.x1} y={cy - 6} width={it.x2 - it.x1} height="12" rx="6" class="bar" />
+                  <text x={it.labelRight ? it.x2 + 6 : it.x1 - 6} y={cy + 4} class="ml" text-anchor={it.labelRight ? 'start' : 'end'}>{it.m.data.name}</text>
+                </a>
+              );
+            })}
+          </g>
+        ))}
+      </svg>
+    </div>
+    <p class="fn">Bar colour shows each model's main use; bars span the typical duration reported in its sources (see each card). Durations are approximate and vary with the protocol. Select a model to read about it.</p>
+  </section>
+
+  <section class="grid-m">
+    {models.map((m) => {
+      const d = m.data;
+      return (
+        <article class="card mc" id={`m-${m.id}`} data-uses={d.uses.join(' ')}>
+          <p class="mc-eb">{MODEL_MODALITIES[d.modality].label} · {MODEL_TISSUES[d.tissue].label}</p>
+          <h3>{d.name}{d.aliases.length > 0 && <span class="al"> ({d.aliases.join(', ')})</span>}</h3>
+          <p class="pills">{d.uses.map((u) => <span class="pill" style={useSlot(u)}><i></i>{MODEL_USES[u].label}</span>)}</p>
+          <p class="sum">{d.summary}</p>
+          <details class="more-d">
+            <summary>Procedure, fibres, time course, strengths and limits</summary>
+            <dl class="mdl">
+              <dt>Procedure</dt><dd>{d.procedure}</dd>
+              <dt>Fibres and tissue</dt><dd>{d.fibres}</dd>
+              <dt>Time course</dt><dd>{d.durationNote}</dd>
+              <dt>Strengths</dt><dd>{d.strengths}</dd>
+              <dt>Limits</dt><dd>{d.limits}</dd>
+            </dl>
+          </details>
+          <dl class="mdl">
+            {d.measures.length > 0 && <><dt>Typically measured</dt><dd>{d.measures.map((x, i) => <>{i > 0 && ', '}<a href={instrumentUrl(x.id)}>{instName.get(x.id) ?? x.id}</a></>)}</dd></>}
+            {d.mechanisms.length > 0 && <><dt>Mechanisms</dt><dd>{d.mechanisms.map((x, i) => <>{i > 0 && ', '}<a href={url(`mechanisms/${x.id}/`)}>{mechs.get(x.id) ?? x.id}</a></>)}</dd></>}
+          </dl>
+          <p class="refl">{d.refs.map((r, i) => { const c = rl.get(r.id)!; return <>{i > 0 && '; '}<a href={c.href} title={c.title}>{c.label}</a></>; })}</p>
+          {d.review !== 'reviewed' && <p class="draft">Draft</p>}
+        </article>
+      );
+    })}
+  </section>
+  </>}
+
+  <section class="prose more">
+    <h2>Related</h2>
+    <ul>
+      <li><a href={url('assessment/psychophysics/')}>Psychophysics</a>: thresholds, ratings, sensory profiles, temporal summation and conditioned pain modulation.</li>
+      <li><a href={url('biology/sensitization/')}>Sensitization</a>: primary and secondary hyperalgesia, as produced by capsaicin and other sensitization models.</li>
+      <li><a href={url('biology/periphery/')}>Nociceptors and the gate</a>: the fibre classes that different stimuli recruit.</li>
+      <li><a href={url('biology/imaging/')}>Neuroimaging</a>: brain responses to experimental pain, including laser-evoked potentials.</li>
+      <li><a href={url('assessment/?setting=experimental')}>All experimental measures</a>.</li>
+    </ul>
+  </section>
+
+  <style>
+    .figc { padding: 1rem 1.1rem; margin-bottom: 1.6rem; }
+    .fbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; }
+    .fbar h2 { margin: 0; font-size: 1.1rem; }
+    .uses { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .uses button { display: inline-flex; align-items: center; gap: .35rem; font: 500 .8rem var(--font); padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+    .uses button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .uses i, .pill i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+    .fwrap { overflow-x: auto; margin-top: .6rem; }
+    .pmsvg { width: 100%; min-width: 700px; height: auto; display: block; }
+    .gl { stroke: var(--line); }
+    .band { fill: var(--surface-2); }
+    .tick { font: 500 11px var(--font); fill: var(--ink-3); }
+    .axl { font: 500 11px var(--font); fill: var(--ink-3); }
+    .bl { font: 600 12px var(--font); fill: var(--ink-2); }
+    .mk { cursor: pointer; transition: opacity .15s; }
+    .bar { fill: var(--c); fill-opacity: .85; }
+    .ml { font: 500 11.5px var(--font); fill: var(--ink); }
+    .mk:hover .ml, .mk:focus .ml { text-decoration: underline; }
+    .mk.dim { opacity: .15; }
+    .fn { font-size: .82rem; color: var(--ink-3); margin: .5rem 0 0; }
+    .grid-m { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    @media (max-width: 820px) { .grid-m { grid-template-columns: 1fr; } }
+    .mc { padding: 1rem 1.1rem; position: relative; scroll-margin-top: 5rem; transition: opacity .15s; }
+    .mc:target { outline: 2px solid var(--accent); }
+    .mc.dim { opacity: .35; }
+    .mc-eb { font: 600 .7rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: 0; }
+    .mc h3 { margin: .2rem 0 .3rem; font-size: 1.1rem; }
+    .al { font: 400 .85rem var(--font); color: var(--ink-3); }
+    .pills { margin: 0 0 .4rem; display: flex; flex-wrap: wrap; gap: .3rem; }
+    .pill { display: inline-flex; align-items: center; gap: .3rem; font: 500 .74rem var(--font); color: var(--ink-2); padding: .05rem .45rem; border: 1px solid var(--line-strong); border-radius: 999px; }
+    .sum { font-size: .93rem; margin: 0 0 .5rem; }
+    .mdl { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .3rem .8rem; font-size: .86rem; margin: 0 0 .5rem; }
+    @media (max-width: 480px) { .mdl { grid-template-columns: 1fr; } .mdl dt { margin-top: .3rem; } }
+    .mdl dt { font-weight: 600; color: var(--ink-3); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; padding-top: .12rem; }
+    .mdl dd { margin: 0; color: var(--ink-2); }
+    .mdl a, .refl a { text-decoration: none; }
+    .more-d { margin: 0 0 .6rem; font-size: .86rem; }
+    .more-d summary { cursor: pointer; color: var(--accent-ink); font-weight: 500; margin-bottom: .4rem; }
+    .more-d[open] summary { margin-bottom: .6rem; }
+    .refl { font-size: .8rem; color: var(--ink-3); margin: 0; }
+    .draft { position: absolute; top: .8rem; right: 1rem; margin: 0; font: 600 .66rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); border: 1px dashed var(--line-strong); padding: .05rem .4rem; border-radius: 5px; }
+    .more { max-width: 46rem; }
+  </style>
+
+  <script>
+    const root = document.getElementById('pm');
+    const openHash = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el) el.querySelector('details')?.setAttribute('open', ''); };
+    addEventListener('hashchange', openHash); openHash();
+    if (root) {
+      const btns = root.querySelectorAll<HTMLButtonElement>('.uses button');
+      btns.forEach((b) => b.addEventListener('click', () => {
+        const u = b.dataset.u!;
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        document.querySelectorAll<Element>('.mk, .mc').forEach((el) => el.classList.toggle('dim', !!u && !(el as HTMLElement).dataset.uses!.split(' ').includes(u)));
+      }));
+    }
+  </script>
+</Base>

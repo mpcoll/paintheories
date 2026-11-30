@@ -6,6 +6,7 @@ summary: An observational scale developed for postoperative pain in young childr
 category: observational
 constructs: [behaviour]
 populations: [children, infants, critical-care]
+settings: [clinical]
 format:
   items: 5
   time: Observation for 1 to 5 minutes

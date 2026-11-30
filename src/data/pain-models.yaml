@@ -1,0 +1,238 @@
+# Human experimental pain models (collection `painModels`, schema in src/content.config.ts).
+# Vocabularies: MODEL_MODALITIES, MODEL_TISSUES, MODEL_USES in src/data/assessment-taxonomy.ts.
+# duration = typical duration in seconds of the pain (or of the induced hyperalgesia for
+# sensitization models), [shortest, longest]; durationNote says what it is based on.
+
+- id: contact-heat
+  name: Contact heat
+  aliases: [Thermode heat, Phasic heat, Tonic heat]
+  summary: A thermode on the skin delivers heat at a set temperature and time course, from brief pulses to sustained plateaus. The most common laboratory pain stimulus, used for thresholds, ratings, temporal summation, offset analgesia and contact heat-evoked potentials.
+  modality: heat
+  tissue: skin
+  uses: [phasic, tonic, modulation]
+  duration: [5, 300]
+  durationNote: From single heat pulses of about 5 s (5 to 30 s in studies of real-time ratings) to tonic heating for minutes, such as 5 min at 45 °C in the heat/capsaicin model. Order-of-magnitude placement.
+  procedure: A thermode is placed on the skin, usually the forearm or hand. Phasic protocols give brief stimuli at fixed temperatures, for example 43 to 51 °C for 5 s to scale pain intensity and unpleasantness, or trains of 4 to 8 heat pulses peaking at about 51 °C to study temporal summation of second pain, which appears when pulses come every 3 s or faster. Tonic protocols hold a noxious temperature; small step decreases from a plateau of 47 to 50 °C reveal offset analgesia. For evoked potentials a fast heat-foil thermode heating at 70 °C/s is used. Heat pain threshold is part of the DFNS quantitative sensory testing battery.
+  fibres: Heat-sensitive Aδ and C afferents. In trains of contact heat pulses, reaction times tied first pain to Aδ and second pain to C heat nociceptive afferents. With a fast thermode, 51 °C on hairy skin of the hand evoked pinprick pain and potentials conducted by Aδ afferents (about 13 m/s), whereas on the glabrous palm the responses to 41 and 51 °C were carried by C fibres.
+  measures: [quantitative-sensory-testing, pain-threshold-and-tolerance, pain-intensity-and-unpleasantness-ratings, visual-analogue-scale, continuous-pain-ratings, temporal-summation, offset-analgesia, contact-heat-evoked-potentials]
+  strengths: A natural stimulus with controlled temperature, duration and site, and one device serves for thresholds, suprathreshold ratings, temporal summation, offset analgesia and evoked potentials. Visual analogue scale ratings of intensity and unpleasantness to 5 s contact heat behaved as ratio scales and could be matched to levels of chronic pain. Post-stimulus ratings closely reflected the mean and peak of real-time ratings.
+  limits: Results depend on the skin site; the palm has a higher heat pain threshold than hairy skin and few low-threshold Aδ heat nociceptors. During a stimulus, pain adapts at low to moderate temperatures and summates at high ones, so temperature and duration must be chosen and reported with care. Conventional thermodes heat slowly, which made evoked potentials hard to record until fast thermodes were developed.
+  refs: [price1977, price1983, koyama2004, grill2002, chen2001, granovsky2005, rolke2006, petersen1999]
+  mechanisms: [specialized-nociceptors]
+  review: draft
+
+- id: laser-heat
+  name: Laser heat
+  aliases: [Radiant heat, Laser stimulation, CO2 laser, Nd:YAP laser]
+  summary: Brief pulses of infrared laser light heat a small spot of skin. Laser stimulators can activate Aδ and C nociceptors selectively, and intense pulses evoke a double sensation of pricking then burning pain. The standard stimulus for laser-evoked potentials.
+  modality: heat
+  tissue: skin
+  uses: [phasic]
+  duration: [0.5, 3]
+  durationNote: Each pulse lasts milliseconds and evokes a brief pricking (Aδ) then burning (C) sensation. Placed at about a second as an order of magnitude; the cited sources do not report sensation durations.
+  procedure: Brief laser pulses are aimed at the skin, usually of the hand or forearm. Lasers used in pain research include CO2 (10,600 nm), thulium-YAG (2000 nm), neodymium-YAG (1064 nm), semiconductor (for example 970 nm), argon and copper vapour lasers; the match between wavelength and the thermal properties of the skin determines how the stimulator heats the tissue. To record C-fibre responses reliably, more than 80 stimuli are delivered within a small skin territory.
+  fibres: Laser stimulators allow selective activation of Aδ and C nociceptors, and special methods restrict activation to C nociceptors alone. Intense pulses activate both together, giving an Aδ-related pricking pain followed by a C-related prolonged burning sensation.
+  measures: [laser-evoked-potentials]
+  strengths: The heat is delivered as radiation rather than through a probe pressed on the skin, and the input is restricted to Aδ and C nociceptors, so evoked brain responses can be attributed to nociceptive afferents. With optimal parameters, C-fibre responses can be detected in most people even when preceded by Aδ responses, which matters for assessing small-fibre function.
+  limits: Brief pulses model phasic pain, not ongoing pain. The evoked responses are not specific to nociception; they can be explained by multimodal and somatosensory activity, and the multimodal part correlates with how salient the stimulus is. Separating C from Aδ responses needs suitable stimulus parameters or methods that avoid Aδ activation.
+  refs: [plaghki2003, arendtnielsen2003, hu2014, mouraux2009]
+  mechanisms: [specialized-nociceptors]
+  review: draft
+
+- id: cold-pressor-test
+  name: Cold pressor test
+  aliases: [CPT, Cold pressor task, Cold water immersion]
+  summary: The hand or forearm is held in cold water, producing a slowly mounting pain that the person ends by withdrawing the limb. Pain onset, intensity and tolerance time are recorded; it is also a common conditioning stimulus for conditioned pain modulation.
+  modality: cold
+  tissue: skin
+  uses: [tonic, modulation]
+  duration: [30, 180]
+  durationNote: Pain lasts until the person withdraws the limb, so duration equals tolerance time, which depends strongly on water temperature and on the person. Placed at tens of seconds to a few minutes as an order of magnitude, not as a value reported by the cited sources.
+  procedure: The hand, or hand and forearm, is immersed in cold water, preferably continuously circulating at a controlled temperature, and pain onset (threshold), intensity and tolerance (time to withdrawal) are recorded. Adult studies have used temperatures from about 1 to 7 °C; for children and adolescents 10 °C ± 1 °C is recommended. As a conditioning stimulus, test stimuli elsewhere are measured before and during or after immersion.
+  fibres: Not settled. In one study of ice-water cooling of the back of the hand, pain appeared and grew while the skin was already numb to pinprick, and nerve blocks around or inside the veins relieved it, consistent with nociceptors in the walls of cutaneous veins mediating cold pain.
+  measures: [pain-threshold-and-tolerance, visual-analogue-scale, conditioned-pain-modulation, autonomic-responses, facial-expression-of-pain]
+  strengths: Simple and widely used in adults and in children (at least 24 published studies with more than 1700 children without reported adverse effects). Pain threshold and tolerance showed excellent two-week test-retest stability in students tested at 4 or 6 °C. As a conditioning stimulus it produced CPM effects on cuff pressure pain thresholds, tolerance and temporal summation.
+  limits: Small differences in water temperature change tolerance time and pain intensity, so circulating water at a fixed, reported temperature is needed, and protocols differ between laboratories. Men tolerated the stimulus longer than women in one study. The test was developed as a cardiovascular test and is used to study autonomic and hormonal stress responses, so the stimulus is also a cardiovascular and stress challenge.
+  refs: [modir2010, mitchell2004, vonbaeyer2005, koenig2013, klement1992, gravennielsen2015, prkachin1992]
+  mechanisms: [descending-modulation, stress-response]
+  review: draft
+
+- id: electrical-stimulation
+  name: Electrical stimulation
+  aliases: [Transcutaneous electrical stimulation, Intra-epidermal electrical stimulation, IES, Electric shock]
+  summary: Current through or into the skin excites nerve fibres directly, with precise timing and intensity. Surface electrodes also recruit large fibres; low-intensity intra-epidermal stimulation activates Aδ nociceptors selectively.
+  modality: electrical
+  tissue: skin
+  uses: [phasic, tonic, sensitization]
+  duration: [1, 7200]
+  durationNote: Single pulses give brief pain (placed at about 1 s as an order of magnitude). Continuous transcutaneous stimulation at 5 Hz maintained stable pain and areas of hyperalgesia for 2 h.
+  procedure: Conventional transcutaneous stimulation uses surface electrodes. Intra-epidermal stimulation uses a needle electrode whose tip is inserted about 0.2 mm into the epidermis, at low intensity (for example twice the perceptual threshold). In a model of electrically evoked pain and hyperalgesia, transcutaneous stimulation at high current density (5 Hz, about 68 mA) produced pain of about 5 of 10 and stable areas of pinprick hyperalgesia (about 44 cm2) and touch allodynia (about 28 cm2) for 2 h. Stimulation of the sural or tibial nerve evokes the nociceptive flexion reflex, and brief fingertip shocks of graded intensity evoke graded pupil dilation and pain reports.
+  fibres: Current excites the fibres directly rather than through their natural stimulus, so which fibres respond depends on electrode and intensity. Transcutaneous stimulation at twice sensory threshold gave a conduction velocity of 44 m/s (large A fibres). Intra-epidermal stimulation gave about 15 m/s, like laser stimulation; at low intensity its responses were abolished by capsaicin denervation and followed the block of Aδ but not Aβ fibres, so it activates Aδ nociceptors selectively. The RIII flexion reflex is carried by small high-threshold Aδ afferents.
+  measures: [numeric-rating-scale, nociceptive-flexion-reflex, autonomic-responses, facial-expression-of-pain]
+  strengths: Exact control of timing and intensity with minimal tissue damage. The intra-epidermal needle electrode is simple, needs no special apparatus and does not cause bleeding or burns. The high-current model allowed the time course of analgesic and antihyperalgesic drug effects to be followed with high temporal resolution.
+  limits: Conventional surface stimulation is not selective for nociceptors and co-activates large non-nociceptive fibres. Intra-epidermal stimulation is selective only at low intensities. Afferents other than nociceptive Aδ fibres, from skin and muscle, also contribute to the flexion reflex.
+  refs: [inui2002, mouraux2010, koppert2001, sandrini2005, chapman1999, prkachin1992]
+  mechanisms: [specialized-nociceptors]
+  review: draft
+
+- id: pressure-pain
+  name: Pressure pain
+  aliases: [Pressure algometry, Cuff pressure algometry, Cuff algometry]
+  summary: Blunt pressure on muscle, from a handheld algometer probe or a computer-controlled pneumatic cuff, produces deep tissue pain. Gives pressure pain thresholds and tolerance, stimulus-response functions, temporal summation and CPM test responses.
+  modality: mechanical
+  tissue: muscle
+  uses: [phasic, modulation]
+  duration: [5, 60]
+  durationNote: Pressure rises until the threshold or tolerance is reached, seconds to tens of seconds per trial. Order-of-magnitude placement; the cited abstracts do not report trial durations.
+  procedure: Handheld algometry presses a probe of fixed area on the skin over muscle at a steady rate until the pressure first becomes painful (pressure pain threshold); it is part of the DFNS QST battery. Cuff algometry inflates a pneumatic tourniquet cuff around the leg or arm with a computer-controlled compressor while the person rates pain continuously on an electronic visual analogue scale, giving pain detection threshold, tolerance and the stimulus-response function. Repeated cuff stimuli at tolerance intensity test temporal summation, and cuff measures before and after a conditioning stimulus test CPM.
+  fibres: Mainly deep tissue. Local anaesthesia of the muscle under the cuff raised pressure pain thresholds, whereas anaesthesia of the skin did not change them. Muscle pain is generally attributed to group III (Aδ) and group IV (C) muscle afferents.
+  measures: [pressure-pain-threshold, pain-threshold-and-tolerance, quantitative-sensory-testing, visual-analogue-scale, continuous-pain-ratings, temporal-summation, conditioned-pain-modulation, facial-expression-of-pain]
+  strengths: Probes deep tissue sensitivity, which matters in musculoskeletal pain. Trained raters obtain consistent handheld thresholds. In 136 healthy people, cuff and manual algometry had good to excellent test-retest reliability (ICC 0.60 to 0.90), cuff algometry is user-independent, and it was sensitive to CPM.
+  limits: Handheld results depend on how the probe is applied, so raters need training in a fixed rate. Thresholds depend on site, age and sex. Handheld and cuff values are not interchangeable (pressure pain detection thresholds over the gastrocnemius of 482 and 26 kPa), and age effects differed between the two methods.
+  refs: [chesterton2007, rolke2006, polianskis2001, polianskis2002, gravennielsen2015, mizumura2024, prkachin1992]
+  mechanisms: [descending-modulation]
+  review: draft
+
+- id: ischemic-pain
+  name: Ischaemic pain (submaximal effort tourniquet test)
+  aliases: [Submaximal effort tourniquet test, Tourniquet pain test, SETT]
+  summary: Blood flow to the forearm is stopped with a tourniquet and the person exercises the hand, producing a deep pain that builds over minutes. Used as a tonic muscle pain model and as a conditioning stimulus.
+  modality: ischemic
+  tissue: muscle
+  uses: [tonic, modulation]
+  duration: [300, 1800]
+  durationNote: Pain builds over minutes; in one protocol it was rated every minute up to a maximum of 30 min. The lower end is an order-of-magnitude placement for shorter, tolerance-limited trials.
+  procedure: An arterial tourniquet on the upper arm stops blood flow and the person then exercises the forearm muscles. Pain is rated at intervals (for example every minute on a 0 to 100 VAS) and summed, or the time tolerated is recorded.
+  fibres: Deep muscle tissue. Endogenous adenosine is considered a prominent pain mediator in ischaemia; the adenosine receptor antagonist theophylline reduced the summed pain scores compared with placebo in 19 volunteers.
+  measures: [visual-analogue-scale, pain-threshold-and-tolerance, conditioned-pain-modulation, autonomic-responses, facial-expression-of-pain]
+  strengths: An endogenous muscle pain model that is tonic rather than brief. For opioids, tonic pain of high intensity is attenuated more than short-lasting pain, so tonic models are informative in analgesic studies. As a heterotopic conditioning stimulus, ischaemic forearm pain raised pressure pain thresholds on both thighs alike.
+  limits: How the exercise is performed (duration and effort) strongly affects pain ratings, and ratings do not increase linearly with time, so protocols must be standardised and compared with care.
+  refs: [moore1979, segerdahl2004, gravennielsen2003, olesen2012, tuveson2006, prkachin1992]
+  mechanisms: [descending-modulation]
+  review: draft
+
+- id: hypertonic-saline
+  name: Intramuscular hypertonic saline
+  aliases: [Hypertonic saline muscle pain, Saline-induced muscle pain]
+  summary: Hypertonic saline given into a muscle as a bolus or a continuous infusion produces deep muscle pain together with pain referred to a distant area. A standard model of local and referred muscle pain.
+  modality: chemical
+  tissue: muscle
+  uses: [tonic, sensitization]
+  duration: [300, 3600]
+  durationNote: After a single injection into the infraspinatus, referred pain lasted about 12 min; continuous infusion maintains pain for as long as it runs (20 min or more in a PET study). Changes in thermal sensitivity in the referred area outlasted the pain over a 60 to 120 min observation.
+  procedure: Hypertonic saline (5 to 6%) is injected into a muscle such as tibialis anterior, vastus lateralis, infraspinatus or the lumbar erector spinae, as a bolus or with a computer-controlled infusion pump. Pain intensity is rated on a visual analogue scale over time, and the areas of local and referred pain are drawn by the participant.
+  fibres: Deep muscle tissue. The pain is felt locally and is referred elsewhere, for example to the upper arm from the infraspinatus; in the referred area cold and warm detection thresholds rose and stayed raised for the whole observation period.
+  measures: [visual-analogue-scale, continuous-pain-ratings, quantitative-sensory-testing, pressure-pain-threshold]
+  strengths: Produces both local and referred muscle pain whose intensity and areas can be quantified, and sequential injections allow temporal and spatial summation of muscle pain to be studied. Tonic infusion has been used to image the brain response to long-lasting muscle pain. Mean pain intensity had an ICC of 0.71 across three visits.
+  limits: Pain from the same injection varies within the same person from visit to visit (coefficient of variation about 16% for mean intensity; minimum detectable change 11 of 100). The model is invasive, needs a needle in the muscle, and the pain fades within minutes unless the saline is infused continuously.
+  refs: [gravennielsen1997, gravennielsen2003, tuveson2003, thunberg2005, smith2023]
+  mechanisms: [synaptic-plasticity]
+  review: draft
+
+- id: capsaicin
+  name: Capsaicin
+  aliases: [Intradermal capsaicin, Topical capsaicin, Capsaicin model]
+  summary: Capsaicin, the pungent substance in chili peppers, injected into or applied onto the skin causes burning pain, a flare and zones of primary and secondary hyperalgesia. The classic human model of neurogenic hyperalgesia and central sensitization.
+  modality: chemical
+  tissue: skin
+  uses: [sensitization]
+  duration: [600, 86400]
+  durationNote: After an intradermal injection of 100 µg, hyperalgesia to heat and to stroking disappeared within 1 to 2 h, while hyperalgesia to punctate stimuli lasted 13 to 24 h.
+  procedure: A small intradermal injection into the volar forearm (doses of 0.01 to 100 µg in 10 µl were compared) or a topical application. Areas of flare and of hyperalgesia to pinprick, stroking and heat are mapped from the outside in, and pain is rated over time.
+  fibres: The injection produced intense burning pain and three nested zones in the surrounding uninjured skin. The largest (mean 55 cm2) was hyperalgesic to punctate stimuli; within it lay an area of tenderness to gentle stroking (38 cm2) and a small area of heat hyperalgesia (2 cm2). The spread of mechanical hyperalgesia away from the injection depended on neural activity, not on algesic substances carried away from the site.
+  measures: [quantitative-sensory-testing, pain-intensity-and-unpleasantness-ratings, visual-analogue-scale]
+  strengths: Reliable, dose-dependent secondary hyperalgesia and allodynia in healthy skin, separate from the injured site, which allows mechanisms of central sensitization to be studied in humans. The magnitude and duration of pain and the area and duration of mechanical hyperalgesia increase with dose.
+  limits: Topical capsaicin produces a large flare that is hard to tell apart from the primary lesion, and the size and duration of the effects depend on the dose, so doses must be matched across studies.
+  refs: [lamotte1991, simone1989, bishop2009]
+  mechanisms: [synaptic-plasticity]
+  review: draft
+
+- id: high-frequency-electrical-stimulation
+  name: High-frequency electrical stimulation
+  aliases: [HFS, Electrical LTP model, Conditioning electrical stimulation]
+  summary: Brief trains of high-frequency electrical pulses applied to the skin increase pain to later stimuli at that site and cause pinprick hyperalgesia in the surrounding skin. A human model of long-term potentiation-like pain amplification.
+  modality: electrical
+  tissue: skin
+  uses: [sensitization]
+  duration: [10800, 86400]
+  durationNote: Secondary hyperalgesia was undiminished for more than 3 h in the first study; later, half-lives of 6.9 h (homotopic pain increase) and 4.9 h (secondary hyperalgesia) were reported, with full recovery by 48 h and 24 h.
+  procedure: Conditioning trains of 100 Hz electrical pulses (for example 5 trains of 1 s) are delivered through a skin electrode. Pain to electrical test stimuli through the same electrode, and to punctate probes in the adjacent skin, is measured before and after.
+  fibres: The stimulation targets peptidergic cutaneous afferents. High-frequency stimulation increased pain to electrical test stimuli by 27% and pain to punctate probes in adjacent skin two- to threefold, and also caused pain to light touch (allodynia). Low-frequency stimulation (1 Hz for 17 min) instead reduced pain by 27%, mirroring long-term depression.
+  measures: [pain-intensity-and-unpleasantness-ratings, quantitative-sensory-testing]
+  strengths: Uses stimulus protocols that induce long-term potentiation or depression in spinal nociceptive pathways in animals, so human perception can be compared with synaptic plasticity. The time course of the induced changes can be followed in individuals.
+  limits: Not everyone develops a marked increase; in one study of 55 people, 28 showed more than a 20% increase. The homotopic and secondary changes had time courses that did not correlate with each other.
+  refs: [klein2004, pfau2011]
+  mechanisms: [synaptic-plasticity]
+  review: draft
+
+- id: uvb-burn
+  name: Ultraviolet B burn
+  aliases: [UVB inflammation, Sunburn model, UVB erythema]
+  summary: A measured dose of ultraviolet B light on a small patch of skin produces a sunburn-like inflammation with hyperalgesia confined to the irradiated area, developing over a day. A model of inflammatory, primary hyperalgesia.
+  modality: radiation
+  tissue: skin
+  uses: [sensitization]
+  duration: [43200, 345600]
+  durationNote: Hyperaemia peaked at 12 h and normalised by 96 h; mechanical and thermal hyperalgesia developed with a delay and reached a plateau between 24 and 48 h.
+  procedure: Small skin areas (for example 1.5 cm in diameter on the thigh or volar forearm) are irradiated with UVB at multiples of the person's minimal erythema dose, and sensitivity to heat and mechanical stimuli is tested over the following hours and days.
+  fibres: UVB, not UVA, produced dose-dependent delayed hyperaemia and hyperalgesia. The lesions were precisely demarcated, without the secondary flare seen with thermal burns or topical capsaicin, and the drop in mechanical pain threshold was confined to the lesion.
+  measures: [quantitative-sensory-testing, pain-threshold-and-tolerance]
+  strengths: A sharply limited area of primary hyperalgesia, without the large flare and secondary hyperalgesia of capsaicin or burn models, which helps separate peripheral from central sensitization. Inflammation and hyperalgesia depend on dose and time.
+  limits: Hyperalgesia takes a day to develop, so studies need several visits. The model reflects inflammation of the skin rather than deep or ongoing pain.
+  refs: [hoffmann1999, bishop2009]
+  mechanisms: [neuroinflammation]
+  review: draft
+
+- id: delayed-onset-muscle-soreness
+  name: Delayed onset muscle soreness
+  aliases: [DOMS, Post-exercise muscle soreness, Eccentric exercise model]
+  summary: Unaccustomed eccentric exercise of a muscle produces soreness and tenderness that appear over the following day and fade within days. A model of exercise-induced muscle hyperalgesia.
+  modality: exercise
+  tissue: muscle
+  uses: [sensitization]
+  duration: [86400, 172800]
+  durationNote: In the cited study, all pain measures indicated soreness 24 to 48 h after the exercise.
+  procedure: The person performs intensive eccentric exercise of one muscle (for example the first dorsal interosseous of the hand at 114% of maximum voluntary contraction), with the other side as a control. Pressure pain thresholds, pain and tenderness ratings and pain areas are followed over days.
+  fibres: Deep muscle tissue. Pressure pain thresholds and tenderness ratings did not show significant pain immediately after exercise, only from 24 h, whereas McGill descriptors and pain areas did.
+  measures: [pressure-pain-threshold, visual-analogue-scale, mcgill-pain-questionnaire]
+  strengths: An endogenous model of muscle hyperalgesia without injections, in which the time course over days can be followed and the other limb serves as a control.
+  limits: The amount of soreness depends on the exercise and the person, and the soreness is delayed, so studies need several visits. In the cited study, mean arterial pressure was reduced at 48 h.
+  refs: [bajaj2001, gravennielsen2003]
+  mechanisms: []
+  review: draft
+
+- id: nerve-growth-factor
+  name: Nerve growth factor injection
+  aliases: [NGF model, Intramuscular NGF, Intradermal NGF]
+  summary: A small injection of nerve growth factor into muscle or skin causes hyperalgesia that develops over hours to days and lasts days to weeks, without ongoing pain. A model of long-lasting sensitization.
+  modality: chemical
+  tissue: muscle
+  uses: [sensitization]
+  duration: [86400, 4233600]
+  durationNote: Into the masseter muscle, pressure pain thresholds were lowered for 7 days; into the skin, heat sensitization lasted 21 days and sensitivity to mechanical impact persisted for the whole 49-day study.
+  procedure: NGF (for example 5 µg) is injected into a muscle such as the masseter or tibialis anterior, or a smaller dose (1 µg) into the skin, with saline in a control site, and sensitivity is tested on several days over weeks.
+  fibres: In the skin, NGF caused no spontaneous pain or local inflammation; sensitization to heat peaked at day 3, cold hyperalgesia appeared at days 7 and 21, and mechanical impact hyperalgesia developed later. Sensitization stayed at the injection site, without secondary hyperalgesia.
+  measures: [pressure-pain-threshold, quantitative-sensory-testing, numeric-rating-scale]
+  strengths: Long-lasting, localised sensitization without ongoing pain or visible inflammation, which allows the development of hyperalgesia to be followed over weeks; after masseter injection, pain was also rated during jaw function such as chewing and yawning.
+  limits: Studies need many visits over weeks. Effects differ between muscle and skin and between sites.
+  refs: [svensson2003, andersen2008, rukwied2010]
+  mechanisms: [neuroinflammation]
+  review: draft
+
+- id: visceral-distension
+  name: Visceral balloon distension
+  aliases: [Rectal distension, Oesophageal distension, Barostat distension]
+  summary: A balloon or bag in the oesophagus, colon or rectum is inflated in controlled steps until the person reports discomfort or pain. Probes visceral sensitivity, including the hypersensitivity seen in irritable bowel syndrome.
+  modality: visceral
+  tissue: viscera
+  uses: [phasic, tonic]
+  duration: [10, 300]
+  durationNote: Distensions last seconds to minutes. Order-of-magnitude placement; the cited abstracts do not report durations.
+  procedure: A thin-walled bag on a probe is placed in the gut and inflated by a barostat that controls pressure or volume, after an adaptation period. Multimodal probes in the oesophagus can add electrical, cold and warm stimuli through the same device.
+  fibres: Visceral afferents. Pain was felt in the lower abdomen, iliac fossae or rectum, and in the oesophagus model the referred pain area grew with stimulus intensity. Differences between the sensations to different stimulus modalities suggested activation of different visceral nerve pathways.
+  measures: [visual-analogue-scale, pain-threshold-and-tolerance, temporal-summation]
+  strengths: Reaches the organs involved in visceral pain conditions. In the classic study, inflation to 60 ml caused pain in 55% of patients with irritable bowel syndrome but 6% of controls. Multimodal oesophageal stimulation showed a relationship between stimulus and pain intensity for all modalities and allowed temporal summation to be studied.
+  limits: Invasive and uncomfortable, needing probe placement and sometimes bowel preparation. Results depend on the bag, the pump and the procedure, which led to recommendations to standardise barostat methods.
+  refs: [ritchie1973, drewes2002, whitehead1997]
+  mechanisms: []
+  review: draft

@@ -6,6 +6,7 @@ summary: A single question in which participants rate their overall change since
 category: self-report
 constructs: [global]
 populations: [adults]
+settings: [clinical]
 format:
   items: 1
   time: Under a minute

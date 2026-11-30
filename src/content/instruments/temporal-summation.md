@@ -5,7 +5,8 @@ aliases: [Wind-up, Temporal summation of second pain, Wind-up ratio]
 summary: Brief painful stimuli repeated at short intervals produce increasing pain, the perceptual counterpart of wind-up in spinal dorsal horn neurons. The rise in pain over a train of stimuli, or the wind-up ratio in the DFNS QST protocol, is used as a marker of central pain facilitation.
 category: psychophysical
 constructs: [modulation]
-populations: [adults]
+populations: [healthy, adults]
+settings: [clinical, experimental]
 format:
   time: Depends on protocol
   scale: Pain ratings to each stimulus in a train of heat, pinprick or pressure stimuli; summation expressed as the increase in ratings or as a ratio of train to single-stimulus ratings

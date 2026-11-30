@@ -6,6 +6,7 @@ summary: A 9-item screening questionnaire for people consulting primary care wit
 category: self-report
 constructs: [risk]
 populations: [adults]
+settings: [clinical]
 format:
   items: 9
   time: About 2 minutes
