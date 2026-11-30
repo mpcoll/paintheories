@@ -194,3 +194,4 @@ EEG page (/assessment/eeg/, 2026-11-30):
 - Alpha/beta ERD to brief stimuli is described from peng2014 (alpha suppression, stated in its introduction) and iannetti2008 (ERD analysed); no latency or band limits are claimed.
 - Peak alpha frequency rests on furman2018 and furman2020 (same group; prolonged pain models in healthy volunteers). No independent replication is cited yet.
 - Ploner & May 2018 (Pain, EEG/MEG review) was not added: no abstract available to check.
+- Decoding section (2026-11-30): results quoted from abstracts (schulz2011, huang2013, bai2016, tu2015, vijayakumar2017, hu2019, mari2022). Bai 2016 gives no numbers in its abstract, so none are shown. The within- versus between-person scatter is simulated (fixed seed) to illustrate the point; its r values are not from any study. The leakage and chance-level points are methodological statements written by us.

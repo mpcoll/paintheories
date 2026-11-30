@@ -4,7 +4,7 @@ import LepFigure from '../../components/LepFigure.astro';
 import { url, cite, resolveRefs } from '../../lib/data';
 import { instrumentUrl } from '../../lib/assessment';
 
-const ids = ['inui2002', 'iannetti2008', 'hu2014', 'valentini2012', 'garcialarrea2003', 'mouraux2009', 'legrain2011', 'granovsky2016', 'granovsky2005', 'chen2001', 'mouraux2010', 'gross2007', 'zhang2012', 'hu2019', 'peng2014', 'schulz2015', 'nickel2017b', 'may2018', 'furman2018', 'furman2020', 'ploner2017'];
+const ids = ['inui2002', 'iannetti2008', 'hu2014', 'valentini2012', 'garcialarrea2003', 'mouraux2009', 'legrain2011', 'granovsky2016', 'granovsky2005', 'chen2001', 'mouraux2010', 'gross2007', 'zhang2012', 'hu2019', 'peng2014', 'schulz2015', 'nickel2017b', 'may2018', 'furman2018', 'furman2020', 'ploner2017', 'schulz2011', 'huang2013', 'bai2016', 'tu2015', 'vijayakumar2017', 'mari2022'];
 const refs = await resolveRefs(ids.map((id) => ({ id, collection: 'references' })));
 const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
 const C = (...ks: string[]) => ks.map((k) => rl.get(k)!);
@@ -46,9 +46,35 @@ const table = [
   { r: 'Prefrontal gamma', s: 'Tonic heat over minutes; ongoing clinical pain', t: '60–90 Hz, following the rating over minutes', w: 'Medial prefrontal cortex', tr: 'Subjective intensity of ongoing pain, dissociated from the stimulus', k: ['schulz2015', 'nickel2017b', 'may2018'], i: '' },
   { r: 'Peak alpha frequency (rest)', s: 'None (pain-free rest before testing)', t: '8–12 Hz peak', w: 'Sensorimotor cortex', tr: 'Sensitivity to prolonged pain models across people and visits', k: ['furman2018', 'furman2020'], i: '' },
 ];
+/** Decoding demo: simulated ratings and decoder outputs for 5 people (deterministic). */
+const rand = (() => { let x = 7; return () => ((x = (x * 16807) % 2147483647) / 2147483647); })();
+const gaussR = () => { let u = 0; for (let i = 0; i < 6; i++) u += rand(); return u - 3; };
+// Each person has their own typical pain level (m) and a decoder offset unrelated to it.
+const PEOPLE = [{ m: 3.0, off: 1.8, gain: 0.9 }, { m: 6.5, off: -1.6, gain: 1.0 }, { m: 4.5, off: 2.6, gain: 0.8 }, { m: 7.0, off: -0.4, gain: 1.1 }, { m: 5.2, off: -2.4, gain: 0.9 }];
+const sim = PEOPLE.flatMap((pp, k) => Array.from({ length: 9 }, () => { const rating = Math.min(9.5, Math.max(0.5, pp.m + (rand() - 0.5) * 4.5)); return { k, rating, pred: 5 + pp.off + pp.gain * (rating - 5) * 0.8 + gaussR() * 0.55 }; }));
+const corr = (a: number[], b: number[]) => { const ma = a.reduce((x, y) => x + y) / a.length, mb = b.reduce((x, y) => x + y) / b.length; let num = 0, da = 0, db = 0; a.forEach((v, i) => { num += (v - ma) * (b[i] - mb); da += (v - ma) ** 2; db += (b[i] - mb) ** 2; }); return num / Math.sqrt(da * db); };
+const meanOf = (k: number, f: 'rating' | 'pred') => { const xs = sim.filter((d) => d.k === k).map((d) => d[f]); return xs.reduce((x, y) => x + y) / xs.length; };
+const within = sim.map((d) => ({ ...d, rc: d.rating - meanOf(d.k, 'rating') + 5, pc: d.pred - meanOf(d.k, 'pred') + 5 }));
+const rWithin = corr(within.map((d) => d.rc), within.map((d) => d.pc));
+const rPooled = corr(sim.map((d) => d.rating), sim.map((d) => d.pred));
+const personMeans = PEOPLE.map((_, k) => ({ r: meanOf(k, 'rating'), p: meanOf(k, 'pred') }));
+const rBetween = corr(personMeans.map((m) => m.r), personMeans.map((m) => m.p));
+const SW = 220, SH = 200, SP = 30;
+const sxp = (v: number) => SP + (Math.max(0, Math.min(10, v)) / 10) * (SW - SP - 8);
+const syp = (v: number) => SH - SP - (Math.max(-1, Math.min(11, v)) / 10) * (SH - SP - 8);
+const PCOL = ['var(--d1)', 'var(--d2)', 'var(--d3)', 'var(--d4)', 'var(--d5)'];
+const studies = [
+  { k: 'schulz2011', stim: 'Repeated identical painful stimuli', target: "An individual's pain sensitivity", feat: 'Time-frequency single-trial EEG (multivariate pattern)', val: 'Trained on a group, tested on another person', res: '83% accuracy; most informative: evoked activity near 8 Hz and gamma near 80 Hz' },
+  { k: 'huang2013', stim: 'Brief laser heat', target: 'Low vs high pain; 0 to 10 rating', feat: 'Single-trial LEP features', val: 'Within and across individuals', res: 'Low/high: 86.3 ± 8.4% within, 80.3 ± 8.5% across; 0–10: mean absolute error 1.03 within, 1.82 across' },
+  { k: 'bai2016', stim: 'More than 100 laser pulses over a wide energy range', target: 'Low vs high pain, then intensity', feat: 'Evoked responses normalized by each person\'s spontaneous EEG', val: 'Across individuals', res: 'Normalization reduced between-person variability and improved accuracy (values in the paper)' },
+  { k: 'tu2015', stim: 'Brief nociceptive stimuli', target: 'Perception of the next stimulus', feat: 'Prestimulus alpha (central) and gamma (parietal) amplitude', val: 'Combined vs single features', res: 'Both negatively related to perception; combined they predicted better than either alone' },
+  { k: 'hu2019', stim: 'Brief laser heat', target: 'Pain sensitivity across people', feat: 'Gamma ERS at central electrodes', val: 'Between people; specificity tested on other modalities', res: 'r = 0.24 (predefined feature) to 0.29 between people; evoked waves tracked pain only within people' },
+  { k: 'vijayakumar2017', stim: 'Tonic thermal pain', target: 'Pain score in up to 10 classes', feat: 'Wavelet time-frequency of independent components (random forest)', val: 'Independent test subject', res: '89.45% mean accuracy; gamma band most important' },
+];
+
 ---
 
-<Base title="EEG of pain" description="EEG measures of pain: laser- and contact heat-evoked potentials, time-frequency responses (alpha and beta suppression, gamma synchronization) to brief and sustained painful stimuli, and resting markers such as peak alpha frequency.">
+<Base title="EEG of pain" description="EEG measures of pain: laser- and contact heat-evoked potentials, time-frequency responses to brief and sustained painful stimuli, resting markers such as peak alpha frequency, and decoding pain from EEG with machine learning.">
   <header class="page-head">
     <p class="eyebrow">Pain Assessment · EEG</p>
     <h1>EEG of pain</h1>
@@ -152,6 +178,69 @@ const table = [
     <p>The frequency at which alpha power peaks, recorded at rest before any pain, predicted how much people later hurt in a prolonged capsaicin-heat model: slower peak alpha frequency went with more pain <a href={C('furman2018')[0].href} title={C('furman2018')[0].title}>[{C('furman2018')[0].label}]</a>. The relationship held for two prolonged pain models and across visits about 8 weeks apart, and identified the most pain-sensitive people in an independent dataset <a href={C('furman2020')[0].href} title={C('furman2020')[0].title}>[{C('furman2020')[0].label}]</a>. Whether it predicts who develops chronic pain is still a hypothesis; the evidence so far comes from healthy volunteers in laboratory models.</p>
   </section>
 
+
+  <section class="sec dec" id="decoding">
+    <h2>Decoding pain from EEG</h2>
+    <div class="prose">
+      <p>Decoding turns the question around: instead of asking which response correlates with pain, a model is trained to predict pain from the EEG and tested on data it has not seen. The target can be a class (low versus high pain), a rating on a 0 to 10 scale, or a person's overall pain sensitivity. One motivation is to complement self-report in people who cannot give it, such as patients with disorders of consciousness <a href={C('huang2013')[0].href} title={C('huang2013')[0].title}>[{C('huang2013')[0].label}]</a>.</p>
+    </div>
+
+    <ol class="pipe" aria-label="Decoding pipeline">
+      <li><strong>Features</strong><span>Single-trial evoked amplitudes; time-frequency power (alpha/beta ERD, gamma ERS); prestimulus oscillations; resting rhythms</span></li>
+      <li><strong>Model</strong><span>Classifier (low vs high pain) or regression (0–10 rating); linear models, Bayesian classifiers, random forests</span></li>
+      <li><strong>Validation</strong><span>Within a person: held-out trials. Across people: train on some people, test on a new one</span></li>
+      <li><strong>Performance</strong><span>Accuracy against chance; mean absolute error in rating points; correlation between predicted and reported pain</span></li>
+    </ol>
+
+    <div class="wb card" data-pagefind-ignore>
+      <div class="wb-txt">
+        <h3>Why decoding across people is harder</h3>
+        <p>The same EEG response can be large in one person and small in another for reasons unrelated to pain; the size of a person's evoked responses is related, for example, to the magnitude of their spontaneous EEG. Within each person, trials that hurt more give larger responses, so within-person decoding works well. Pooled across people, these offsets blur the relation, and a model must generalize to someone whose scale it has never seen. In one laser study, cross-individual prediction was less accurate than within-individual prediction (80% versus 86% for low versus high pain) <a href={C('huang2013')[0].href} title={C('huang2013')[0].title}>[{C('huang2013')[0].label}]</a>, and normalizing evoked responses by each person's spontaneous EEG reduced the between-person variability <a href={C('bai2016')[0].href} title={C('bai2016')[0].title}>[{C('bai2016')[0].label}]</a>.</p>
+        <p class="fn">Simulated data: 5 people, 9 trials each. People differ in how much pain they report and in the size of their EEG responses, and the two are unrelated. The decoder follows pain well within each person, poorly across people, and not at all between people's averages.</p>
+      </div>
+      <div class="sc-wrap">
+        {[{ t: 'Within each person', d: within.map((x) => ({ k: x.k, a: x.rc, b: x.pc })), r: rWithin, note: 'person means removed' }, { t: 'Pooled across people', d: sim.map((x) => ({ k: x.k, a: x.rating, b: x.pred })), r: rPooled, note: `between person means r = ${rBetween.toFixed(2)}` }].map((pnl) => (
+          <figure class="sc">
+            <figcaption><strong>{pnl.t}</strong> <span>r = {pnl.r.toFixed(2)}</span></figcaption>
+            <svg viewBox={`0 0 ${SW} ${SH}`} role="img" aria-label={`${pnl.t}: simulated decoder output against reported pain, r = ${pnl.r.toFixed(2)}`}>
+              <line x1={SP} x2={SW - 8} y1={SH - SP} y2={SH - SP} class="ax2" /><line x1={SP} x2={SP} y1={8} y2={SH - SP} class="ax2" />
+              <line x1={sxp(0)} y1={syp(0)} x2={sxp(10)} y2={syp(10)} class="id" />
+              {pnl.d.map((pt) => <circle cx={sxp(pt.a)} cy={syp(pt.b)} r="3.6" style={`fill:${PCOL[pt.k]}`} />)}
+              <text x={(SP + SW) / 2} y={SH - 8} class="tk2" text-anchor="middle">Reported pain</text>
+              <text x={11} y={(SH - SP) / 2} class="tk2" text-anchor="middle" transform={`rotate(-90 11 ${(SH - SP) / 2})`}>Decoded pain</text>
+            </svg>
+            <p class="scn">{pnl.note}</p>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <h3>Studies</h3>
+    <div class="tw">
+      <table class="sumt">
+        <thead><tr><th scope="col">Study</th><th scope="col">Stimulus</th><th scope="col">Decoded</th><th scope="col">Features</th><th scope="col">Validation</th><th scope="col">Result as reported</th></tr></thead>
+        <tbody>
+          {studies.map((x) => { const r = rl.get(x.k)!; return (
+            <tr><th scope="row"><a href={r.href} title={r.title}>{r.label}</a></th><td>{x.stim}</td><td>{x.target}</td><td>{x.feat}</td><td>{x.val}</td><td>{x.res}</td></tr>
+          ); })}
+        </tbody>
+      </table>
+    </div>
+    <p class="fn2">A systematic review found 44 studies using machine learning on EEG: 22 predicting pain intensity, 15 pain phenotypes and 7 treatment response, with best-model accuracies of 62 to 100%, 57 to 99% and 65 to 95.24%. Methods and reporting were too heterogeneous for a meta-analysis, and inadequate reporting and potential bias reduce confidence; external validation is needed <a href={C('mari2022')[0].href} title={C('mari2022')[0].title}>[{C('mari2022')[0].label}]</a>.</p>
+
+    <div class="prose">
+      <h3>Reading a decoding result</h3>
+      <ul>
+        <li><strong>Which level?</strong> Within-person accuracy says a response tracks changes in pain; only cross-person validation says a model could be used on a new individual.</li>
+        <li><strong>Pain or salience?</strong> Evoked responses follow saliency as much as pain <a href={C('iannetti2008')[0].href} title={C('iannetti2008')[0].title}>[{C('iannetti2008')[0].label}]</a>; <a href={C('mouraux2009')[0].href} title={C('mouraux2009')[0].title}>[{C('mouraux2009')[0].label}]</a>, so a decoder built on them may partly decode how attention-grabbing a stimulus is. Testing on equally salient non-painful stimuli, as for the gamma marker <a href={C('hu2019')[0].href} title={C('hu2019')[0].title}>[{C('hu2019')[0].label}]</a>, addresses this.</li>
+        <li><strong>Pain or stimulus?</strong> When stimulus and pain vary together, a decoder can learn the stimulus. Sustained designs with continuous ratings let the two diverge <a href={C('nickel2017b')[0].href} title={C('nickel2017b')[0].title}>[{C('nickel2017b')[0].label}]</a>.</li>
+        <li><strong>Leakage.</strong> Trials from the test person must never be used in training, including for feature selection or normalization; otherwise cross-person accuracy is inflated.</li>
+        <li><strong>Accuracy depends on the task.</strong> Chance is 50% for two classes and 10% for ten; separating extreme trials is easier than predicting a continuous rating, where mean absolute error in rating points is easier to interpret.</li>
+      </ul>
+      <p>For decoding pain from fMRI, including the Neurologic Pain Signature, see <a href={url('biology/imaging/')}>Neuroimaging</a>.</p>
+    </div>
+  </section>
+
   <section class="sec">
     <h2>Summary of EEG responses</h2>
     <div class="tw">
@@ -234,6 +323,29 @@ const table = [
     .sumt th, .sumt td { border-bottom: 1px solid var(--line); padding: .5rem .5rem; text-align: left; vertical-align: top; }
     .sumt thead th { font: 600 .7rem var(--font); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
     .sumt tbody th { font-weight: 600; width: 13rem; }
+    .dec h3 { margin: 1.4rem 0 .5rem; }
+    .pipe { list-style: none; padding: 0; margin: 1rem 0 1.2rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem 1rem; counter-reset: st; }
+    @media (max-width: 860px) { .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .pipe { grid-template-columns: minmax(0, 1fr); } }
+    .pipe li { position: relative; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: .6rem .75rem; display: grid; gap: .2rem; counter-increment: st; }
+    .pipe li strong::before { content: counter(st) '. '; color: var(--ink-3); }
+    .pipe li span { font-size: .84rem; color: var(--ink-2); }
+    .wb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1rem 1.5rem; padding: 1rem 1.1rem; align-items: start; }
+    @media (max-width: 860px) { .wb { grid-template-columns: minmax(0, 1fr); } }
+    .wb h3 { margin: 0 0 .4rem; }
+    .wb-txt p { font-size: .92rem; margin: 0 0 .5rem; }
+    .sc-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .sc { margin: 0; }
+    .sc svg { width: 100%; height: auto; display: block; }
+    .sc figcaption { font-size: .84rem; display: flex; justify-content: space-between; gap: .4rem; }
+    .sc figcaption span { font-family: var(--mono); color: var(--ink-2); }
+    .scn { font-size: .74rem; color: var(--ink-3); margin: .1rem 0 0; }
+    .ax2 { stroke: var(--ink-3); }
+    .id { stroke: var(--line-strong); stroke-dasharray: 4 3; }
+    .tk2 { font: 500 10px var(--font); fill: var(--ink-3); }
+    .sc circle { stroke: var(--surface); stroke-width: 1; }
+    .fn2 { font-size: .86rem; color: var(--ink-2); max-width: 60rem; margin-top: .6rem; }
+    .fn2 a { text-decoration: none; }
   </style>
 
   <script>

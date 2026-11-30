@@ -16578,3 +16578,101 @@
   pages: 6069-6082
   doi: 10.1093/cercor/bhaa124
   source: crossref
+- id: schulz2011
+  type: article
+  authors:
+    - Schulz, E.
+    - Zherdin, A.
+    - Tiemann, L.
+    - Plant, C.
+    - Ploner, M.
+  year: 2011
+  title: Decoding an Individual's Sensitivity to Pain from the Multivariate Analysis of EEG Data
+  container: Cerebral Cortex
+  volume: "22"
+  issue: "5"
+  pages: 1118-1123
+  doi: 10.1093/cercor/bhr186
+  source: crossref
+- id: huang2013
+  type: article
+  authors:
+    - Huang, G.
+    - Xiao, P.
+    - Hung, Y. S.
+    - Iannetti, G. D.
+    - Zhang, Z. G.
+    - Hu, L.
+  year: 2013
+  title: A novel approach to predict subjective pain perception from single-trial laser-evoked potentials
+  container: NeuroImage
+  volume: "81"
+  pages: 283-293
+  doi: 10.1016/j.neuroimage.2013.05.017
+  source: crossref
+- id: vijayakumar2017
+  type: article
+  authors:
+    - Vijayakumar, V.
+    - Case, M.
+    - Shirinpour, S.
+    - He, B.
+  year: 2017
+  title: Quantifying and Characterizing Tonic Thermal Pain Across Subjects From EEG Data Using Random Forest Models
+  container: IEEE Transactions on Biomedical Engineering
+  volume: "64"
+  issue: "12"
+  pages: 2988-2996
+  doi: 10.1109/tbme.2017.2756870
+  source: crossref
+- id: tu2015
+  type: article
+  authors:
+    - Tu, Y.
+    - Zhang, Z.
+    - Tan, A.
+    - Peng, W.
+    - Hung, Y. S.
+    - Moayedi, M.
+    - Iannetti, G. D.
+    - Hu, L.
+  year: 2015
+  title: Alpha and gamma oscillation amplitudes synergistically predict the perception of forthcoming nociceptive stimuli
+  container: Human Brain Mapping
+  volume: "37"
+  issue: "2"
+  pages: 501-514
+  doi: 10.1002/hbm.23048
+  source: crossref
+- id: mari2022
+  type: article
+  authors:
+    - Mari, T.
+    - Henderson, J.
+    - Maden, M.
+    - Nevitt, S.
+    - Duarte, R.
+    - Fallon, N.
+  year: 2022
+  title: Systematic Review of the Effectiveness of Machine Learning Algorithms for Classifying Pain Intensity, Phenotype or Treatment Outcomes Using Electroencephalogram Data
+  container: The Journal of Pain
+  volume: "23"
+  issue: "3"
+  pages: 349-369
+  doi: 10.1016/j.jpain.2021.07.011
+  source: crossref
+- id: bai2016
+  type: article
+  authors:
+    - Bai, Y.
+    - Huang, G.
+    - Tu, Y.
+    - Tan, A.
+    - Hung, Y. S.
+    - Zhang, Z.
+  year: 2016
+  title: Normalization of Pain-Evoked Neural Reponses Using Spontaneous EEG Improves the Performance of EEG-Based Cross-Individual Pain Prediction
+  container: Frontiers in Computational Neuroscience
+  volume: "10"
+  doi: 10.3389/fncom.2016.00031
+  source: crossref
