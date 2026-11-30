@@ -3,10 +3,11 @@ import { getCollection, getEntries } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { url, cite, resolveRefs } from '../../lib/data';
 import { getInstruments, instrumentUrl } from '../../lib/assessment';
+import ExpectedChart from '../../components/ExpectedChart.astro';
 import { PARADIGM_FAMILIES } from '../../data/assessment-taxonomy';
 
 const FAM_ORDER = Object.keys(PARADIGM_FAMILIES) as (keyof typeof PARADIGM_FAMILIES)[];
-const ORDER = ['placebo-suggestion', 'nocebo', 'predictive-cues', 'hypnotic-suggestion', 'placebo-conditioning', 'pain-fear-conditioning', 'relief-learning', 'operant-pain-conditioning', 'observational-placebo', 'attentional-distraction'];
+const ORDER = ['placebo-suggestion', 'nocebo', 'predictive-cues', 'hypnotic-suggestion', 'placebo-conditioning', 'pain-fear-conditioning', 'relief-learning', 'operant-pain-conditioning', 'emotional-pictures', 'music', 'odours-attention-emotion', 'fear-versus-anxiety', 'observational-placebo', 'romantic-partner', 'attentional-distraction'];
 const rank = (id: string) => (ORDER.indexOf(id) + 1 || 99);
 const paradigms = (await getCollection('painParadigms')).sort((a, b) => FAM_ORDER.indexOf(a.data.family) - FAM_ORDER.indexOf(b.data.family) || rank(a.id) - rank(b.id));
 const fams = FAM_ORDER.filter((f) => paradigms.some((p) => p.data.family === f));
@@ -20,15 +21,17 @@ const refIds = [...new Set([...paradigms.flatMap((p) => [...p.data.findings.flat
 const refs = await resolveRefs(refIds.map((id) => ({ id, collection: 'references' })));
 const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
 const R = (id: string) => rl.get(id)!;
-const famSlot = (f: string) => `--c: var(--d${FAM_ORDER.indexOf(f as any) + 1})`;
+/** Five CVD-validated slots; the sixth family uses a neutral ink, and every family is also named in text. */
+const FAM_COLOUR: Record<string, string> = { expectation: 'var(--d1)', conditioning: 'var(--d2)', instrumental: 'var(--d3)', emotion: 'var(--d4)', social: 'var(--d5)', attention: 'var(--ink-2)' };
+const famSlot = (f: string) => `--c: ${FAM_COLOUR[f] ?? 'var(--accent)'}`;
 const byTheory = thIds.map((t) => ({ id: t, name: theories.get(t) ?? t, items: paradigms.filter((p) => p.data.theories.some((x) => x.id === t)) })).sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name));
 ---
 
-<Base title="Experimental pain paradigms" description="Laboratory paradigms that change pain: placebo and nocebo, predictive cues, pain-related fear conditioning, relief learning, operant conditioning, observational learning, hypnosis and distraction, with designs, findings and the theories they test.">
+<Base title="Experimental pain paradigms" description="Laboratory paradigms that change pain: placebo and nocebo, predictive cues, conditioning, relief learning, emotional modulation (pictures, music, odours, fear and anxiety), social support, hypnosis and distraction, with designs, expected results, findings and the theories they test.">
   <header class="page-head">
     <p class="eyebrow">Pain Assessment · experimental</p>
     <h1>Experimental paradigms</h1>
-    <p class="lede">Pain models create pain; paradigms change it. Holding the stimulus constant while changing what people expect, what they have learned, what they attend to or what they see others experience shows how much of pain is built by the brain from more than the input. These designs are the main tests of learning, expectation and modulation theories.</p>
+    <p class="lede">Pain models create pain; paradigms change it. Holding the stimulus constant while changing what people expect, what they have learned, how they feel, what they attend to or who is with them shows how much of pain is built by the brain from more than the input. Each paradigm comes with a schematic of the pattern of results it is designed to reveal. These designs are the main tests of learning, expectation and modulation theories.</p>
   </header>
 
   <nav class="fams" aria-label="Paradigm families" data-pagefind-ignore>
@@ -53,12 +56,9 @@ const byTheory = thIds.map((t) => ({ id: t, name: theories.get(t) ?? t, items: p
             {d.phases.map((ph) => <li><strong>{ph.label}</strong><span>{ph.detail}</span></li>)}
           </ol>
           <div class="pc-grid">
-            <div>
-              <h3>What is manipulated</h3>
-              <p>{d.manipulation}</p>
-              <h3>What is measured</h3>
-              <p>{d.readouts}{d.measures.length > 0 && <> See {d.measures.map((x, i) => <>{i > 0 && ', '}<a href={instrumentUrl(x.id)}>{instName.get(x.id) ?? x.id}</a></>)}.</>}</p>
-              {d.models.length > 0 && <><h3>Pain models used</h3><p>{d.models.map((x, i) => <>{i > 0 && ', '}<a href={url(`assessment/experimental/#m-${x.id}`)}>{modelName.get(x.id) ?? x.id}</a></>)}</p></>}
+            <div class="exp">
+              <h3>Expected results</h3>
+              {d.expected ? <ExpectedChart e={d.expected} id={`ec-${p.id}`} /> : <p class="muted">No graph yet.</p>}
             </div>
             <div>
               <h3>Key findings</h3>
@@ -69,6 +69,11 @@ const byTheory = thIds.map((t) => ({ id: t, name: theories.get(t) ?? t, items: p
               <p class="caut">{d.cautions}{d.cautionRefs.length > 0 && <> <span class="refl">{d.cautionRefs.map((r, i) => <>{i > 0 && '; '}<a href={R(r.id).href} title={R(r.id).title}>{R(r.id).label}</a></>)}</span></>}</p>
             </div>
           </div>
+          <dl class="meta">
+            <div><dt>Manipulated</dt><dd>{d.manipulation}</dd></div>
+            <div><dt>Measured</dt><dd>{d.readouts}{d.measures.length > 0 && <> See {d.measures.map((x, i) => <>{i > 0 && ', '}<a href={instrumentUrl(x.id)}>{instName.get(x.id) ?? x.id}</a></>)}.</>}</dd></div>
+            {d.models.length > 0 && <div><dt>Pain models</dt><dd>{d.models.map((x, i) => <>{i > 0 && ', '}<a href={url(`assessment/experimental/#m-${x.id}`)}>{modelName.get(x.id) ?? x.id}</a></>)}</dd></div>}
+          </dl>
           <p class="links">
             {d.theories.length > 0 && <span><span class="lk">Tests</span> {d.theories.map((t, i) => <>{i > 0 && ', '}<a href={url(`theories/${t.id}/`)}>{theories.get(t.id) ?? t.id}</a></>)}</span>}
             {d.mechanisms.length > 0 && <span><span class="lk">Mechanisms</span> {d.mechanisms.map((m, i) => <>{i > 0 && ', '}<a href={url(`mechanisms/${m.id}/`)}>{mechs.get(m.id) ?? m.id}</a></>)}</span>}
@@ -97,7 +102,7 @@ const byTheory = thIds.map((t) => ({ id: t, name: theories.get(t) ?? t, items: p
   </section>
 
   <style>
-    .fams { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; margin: 0 0 2rem; }
+    .fams { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: .8rem; margin: 0 0 2rem; }
     .fam { border-top: 3px solid var(--c); background: var(--surface); border-radius: 0 0 10px 10px; padding: .7rem .9rem; box-shadow: var(--shadow, none); border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .fam-h { font: 600 .95rem var(--font); margin: 0; display: flex; align-items: center; gap: .4rem; }
     .fam-h i, .pc-eb i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
@@ -118,7 +123,11 @@ const byTheory = thIds.map((t) => ({ id: t, name: theories.get(t) ?? t, items: p
     .phases strong { font-size: .84rem; }
     .phases span { font-size: .8rem; color: var(--ink-2); }
     @media (max-width: 640px) { .phases { flex-direction: column; } .phases li { flex: none; margin-left: .55rem; margin-right: 0; } .phases li:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.05rem; transform: none; } .phases { gap: .9rem; } }
-    .pc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: .2rem 2rem; }
+    .pc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: .2rem 2rem; }
+    .exp { min-width: 0; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem 1.5rem; margin: .9rem 0 0; padding: .7rem .8rem; background: var(--surface-2); border-radius: 8px; font-size: .86rem; }
+    .meta dt { font: 600 .68rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+    .meta dd { margin: .15rem 0 0; color: var(--ink-2); }
     @media (max-width: 820px) { .pc-grid { grid-template-columns: minmax(0, 1fr); } }
     .pc h3 { font: 600 .72rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: .6rem 0 .25rem; }
     .pc p, .finds { font-size: .92rem; }

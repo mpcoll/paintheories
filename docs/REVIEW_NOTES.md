@@ -186,3 +186,5 @@ Experimental paradigms (src/data/pain-paradigms.yaml):
 - "Pain models used" is filled only where the abstract names the stimulus (ischaemic arm pain, iontophoretic or electrocutaneous stimulation, heat). Hot-water immersion (Rainville) has no matching model entry.
 - Cautions without a citation are methodological statements written by us; review the wording.
 - Theory and mechanism links are judgement.
+- Expected-results graphs (`expected` in pain-paradigms.yaml) use invented values that show only the direction and pattern of the cited findings; each is labelled "Schematic: expected pattern, not data". Check that each pattern matches how you would teach it (for example the placebo conditioning curve keeps part of the effect at test; the fear conditioning graph has no extinction phase because meulders2011 reports acquisition).
+- Emotion and social paradigms added 2026-11-30 from abstracts: rhudy2005, roy2009 (pictures), roy2008 (music), villemure2003 (odours), rhudy2000 (fear vs anxiety), younger2010 (partner pictures; Master et al. 2009 has no abstract available, so it is not cited). Pain models are linked only where the abstract names the stimulus.

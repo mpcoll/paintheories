@@ -16364,3 +16364,92 @@
   pages: 1426-1434
   doi: 10.1016/j.pain.2014.04.016
   source: crossref
+- id: roy2009
+  type: article
+  authors:
+    - Roy, M.
+    - Piché, M.
+    - Chen, J. I.
+    - Peretz, I.
+    - Rainville, P.
+  year: 2009
+  title: Cerebral and spinal modulation of pain by emotions
+  container: Proceedings of the National Academy of Sciences
+  volume: "106"
+  issue: "49"
+  pages: 20900-20905
+  doi: 10.1073/pnas.0904706106
+  source: crossref
+- id: roy2008
+  type: article
+  authors:
+    - Roy, M.
+    - Peretz, I.
+    - Rainville, P.
+  year: 2008
+  title: Emotional valence contributes to music-induced analgesia
+  container: Pain
+  volume: "134"
+  issue: "1"
+  pages: 140-147
+  doi: 10.1016/j.pain.2007.04.003
+  source: crossref
+- id: rhudy2000
+  type: article
+  authors:
+    - Rhudy, J. L.
+    - Meagher, M. W.
+  year: 2000
+  title: "Fear and anxiety: divergent effects on human pain thresholds"
+  container: Pain
+  volume: "84"
+  issue: "1"
+  pages: 65-75
+  doi: 10.1016/s0304-3959(99)00183-9
+  source: crossref
+- id: villemure2003
+  type: article
+  authors:
+    - Villemure, C.
+    - Slotnick, B. M.
+    - Bushnell, C. M.
+  year: 2003
+  title: "Effects of odors on pain perception: deciphering the roles of emotion and attention"
+  container: Pain
+  volume: "106"
+  issue: "1"
+  pages: 101-108
+  doi: 10.1016/s0304-3959(03)00297-5
+  source: crossref
+- id: rhudy2005
+  type: article
+  authors:
+    - Rhudy, J. L.
+    - Williams, A. E.
+    - McCabe, K. M.
+    - Nguyê˜n, M. A. T. V.
+    - Rambo, P.
+  year: 2005
+  title: Affective modulation of nociception at spinal and supraspinal levels
+  container: Psychophysiology
+  volume: "42"
+  issue: "5"
+  pages: 579-587
+  doi: 10.1111/j.1469-8986.2005.00313.x
+  source: crossref
+- id: younger2010
+  type: article
+  authors:
+    - Younger, J.
+    - Aron, A.
+    - Parke, S.
+    - Chatterjee, N.
+    - Mackey, S.
+  year: 2010
+  title: "Viewing Pictures of a Romantic Partner Reduces Experimental Pain: Involvement of Neural Reward Systems"
+  container: PLoS ONE
+  volume: "5"
+  issue: "10"
+  pages: e13309
+  doi: 10.1371/journal.pone.0013309
+  source: crossref

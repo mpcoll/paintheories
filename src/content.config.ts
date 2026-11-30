@@ -435,6 +435,15 @@ const painParadigms = defineCollection({
     findings: z.array(z.object({ text: z.string(), refs: z.array(reference('references')).min(1) })).min(1),
     cautions: z.string(),
     cautionRefs: z.array(reference('references')).default([]),
+    /** Schematic graph of the expected pattern of results (illustrative values, not data). */
+    expected: z.object({
+      kind: z.enum(['bars', 'lines']),
+      yLabel: z.string(),
+      x: z.array(z.string()).min(2),
+      xRoles: z.array(z.enum(['effect', 'control'])).optional(),
+      series: z.array(z.object({ label: z.string(), values: z.array(z.number()), role: z.enum(['effect', 'control', 'other']).default('effect') })).min(1),
+      caption: z.string(),
+    }).optional(),
     theories: z.array(reference('theories')).default([]),
     mechanisms: z.array(reference('mechanisms')).default([]),
     review: z.enum(['stub', 'draft', 'reviewed']).default('draft'),

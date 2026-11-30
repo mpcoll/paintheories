@@ -16,6 +16,15 @@
   readouts: Pain intensity and unpleasantness ratings, expected pain, brain responses.
   measures: [pain-intensity-and-unpleasantness-ratings, numeric-rating-scale]
   models: [ischemic-pain]
+  expected:
+    kind: bars
+    yLabel: Pain rating
+    x: [Control, Placebo]
+    xRoles: [control, effect]
+    series:
+      - label: Pain rating
+        values: [6, 4.6]
+    caption: Identical stimuli hurt less at the site or session with the inert treatment; the difference from the control is the placebo effect.
   findings:
     - text: Placebo analgesia was related to decreased activity in pain-sensitive regions, including thalamus, insula and anterior cingulate cortex, and to increased prefrontal activity while pain was anticipated.
       refs: [wager2004]
@@ -45,6 +54,17 @@
   readouts: Pain ratings, expected pain, desire for relief, remembered pain.
   measures: [pain-intensity-and-unpleasantness-ratings, numeric-rating-scale, visual-analogue-scale]
   models: [contact-heat, electrical-stimulation, ischemic-pain]
+  expected:
+    kind: lines
+    yLabel: Pain rating
+    x: [Baseline, Conditioning, Test]
+    series:
+      - label: Control
+        values: [6, 6, 6]
+        role: control
+      - label: Placebo cue
+        values: [6, 3.4, 4.6]
+    caption: During conditioning the stimulus is covertly lowered with the cue, so pain falls. At test the stimulus is back at baseline but pain stays lower with the cue.
   findings:
     - text: In a comparison of combined, expectancy-only and conditioning-only manipulations, conditioning was more powerful than verbal expectancy in producing a placebo response.
       refs: [voudouris1990]
@@ -72,6 +92,15 @@
   readouts: Pain ratings, including whether non-painful stimuli become painful.
   measures: [numeric-rating-scale, pain-intensity-and-unpleasantness-ratings]
   models: [electrical-stimulation]
+  expected:
+    kind: bars
+    yLabel: Pain rating
+    x: [Control, Nocebo]
+    xRoles: [control, effect]
+    series:
+      - label: Pain rating
+        values: [3, 5.2]
+    caption: Identical stimuli hurt more with the nocebo suggestion; mild or even non-painful stimuli can be rated as painful.
   findings:
     - text: Verbal suggestions of pain increase alone turned tactile stimuli into pain and low-intensity painful stimuli into high-intensity pain; adding conditioning produced similar effects, unlike placebo analgesia, where conditioning adds to suggestion.
       refs: [colloca2008]
@@ -95,6 +124,15 @@
   readouts: Trial-by-trial expected pain, pain ratings, brain and physiological responses.
   measures: [pain-intensity-and-unpleasantness-ratings, continuous-pain-ratings, autonomic-responses]
   models: [contact-heat]
+  expected:
+    kind: bars
+    yLabel: Pain rating
+    x: [Low-pain cue, High-pain cue]
+    xRoles: [control, effect]
+    series:
+      - label: Pain rating
+        values: [4.2, 6]
+    caption: The same stimulus is rated as more painful after a cue that predicts high pain.
   findings:
     - text: Cues predicting high pain increased pain reports and heat-evoked responses in most pain-processing regions; anterior cingulate cortex, anterior insula and thalamus mediated the cue effects, which were in turn mediated by anticipatory activity in medial orbitofrontal cortex and ventral striatum.
       refs: [atlas2010]
@@ -122,6 +160,17 @@
   readouts: Fear and pain-expectancy ratings, eyeblink startle, skin conductance, movement onset latency.
   measures: [autonomic-responses]
   models: [electrical-stimulation]
+  expected:
+    kind: lines
+    yLabel: Fear of pain
+    x: [Habituation, Early acquisition, Late acquisition]
+    series:
+      - label: CS− (no pain)
+        values: [1, 1.6, 1.2]
+        role: control
+      - label: CS+ (followed by pain)
+        values: [1, 3.4, 5.5]
+    caption: Fear (and startle) grows for the movement or cue that predicts pain, not for the comparison cue.
   findings:
     - text: When one joystick movement direction was followed by a painful electrocutaneous stimulus and the other was not, fear of movement-related pain ratings and eyeblink startle were higher for the pain-predicting movement, and participants were slower to start it.
       refs: [meulders2011]
@@ -145,6 +194,17 @@
   readouts: Choices, relief expectations, pain ratings, skin conductance, brain responses.
   measures: [continuous-pain-ratings, autonomic-responses]
   models: []
+  expected:
+    kind: lines
+    yLabel: Expected relief
+    x: [Early, Middle, Late]
+    series:
+      - label: Neutral cue
+        values: [2, 2.2, 2]
+        role: control
+      - label: Relief-predicting cue
+        values: [2, 4.8, 6.6]
+    caption: Over trials, people learn to expect relief from the cue or action that leads to it.
   findings:
     - text: People in prolonged experimental pain could be conditioned to predict relief, following reward-learning theory, with learning signals in amygdala and midbrain mirrored by opposite aversion-like signals in lateral orbitofrontal and anterior cingulate cortex.
       refs: [seymour2005]
@@ -170,6 +230,17 @@
   readouts: Behavioural adjustment of stimulus intensity, pain ratings, awareness of the contingency.
   measures: [pain-intensity-and-unpleasantness-ratings]
   models: []
+  expected:
+    kind: lines
+    yLabel: Change in sensitivity
+    x: [Baseline, Training, Test]
+    series:
+      - label: Habituation reinforced
+        values: [0, -1, -1.5]
+        role: other
+      - label: Sensitization reinforced
+        values: [0, 1, 1.5]
+    caption: Sensitivity shifts in the direction that is reinforced, within an hour and without awareness of the contingency.
   findings:
     - text: Operant discrimination training that reinforced short-term sensitization produced up or down changes in sensitivity within an hour, without participants being aware of the reinforcement contingencies.
       refs: [holzl2005]
@@ -191,6 +262,15 @@
   readouts: Pain ratings, empathy questionnaires, heart rate.
   measures: [numeric-rating-scale, autonomic-responses]
   models: []
+  expected:
+    kind: bars
+    yLabel: Placebo effect
+    x: [Verbal suggestion, Conditioning, Observation]
+    xRoles: [control, effect, effect]
+    series:
+      - label: Placebo effect
+        values: [0.8, 2.2, 2]
+    caption: Watching someone benefit produces a placebo effect similar to experiencing it; verbal suggestion alone gives a smaller one.
   findings:
     - text: Observing a demonstrator's apparent benefit produced substantial placebo analgesia, positively correlated with empathy scores and similar to that produced by first-hand conditioning, whereas verbal suggestion alone produced significantly smaller effects.
       refs: [colloca2009]
@@ -214,6 +294,17 @@
   readouts: Separate intensity and unpleasantness ratings, heart rate, brain responses.
   measures: [pain-intensity-and-unpleasantness-ratings, autonomic-responses]
   models: []
+  expected:
+    kind: bars
+    yLabel: Rating
+    x: [Unpleasantness up, Unpleasantness down]
+    series:
+      - label: Intensity
+        values: [5, 5]
+        role: control
+      - label: Unpleasantness
+        values: [6.6, 3.4]
+    caption: Suggestions aimed at unpleasantness move unpleasantness ratings while intensity ratings stay the same.
   findings:
     - text: Suggestions altered the unpleasantness of noxious stimuli without changing perceived intensity; anterior cingulate activity changed with unpleasantness while primary somatosensory cortex was unaltered.
       refs: [rainville1997]
@@ -237,6 +328,15 @@
   readouts: Pain ratings, task performance, brain responses.
   measures: [pain-intensity-and-unpleasantness-ratings]
   models: []
+  expected:
+    kind: bars
+    yLabel: Pain rating
+    x: [Easy task, Demanding task]
+    xRoles: [control, effect]
+    series:
+      - label: Pain rating
+        values: [6, 4.6]
+    caption: The same stimuli hurt less during the more demanding version of the task.
   findings:
     - text: Pain intensity was lower during the more demanding interference version of a counting Stroop task than during the neutral version; affective anterior cingulate and orbitofrontal regions were more active and many pain-related areas less active during distraction.
       refs: [bantick2002]
@@ -244,3 +344,169 @@
   cautionRefs: []
   theories: [neurocognitive-attention-model, interruptive-function-model]
   mechanisms: [attention-to-pain]
+
+- id: emotional-pictures
+  name: Emotional picture viewing
+  family: emotion
+  summary: Painful stimuli are given while the person views unpleasant, neutral or pleasant pictures. Pain ratings and the nociceptive flexion reflex show whether emotion changes pain at the level of experience and of the spinal cord.
+  manipulation: Emotional valence of pictures viewed during stimulation.
+  phases:
+    - label: Picture
+      detail: Unpleasant, neutral or pleasant picture.
+    - label: Stimulus
+      detail: Painful electrical stimulus during the picture.
+    - label: Responses
+      detail: Pain rating and flexion reflex.
+  readouts: Pain ratings, nociceptive flexion reflex, picture valence and arousal ratings, brain responses.
+  measures: [nociceptive-flexion-reflex, pain-intensity-and-unpleasantness-ratings]
+  models: [electrical-stimulation]
+  expected:
+    kind: bars
+    yLabel: Response
+    x: [Unpleasant, Neutral, Pleasant]
+    series:
+      - label: Pain rating
+        values: [6.4, 5.5, 4.6]
+      - label: Flexion reflex
+        values: [6.2, 5.5, 4.8]
+        role: other
+    caption: Unpleasant pictures increase and pleasant pictures decrease both pain and the spinal reflex, in parallel.
+  findings:
+    - text: Viewing unpleasant pictures enhanced the nociceptive flexion reflex and pain ratings, whereas pleasant pictures inhibited both; emotional valence, not arousal, mediated the effects.
+      refs: [rhudy2005]
+    - text: Picture-induced emotions modulated responses to painful electrical stimuli in insula, thalamus, amygdala and other regions; right insula activity covaried with the change in pain, whereas thalamus, amygdala and prefrontal activity was associated with the change in the spinal reflex.
+      refs: [roy2009]
+  cautions: Pictures also change arousal and attention, so valence and arousal ratings are collected to check what drove the effect.
+  cautionRefs: [rhudy2005]
+  theories: [motivation-decision-model, homeostatic-emotion]
+  mechanisms: [descending-modulation, pain-appraisal]
+
+- id: music
+  name: Music
+  family: emotion
+  summary: Pain is rated while the person listens to pleasant or unpleasant music matched for arousal, or sits in silence, to test whether music reduces pain through the emotions it induces.
+  manipulation: Pleasant versus unpleasant music, matched for arousal, against silence.
+  phases:
+    - label: Listening
+      detail: Pleasant music, unpleasant music or silence.
+    - label: Stimulus
+      detail: Warm and painful heat on the forearm.
+    - label: Ratings
+      detail: Intensity and unpleasantness.
+  readouts: Pain intensity and unpleasantness, warmth ratings, music pleasantness.
+  measures: [pain-intensity-and-unpleasantness-ratings]
+  models: [contact-heat]
+  expected:
+    kind: bars
+    yLabel: Pain rating
+    x: [Silence, Pleasant music, Unpleasant music]
+    xRoles: [control, effect, control]
+    series:
+      - label: Pain rating
+        values: [6, 4.5, 5.9]
+    caption: Pleasant music lowers pain intensity and unpleasantness; unpleasant music of the same arousal does not change pain.
+  findings:
+    - text: Compared with silence, only pleasant excerpts reduced pain intensity and unpleasantness, and pain decreased as music pleasantness increased; unpleasant excerpts did not change pain, and neither changed warmth perception.
+      refs: [roy2008]
+  cautions: Music choice, familiarity and preference vary between people, so pleasantness is rated by each participant.
+  cautionRefs: [roy2008]
+  theories: [motivation-decision-model]
+  mechanisms: [reward-motivation, pain-appraisal]
+
+- id: odours-attention-emotion
+  name: Odours, emotion and attention
+  family: emotion
+  summary: Pleasant or unpleasant odours are presented with painful heat while attention is directed either to the pain or to the odour, separating the effects of emotion from those of attention.
+  manipulation: Odour valence (pleasant or unpleasant) crossed with the direction of attention (pain or odour).
+  phases:
+    - label: Instruction
+      detail: Attend to the heat or to the odour.
+    - label: Stimulation
+      detail: Heat with a pleasant or unpleasant odour.
+    - label: Ratings
+      detail: Intensity, unpleasantness, mood.
+  readouts: Pain intensity and unpleasantness, mood and anxiety ratings.
+  measures: [pain-intensity-and-unpleasantness-ratings]
+  models: [contact-heat]
+  expected:
+    kind: bars
+    yLabel: Rating
+    x: [Pleasant odour, Unpleasant odour]
+    series:
+      - label: Intensity
+        values: [5, 5]
+        role: control
+      - label: Unpleasantness
+        values: [4.2, 5.6]
+    caption: Odour valence changes pain unpleasantness but not intensity; attending to the pain rather than the odour instead raises intensity.
+  findings:
+    - text: Attending to the pain made it clearly more intense and somewhat more unpleasant without changing mood; odour valence changed mood, anxiety and pain unpleasantness but not pain intensity, and unpleasantness correlated with mood.
+      refs: [villemure2003]
+  cautions: Emotion and attention are confounded in most designs; crossing them, as here, is needed to tell them apart.
+  cautionRefs: [villemure2003]
+  theories: [three-dimensional-model, neurocognitive-attention-model]
+  mechanisms: [attention-to-pain, pain-appraisal]
+
+- id: fear-versus-anxiety
+  name: Fear versus anxiety
+  family: emotion
+  summary: Pain thresholds are measured after inducing fear (brief shocks), anxiety (threat of shock) or a neutral state, to test whether the two defensive states push pain in opposite directions.
+  manipulation: Fear from brief shocks versus anxiety from the threat of shock, against a neutral condition.
+  phases:
+    - label: Baseline
+      detail: Pain thresholds.
+    - label: Emotion induction
+      detail: Shocks (fear), threat of shock (anxiety) or nothing.
+    - label: Test
+      detail: Pain thresholds again.
+  readouts: Heat pain thresholds, emotion ratings, skin conductance, heart rate.
+  measures: [pain-threshold-and-tolerance, autonomic-responses]
+  models: []
+  expected:
+    kind: bars
+    yLabel: Change in pain threshold
+    x: [Neutral, Fear, Anxiety]
+    xRoles: [control, effect, effect]
+    series:
+      - label: Threshold change
+        values: [0, 1.2, -1.1]
+    caption: Fear raises pain thresholds (less reactivity) while anxiety lowers them (more reactivity).
+  findings:
+    - text: Fear induced by brief shocks decreased pain reactivity to radiant heat, whereas anxiety elicited by the threat of shock increased it; self-report, skin conductance and heart rate confirmed the intended emotional states.
+      refs: [rhudy2000]
+  cautions: Fear and anxiety are hard to induce cleanly and verify; manipulation checks with self-report and physiology are part of the design.
+  cautionRefs: [rhudy2000]
+  theories: [motivation-decision-model, fear-avoidance-model]
+  mechanisms: [stress-response, descending-modulation]
+
+- id: romantic-partner
+  name: Partner pictures and social support
+  family: social
+  summary: Pain is rated while people view pictures of their romantic partner, of an equally attractive and familiar acquaintance, or perform a distraction task, to test whether close others reduce pain beyond distraction.
+  manipulation: Pictures of the partner versus an acquaintance, with a distraction task as a comparison.
+  phases:
+    - label: Task
+      detail: Partner pictures, acquaintance pictures or word task.
+    - label: Stimulation
+      detail: Moderate or high heat pain.
+    - label: Ratings
+      detail: Pain ratings.
+  readouts: Pain ratings, brain responses.
+  measures: [pain-intensity-and-unpleasantness-ratings]
+  models: []
+  expected:
+    kind: bars
+    yLabel: Pain rating
+    x: [Acquaintance, Partner, Distraction]
+    xRoles: [control, effect, effect]
+    series:
+      - label: Pain rating
+        values: [6, 4.6, 4.7]
+    caption: Partner pictures and distraction both reduce pain, but by different routes.
+  findings:
+    - text: In people in the first nine months of a romantic relationship, viewing their partner's pictures and a word-association distraction task both reduced pain; only the partner condition engaged reward regions such as nucleus accumbens, caudate and orbitofrontal cortex, and greater analgesia went with more activity there.
+      refs: [younger2010]
+  cautions: Effects depend on the relationship and on matched control pictures (equally attractive and familiar); samples are often small.
+  cautionRefs: [younger2010]
+  theories: [motivation-decision-model, social-communication-model]
+  mechanisms: [reward-motivation]

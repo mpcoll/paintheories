@@ -1,0 +1,80 @@
+---
+/**
+ * Schematic "expected results" graph for an experimental paradigm (bars or lines).
+ * Values are illustrative; the chart shows direction and pattern only, so there are no tick values.
+ * Colour comes from the parent's --c custom property (the paradigm family); controls are grey.
+ */
+interface Series { label: string; values: number[]; role: 'effect' | 'control' | 'other' }
+interface Props {
+  e: { kind: 'bars' | 'lines'; yLabel: string; x: string[]; xRoles?: ('effect' | 'control')[]; series: Series[]; caption: string };
+  id: string;
+}
+const { e, id } = Astro.props;
+const W = 320, H = 196, L = 30, Rp = 8, T = 12, B = 44;
+const all = e.series.flatMap((s) => s.values);
+const lo = Math.min(0, ...all), hi = Math.max(...all);
+const top = hi + (hi - lo) * 0.12, bot = lo < 0 ? lo - (hi - lo) * 0.12 : 0;
+const pw = W - L - Rp, ph = H - T - B;
+const y = (v: number) => T + ((top - v) / (top - bot)) * ph;
+const n = e.x.length;
+const gx = (i: number) => L + (pw / n) * (i + 0.5);
+const multi = e.series.length > 1;
+const fillFor = (s: Series, i: number) => {
+  const role = multi ? s.role : e.xRoles?.[i] ?? 'effect';
+  return role === 'control' ? 'ctl' : role === 'other' ? 'oth' : 'eff';
+};
+const wrap = (t: string) => {
+  if (t.length <= 13) return [t];
+  const w = t.split(' ');
+  const mid = Math.ceil(w.length / 2);
+  return [w.slice(0, mid).join(' '), w.slice(mid).join(' ')];
+};
+const bw = Math.min(34, ((pw / n) * 0.66) / e.series.length);
+---
+<figure class="ec">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`}>
+    <title id={`${id}-t`}>{`Expected pattern (schematic): ${e.caption}`}</title>
+    <line x1={L} x2={L} y1={T} y2={T + ph} class="ax" />
+    <line x1={L} x2={W - Rp} y1={y(0)} y2={y(0)} class="ax" />
+    <text x={12} y={T + ph / 2} class="yl" text-anchor="middle" transform={`rotate(-90 12 ${T + ph / 2})`}>{e.yLabel}</text>
+    {e.kind === 'bars' && e.series.map((s, si) => s.values.map((v, i) => {
+      const x0 = gx(i) - (bw * e.series.length) / 2 + si * bw;
+      return <rect x={x0 + 1} width={bw - 2} y={Math.min(y(v), y(0))} height={Math.max(1.5, Math.abs(y(v) - y(0)))} rx="2" class={`b ${fillFor(s, i)}`}><title>{`${multi ? s.label + ', ' : ''}${e.x[i]}`}</title></rect>;
+    }))}
+    {e.kind === 'lines' && e.series.map((s) => (
+      <g class={`ln ${s.role === 'control' ? 'ctl' : s.role === 'other' ? 'oth' : 'eff'}`}>
+        <polyline points={s.values.map((v, i) => `${gx(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')} />
+        {s.values.map((v, i) => <circle cx={gx(i)} cy={y(v)} r="3.8"><title>{`${s.label}, ${e.x[i]}`}</title></circle>)}
+      </g>
+    ))}
+    {e.x.map((lab, i) => <text x={gx(i)} y={T + ph + 15} class="xl" text-anchor="middle">{wrap(lab).map((l, k) => <tspan x={gx(i)} dy={k === 0 ? 0 : 12}>{l}</tspan>)}</text>)}
+  </svg>
+  {multi && <p class="leg">{e.series.map((s) => <span><i class={s.role === 'control' ? 'ctl' : s.role === 'other' ? 'oth' : 'eff'} data-k={e.kind}></i>{s.label}</span>)}</p>}
+  <figcaption>{e.caption} <span class="sch">Schematic: expected pattern, not data.</span></figcaption>
+</figure>
+
+<style>
+  .ec { margin: 0; }
+  .ec svg { width: 100%; max-width: 360px; height: auto; display: block; }
+  .ax { stroke: var(--ink-3); stroke-width: 1; }
+  .yl { font: 500 10px var(--font); fill: var(--ink-3); }
+  .xl { font: 500 10.5px var(--font); fill: var(--ink-2); }
+  .b.eff { fill: var(--c); }
+  .b.oth { fill: color-mix(in srgb, var(--c) 40%, var(--surface)); stroke: var(--c); stroke-width: 1.2; }
+  .b.ctl { fill: color-mix(in srgb, var(--ink-3) 45%, var(--surface)); }
+  .ln polyline { fill: none; stroke-width: 2.2; }
+  .ln.eff polyline { stroke: var(--c); }
+  .ln.eff circle { fill: var(--c); }
+  .ln.oth polyline { stroke: var(--c); stroke-dasharray: 5 3; }
+  .ln.oth circle { fill: var(--surface); stroke: var(--c); stroke-width: 1.8; }
+  .ln.ctl polyline { stroke: var(--ink-3); stroke-dasharray: 3 3; }
+  .ln.ctl circle { fill: var(--ink-3); }
+  .leg { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin: .1rem 0 .2rem; font-size: .78rem; color: var(--ink-2); }
+  .leg span { display: inline-flex; align-items: center; gap: .3rem; }
+  .leg i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; }
+  .leg i.eff { background: var(--c); }
+  .leg i.oth { background: color-mix(in srgb, var(--c) 40%, var(--surface)); border: 1.2px solid var(--c); }
+  .leg i.ctl { background: color-mix(in srgb, var(--ink-3) 45%, var(--surface)); }
+  .ec figcaption { font-size: .8rem; color: var(--ink-2); margin-top: .2rem; }
+  .sch { display: block; color: var(--ink-3); font-style: italic; margin-top: .1rem; }
+</style>

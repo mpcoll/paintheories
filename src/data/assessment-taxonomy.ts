@@ -109,6 +109,7 @@ export const PARADIGM_FAMILIES = {
   expectation: { label: 'Expectation and suggestion', description: 'Pain changes because of what the person is told or led to expect.' },
   conditioning: { label: 'Associative learning', description: 'Pain or fear changes after cues or contexts have been paired with pain or with its relief.' },
   instrumental: { label: 'Instrumental learning and relief', description: 'Actions are reinforced by pain relief, or pain reports by their consequences.' },
-  social: { label: 'Social learning', description: 'Pain changes after observing others.' },
+  emotion: { label: 'Emotion and mood', description: 'Pain changes with the emotional state induced by pictures, music, odours or threat.' },
+  social: { label: 'Social context', description: 'Pain changes after observing others or in the presence of close others.' },
   attention: { label: 'Attention', description: 'Pain changes when attention is directed toward or away from it.' },
 } as const satisfies Vocab;
