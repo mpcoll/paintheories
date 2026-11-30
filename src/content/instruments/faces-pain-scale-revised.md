@@ -6,6 +6,7 @@ summary: Children choose which of six faces, ordered from least to most pain, sh
 category: self-report
 constructs: [intensity]
 populations: [children]
+settings: [clinical]
 format:
   items: 1
   time: Under a minute

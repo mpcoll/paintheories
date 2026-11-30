@@ -6,6 +6,7 @@ summary: A 10-item screening tool for neuropathic pain from the French Neuropath
 category: self-report
 constructs: [neuropathic]
 populations: [adults]
+settings: [clinical]
 format:
   items: 10
   time: About 5 minutes, including a brief sensory examination

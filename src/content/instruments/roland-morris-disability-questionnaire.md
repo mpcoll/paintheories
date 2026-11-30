@@ -6,6 +6,7 @@ summary: A list of 24 statements about everyday activities limited by back pain;
 category: self-report
 constructs: [interference]
 populations: [adults]
+settings: [clinical]
 format:
   items: 24
   time: About 5 minutes

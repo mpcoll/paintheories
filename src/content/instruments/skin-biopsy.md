@@ -6,6 +6,7 @@ summary: A 3 mm punch biopsy, usually from the distal leg, is immunostained and 
 category: neurophysiological
 constructs: [sensory]
 populations: [adults]
+settings: [clinical]
 format:
   time: A 3 mm punch biopsy, followed by laboratory processing
   scale: Intraepidermal nerve fibres per mm of epidermis, compared with reference values for age and sex

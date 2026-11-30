@@ -6,6 +6,7 @@ summary: Describes what pain feels like through word descriptors in sensory, aff
 category: self-report
 constructs: [quality, intensity]
 populations: [adults]
+settings: [clinical, experimental]
 format:
   time: Varies; the short forms were made for situations in which the original MPQ takes too long
   scale: "MPQ: word descriptors in sensory, affective and evaluative classes, giving a pain rating index, number of words chosen and present pain intensity (1 to 5). SF-MPQ: 15 descriptors (11 sensory, 4 affective) rated 0 to 3, plus present pain intensity and a VAS. SF-MPQ-2: expanded descriptors rated 0 to 10, with four subscales"

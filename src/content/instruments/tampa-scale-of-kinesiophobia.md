@@ -6,6 +6,7 @@ summary: A questionnaire on fear of movement and (re)injury. The original has 17
 category: self-report
 constructs: [cognitive]
 populations: [adults]
+settings: [clinical]
 format:
   items: 17
   time: About 5 minutes

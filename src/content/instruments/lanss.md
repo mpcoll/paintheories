@@ -6,6 +6,7 @@ summary: The first neuropathic pain screening tool, with five symptom items and 
 category: self-report
 constructs: [neuropathic]
 populations: [adults]
+settings: [clinical]
 format:
   items: 7
   time: About 5 minutes (LANSS includes a brief sensory examination)

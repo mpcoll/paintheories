@@ -6,6 +6,7 @@ summary: An item bank from the NIH Patient-Reported Outcomes Measurement Informa
 category: self-report
 constructs: [interference]
 populations: [adults]
+settings: [clinical]
 format:
   time: A few minutes; computerized adaptive test or short forms of 4, 6 or 8 items
   scale: 41-item calibrated bank; scores reported as T-scores (mean 50, SD 10 in the reference population), higher scores meaning more interference

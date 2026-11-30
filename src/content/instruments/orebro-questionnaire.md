@@ -6,6 +6,7 @@ summary: A 10-item short form of the 25-item Örebro questionnaire, which screen
 category: self-report
 constructs: [risk]
 populations: [adults]
+settings: [clinical]
 format:
   items: 10
   time: About 5 minutes

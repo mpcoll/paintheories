@@ -6,6 +6,7 @@ summary: A 10-item questionnaire on how confident people are that they can do a 
 category: self-report
 constructs: [cognitive]
 populations: [adults]
+settings: [clinical]
 format:
   items: 10
   time: About 3 minutes

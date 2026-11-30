@@ -6,6 +6,7 @@ summary: A 10-section questionnaire on how back pain limits everyday activities,
 category: self-report
 constructs: [interference]
 populations: [adults]
+settings: [clinical]
 format:
   items: 10
   time: About 5 minutes

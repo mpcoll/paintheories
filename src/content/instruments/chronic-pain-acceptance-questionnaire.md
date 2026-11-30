@@ -6,6 +6,7 @@ summary: A questionnaire on acceptance of chronic pain, with two subscales, acti
 category: self-report
 constructs: [cognitive]
 populations: [adults]
+settings: [clinical]
 format:
   items: 20
   time: About 5 minutes (CPAQ-8 about 2 minutes)

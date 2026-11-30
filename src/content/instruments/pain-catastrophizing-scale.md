@@ -5,6 +5,7 @@ summary: A 13-item questionnaire on catastrophic thinking about pain, with three
 category: self-report
 constructs: [cognitive]
 populations: [adults]
+settings: [clinical, experimental]
 format:
   items: 13
   time: About 5 minutes

@@ -5,7 +5,8 @@ aliases: [0-10 NRS, PI-NRS, Numerical rating scale]
 summary: The person rates pain intensity from 0 (no pain) to 10 (worst pain imaginable). The most widely recommended pain intensity measure in adults; IMMPACT recommends it as the core measure of pain intensity in chronic pain trials.
 category: self-report
 constructs: [intensity]
-populations: [adults, older-adults]
+populations: [healthy, adults, older-adults]
+settings: [clinical, experimental]
 format:
   items: 1
   time: Under a minute

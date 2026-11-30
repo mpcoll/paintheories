@@ -5,7 +5,8 @@ aliases: [LEP, Laser-evoked brain potentials]
 summary: EEG responses to brief radiant heat pulses from a laser, which activate Aδ and C skin nociceptors. In clinical neurophysiology they test the function of the nociceptive pathways; guidelines on neuropathic pain assessment rate them the best laboratory tool for Aδ pathway dysfunction.
 category: neurophysiological
 constructs: [sensory]
-populations: [adults]
+populations: [healthy, adults]
+settings: [clinical, experimental]
 format:
   time: A laboratory session with a laser stimulator and EEG recording
   scale: Latency and amplitude of the scalp responses to Aδ input and, with suitable stimulus parameters, to C input

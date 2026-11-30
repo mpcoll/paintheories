@@ -6,6 +6,7 @@ summary: An observational scale for critically ill adults who cannot report thei
 category: observational
 constructs: [behaviour]
 populations: [critical-care]
+settings: [clinical]
 format:
   items: 4
   time: Short observation at rest and during care such as repositioning

@@ -5,7 +5,8 @@ aliases: [DNIC-like effect, Diffuse noxious inhibitory control-like effect]
 summary: A test of endogenous pain inhibition. Pain from a test stimulus is measured before and during (or after) a second painful conditioning stimulus at another body site, such as a cold water bath. A smaller reduction in test pain is read as less efficient inhibition. Recommendations exist, but protocols still vary between laboratories.
 category: psychophysical
 constructs: [modulation]
-populations: [adults]
+populations: [healthy, adults]
+settings: [clinical, experimental]
 format:
   time: Depends on protocol
   scale: CPM effect, the change in test-stimulus pain rating or threshold with the conditioning stimulus compared with without it; sign conventions differ between laboratories

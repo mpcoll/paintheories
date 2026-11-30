@@ -6,6 +6,7 @@ summary: Rates pain severity (worst, least, average and now) and how much pain i
 category: self-report
 constructs: [intensity, interference]
 populations: [adults]
+settings: [clinical]
 format:
   time: Five minutes or less (short form); 10 minutes or less (long form)
   scale: 4 severity items and 7 interference items (general activity, mood, walking ability, normal work, relations with other people, sleep, enjoyment of life), each 0 to 10; also pain location, medication and relief; recall over the past 24 hours or past week
