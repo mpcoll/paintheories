@@ -1,0 +1,136 @@
+---
+import { getEntries } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/data';
+import { getDebates, getPhilCases, debateUrl } from '../../lib/philosophy';
+import { FITS } from '../../data/philosophy-taxonomy';
+
+const debates = await getDebates();
+const cases = await getPhilCases();
+// question–theory links: listed theories plus positions' matching theories
+const qt = debates.map((d) => ({ d, ts: [...new Set([...d.data.theories.map((t) => t.id), ...d.data.positions.flatMap((p) => (p.theory ? [p.theory.id] : []))])] }));
+const thIds = [...new Set(qt.flatMap((x) => x.ts))];
+const thEntries = thIds.length ? ((await getEntries(thIds.map((id) => ({ collection: 'theories' as const, id })))) as any[]) : [];
+const thName = new Map(thEntries.map((t) => [t.id, t.data.shortTitle ?? t.data.title]));
+const qc = cases.map((c) => ({ c, qs: [...new Set(c.data.verdicts.map((v) => v.debate.id))] })).filter((x) => x.qs.length);
+
+// barycentric ordering against the question column
+const qIndex = new Map(debates.map((d, i) => [d.id, i]));
+const bary = (qs: string[]) => qs.reduce((s, q) => s + (qIndex.get(q) ?? 0), 0) / Math.max(1, qs.length);
+const theories = thIds.map((t) => ({ id: t, name: thName.get(t) ?? t, qs: qt.filter((x) => x.ts.includes(t)).map((x) => x.d.id) })).sort((a, b) => bary(a.qs) - bary(b.qs) || a.name.localeCompare(b.name));
+const caseNodes = qc.map((x) => ({ id: x.c.id, name: x.c.data.name, qs: x.qs })).sort((a, b) => bary(a.qs) - bary(b.qs) || a.name.localeCompare(b.name));
+
+const rowT = 26, rowC = 26;
+const H = Math.max(theories.length * rowT, caseNodes.length * rowC, debates.length * 56) + 40;
+const W = 980, xT = 230, xQ = 460, xC = 690;
+const short = (s: string, n = 38) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
+const yT = (i: number) => 20 + (i + 0.5) * ((H - 40) / theories.length);
+const yC = (i: number) => 20 + (i + 0.5) * ((H - 40) / caseNodes.length);
+const yQ = (i: number) => 20 + (i + 0.5) * ((H - 40) / debates.length);
+const qY = new Map(debates.map((d, i) => [d.id, yQ(i)]));
+const curve = (x1: number, y1: number, x2: number, y2: number) => { const mx = (x1 + x2) / 2; return `M${x1},${y1.toFixed(1)} C${mx},${y1.toFixed(1)} ${mx},${y2.toFixed(1)} ${x2},${y2.toFixed(1)}`; };
+const QW = 170;
+const wrap = (s: string, max = 26) => { const out: string[] = []; let line = ''; for (const w of s.split(' ')) { if ((line + ' ' + w).trim().length > max && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); } if (line) out.push(line); return out; };
+const info = {
+  q: Object.fromEntries(debates.map((d) => [d.id, { name: d.data.title, href: debateUrl(d.id), theories: qt.find((x) => x.d.id === d.id)!.ts.map((t) => ({ name: thName.get(t) ?? t, href: url(`theories/${t}/`) })), cases: qc.filter((x) => x.qs.includes(d.id)).map((x) => ({ name: x.c.data.name, href: url(`philosophy/cases/#c-${x.c.id}`) })) }])),
+  t: Object.fromEntries(theories.map((t) => [t.id, { name: t.name, href: url(`theories/${t.id}/`), qs: t.qs.map((q) => ({ name: debates.find((d) => d.id === q)!.data.title, href: debateUrl(q) })) }])),
+  c: Object.fromEntries(caseNodes.map((c) => [c.id, { name: c.name, href: url(`philosophy/cases/#c-${c.id}`), qs: c.qs.map((q) => ({ name: debates.find((d) => d.id === q)!.data.title, href: debateUrl(q) })), verdicts: qc.find((x) => x.c.id === c.id)!.c.data.verdicts.map((v) => ({ q: v.debate.id, pos: debates.find((d) => d.id === v.debate.id)?.data.positions.find((p) => p.id === v.position)?.name ?? v.position, fit: FITS[v.fit].label })) }])),
+};
+---
+
+<Base title="Map of pain philosophy" description="How the philosophical questions about pain connect to theories of pain and to the cases that test them.">
+  <header class="page-head">
+    <p class="eyebrow">Pain Philosophy · map</p>
+    <h1>Map of the questions</h1>
+    <p class="lede">The nine questions in the centre, the theories of pain they bear on to the left, and the cases used to test their positions to the right. Shared theories and cases show where questions meet. Select any item to see its connections.</p>
+  </header>
+
+  <section class="card pm" id="pm" data-pagefind-ignore>
+    <div class="pm-grid">
+      <div class="pm-svg">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Network of philosophical questions, theories and cases">
+          <text x={xT} y="12" class="ch" text-anchor="end">Theories</text>
+          <text x={xQ} y="12" class="ch" text-anchor="middle">Questions</text>
+          <text x={xC} y="12" class="ch">Cases</text>
+          {theories.map((t, i) => t.qs.map((q) => <path class="lk" data-a={`t:${t.id}`} data-b={`q:${q}`} d={curve(xT + 6, yT(i), xQ - QW / 2, qY.get(q)!)} />))}
+          {caseNodes.map((c, i) => c.qs.map((q) => <path class="lk" data-a={`c:${c.id}`} data-b={`q:${q}`} d={curve(xQ + QW / 2, qY.get(q)!, xC - 6, yC(i))} />))}
+          {theories.map((t, i) => (
+            <g class="nd t" data-n={`t:${t.id}`} tabindex="0" role="button" aria-label={`Theory: ${t.name}`}>
+              <title>{t.name}</title><circle cx={xT} cy={yT(i)} r="5" /><text x={xT - 10} y={yT(i) + 4} text-anchor="end">{short(t.name, 32)}</text>
+            </g>
+          ))}
+          {debates.map((d, i) => { const lines = wrap(d.data.title); const h = lines.length * 14 + 14; return (
+            <g class="nd q" data-n={`q:${d.id}`} tabindex="0" role="button" aria-label={`Question: ${d.data.title}`}>
+              <rect x={xQ - QW / 2} y={yQ(i) - h / 2} width={QW} height={h} rx="8" />
+              {lines.map((l, k) => <text x={xQ} y={yQ(i) - h / 2 + 18 + k * 14} text-anchor="middle">{l}</text>)}
+            </g>
+          ); })}
+          {caseNodes.map((c, i) => (
+            <g class="nd c" data-n={`c:${c.id}`} tabindex="0" role="button" aria-label={`Case: ${c.name}`}>
+              <title>{c.name}</title><rect x={xC - 5} y={yC(i) - 5} width="10" height="10" rx="2" /><text x={xC + 10} y={yC(i) + 4}>{short(c.name)}</text>
+            </g>
+          ))}
+        </svg>
+      </div>
+      <div class="pm-panel" aria-live="polite"><p class="hint">Select a question, theory or case.</p><div class="pm-out"></div></div>
+    </div>
+  </section>
+  <script type="application/json" id="pm-info" set:html={JSON.stringify(info)} />
+
+  <style>
+    .pm { padding: 1rem 1.1rem; }
+    .pm-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 1rem 1.4rem; align-items: start; }
+    @media (max-width: 960px) { .pm-grid { grid-template-columns: minmax(0, 1fr); } }
+    .pm-svg { overflow-x: auto; }
+    .pm-svg svg { width: 100%; min-width: 760px; height: auto; display: block; }
+    .ch { font: 600 11px var(--font); text-transform: uppercase; letter-spacing: .08em; fill: var(--ink-3); }
+    .lk { fill: none; stroke: var(--line-strong); stroke-width: 1.2; transition: opacity .15s; }
+    .lk.on { stroke: var(--d5); stroke-width: 2.4; }
+    .dim .lk:not(.on) { opacity: .15; }
+    .nd { cursor: pointer; outline: none; transition: opacity .15s; }
+    .dim .nd:not(.on) { opacity: .3; }
+    .nd text { font: 500 11.5px var(--font); fill: var(--ink-2); }
+    .nd.t circle { fill: var(--ink-3); }
+    .nd.c rect { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5; }
+    .nd.q rect { fill: var(--surface); stroke: var(--d5); stroke-width: 2; }
+    .nd.q text { font: 600 12px var(--font); fill: var(--ink); }
+    .nd.on text { fill: var(--ink); font-weight: 650; }
+    .nd:focus-visible rect, .nd:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
+    .pm-panel { font-size: .9rem; }
+    .hint { color: var(--ink-3); margin: 0; }
+    .pm-out :global(h2) { font-size: 1.05rem; margin: 0 0 .4rem; }
+    .pm-out :global(h3) { font: 600 .7rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: .7rem 0 .25rem; }
+    .pm-out :global(ul) { margin: 0; padding-left: 1rem; display: grid; gap: .2rem; }
+    .pm-out :global(a) { text-decoration: none; }
+    .pm-out :global(.fit) { color: var(--ink-3); font-size: .82rem; }
+  </style>
+
+  <script>
+    const info = JSON.parse(document.getElementById('pm-info')!.textContent!);
+    const root = document.getElementById('pm')!;
+    const svg = root.querySelector('svg')!;
+    const out = root.querySelector<HTMLElement>('.pm-out')!;
+    const hint = root.querySelector<HTMLElement>('.hint')!;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const list = (xs: { name: string; href: string }[]) => xs.length ? `<ul>${xs.map((x) => `<li><a href="${x.href}">${esc(x.name)}</a></li>`).join('')}</ul>` : '<p class="fit">None yet.</p>';
+    function select(key: string) {
+      const [kind, id] = key.split(':');
+      const linked = new Set([key]);
+      svg.querySelectorAll<SVGPathElement>('.lk').forEach((l) => {
+        const on = l.dataset.a === key || l.dataset.b === key;
+        l.classList.toggle('on', on);
+        if (on) { linked.add(l.dataset.a!); linked.add(l.dataset.b!); }
+      });
+      svg.querySelectorAll<SVGGElement>('.nd').forEach((n) => n.classList.toggle('on', linked.has(n.dataset.n!)));
+      svg.classList.add('dim');
+      hint.hidden = true;
+      if (kind === 'q') { const q = info.q[id]; out.innerHTML = `<h2><a href="${q.href}">${esc(q.name)}</a></h2><h3>Theories</h3>${list(q.theories)}<h3>Cases</h3>${list(q.cases)}`; }
+      else if (kind === 't') { const t = info.t[id]; out.innerHTML = `<h2><a href="${t.href}">${esc(t.name)}</a></h2><h3>Questions</h3>${list(t.qs)}`; }
+      else { const c = info.c[id]; out.innerHTML = `<h2><a href="${c.href}">${esc(c.name)}</a></h2><h3>Questions</h3>${list(c.qs)}<h3>Verdicts</h3><ul>${c.verdicts.map((v: any) => `<li>${esc(v.pos)} <span class="fit">${esc(v.fit.toLowerCase())}</span></li>`).join('')}</ul>`; }
+    }
+    svg.querySelectorAll<SVGGElement>('.nd').forEach((n) => {
+      n.addEventListener('click', () => select(n.dataset.n!));
+      n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n.dataset.n!); } });
+    });
+  </script>
+</Base>

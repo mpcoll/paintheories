@@ -140,4 +140,4 @@ without a DOI are marked `source: manual`.
 - `/philosophy/`: questions grouped by area. `/philosophy/definition/`: IASP 1979, 2019 proposal, 2020 and rival definitions with a word-level comparison, the 2020 notes and the task force's reasons. `/philosophy/cases/`: case × position matrix per question. `/philosophy/<id>/`: debate pages.
 - Questions: what is pain?, is pain necessarily bad?, where is pain?, is social pain really pain?, can pain be known from outside?, who can feel pain?, what do we owe people in pain?, whose pain is believed?, how have traditions understood pain and suffering?
 - Added 2026-12-01: argument maps on each debate page, glossary, reading paths, more cases.
-- Next: replies to objections (argument trees), a module-level map linking questions, theories and cases.
+- Added 2026-12-01: sourced replies to objections (argument trees) and /philosophy/map/ linking questions, theories and cases.
