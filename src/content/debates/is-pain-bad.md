@@ -27,6 +27,9 @@ positions:
     against:
       - text: Patients after prefrontal lobotomy, or on morphine, are reported not to be bothered by chronic pains that they still feel, which suggests that the attitude can change while the feeling remains.
         refs: [aydede2019b, barber1959]
+        replies:
+          - text: Kahane argues that granting that pain is only contingently disliked, and is not intrinsically bad when it is not disliked, does not commit one to the view that pain is bad simply because it is disliked; it is compatible with its badness being due to how it feels.
+            refs: [kahane2009]
   - id: attitude
     name: Bad because disliked (desire view)
     claim: Pain sensations are only contingently unpleasant. A pain is bad when, and because, the subject dislikes it or wants it to stop.
@@ -56,8 +59,11 @@ positions:
     against:
       - text: Jacobson argues that representationalism makes it irrational to take painkillers that remove the pain but not the damage it represents, like a ruler who kills the messenger who brings bad news.
         refs: [jacobson2013]
-      - text: Cutter and Tye reply that it is rational to kill the messenger, and Bain answers the objection for evaluativism; whether these replies succeed is disputed.
-        refs: [cutter2014, bain2017b]
+        replies:
+          - text: Cutter and Tye defend representationalism against the objection and argue that taking painkillers aimed at the experience of pain rather than at the bodily condition it represents is rational, so that it is rational to kill the messenger.
+            refs: [cutter2014]
+          - text: Bain replies for evaluativism that undergoing an unpleasant pain is a matter of putatively encountering one's body and its states, not like merely being told about them, and that actions such as taking painkillers are motivated by desires that the unpleasantness not occur rather than by the unpleasantness itself.
+            refs: [bain2017b]
   - id: valuable
     name: Bad to feel, sometimes good to have
     claim: Even when pain feels bad, it can be good for a person overall. It protects the body, and on Brady's account suffering, including pain, is vital for virtues of strength, vulnerability, morality and wisdom.

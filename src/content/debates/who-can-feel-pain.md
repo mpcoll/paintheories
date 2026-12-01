@@ -53,6 +53,9 @@ positions:
     against:
       - text: Key argues that behavioural evidence of pain in animals is problematic when the reliability and validity of the behavioural tests are questionable.
         refs: [key2016]
+        replies:
+          - text: Sneddon and Leach reply that Key cites studies that substantiate mammalian pain but discounts the same kind of data as evidence of fish pain, and that his interpretations do not reflect the published empirical evidence for pain in fish.
+            refs: [sneddon2016]
       - text: Lee and colleagues argue that withdrawal reflexes and hormonal stress responses do not prove fetal pain, because they can be elicited by non-painful stimuli and occur without conscious cortical processing.
         refs: [lee2005]
       - text: The 2022 RCOG review notes that at 28 weeks the facial movements after a noxious heel lance are indistinguishable from those after innocuous touch, and that such studies "highlight the need for care in interpreting fetal behaviour as evidence of pain experience."
@@ -71,6 +74,9 @@ positions:
     against:
       - text: What "erring on the side of caution" should mean in practice is often unclear, including when protection goes too far or not far enough; Birch's book sets out to address this difficulty.
         refs: [birch2024]
+        replies:
+          - text: Birch's framework asks what precautions are proportionate to the risks, expects reasonable disagreement about proportionality but holds that a policy decision should still be reached, and proposes informed, inclusive democratic processes, such as citizens' panels that test proposed measures for permissibility-in-principle, adequacy, reasonable necessity and consistency (the PARC tests).
+            refs: [birch2024]
 tests:
   - text: Apply the same criteria to every taxon and record what is missing for lack of study rather than for negative evidence; the cephalopod and decapod review found no case of high confidence that a taxon fails a criterion.
     refs: [birch2021, crump2022]

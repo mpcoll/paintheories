@@ -51,6 +51,9 @@ positions:
     against:
       - text: Disclosing possible adverse effects can itself produce adverse effects, and the informed consent process in clinical trials may induce nocebo effects, so full disclosure is not harmless.
         refs: [colloca2011]
+        replies:
+          - text: Writing about consent to prescribed medicines, Wells and Kaptchuk propose "contextualized informed consent", which takes into account the possible side effects, the patient and the diagnosis, as a way to minimize nocebo responses while maintaining patient autonomy.
+            refs: [wells2012]
 tests:
   - text: How large are the benefits being weighed against the harms? In chronic non-cancer pain, opioids reduced pain by 0.69 cm on a 10 cm scale more than placebo, below the 1 cm minimally important difference; in a 12-month pragmatic trial in chronic back pain or hip or knee osteoarthritis pain they did not improve pain-related function more than non-opioid medicines.
     refs: [busse2018, krebs2018]

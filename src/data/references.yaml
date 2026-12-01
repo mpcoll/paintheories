@@ -17900,3 +17900,57 @@
   pages: 333-342
   doi: 10.1007/s11019-010-9237-4
   source: crossref
+- id: eisenberger2015
+  type: article
+  authors:
+    - Eisenberger, N. I.
+  year: 2015
+  title: "Social Pain and the Brain: Controversies, Questions, and Where to Go from Here"
+  container: Annual Review of Psychology
+  volume: "66"
+  issue: "1"
+  pages: 601-629
+  doi: 10.1146/annurev-psych-010213-115146
+  source: crossref
+- id: lieberman2016
+  type: article
+  authors:
+    - Lieberman, M. D.
+    - Burns, S. M.
+    - Torre, J. B.
+    - Eisenberger, N. I.
+  year: 2016
+  title: "Reply to Wager et al.: Pain and the dACC: The importance of hit rate-adjusted effects and posterior probabilities with fair priors"
+  container: Proceedings of the National Academy of Sciences
+  volume: "113"
+  issue: "18"
+  doi: 10.1073/pnas.1603186113
+  source: crossref
+- id: woo2017b
+  type: article
+  authors:
+    - Woo, C. W.
+    - Chang, L. J.
+    - Lindquist, M. A.
+    - Wager, T. D.
+  year: 2017
+  title: "Building better biomarkers: brain models in translational neuroimaging"
+  container: Nature Neuroscience
+  volume: "20"
+  issue: "3"
+  pages: 365-377
+  doi: 10.1038/nn.4478
+  source: crossref
+- id: wells2012
+  type: article
+  authors:
+    - Wells, R. E.
+    - Kaptchuk, T. J.
+  year: 2012
+  title: "To Tell the Truth, the Whole Truth, May Do Patients Harm: The Problem of the Nocebo Effect for Informed Consent"
+  container: The American Journal of Bioethics
+  volume: "12"
+  issue: "3"
+  pages: 22-29
+  doi: 10.1080/15265161.2011.652798
+  source: crossref

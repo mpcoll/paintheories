@@ -17,6 +17,9 @@ positions:
     against:
       - text: Phantom limb pain is used as a counterexample to identifying pain with a physical condition of the limb where it is felt, since the limb is gone.
         refs: [aydede2019b]
+        replies:
+          - text: Hyman replies that from the fact that a pain cannot be located in an amputated leg it does not follow that it cannot be located in a leg that is there; for the amputee it is false that his leg is hurting, but his suffering is still real.
+            refs: [hyman2003]
       - text: Borg and colleagues raise six objections to a univocal bodily reading of the folk concept of pain, and the public recognises pain as mental in situations that highlight its mental side.
         refs: [borg2019, salomons2021]
   - id: represented

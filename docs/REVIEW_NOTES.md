@@ -227,3 +227,12 @@ Glossary and new cases (batch g, 2026-12-01):
 - Mad pain and Martian pain follows Weatherson's SEP summary; Lewis's text not read; no verdicts given.
 - Hall's itch command quoted via the SEP Pain entry, not Hall directly. Dys-appearance rests on zeiler2010 and papers citing Leder.
 - Argument maps are derived automatically from the arguments and their sources; an arrow means a cited work makes that objection, not that the authors engaged each other directly.
+
+Replies to objections (batch r, 2026-12-01):
+- 15 replies on 14 objections in 7 debates; none in whose-pain-is-believed or traditions (no verifiable replies found).
+- Abstract-only bases: kahane2009 (is-pain-bad / phenomenal; lobotomy cases not confirmed in the paper), sneddon2016 (who-can-feel-pain / criteria).
+- klein2015b's reply to the asymbolia objection is attached under the perceptual position although Klein defends imperativism; it answers the objection in general.
+- bain2017b answers a charge he attributes to Aydede, Fulkerson, Brady and Jacobson, citing an Aydede & Fulkerson paper then in review rather than aydede2013 itself.
+- The PNAS letters (lieberman2016, wager2016) were read via the PMC web pages, not the PDF.
+- wells2012 concerns clinical prescribing; the reply says so.
+- Removed the is-pain-bad / evaluative item that only summarised the Cutter & Tye and Bain replies, which now sit under Jacobson's objection.

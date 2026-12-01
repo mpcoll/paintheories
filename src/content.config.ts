@@ -452,6 +452,7 @@ const painParadigms = defineCollection({
 });
 
 const cite = z.object({ text: z.string(), refs: z.array(reference('references')).min(1) });
+const objection = cite.extend({ replies: z.array(cite).default([]) }); // published replies to an objection
 const debates = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/debates' }),
   schema: z.object({
@@ -468,7 +469,7 @@ const debates = defineCollection({
           claim: z.string(),
           proponents: z.array(reference('references')).min(1), // works that defend it
           for: z.array(cite).default([]),
-          against: z.array(cite).default([]),
+          against: z.array(objection).default([]),
           theory: reference('theories').optional(), // matching entry in the Theories module
         }),
       )

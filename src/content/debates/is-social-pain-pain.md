@@ -24,8 +24,14 @@ positions:
         refs: [woo2014]
       - text: The regions said to show overlap respond to many salient events, so pain cannot be inferred from their activation.
         refs: [iannetti2013]
+        replies:
+          - text: Eisenberger replies that a key salience study did not ask participants how painful or distressing the stimuli were, so salience may explain no variance beyond self-reported pain, and that a priori predictions of the salience view are not supported; for example, viewing pictures of a significant other during physical pain reduced dorsal anterior cingulate and anterior insula activity compared with viewing pictures of objects.
+            refs: [eisenberger2015]
       - text: Wager and colleagues disputed that the reverse-inference analysis could show the dorsal anterior cingulate to be selective for pain.
         refs: [wager2016]
+        replies:
+          - text: 'Lieberman and colleagues replied that hit rate-adjusted effects and posterior probabilities with fair priors favour pain: across dorsal anterior cingulate voxels the average posterior probability was 0.68 for pain and 0.32 for the other terms, and 86% of voxels had higher posterior probabilities for pain than for each other term, including executive, conflict and salience.'
+            refs: [lieberman2016]
   - id: separate
     name: Separate representations in shared regions
     claim: Physical pain and social rejection activate some of the same regions at the gross anatomical level, but they rely on distinct fine-grained neural representations. Rejection involves its own affective representations rather than co-opting pain circuitry.
@@ -49,6 +55,9 @@ positions:
     against:
       - text: Lieberman and Eisenberger's reverse-inference analysis favoured pain over salience processing as the best description of dorsal anterior cingulate function.
         refs: [lieberman2015]
+        replies:
+          - text: Wager and colleagues, Iannetti among them, replied that the analysis compared Z-scores rather than making a valid reverse inference with Bayes' rule, that only a small minority of dorsal anterior cingulate neurons are pain-related, and that by their estimate a study activating the region is about 12% likely to be about physical pain, on a par with language, emotion, attention and memory.
+            refs: [wager2016]
   - id: not-a-pain-type
     name: Social pain is not a type of pain
     claim: Social pain, the emotional reaction to the perceived loss or devaluation of desired relationships, covers grief, jealousy, heartbreak, rejection and hurt feelings. The evidence offered so far does not show that this family of emotions is a type of pain.

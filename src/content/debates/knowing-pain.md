@@ -48,6 +48,9 @@ positions:
     against:
       - text: Inferring pain from activity in a region (reverse inference) is only as strong as that region's selectivity for pain.
         refs: [poldrack2006]
+        replies:
+          - text: Woo and colleagues argue that predictive models reverse the direction of inference of conventional brain mapping, using patterns across many regions to predict a mental state or clinical outcome, and that testing them in new, out-of-sample individuals gives valid estimates of their diagnostic value.
+            refs: [woo2017b]
       - text: Two people with congenital insensitivity to pain showed fMRI responses to noxious stimuli that did not differ from those of controls, although they felt no pain.
         refs: [salomons2016]
       - text: Prediction across people is harder than within a person; in one laser study, low versus high pain was classified with 86.3% accuracy within individuals and 80.3% across individuals, and between-person correlations for the gamma marker were about 0.2 to 0.3.
@@ -64,6 +67,9 @@ positions:
     against:
       - text: Multivariate signatures can be tested for specificity directly; the fMRI pain signature separated physical pain from social rejection with 85% sensitivity and 73% specificity, and with 95% accuracy in a forced choice.
         refs: [wager2013]
+        replies:
+          - text: Mouraux and Iannetti reply that the signature's control conditions differed from the painful ones in more than pain, being less salient, less behaviourally relevant or not somatic, so it might be selective for salient somatic stimuli whether or not they are painful; they add that it did not predict changes in pain produced by cognitive self-regulation.
+            refs: [mouraux2018]
   - id: criterial
     name: Pain is expressed, not hidden
     claim: Knowledge of another person's pain is not an inference from outward signs to a hidden inner object; the concept of pain is tied to its expression in behaviour, and others often know when someone is in pain.

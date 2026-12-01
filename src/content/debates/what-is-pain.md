@@ -16,8 +16,14 @@ positions:
     against:
       - text: It must explain why pain is unpleasant, why unpleasantness can change while sensory content stays the same, and how unpleasantness motivates.
         refs: [aydede2013]
+        replies:
+          - text: 'Bain presents evaluativism as a way of enriching a perceptual view to account for pain''s unpleasantness: the experience represents a bodily disturbance and additionally represents it as bad for the subject.'
+            refs: [bain2017, bain2012]
       - text: Pain asymbolia, in which people report pain but do not seem to mind it, has been used against accounts on which painfulness consists in sensory content.
         refs: [grahek2007]
+        replies:
+          - text: 'Klein argues that Grahek mischaracterizes asymbolia: asymbolics have lost a general capacity to care about their bodily integrity, so their indifference shows something about the relationship between pains and subjects rather than about the intrinsic nature of pain.'
+            refs: [klein2015b]
   - id: evaluative
     name: Evaluative view
     claim: A pain represents a bodily disturbance and also represents it as bad for the subject; that evaluative content is what makes it unpleasant.
@@ -31,6 +37,9 @@ positions:
     against:
       - text: Critics argue that representing something as bad does not explain how the experience comes to feel bad or to give a reason to act.
         refs: [aydede2013]
+        replies:
+          - text: Bain replies that his critics' own desire-theoretic accounts also fail to explain why unpleasantness is non-instrumentally bad, whereas on evaluativism what is bad is perceptually encountering a bodily state's badness for oneself. Why such an experience differs from a judgement with the same content is, he argues, a general problem for any view that explains how an experience feels by its content, not one specific to evaluativism.
+            refs: [bain2017b]
       - text: Unpleasantness and motivational force doubly dissociate, and even together are not sufficient for painfulness.
         refs: [corns2014]
   - id: imperative
