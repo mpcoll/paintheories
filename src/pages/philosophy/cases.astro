@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url, cite, resolveRefs } from '../../lib/data';
+import { getDebates, getPhilCases, debateUrl, casesFor } from '../../lib/philosophy';
+import { CASE_KINDS, FITS } from '../../data/philosophy-taxonomy';
+
+const debates = await getDebates();
+const cases = await getPhilCases();
+const withCases = debates.filter((d) => casesFor(cases, d.id).length > 0);
+const refs = await resolveRefs([...new Set(cases.flatMap((c) => [...c.data.refs, ...c.data.verdicts.flatMap((v) => v.refs)].map((r) => r.id)))].map((id) => ({ id, collection: 'references' })));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const L = (rs: { id: string }[]) => rs.map((r) => rl.get(r.id)!).filter(Boolean);
+const dTitle = new Map(debates.map((d) => [d.id, d.data.title]));
+const pName = (did: string, pid: string) => debates.find((d) => d.id === did)?.data.positions.find((p) => p.id === pid)?.name ?? pid;
+const FIT_ORDER = Object.keys(FITS) as (keyof typeof FITS)[];
+---
+
+<Base title="Cases and positions" description="Clinical cases, experiments and thought experiments used to test philosophical positions about pain, and how each position handles them.">
+  <header class="page-head">
+    <p class="eyebrow">Pain Philosophy · cases</p>
+    <h1>Cases and positions</h1>
+    <p class="lede">Philosophical views about pain are tested against hard cases: people who feel pain but do not mind it, pain in a limb that is not there, unpleasantness changed by suggestion. Choose a question to see how each position handles each case, as argued in the literature.</p>
+  </header>
+
+  {withCases.length > 0 && (
+    <section class="card mx" id="mx" data-pagefind-ignore>
+      <div class="mx-bar">
+        <label>Question <select id="mx-d">{withCases.map((d, i) => <option value={d.id} selected={i === 0}>{d.data.title}</option>)}</select></label>
+        <p class="key">{FIT_ORDER.map((f) => <span><span class={`fit f-${f}`}><i aria-hidden="true"></i></span>{FITS[f].label}</span>)}</p>
+      </div>
+      {withCases.map((d, i) => {
+        const cs = casesFor(cases, d.id);
+        return (
+          <div class="mxt" data-d={d.id} hidden={i !== 0}>
+            <div class="tw">
+              <table>
+                <thead><tr><th scope="col">Case</th>{d.data.positions.map((p) => <th scope="col"><a href={`${debateUrl(d.id)}#pos-${p.id}`}>{p.name}</a></th>)}</tr></thead>
+                <tbody>
+                  {cs.map((c) => (
+                    <tr>
+                      <th scope="row"><a href={`#c-${c.id}`}>{c.data.name}</a></th>
+                      {d.data.positions.map((p) => { const v = c.data.verdicts.find((x) => x.debate.id === d.id && x.position === p.id); return (
+                        <td>{v ? <button type="button" class={`fit f-${v.fit}`} data-note={`${c.data.name} / ${p.name}: ${FITS[v.fit].label}. ${v.note}`}><i aria-hidden="true"></i><span class="vh">{FITS[v.fit].label}</span></button> : <span class="none" aria-label="no verdict">·</span>}</td>
+                      ); })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      })}
+      <p class="mx-note" id="mx-note" aria-live="polite">Select a symbol to read the argument.</p>
+    </section>
+  )}
+
+  <section class="cl">
+    <h2>All cases</h2>
+    {cases.map((c) => (
+      <article class="card cc" id={`c-${c.id}`}>
+        <p class="cc-k">{CASE_KINDS[c.data.kind].label}</p>
+        <h3>{c.data.name}</h3>
+        <p class="cc-s">{c.data.summary}</p>
+        <p class="cc-d">{c.data.description} <span class="refl">{L(c.data.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></p>
+        {c.data.verdicts.length > 0 && (
+          <ul class="cv">
+            {c.data.verdicts.map((v) => <li><span class={`fit f-${v.fit}`}><i aria-hidden="true"></i></span> <a href={`${debateUrl(v.debate.id)}#pos-${v.position}`}>{pName(v.debate.id, v.position)}</a> <span class="muted">({dTitle.get(v.debate.id)})</span>: {v.note} <span class="refl">{L(v.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>)}
+          </ul>
+        )}
+      </article>
+    ))}
+  </section>
+
+  <style>
+    .mx { padding: 1rem 1.1rem; margin-bottom: 2rem; min-width: 0; max-width: 100%; overflow: hidden; }
+    .mxt { min-width: 0; max-width: 100%; }
+    .mx-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1.2rem; margin-bottom: .6rem; }
+    .mx-bar label { font-size: .9rem; font-weight: 600; }
+    .mx-bar select { font: inherit; font-weight: 400; margin-left: .4rem; padding: .25rem .4rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); max-width: 100%; }
+    .key { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .8rem; color: var(--ink-2); margin: 0; }
+    .key > span { display: inline-flex; align-items: center; gap: .3rem; }
+    .tw { overflow-x: auto; max-width: 100%; }
+    table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .86rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: .45rem .5rem; text-align: center; vertical-align: middle; }
+    thead th { font: 600 .76rem var(--font); vertical-align: bottom; }
+    thead th a { display: block; max-width: 9rem; margin: 0 auto; line-height: 1.2; }
+    tbody th { text-align: left; font-weight: 600; }
+    table a, .cc a { text-decoration: none; }
+    .fit { position: relative; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; padding: .2rem; cursor: pointer; }
+    span.fit { cursor: default; padding: 0; vertical-align: -2px; }
+    .fit i { display: inline-block; width: 15px; height: 15px; border-radius: 50%; border: 2px solid; }
+    .f-fits i { background: var(--ev-support); border-color: var(--ev-support); }
+    .f-strained i { background: color-mix(in srgb, var(--ev-mixed) 35%, var(--surface)); border-color: var(--ev-mixed); border-radius: 3px; }
+    .f-counter i { background: var(--surface); border-color: var(--ev-contra); position: relative; }
+    .f-counter i::after { content: ''; position: absolute; inset: 5px -2px auto -2px; height: 2px; background: var(--ev-contra); transform: rotate(-45deg); }
+    button.fit:hover i, button.fit.on i { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .none { color: var(--line-strong); }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .mx-note { font-size: .9rem; color: var(--ink-2); margin: .8rem 0 0; min-height: 2.6em; }
+    .cl { display: grid; gap: .9rem; }
+    .cl h2 { margin-bottom: .2rem; }
+    .cc { padding: .9rem 1.1rem; scroll-margin-top: 5rem; }
+    .cc:target { outline: 2px solid var(--accent); }
+    .cc-k { font: 600 .68rem var(--font); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin: 0; }
+    .cc h3 { margin: .15rem 0 .3rem; font-size: 1.1rem; }
+    .cc-s { margin: 0 0 .35rem; font-weight: 500; }
+    .cc-d { margin: 0 0 .5rem; font-size: .9rem; color: var(--ink-2); }
+    .refl { font-size: .78rem; color: var(--ink-3); }
+    .cv { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; font-size: .86rem; }
+  </style>
+
+  <script>
+    const root = document.getElementById('mx');
+    if (root) {
+      const sel = root.querySelector<HTMLSelectElement>('#mx-d')!;
+      const note = root.querySelector<HTMLElement>('#mx-note')!;
+      const show = (id: string) => root.querySelectorAll<HTMLElement>('.mxt').forEach((t) => (t.hidden = t.dataset.d !== id));
+      sel.addEventListener('change', () => { show(sel.value); note.textContent = 'Select a symbol to read the argument.'; });
+      root.querySelectorAll<HTMLButtonElement>('button.fit').forEach((b) => b.addEventListener('click', () => {
+        root.querySelectorAll('button.fit').forEach((x) => x.classList.toggle('on', x === b));
+        note.textContent = b.dataset.note!;
+      }));
+      const q = new URLSearchParams(location.search).get('q');
+      if (q && [...sel.options].some((o) => o.value === q)) { sel.value = q; show(q); }
+    }
+  </script>
+</Base>

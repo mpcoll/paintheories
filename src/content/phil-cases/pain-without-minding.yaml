@@ -1,0 +1,17 @@
+name: Pain without minding (lobotomy and morphine)
+kind: clinical
+summary: Patients after prefrontal lobotomy, or given morphine, were reported to still feel their chronic pains but not to be bothered by them, while reacting normally to brief painful stimuli. Often contrasted with pain asymbolia.
+description: Reports from patients who had undergone prefrontal lobotomy, and from patients given opiates, describe people who still feel chronic pain but do not seem to care about it. Unlike patients with pain asymbolia, they show the usual affective reactions to brief painful stimuli, so they probably still feel the negative affect but do not mind it. The case is used to separate the feeling of pain from the subject's attitude towards it.
+refs: [aydede2019b, barber1959]
+verdicts:
+  - debate: is-pain-bad
+    position: attitude
+    fit: fits
+    note: The case directly bears on the desire view. The pain is still felt but the attitude towards it has changed, and the pain no longer seems bad to the patient, as the view predicts.
+    refs: [aydede2019b]
+  - debate: is-pain-bad
+    position: phenomenal
+    fit: strained
+    note: If these patients still feel the negative affect but do not mind it, the view must say whether the pain is still bad for them. Kahane allows that pain which is not disliked is not intrinsically bad while locating the badness of disliked pain in how it feels.
+    refs: [aydede2019b, kahane2009]
+review: draft

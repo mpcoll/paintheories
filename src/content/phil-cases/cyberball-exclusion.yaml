@@ -1,0 +1,17 @@
+name: Exclusion in a virtual ball game (Cyberball)
+kind: experimental
+summary: Participants who were left out of a virtual ball-tossing game showed more anterior cingulate activity than when included, in proportion to their distress. The founding study of the social pain overlap theory.
+description: In the 2003 study, anterior cingulate activity was higher during exclusion than during inclusion and correlated with self-reported distress. A later meta-analysis of 46 neuroimaging studies of social pain found that Cyberball engaged the anterior midcingulate cortex less than other tasks, and that self-reported distress was more specifically linked to subgenual and pregenual cingulate.
+refs: [eisenberger2003, rotge2014]
+verdicts:
+  - debate: is-social-pain-pain
+    position: overlap
+    fit: fits
+    note: Presented as evidence that social exclusion engages a region that codes the affective component of physical pain.
+    refs: [eisenberger2003]
+  - debate: is-social-pain-pain
+    position: nonspecific
+    fit: fits
+    note: Critics argue that anterior cingulate activation follows many salient, aversive or attention-demanding events, so it does not show that exclusion is painful.
+    refs: [iannetti2013]
+review: draft

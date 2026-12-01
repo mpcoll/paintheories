@@ -195,3 +195,28 @@ EEG page (/assessment/eeg/, 2026-11-30):
 - Peak alpha frequency rests on furman2018 and furman2020 (same group; prolonged pain models in healthy volunteers). No independent replication is cited yet.
 - Ploner & May 2018 (Pain, EEG/MEG review) was not added: no abstract available to check.
 - Decoding section (2026-11-30): results quoted from abstracts (schulz2011, huang2013, bai2016, tu2015, vijayakumar2017, hu2019, mari2022). Bai 2016 gives no numbers in its abstract, so none are shown. The within- versus between-person scatter is simulated (fixed seed) to illustrate the point; its r values are not from any study. The leakage and chance-level points are methodological statements written by us.
+
+## Pain Philosophy (2026-12-01)
+
+Ethics and traditions (batch c: what-we-owe, whose-pain-is-believed, traditions):
+- Declaration of Montréal: the IASP page was not reachable; the footnote quote is from raja2020 (checked in PMC), and the Article 1 wording comes from two secondary quotations (guzikevits2024, cps2015), cited to iasp2011.
+- Cited only for the view in their title (no text read): cousins2004, ballantyne2015, sullivan2016, hoffmann2001, fricker2007, morris1991, vandijkhuizen2009. leder1990 is described through secondary papers.
+- Scarry quotations checked via tosas2021 and bourke2013, not in the book itself.
+- meditation-and-pain case: the verdict (fits the multidimensional view) is our reading; no source makes that argument.
+- Traditions: no verdicts are given on any tradition, by design. Merleau-Ponty only via bullington2009; no primary theological works.
+- Left out for lack of text: Charlton 1995 (IASP ethical guidelines), Knapp 2005, Brennan 2016.
+
+Knowledge and moral status (batch b: knowing-pain, who-can-feel-pain):
+- anand1987 has no abstract online; cited only for reviewing the evidence on neonatal and fetal pain. sneddon2014's two criteria come from repository summaries, not the paper.
+- Wittgenstein: no direct quotations; arguments paraphrased from the SEP entries (avramides2023, candlish2019); the book is cited only as the work defending the view.
+- Verdicts that are our reading (no source makes the argument): congenital insensitivity vs self-report (fits); preterm infant vs criteria (fits); fetus vs precaution (fits, reading Derbyshire & Bockmann as precautionary). Fish vs cortical (strained) and fetus vs cortical (fits) present both sides in the note.
+- The fetus case is included with every statement attributed (RCOG 2010 and 2022, Lee 2005, Derbyshire 2006, 2020); decide whether to keep it.
+- AI is mentioned only through Birch 2024's abstract; Butlin et al. 2023 left out (no DOI found). Elwood's hermit crab papers left out (no abstracts).
+- Legislation and RCOG quotes were checked against legislation.gov.uk and the RCOG PDFs.
+
+Mind and body (batch a: is-pain-bad, where-is-pain, is-social-pain-pain):
+- Cited only for the view in their title or as reported by a source we read: hall1989, tye2002 and noordhof2001 (as described in reuter2018), barber1959, armstrong1968 (the "peremptory desire" wording is from the SEP entry aydede2019b).
+- "Pain without minding" (lobotomy, morphine) rests on the SEP account citing Barber 1959; Foltz & White 1962 not cited (no text).
+- Verdicts that are our reading of the case: pleasant-pain (attitude fits, axiological strained), pain-without-minding (attitude fits, phenomenal strained), congenital insensitivity (valuable fits), referred-pain (bodily strained), pain-asymbolia (attitude fits).
+- No separate imperativist position on pain's badness; no philosopher defending "pain is in the brain" (the central position uses Melzack only).
+- Reference metadata corrected after merging: bourke2013 and lee2005 titles, birch2024 and sullivan2023 publisher (and sullivan2023 type: book). Web sources carry their url.

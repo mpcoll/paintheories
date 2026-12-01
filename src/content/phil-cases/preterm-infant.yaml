@@ -1,0 +1,22 @@
+name: The preterm infant
+kind: clinical
+summary: Preterm infants undergo heel lances for blood sampling and, at times, surgery. Their somatosensory cortex responds to heel lance from 25 weeks, but brain and facial responses that distinguish noxious from innocuous stimulation appear only weeks later.
+description: Using near-infrared spectroscopy in 18 infants of 25 to 45 weeks postmenstrual age, Slater and colleagues found a contralateral somatosensory cortical response to clinically required heel lances from 25 weeks, and no response to non-noxious stimulation of the heel even when it produced reflex withdrawal. EEG in infants of 28 to 45 weeks showed a shift from non-specific neuronal bursts to modality-specific evoked potentials, suggesting that circuits for discriminating touch from nociception emerge from 35 to 37 weeks. The 2022 RCOG review reports that facial responses to noxious and innocuous stimulation first differ measurably from about 33 weeks. Historically, infant surgery was routinely conducted with minimal or no anaesthesia into the 1980s.
+refs: [slater2006, fabrizi2011, rcog2022, rodkey2013, anand1987b]
+verdicts:
+  - debate: who-can-feel-pain
+    position: criteria
+    fit: fits
+    note: Noxious-specific cortical responses from 25 weeks and the later emergence of touch-nociception discrimination are the kind of neural evidence this position weighs; the studies themselves speak of a potential for cortical pain processing, not of proof that the infant feels pain.
+    refs: [slater2006, fabrizi2011]
+  - debate: who-can-feel-pain
+    position: cortical
+    fit: fits
+    note: The 2010 RCOG report cites localised somatosensory cortical responses to heel lance in premature infants from 24 weeks as consistent with its view that connections to the cortex are in place only from about that age.
+    refs: [rcog2010]
+  - debate: knowing-pain
+    position: observation
+    fit: strained
+    note: The 2022 RCOG review reports that at 28 weeks the facial movements after a noxious heel lance are indistinguishable from those after innocuous touch, and calls for care in interpreting such behaviour as evidence of pain experience.
+    refs: [rcog2022]
+review: draft

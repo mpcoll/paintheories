@@ -24,6 +24,7 @@ const nav: [string, string][] = [
   ['conditions/', 'Conditions'],
   ['treatments/', 'Treatments'],
   ['assessment/', 'Assessment'],
+  ['philosophy/', 'Philosophy'],
   ['references/', 'References'],
   ['search/', 'Search'],
   ['about/', 'About'],
@@ -57,6 +58,12 @@ const assessmentSub: [string, string, boolean][] = [
   ['assessment/paradigms/', 'Paradigms', is('assessment/paradigms/')],
   ['assessment/psychophysics/', 'Psychophysics', is('assessment/psychophysics/')],
   ['assessment/eeg/', 'EEG', is('assessment/eeg/')],
+];
+const inPhilosophy = is('philosophy/');
+const philosophySub: [string, string, boolean][] = [
+  ['philosophy/', 'Questions', inPhilosophy && !['definition', 'cases'].some((p) => is(`philosophy/${p}/`))],
+  ['philosophy/definition/', 'Defining pain', is('philosophy/definition/')],
+  ['philosophy/cases/', 'Cases and positions', is('philosophy/cases/')],
 ];
 const conditionsSub: [string, string, boolean][] = [
   ['conditions/', 'Overview', inConditions && !['prevalence', 'classification', 'descriptors', 'crosswalk'].some((p) => is(`conditions/${p}/`))],
@@ -126,6 +133,18 @@ const biologySub: [string, string, boolean][] = [
             <a class="module-name" href={url('treatments/')}>Pain Treatments</a>
             <nav aria-label="Pain Treatments">
               {treatmentsSub.map(([href, label, active]) => (
+                <a href={url(href)} aria-current={active ? 'page' : undefined}>{label}</a>
+              ))}
+            </nav>
+          </div>
+        </div>
+      )}
+      {inPhilosophy && (
+        <div class="subnav">
+          <div class="wrap">
+            <a class="module-name" href={url('philosophy/')}>Pain Philosophy</a>
+            <nav aria-label="Pain Philosophy">
+              {philosophySub.map(([href, label, active]) => (
                 <a href={url(href)} aria-current={active ? 'page' : undefined}>{label}</a>
               ))}
             </nav>

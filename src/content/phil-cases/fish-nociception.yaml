@@ -1,0 +1,17 @@
+name: Pain in fish
+kind: experimental
+summary: Trout have nociceptors like those of mammals, and noxious substances on the lips change their behaviour for a prolonged period. Whether fish feel pain is disputed between those who weigh this evidence and those who point to the absence of a human-like cortex.
+description: Recordings from the trigeminal nerves of rainbow trout identified polymodal nociceptors responding to mechanical pressure, heat above 40 °C and 1% acetic acid; noxious substances administered to the lips increased opercular beat rate, delayed the return to feeding and produced anomalous behaviours. Sneddon's later review reports that pain-related changes in fish physiology and behaviour are reduced by painkillers. Key argues that fish lack the neural structure needed to feel pain; Sneddon and Leach reply that his reasoning applies different standards to fish than to mammals and birds.
+refs: [sneddon2003, sneddon2015, key2016, sneddon2016]
+verdicts:
+  - debate: who-can-feel-pain
+    position: cortical
+    fit: strained
+    note: Key concludes that fish lack the neurocytoarchitecture, microcircuitry and connectivity needed to feel pain. Sneddon and Leach reply that this requires discounting for fish the same kind of data accepted for mammals, and accepting bird pain although bird brains also differ from human brains.
+    refs: [key2016, sneddon2016]
+  - debate: who-can-feel-pain
+    position: criteria
+    fit: fits
+    note: Sneddon treats nociceptors, prolonged changes in physiology and behaviour, and their reduction by painkillers as evidence of pain in fish. Key questions the reliability and validity of such behavioural tests.
+    refs: [sneddon2003, sneddon2015, key2016]
+review: draft

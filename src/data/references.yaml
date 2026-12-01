@@ -6186,7 +6186,7 @@
   title: Cognitive styles and processes in paediatric pain
   container: Oxford Textbook of Paediatric Pain
   pages: 95-101
-  publisher: Oxford University PressOxford
+  publisher: Oxford University Press
   doi: 10.1093/med/9780199642656.003.0010
   source: crossref
 - id: simons2015
@@ -16676,3 +16676,1089 @@
   volume: "10"
   doi: 10.3389/fncom.2016.00031
   source: crossref
+- id: williams2016b
+  type: article
+  authors:
+    - Williams, A. C. D. C.
+    - Craig, K. D.
+  year: 2016
+  title: Updating the definition of pain
+  container: Pain
+  volume: "157"
+  issue: "11"
+  pages: 2420-2423
+  doi: 10.1097/j.pain.0000000000000613
+  source: crossref
+- id: cohen2018
+  type: article
+  authors:
+    - Cohen, M.
+    - Quintner, J.
+    - van Rysewyk, S.
+  year: 2018
+  title: Reconsidering the International Association for the Study of Pain definition of pain
+  container: PAIN Reports
+  volume: "3"
+  issue: "2"
+  pages: e634
+  doi: 10.1097/pr9.0000000000000634
+  source: crossref
+- id: aydede2019
+  type: article
+  authors:
+    - Aydede, M.
+  year: 2019
+  title: Does the IASP definition of pain need updating?
+  container: PAIN Reports
+  volume: "4"
+  issue: "5"
+  pages: e777
+  doi: 10.1097/pr9.0000000000000777
+  source: crossref
+- id: hall1989
+  type: article
+  authors:
+    - Hall, R. J.
+  year: 1989
+  title: Are Pains Necessarily Unpleasant?
+  container: Philosophy and Phenomenological Research
+  volume: "49"
+  issue: "4"
+  pages: "643"
+  doi: 10.2307/2107852
+  source: crossref
+- id: kahane2009
+  type: article
+  authors:
+    - Kahane, G.
+  year: 2009
+  title: Pain, Dislike and Experience
+  container: Utilitas
+  volume: "21"
+  issue: "3"
+  pages: 327-336
+  doi: 10.1017/s0953820809990070
+  source: crossref
+- id: bain2017b
+  type: article
+  authors:
+    - Bain, D.
+  year: 2017
+  title: Why Take Painkillers?
+  container: Noûs
+  volume: "53"
+  issue: "2"
+  pages: 462-490
+  doi: 10.1111/nous.12228
+  source: crossref
+- id: jacobson2013
+  type: article
+  authors:
+    - Jacobson, H.
+  year: 2013
+  title: "Killing the Messenger: Representationalism and the Painfulness of Pain"
+  container: The Philosophical Quarterly
+  volume: "63"
+  issue: "252"
+  pages: 509-519
+  doi: 10.1111/1467-9213.12029
+  source: crossref
+- id: cutter2014
+  type: article
+  authors:
+    - Cutter, B.
+    - Tye, M.
+  year: 2014
+  title: "Pains and reasons: why it is rational to kill the messenger"
+  container: The Philosophical Quarterly
+  volume: "64"
+  issue: "256"
+  pages: 423-433
+  doi: 10.1093/pq/pqu025
+  source: crossref
+- id: massin2017
+  type: chapter
+  authors:
+    - Massin, O.
+  year: 2017
+  title: Bad by nature
+  container: The Routledge Handbook of Philosophy of Pain
+  pages: 319-333
+  publisher: Routledge
+  doi: 10.4324/9781315742205-28
+  source: crossref
+- id: brady2018
+  type: other
+  authors:
+    - Brady, M. S.
+  year: 2018
+  title: Suffering and Virtue
+  container: Oxford Scholarship Online
+  publisher: Oxford University Press
+  doi: 10.1093/oso/9780198812807.001.0001
+  source: crossref
+- id: rozin2013
+  type: article
+  authors:
+    - Rozin, P.
+    - Guillot, L.
+    - Fincher, K.
+    - Rozin, A.
+    - Tsukayama, E.
+  year: 2013
+  title: Glad to be sad, and other examples of benign masochism
+  container: Judgment and Decision Making
+  volume: "8"
+  issue: "4"
+  pages: 439-447
+  doi: 10.1017/s1930297500005295
+  source: crossref
+- id: barber1959
+  type: article
+  authors:
+    - Barber, T. X.
+  year: 1959
+  title: "Toward a theory of pain: Relief of chronic pain by prefrontal leucotomy, opiates, placebos, and hypnosis."
+  container: Psychological Bulletin
+  volume: "56"
+  issue: "6"
+  pages: 430-460
+  doi: 10.1037/h0046676
+  source: crossref
+- id: armstrong1968
+  type: book
+  authors:
+    - Armstrong, D. M.
+  year: 1968
+  title: A Materialist Theory of the Mind
+  publisher: Routledge & Kegan Paul
+  source: manual
+- id: aydede2019b
+  type: other
+  authors:
+    - Aydede, M.
+  year: 2019
+  title: Pain (Stanford Encyclopedia of Philosophy, Spring 2019 Edition)
+  publisher: Stanford Encyclopedia of Philosophy
+  source: manual
+  url: https://plato.stanford.edu/archives/spr2019/entries/pain/
+- id: hyman2003
+  type: article
+  authors:
+    - Hyman, J.
+  year: 2003
+  title: Pains and Places
+  container: Philosophy
+  volume: "78"
+  issue: "1"
+  pages: 5-24
+  doi: 10.1017/s0031819103000019
+  source: crossref
+- id: tye2002
+  type: article
+  authors:
+    - Tye, M.
+  year: 2002
+  title: On the location of a pain
+  container: Analysis
+  volume: "62"
+  issue: "2"
+  pages: 150-153
+  doi: 10.1093/analys/62.2.150
+  source: crossref
+- id: noordhof2001
+  type: article
+  authors:
+    - Noordhof, P.
+  year: 2001
+  title: In pain
+  container: Analysis
+  volume: "61"
+  issue: "2"
+  pages: 95-97
+  doi: 10.1093/analys/61.2.95
+  source: crossref
+- id: reuter2018
+  type: article
+  authors:
+    - Reuter, K.
+    - Sienhold, M.
+    - Sytsma, J.
+  year: 2018
+  title: Putting pain in its proper place
+  container: Analysis
+  volume: "79"
+  issue: "1"
+  pages: 72-82
+  doi: 10.1093/analys/any030
+  source: crossref
+- id: reuter2018b
+  type: article
+  authors:
+    - Reuter, K.
+    - Sytsma, J.
+  year: 2018
+  title: Unfelt pain
+  container: Synthese
+  volume: "197"
+  issue: "4"
+  pages: 1777-1801
+  doi: 10.1007/s11229-018-1770-3
+  source: crossref
+- id: liu2019
+  type: article
+  authors:
+    - Liu, M.
+    - Klein, C.
+  year: 2019
+  title: "Pain and spatial inclusion: evidence from Mandarin"
+  container: Analysis
+  volume: "80"
+  issue: "2"
+  pages: 262-272
+  doi: 10.1093/analys/anz032
+  source: crossref
+- id: borg2019
+  type: article
+  authors:
+    - Borg, E.
+    - Harrison, R.
+    - Stazicker, J.
+    - Salomons, T.
+  year: 2019
+  title: Is the folk concept of pain polyeidic?
+  container: Mind &amp; Language
+  volume: "35"
+  issue: "1"
+  pages: 29-47
+  doi: 10.1111/mila.12227
+  source: crossref
+- id: salomons2021
+  type: article
+  authors:
+    - Salomons, T. V.
+    - Harrison, R.
+    - Hansen, N.
+    - Stazicker, J.
+    - Sorensen, A. G.
+    - Thomas, P.
+    - Borg, E.
+  year: 2021
+  title: Is Pain “All in your Mind”? Examining the General Public’s Views of Pain
+  container: Review of Philosophy and Psychology
+  volume: "13"
+  issue: "3"
+  pages: 683-698
+  doi: 10.1007/s13164-021-00553-6
+  source: crossref
+- id: aydede2009
+  type: article
+  authors:
+    - Aydede, M.
+    - Journal of Philosophy, Inc.
+  year: 2009
+  title: Is Feeling Pain the Perception of Something?
+  container: Journal of Philosophy
+  volume: "106"
+  issue: "10"
+  pages: 531-567
+  doi: 10.5840/jphil20091061033
+  source: crossref
+- id: haggard2013
+  type: article
+  authors:
+    - Haggard, P.
+    - Iannetti, G. D.
+    - Longo, M. R.
+  year: 2013
+  title: Spatial Sensory Organization and Body Representation in Pain Perception
+  container: Current Biology
+  volume: "23"
+  issue: "4"
+  pages: R164-R176
+  doi: 10.1016/j.cub.2013.01.047
+  source: crossref
+- id: longo2009
+  type: article
+  authors:
+    - Longo, M. R.
+    - Betti, V.
+    - Aglioti, S. M.
+    - Haggard, P.
+  year: 2009
+  title: "Visually Induced Analgesia: Seeing the Body Reduces Pain"
+  container: The Journal of Neuroscience
+  volume: "29"
+  issue: "39"
+  pages: 12125-12130
+  doi: 10.1523/jneurosci.3072-09.2009
+  source: crossref
+- id: corns2014b
+  type: article
+  authors:
+    - Corns, J.
+  year: 2014
+  title: The Social Pain Posit
+  container: Australasian Journal of Philosophy
+  volume: "93"
+  issue: "3"
+  pages: 561-582
+  doi: 10.1080/00048402.2014.984614
+  source: crossref
+- id: davis2017
+  type: article
+  authors:
+    - Davis, K. D.
+    - Flor, H.
+    - Greely, H. T.
+    - Iannetti, G. D.
+    - Mackey, S.
+    - Ploner, M.
+    - Pustilnik, A.
+    - Tracey, I.
+    - Treede, R. D.
+    - Wager, T. D.
+  year: 2017
+  title: "Brain imaging tests for chronic pain: medical, legal and ethical issues and recommendations"
+  container: Nature Reviews Neurology
+  volume: "13"
+  issue: "10"
+  pages: 624-638
+  doi: 10.1038/nrneurol.2017.122
+  source: crossref
+- id: mouraux2018
+  type: article
+  authors:
+    - Mouraux, A.
+    - Iannetti, G. D.
+  year: 2018
+  title: The search for pain biomarkers in the human brain
+  container: Brain
+  volume: "141"
+  issue: "12"
+  pages: 3290-3307
+  doi: 10.1093/brain/awy281
+  source: crossref
+- id: wittgenstein2009
+  type: book
+  authors:
+    - Wittgenstein, L.
+  year: 2009
+  title: Philosophical Investigations (translated by G. E. M. Anscombe, P. M. S. Hacker and J. Schulte; revised 4th edition by P. M. S. Hacker and J. Schulte)
+  publisher: Wiley-Blackwell
+  source: manual
+- id: avramides2023
+  type: other
+  authors:
+    - Avramides, A.
+  year: 2023
+  title: Other Minds
+  publisher: Stanford Encyclopedia of Philosophy
+  source: manual
+  url: https://plato.stanford.edu/entries/other-minds/
+- id: candlish2019
+  type: other
+  authors:
+    - Candlish, S.
+    - Wrisley, G.
+  year: 2019
+  title: Private Language
+  publisher: Stanford Encyclopedia of Philosophy
+  source: manual
+  url: https://plato.stanford.edu/entries/private-language/
+- id: key2016
+  type: article
+  authors:
+    - Key, B.
+  year: 2016
+  title: Why fish do not feel pain
+  container: Animal Sentience
+  volume: "1"
+  issue: "3"
+  doi: 10.51291/2377-7478.1011
+  source: crossref
+- id: sneddon2003
+  type: article
+  authors:
+    - Sneddon, L. U.
+    - Braithwaite, V. A.
+    - Gentle, M. J.
+  year: 2003
+  title: Do fishes have nociceptors? Evidence for the evolution of a vertebrate sensory system
+  container: "Proceedings of the Royal Society of London. Series B: Biological Sciences"
+  volume: "270"
+  issue: "1520"
+  pages: 1115-1121
+  doi: 10.1098/rspb.2003.2349
+  source: crossref
+- id: sneddon2014
+  type: article
+  authors:
+    - Sneddon, L. U.
+    - Elwood, R. W.
+    - Adamo, S. A.
+    - Leach, M. C.
+  year: 2014
+  title: Defining and assessing animal pain
+  container: Animal Behaviour
+  volume: "97"
+  pages: 201-212
+  doi: 10.1016/j.anbehav.2014.09.007
+  source: crossref
+- id: sneddon2015
+  type: article
+  authors:
+    - Sneddon, L. U.
+  year: 2015
+  title: Pain in aquatic animals
+  container: Journal of Experimental Biology
+  volume: "218"
+  issue: "7"
+  pages: 967-976
+  doi: 10.1242/jeb.088823
+  source: crossref
+- id: sneddon2016
+  type: article
+  authors:
+    - Sneddon, L. U.
+    - Leach, M. C.
+  year: 2016
+  title: Anthropomorphic denial of fish pain
+  container: Animal Sentience
+  volume: "1"
+  issue: "3"
+  doi: 10.51291/2377-7478.1048
+  source: crossref
+- id: crump2022
+  type: article
+  authors:
+    - Crump, A.
+    - Browning, H.
+    - Schnell, A.
+    - Burn, C.
+    - Birch, J.
+  year: 2022
+  title: "Sentience in decapod crustaceans: A general framework and review of the evidence"
+  container: Animal Sentience
+  volume: "7"
+  issue: "32"
+  doi: 10.51291/2377-7478.1691
+  source: crossref
+- id: birch2021
+  type: other
+  authors:
+    - Birch, J.
+    - Burn, C.
+    - Schnell, A.
+    - Browning, H.
+    - Crump, A.
+  year: 2021
+  title: Review of the Evidence of Sentience in Cephalopod Molluscs and Decapod Crustaceans
+  publisher: LSE Consulting, London School of Economics and Political Science
+  source: manual
+  url: https://www.lse.ac.uk/News/News-Assets/PDFs/2021/Sentience-in-Cephalopod-Molluscs-and-Decapod-Crustaceans-Final-Report-November-2021.pdf
+- id: birch2017
+  type: article
+  authors:
+    - Birch, J.
+  year: 2017
+  title: Animal sentience and the precautionary principle
+  container: Animal Sentience
+  volume: "2"
+  issue: "16"
+  doi: 10.51291/2377-7478.1200
+  source: crossref
+- id: birch2024
+  type: book
+  authors:
+    - Birch, J.
+  year: 2024
+  title: The Edge of Sentience
+  publisher: Oxford University Press
+  doi: 10.1093/9780191966729.001.0001
+  source: crossref
+- id: ukparliament2022
+  type: other
+  authors:
+    - UK Parliament
+  year: 2022
+  title: Animal Welfare (Sentience) Act 2022 (c. 22)
+  publisher: legislation.gov.uk (The National Archives)
+  source: manual
+  url: https://www.legislation.gov.uk/ukpga/2022/22
+- id: anand1987
+  type: article
+  authors:
+    - Anand, K. J. S.
+    - Hickey, P. R.
+  year: 1987
+  title: Pain and Its Effects in the Human Neonate and Fetus
+  container: New England Journal of Medicine
+  volume: "317"
+  issue: "21"
+  pages: 1321-1329
+  doi: 10.1056/nejm198711193172105
+  source: crossref
+- id: anand1987b
+  type: article
+  authors:
+    - Anand, K. J. S.
+    - Sippell, W. G.
+    - Aynsley-Green, A.
+  year: 1987
+  title: "Randomised trial of fentanyl anaesthesia in preterm babies undergoing surgery: effects on the stress response"
+  container: The Lancet
+  volume: "329"
+  issue: "8524"
+  pages: 62-66
+  doi: 10.1016/s0140-6736(87)91907-6
+  source: crossref
+- id: rodkey2013
+  type: article
+  authors:
+    - Rodkey, E. N.
+    - Pillai Riddell, R.
+  year: 2013
+  title: "The Infancy of Infant Pain Research: The Experimental Origins of Infant Pain Denial"
+  container: The Journal of Pain
+  volume: "14"
+  issue: "4"
+  pages: 338-350
+  doi: 10.1016/j.jpain.2012.12.017
+  source: crossref
+- id: slater2006
+  type: article
+  authors:
+    - Slater, R.
+    - Cantarella, A.
+    - Gallella, S.
+    - Worley, A.
+    - Boyd, S.
+    - Meek, J.
+    - Fitzgerald, M.
+  year: 2006
+  title: Cortical Pain Responses in Human Infants
+  container: The Journal of Neuroscience
+  volume: "26"
+  issue: "14"
+  pages: 3662-3666
+  doi: 10.1523/jneurosci.0348-06.2006
+  source: crossref
+- id: fabrizi2011
+  type: article
+  authors:
+    - Fabrizi, L.
+    - Slater, R.
+    - Worley, A.
+    - Meek, J.
+    - Boyd, S.
+    - Olhede, S.
+    - Fitzgerald, M.
+  year: 2011
+  title: A Shift in Sensory Processing that Enables the Developing Human Brain to Discriminate Touch from Pain
+  container: Current Biology
+  volume: "21"
+  issue: "18"
+  pages: 1552-1558
+  doi: 10.1016/j.cub.2011.08.010
+  source: crossref
+- id: derbyshire2006
+  type: article
+  authors:
+    - Derbyshire, S. W. G.
+  year: 2006
+  title: Can fetuses feel pain?
+  container: BMJ
+  volume: "332"
+  issue: "7546"
+  pages: 909-912
+  doi: 10.1136/bmj.332.7546.909
+  source: crossref
+- id: derbyshire2020
+  type: article
+  authors:
+    - Derbyshire, S. W.
+    - Bockmann, J. C.
+  year: 2020
+  title: Reconsidering fetal pain
+  container: Journal of Medical Ethics
+  volume: "46"
+  issue: "1"
+  pages: 3-6
+  doi: 10.1136/medethics-2019-105701
+  source: crossref
+- id: lee2005
+  type: article
+  authors:
+    - Lee, S. J.
+    - Ralston, H. J. P.
+    - Drey, E. A.
+    - Partridge, J. C.
+    - Rosen, M. A.
+  year: 2005
+  title: "Fetal pain: a systematic multidisciplinary review of the evidence"
+  container: JAMA
+  volume: "294"
+  issue: "8"
+  pages: "947"
+  doi: 10.1001/jama.294.8.947
+  source: crossref
+- id: rcog2010
+  type: other
+  authors:
+    - Royal College of Obstetricians and Gynaecologists
+  year: 2010
+  title: "Fetal Awareness: Review of Research and Recommendations for Practice. Report of a Working Party"
+  publisher: Royal College of Obstetricians and Gynaecologists
+  source: manual
+  url: https://www.rcog.org.uk/media/xujjh2hj/rcogfetalawarenesswpr0610.pdf
+- id: rcog2022
+  type: other
+  authors:
+    - Royal College of Obstetricians and Gynaecologists
+  year: 2022
+  title: RCOG Fetal Awareness Evidence Review, December 2022
+  publisher: Royal College of Obstetricians and Gynaecologists
+  source: manual
+  url: https://www.rcog.org.uk/media/gdtnncdk/rcog-fetal-awareness-evidence-review-dec-2022.pdf
+- id: merker2007
+  type: article
+  authors:
+    - Merker, B.
+  year: 2007
+  title: "Consciousness without a cerebral cortex: A challenge for neuroscience and medicine"
+  container: Behavioral and Brain Sciences
+  volume: "30"
+  issue: "1"
+  pages: 63-81
+  doi: 10.1017/s0140525x07000891
+  source: crossref
+- id: boly2008
+  type: article
+  authors:
+    - Boly, M.
+    - Faymonville, M. E.
+    - Schnakers, C.
+    - Peigneux, P.
+    - Lambermont, B.
+    - Phillips, C.
+    - Lancellotti, P.
+    - Luxen, A.
+    - Lamy, M.
+    - Moonen, G.
+    - Maquet, P.
+    - Laureys, S.
+  year: 2008
+  title: "Perception of pain in the minimally conscious state with PET activation: an observational study"
+  container: The Lancet Neurology
+  volume: "7"
+  issue: "11"
+  pages: 1013-1020
+  doi: 10.1016/s1474-4422(08)70219-9
+  source: crossref
+- id: laureys2002
+  type: article
+  authors:
+    - Laureys, S.
+    - Faymonville, M. E.
+    - Peigneux, P.
+    - Damas, P.
+    - Lambermont, B.
+    - Del Fiore, G.
+    - Degueldre, C.
+    - Aerts, J.
+    - Luxen, A.
+    - Franck, G.
+    - Lamy, M.
+    - Moonen, G.
+    - Maquet, P.
+  year: 2002
+  title: Cortical Processing of Noxious Somatosensory Stimuli in the Persistent Vegetative State
+  container: NeuroImage
+  volume: "17"
+  issue: "2"
+  pages: 732-741
+  doi: 10.1006/nimg.2002.1236
+  source: crossref
+- id: schnakers2010
+  type: article
+  authors:
+    - Schnakers, C.
+    - Chatelle, C.
+    - Vanhaudenhuyse, A.
+    - Majerus, S.
+    - Ledoux, D.
+    - Boly, M.
+    - Bruno, M. A.
+    - Boveroux, P.
+    - Demertzi, A.
+    - Moonen, G.
+    - Laureys, S.
+  year: 2010
+  title: "The Nociception Coma Scale: A new tool to assess nociception in disorders of consciousness"
+  container: Pain
+  volume: "148"
+  issue: "2"
+  pages: 215-219
+  doi: 10.1016/j.pain.2009.09.028
+  source: crossref
+- id: iasp2011
+  type: article
+  authors:
+    - International Pain Summit of the In
+  year: 2011
+  title: "Declaration of Montréal: Declaration That Access to Pain Management Is a Fundamental Human Right"
+  container: Journal of Pain &amp; Palliative Care Pharmacotherapy
+  volume: "25"
+  issue: "1"
+  pages: 29-31
+  doi: 10.3109/15360288.2010.547560
+  source: crossref
+- id: brennan2007
+  type: article
+  authors:
+    - Brennan, F.
+    - Carr, D. B.
+    - Cousins, M.
+  year: 2007
+  title: "Pain Management: A Fundamental Human Right"
+  container: Anesthesia &amp; Analgesia
+  volume: "105"
+  issue: "1"
+  pages: 205-221
+  doi: 10.1213/01.ane.0000268145.52345.55
+  source: crossref
+- id: cousins2004
+  type: article
+  authors:
+    - Cousins, M. J.
+    - Brennan, F.
+    - Carr, D. B.
+  year: 2004
+  title: "Pain relief: a universal human right"
+  container: Pain
+  volume: "112"
+  issue: "1"
+  pages: 1-4
+  doi: 10.1016/j.pain.2004.09.002
+  source: crossref
+- id: lohman2010
+  type: article
+  authors:
+    - Lohman, D.
+    - Schleifer, R.
+    - Amon, J. J.
+  year: 2010
+  title: Access to pain treatment as a human right
+  container: BMC Medicine
+  volume: "8"
+  issue: "1"
+  pages: "8"
+  doi: 10.1186/1741-7015-8-8
+  source: crossref
+- id: sullivan2023
+  type: book
+  authors:
+    - Sullivan, M.
+    - Ballantyne, J.
+  year: 2023
+  title: The Right to Pain Relief and Other Deep Roots of the Opioid Epidemic
+  publisher: Oxford University Press
+  doi: 10.1093/med/9780197615720.001.0001
+  source: crossref
+- id: sullivan2016
+  type: article
+  authors:
+    - Sullivan, M. D.
+    - Ballantyne, J. C.
+  year: 2016
+  title: Must we reduce pain intensity to treat chronic pain?
+  container: Pain
+  volume: "157"
+  issue: "1"
+  pages: 65-69
+  doi: 10.1097/j.pain.0000000000000336
+  source: crossref
+- id: ballantyne2015
+  type: article
+  authors:
+    - Ballantyne, J. C.
+    - Sullivan, M. D.
+  year: 2015
+  title: Intensity of Chronic Pain — The Wrong Metric?
+  container: New England Journal of Medicine
+  volume: "373"
+  issue: "22"
+  pages: 2098-2099
+  doi: 10.1056/nejmp1507136
+  source: crossref
+- id: cps2015
+  type: article
+  authors:
+    - Canadian Pain Society
+  year: 2015
+  title: "Position statement on opioid analgesics in pain management: 2015 update"
+  container: Pain Research and Management
+  volume: "20"
+  pages: "287"
+  source: manual
+- id: miller2005
+  type: article
+  authors:
+    - Miller, F. G.
+    - Wendler, D.
+    - Swartzman, L. C.
+  year: 2005
+  title: Deception in Research on the Placebo Effect
+  container: PLoS Medicine
+  volume: "2"
+  issue: "9"
+  pages: e262
+  doi: 10.1371/journal.pmed.0020262
+  source: crossref
+- id: colloca2011
+  type: article
+  authors:
+    - Colloca, L.
+    - Miller, F. G.
+  year: 2011
+  title: The Nocebo Effect and Its Relevance for Clinical Practice
+  container: Psychosomatic Medicine
+  volume: "73"
+  issue: "7"
+  pages: 598-603
+  doi: 10.1097/psy.0b013e3182294a50
+  source: crossref
+- id: meghani2012
+  type: article
+  authors:
+    - Meghani, S. H.
+    - Byun, E.
+    - Gallagher, R. M.
+  year: 2012
+  title: "Time to Take Stock: A Meta-Analysis and Systematic Review of Analgesic Treatment Disparities for Pain in the United States"
+  container: Pain Medicine
+  volume: "13"
+  issue: "2"
+  pages: 150-174
+  doi: 10.1111/j.1526-4637.2011.01310.x
+  source: crossref
+- id: meghani2008
+  type: article
+  authors:
+    - Meghani, S. H.
+    - Gallagher, R. M.
+  year: 2008
+  title: "Disparity vs Inequity: Toward Reconceptualization of Pain Treatment Disparities"
+  container: Pain Medicine
+  volume: "9"
+  issue: "5"
+  pages: 613-623
+  doi: 10.1111/j.1526-4637.2007.00344.x
+  source: crossref
+- id: hoffmann2001
+  type: article
+  authors:
+    - Hoffmann, D. E.
+    - Tarzian, A. J.
+  year: 2001
+  title: "The Girl Who Cried Pain: A Bias against Women in the Treatment of Pain"
+  container: Journal of Law, Medicine &amp; Ethics
+  volume: "29"
+  issue: "1"
+  pages: 13-27
+  doi: 10.1111/j.1748-720x.2001.tb00037.x
+  source: crossref
+- id: guzikevits2024
+  type: article
+  authors:
+    - Guzikevits, M.
+    - Gordon-Hecker, T.
+    - Rekhtman, D.
+    - Salameh, S.
+    - Israel, S.
+    - Shayo, M.
+    - Gozal, D.
+    - Perry, A.
+    - Gileles-Hillel, A.
+    - Choshen-Hillel, S.
+  year: 2024
+  title: Sex bias in pain management decisions
+  container: Proceedings of the National Academy of Sciences
+  volume: "121"
+  issue: "33"
+  pages: e2401331121
+  doi: 10.1073/pnas.2401331121
+  source: crossref
+- id: buchman2016
+  type: article
+  authors:
+    - Buchman, D. Z.
+    - Ho, A.
+    - Goldberg, D. S.
+  year: 2016
+  title: Investigating Trust, Expertise, and Epistemic Injustice in Chronic Pain
+  container: Journal of Bioethical Inquiry
+  volume: "14"
+  issue: "1"
+  pages: 31-42
+  doi: 10.1007/s11673-016-9761-x
+  source: crossref
+- id: fricker2007
+  type: book
+  authors:
+    - Fricker, M.
+  year: 2007
+  title: "Epistemic Injustice: Power and the Ethics of Knowing"
+  publisher: Oxford University Press
+  source: manual
+- id: tosas2021
+  type: article
+  authors:
+    - Tosas, M. R.
+  year: 2021
+  title: The downgrading of pain sufferers’ credibility
+  container: Philosophy, Ethics, and Humanities in Medicine
+  volume: "16"
+  issue: "1"
+  pages: "8"
+  doi: 10.1186/s13010-021-00105-x
+  source: crossref
+- id: bourke2013
+  type: article
+  authors:
+    - Bourke, J.
+  year: 2013
+  title: "What is pain? A history. The Prothero Lecture"
+  container: Transactions of the Royal Historical Society
+  volume: "23"
+  pages: 155-173
+  doi: 10.1017/s0080440113000078
+  source: crossref
+- id: scarry1985
+  type: book
+  authors:
+    - Scarry, E.
+  year: 1985
+  title: "The Body in Pain: The Making and Unmaking of the World"
+  publisher: Oxford University Press
+  source: manual
+- id: leder1990
+  type: book
+  authors:
+    - Leder, D.
+  year: 1990
+  title: The Absent Body
+  publisher: University of Chicago Press
+  source: manual
+- id: bullington2009
+  type: article
+  authors:
+    - Bullington, J.
+  year: 2009
+  title: "Embodiment and Chronic Pain: Implications for Rehabilitation Practice"
+  container: Health Care Analysis
+  volume: "17"
+  issue: "2"
+  pages: 100-109
+  doi: 10.1007/s10728-008-0109-5
+  source: crossref
+- id: vandermeide2018
+  type: article
+  authors:
+    - van der Meide, H.
+    - Teunissen, T.
+    - Collard, P.
+    - Visse, M.
+    - Visser, L. H.
+  year: 2018
+  title: "The Mindful Body: A Phenomenology of the Body With Multiple Sclerosis"
+  container: Qualitative Health Research
+  volume: "28"
+  issue: "14"
+  pages: 2239-2249
+  doi: 10.1177/1049732318796831
+  source: crossref
+- id: vandijkhuizen2009
+  type: chapter
+  authors:
+    - Van Dijkhuizen, J. F.
+  year: 2009
+  title: "Partakers Of Pain: Religious Meanings Of Pain In Early Modern England"
+  container: "The Sense of Suffering: Constructions of Physical Pain in Early Modern Culture"
+  pages: 189-220
+  publisher: BRILL
+  doi: 10.1163/ej.9789004172470.i-520.38
+  source: crossref
+- id: zeidan2011
+  type: article
+  authors:
+    - Zeidan, F.
+    - Martucci, K. T.
+    - Kraft, R. A.
+    - Gordon, N. S.
+    - McHaffie, J. G.
+    - Coghill, R. C.
+  year: 2011
+  title: Brain Mechanisms Supporting the Modulation of Pain by Mindfulness Meditation
+  container: The Journal of Neuroscience
+  volume: "31"
+  issue: "14"
+  pages: 5540-5548
+  doi: 10.1523/jneurosci.5791-10.2011
+  source: crossref
+- id: bodhi2000
+  type: book
+  authors:
+    - Bodhi, Bhikkhu
+  year: 2000
+  title: "The Connected Discourses of the Buddha: A New Translation of the Samyutta Nikaya"
+  publisher: Wisdom Publications
+  source: manual
+- id: thanissaro1997
+  type: other
+  authors:
+    - Thanissaro Bhikkhu
+  year: 1997
+  title: "Sallatha Sutta: The Arrow (SN 36.6), translated from the Pali"
+  publisher: Access to Insight
+  source: manual
+  url: https://www.accesstoinsight.org/tipitaka/sn/sn36/sn36.006.than.html
+- id: siderits2023
+  type: other
+  authors:
+    - Siderits, M.
+  year: 2023
+  title: Buddha
+  publisher: Stanford Encyclopedia of Philosophy
+  source: manual
+  url: https://plato.stanford.edu/entries/buddha/
+- id: durand2023
+  type: other
+  authors:
+    - Durand, M.
+    - Shogry, S.
+    - Baltzly, D.
+  year: 2023
+  title: Stoicism
+  publisher: Stanford Encyclopedia of Philosophy
+  source: manual
+  url: https://plato.stanford.edu/entries/stoicism/
+- id: graver2025
+  type: other
+  authors:
+    - Graver, M.
+  year: 2025
+  title: Epictetus
+  publisher: Stanford Encyclopedia of Philosophy
+  source: manual
+  url: https://plato.stanford.edu/entries/epictetus/
+- id: kamtekar2025
+  type: other
+  authors:
+    - Kamtekar, R.
+  year: 2025
+  title: Marcus Aurelius
+  publisher: Stanford Encyclopedia of Philosophy
+  source: manual
+  url: https://plato.stanford.edu/entries/marcus-aurelius/

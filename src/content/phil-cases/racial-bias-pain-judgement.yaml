@@ -1,0 +1,12 @@
+name: False beliefs and racial bias in pain judgements
+kind: experimental
+summary: Half of a sample of white medical students and residents endorsed false beliefs about biological differences between Black and white people, such as thicker skin; those who did rated a Black patient's pain as lower and made less accurate treatment recommendations.
+description: In a first study, white laypeople who more strongly endorsed false beliefs about biological differences gave lower pain ratings for a Black than for a white target. In a second study with white medical students and residents, endorsers rated the Black patient's pain as lower and made less accurate treatment recommendations; non-endorsers rated the Black patient's pain as higher and showed no bias in treatment recommendations.
+refs: [hoffman2016]
+verdicts:
+  - debate: whose-pain-is-believed
+    position: group-bias
+    fit: fits
+    note: The authors conclude that people with some medical training hold and may use false beliefs about biological differences to inform medical judgements, which may contribute to racial disparities in pain assessment and treatment.
+    refs: [hoffman2016]
+review: draft

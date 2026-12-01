@@ -1,0 +1,12 @@
+name: Congenital insensitivity to pain
+kind: clinical
+summary: People born unable to feel pain, for example because of loss-of-function mutations in SCN9A, have repeated injuries. The case shows what pain does for us.
+description: In three consanguineous families from northern Pakistan, homozygous nonsense mutations in SCN9A, which encodes the sodium channel Nav1.7 expressed in nociceptive neurons, caused a congenital inability to experience pain in otherwise healthy people. Reviews of congenital insensitivity to pain describe repeated unrecognised injuries, self-mutilation and orthopaedic complications.
+refs: [cox2006, nagasako2003]
+verdicts:
+  - debate: is-pain-bad
+    position: valuable
+    fit: fits
+    note: The case directly bears on the claim that pain is good to have even when it feels bad. Without pain, people are injured repeatedly, which shows its protective value.
+    refs: [cox2006, nagasako2003]
+review: draft

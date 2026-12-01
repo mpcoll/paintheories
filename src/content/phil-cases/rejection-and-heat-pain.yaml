@@ -1,0 +1,17 @@
+name: Romantic rejection and heat pain in the same brains
+kind: experimental
+summary: People who had recently been through an unwanted break-up viewed photographs of their ex-partner and, on other trials, received painful heat. One analysis found shared activity in sensory pain regions; a later multivariate analysis found separate patterns.
+description: Kross and colleagues reported that viewing an ex-partner's photograph activated secondary somatosensory cortex and dorsal posterior insula, regions also activated by painful heat in the same individuals. Woo and colleagues, with 60 participants in a similar design, found that fMRI pattern classifiers for pain and for rejection each performed at chance on the other condition, and that the two patterns were uncorrelated even within the dorsal anterior cingulate.
+refs: [kross2011, woo2014]
+verdicts:
+  - debate: is-social-pain-pain
+    position: overlap
+    fit: fits
+    note: Kross and colleagues concluded that rejection and physical pain share a common somatosensory representation, not only distress.
+    refs: [kross2011]
+  - debate: is-social-pain-pain
+    position: separate
+    fit: fits
+    note: Woo and colleagues found common activity at the gross anatomical level but separate multivariate representations, and concluded that rejection does not co-opt pain circuitry.
+    refs: [woo2014]
+review: draft

@@ -133,3 +133,10 @@ without a DOI are marked `source: manual`.
 - Possible next: more paradigms (open-label placebo, extinction and generalization of pain-related fear, reversal learning, social modulation by others' pain), thermal grill, heat/capsaicin model as its own entry, EEG and fMRI markers beyond evoked potentials.
 
 - `/assessment/eeg/` (added 2026-11-30): evoked responses (LEPs, CHEPs, intra-epidermal ERPs; pain versus salience), oscillations to brief stimuli (S1 gamma ERS, alpha ERD) and sustained pain (sensorimotor alpha/beta for stimulus, medial prefrontal gamma for pain; chronic back pain), resting peak alpha frequency. Placed in Assessment for now; could move to Biology next to Neuroimaging.
+
+## Pain Philosophy module (started 2026-12-01)
+
+- Audience pain scientists and students; question-led debates; sensitive areas included; other traditions included; theory pages linked, not moved.
+- `/philosophy/`: questions grouped by area. `/philosophy/definition/`: IASP 1979, 2019 proposal, 2020 and rival definitions with a word-level comparison, the 2020 notes and the task force's reasons. `/philosophy/cases/`: case × position matrix per question. `/philosophy/<id>/`: debate pages.
+- Questions: what is pain?, is pain necessarily bad?, where is pain?, is social pain really pain?, can pain be known from outside?, who can feel pain?, what do we owe people in pain?, whose pain is believed?, how have traditions understood pain and suffering?
+- Next: argument maps (positions and objections as a graph), glossary, reading paths, more cases.

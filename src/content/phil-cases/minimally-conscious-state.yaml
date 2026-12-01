@@ -1,0 +1,27 @@
+name: Minimally conscious state
+kind: clinical
+summary: Patients in a minimally conscious state show limited awareness of themselves or their surroundings but cannot communicate consistently. Their brains respond to noxious stimulation much like healthy people's, unlike those of patients in a vegetative state.
+description: In a PET study, noxious electrical stimulation of the median nerve in five patients in a minimally conscious state activated the thalamus, primary and secondary somatosensory or insular, frontoparietal and anterior cingulate cortices as in 15 controls, with no area less activated than in controls; all these cortical areas were more activated than in 15 patients in a persistent vegetative state. In the vegetative state, similar stimulation activated midbrain, contralateral thalamus and primary somatosensory cortex, which was functionally disconnected from higher-order associative cortices. The Nociception Coma Scale was developed to assess behavioural responses to noxious stimulation in these patients.
+refs: [boly2008, laureys2002, schnakers2010]
+verdicts:
+  - debate: knowing-pain
+    position: self-report
+    fit: strained
+    note: These patients cannot communicate consistently and reliably, so a report is often not available; the IASP notes state that inability to communicate does not negate the possibility of pain.
+    refs: [boly2008, raja2020]
+  - debate: knowing-pain
+    position: observation
+    fit: fits
+    note: The Nociception Coma Scale scores behavioural responses to noxious stimulation in vegetative and minimally conscious patients, with good concurrent validity against other observational scales, good to excellent inter-rater agreement, and different scores in the two diagnoses.
+    refs: [schnakers2010]
+  - debate: knowing-pain
+    position: neural-markers
+    fit: fits
+    note: Boly and colleagues interpret the preserved pain-related activation and connectivity as possible objective evidence of a capacity for pain perception in these patients.
+    refs: [boly2008]
+  - debate: who-can-feel-pain
+    position: precaution
+    fit: fits
+    note: Boly and colleagues conclude that their findings support the idea that patients in a minimally conscious state need analgesic treatment.
+    refs: [boly2008]
+review: draft

@@ -1,0 +1,17 @@
+name: Pleasant and wanted pain
+kind: everyday
+summary: Many people seek out initially aversive experiences, including pain, oral irritation and exhaustion, and enjoy them; in the laboratory, moderate pain was rated as pleasant when it meant relief from something worse.
+description: Rozin and colleagues found that 29 initially aversive activities, including pain, oral irritation and physical exhaustion, produced pleasure in substantial numbers of people, and explained this as benign masochism, enjoying negative bodily reactions in a context of safety. In a laboratory study of 16 healthy volunteers, moderate pain was rated as pleasant when the alternative was intense pain, with less insula and dorsal anterior cingulate activity and more activity in reward and valuation regions than when it was the worst outcome.
+refs: [rozin2013, leknes2013]
+verdicts:
+  - debate: is-pain-bad
+    position: attitude
+    fit: fits
+    note: The case directly bears on the desire view. The same noxious input becomes welcome when the subject's goals or context change, as the view predicts if badness depends on the subject's attitude.
+    refs: [leknes2013, rozin2013]
+  - debate: is-pain-bad
+    position: axiological
+    fit: strained
+    note: The case directly bears on the claim that pains are bad by nature. The view must say that what is enjoyed is not the pain itself, or that its badness is outweighed, rather than that the pain is good.
+    refs: [massin2017, leknes2013]
+review: draft

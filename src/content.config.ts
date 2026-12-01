@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 import { KINDS, DOMAINS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS, EVIDENCE_DIRECTIONS, EVIDENCE_METHODS, keys } from './data/taxonomy';
 import { FAMILIES, REGIONS, DESCRIPTORS, DESCRIPTOR_ROLES } from './data/conditions-taxonomy';
 import { MODALITIES, TARGETS, GROUPS, EFFECT_SIZES, CERTAINTY, RECOMMENDATIONS, GUIDELINES } from './data/treatments-taxonomy';
+import { PHIL_AREAS, CASE_KINDS, FITS } from './data/philosophy-taxonomy';
 import { CATEGORIES, CONSTRUCTS, POPULATIONS, SETTINGS, IMMPACT_DOMAINS, PROPERTY_KINDS, AVAILABILITY, MODEL_MODALITIES, MODEL_TISSUES, MODEL_USES, PARADIGM_FAMILIES } from './data/assessment-taxonomy';
 
 /**
@@ -450,4 +451,53 @@ const painParadigms = defineCollection({
   }),
 });
 
-export const collections = { references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments, painModels, painParadigms };
+const cite = z.object({ text: z.string(), refs: z.array(reference('references')).min(1) });
+const debates = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/debates' }),
+  schema: z.object({
+    title: z.string(), // the question
+    short: z.string(), // short label for navigation
+    order: z.number().int(),
+    area: z.enum(keys(PHIL_AREAS)),
+    summary: z.string().max(500),
+    positions: z
+      .array(
+        z.object({
+          id: z.string(),
+          name: z.string(),
+          claim: z.string(),
+          proponents: z.array(reference('references')).min(1), // works that defend it
+          for: z.array(cite).default([]),
+          against: z.array(cite).default([]),
+          theory: reference('theories').optional(), // matching entry in the Theories module
+        }),
+      )
+      .min(2),
+    tests: z.array(z.object({ text: z.string(), refs: z.array(reference('references')).default([]) })).default([]),
+    theories: z.array(reference('theories')).default([]),
+    mechanisms: z.array(reference('mechanisms')).default([]),
+    instruments: z.array(reference('instruments')).default([]),
+    paradigms: z.array(reference('painParadigms')).default([]),
+    conditions: z.array(reference('conditions')).default([]),
+    pages: z.array(z.object({ label: z.string(), path: z.string() })).default([]), // internal paths without base
+    references: z.array(reference('references')).default([]),
+    review: z.enum(['stub', 'draft', 'reviewed']).default('draft'),
+    updated: z.coerce.date(),
+  }),
+});
+const philCases = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/phil-cases' }),
+  schema: z.object({
+    name: z.string(),
+    kind: z.enum(keys(CASE_KINDS)),
+    summary: z.string().max(400),
+    description: z.string(),
+    refs: z.array(reference('references')).min(1),
+    verdicts: z
+      .array(z.object({ debate: reference('debates'), position: z.string(), fit: z.enum(keys(FITS)), note: z.string(), refs: z.array(reference('references')).default([]) }))
+      .default([]),
+    review: z.enum(['stub', 'draft', 'reviewed']).default('draft'),
+  }),
+});
+
+export const collections = { references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments, painModels, painParadigms, debates, philCases };

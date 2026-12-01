@@ -1,0 +1,22 @@
+name: The fetus before 24 weeks
+kind: clinical
+summary: Whether a fetus can feel pain before 24 weeks of gestation is disputed. A 2010 professional report concluded that it cannot; later authors argue that the neuroscience cannot rule it out.
+description: The 2010 RCOG working party concluded that connections from the periphery to the cortex are not intact before 24 weeks and, since most neuroscientists believe the cortex is necessary for pain, that the fetus cannot experience pain in any sense before this gestation. A 2005 systematic review judged fetal pain unlikely before the third trimester. Derbyshire argued in 2006 that pain also requires a mind that develops after birth. Derbyshire and Bockmann argued in 2020 that newer evidence questions the necessity of the cortex, so fetal pain cannot be definitively ruled out before 24 weeks. The 2022 RCOG review states that pain perception requires a comprehensive network of neural connections rather than a specific region.
+refs: [rcog2010, lee2005, derbyshire2006, derbyshire2020, rcog2022]
+verdicts:
+  - debate: who-can-feel-pain
+    position: cortical
+    fit: fits
+    note: The 2010 RCOG report and Lee and colleagues reach their conclusions about this case from the absence of functional thalamocortical connections; Derbyshire and Bockmann dispute the premise that the cortex is necessary.
+    refs: [rcog2010, lee2005, derbyshire2020]
+  - debate: who-can-feel-pain
+    position: developed-mind
+    fit: fits
+    note: Derbyshire argued in 2006 that the developmental processes needed for the mindful experience of pain are not yet in place in the fetus.
+    refs: [derbyshire2006]
+  - debate: who-can-feel-pain
+    position: precaution
+    fit: fits
+    note: Derbyshire and Bockmann argue that, because the neuroscience cannot definitively rule out fetal pain before 24 weeks, fetal pain might be considered as part of a humane approach to abortion.
+    refs: [derbyshire2020]
+review: draft

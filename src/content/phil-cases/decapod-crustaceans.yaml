@@ -1,0 +1,17 @@
+name: Decapod crustaceans
+kind: experimental
+summary: Crabs, lobsters, crayfish and shrimps are invertebrates. A review of over 300 studies found strong evidence of sentience in true crabs, and UK law now includes all decapods in its definition of animal.
+description: Applying eight neural and behavioural criteria, Birch and colleagues found strong evidence of sentience in true crabs (high or very high confidence that they satisfy five criteria) and substantial evidence in anomuran crabs and in astacid lobsters and crayfish (three criteria). The case was weaker for other groups such as penaeid shrimps, which have barely been studied; the authors attribute gaps to a lack of positive evidence, not to evidence that the animals fail the criteria. They recommended that all decapod crustaceans be regarded as sentient for UK animal welfare law, and the Animal Welfare (Sentience) Act 2022 includes "any decapod crustacean" in its definition of animal.
+refs: [birch2021, crump2022, ukparliament2022]
+verdicts:
+  - debate: who-can-feel-pain
+    position: criteria
+    fit: fits
+    note: The eight-criterion framework was developed for and applied to this case, grading confidence for each criterion and each group of decapods.
+    refs: [birch2021, crump2022]
+  - debate: who-can-feel-pain
+    position: precaution
+    fit: fits
+    note: The review recommended protecting all decapods, not only the best-studied groups such as true crabs, and the UK act followed it in including any decapod crustacean.
+    refs: [birch2021, ukparliament2022]
+review: draft

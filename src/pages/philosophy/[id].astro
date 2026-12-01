@@ -1,0 +1,183 @@
+---
+import { getEntries, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import { url, cite, formatReference, resolveRefs } from '../../lib/data';
+import { getDebates, getPhilCases, debateUrl, casesFor, type Debate } from '../../lib/philosophy';
+import { instrumentUrl } from '../../lib/assessment';
+import { PHIL_AREAS, CASE_KINDS, FITS } from '../../data/philosophy-taxonomy';
+
+export async function getStaticPaths() {
+  const all = await getDebates();
+  return all.map((d) => ({ params: { id: d.id }, props: { debate: d, all } }));
+}
+const { debate, all } = Astro.props as { debate: Debate; all: Debate[] };
+const d = debate.data;
+const { Content } = await render(debate);
+const cases = casesFor(await getPhilCases(), debate.id);
+
+const refIds = [...new Set([
+  ...d.positions.flatMap((p) => [...p.proponents, ...p.for.flatMap((x) => x.refs), ...p.against.flatMap((x) => x.refs)]),
+  ...d.tests.flatMap((t) => t.refs), ...d.references,
+  ...cases.flatMap((c) => c.data.verdicts.filter((v) => v.debate.id === debate.id).flatMap((v) => v.refs)),
+].map((r) => r.id))];
+const refs = await resolveRefs(refIds.map((id) => ({ id, collection: 'references' })));
+const byId = new Map(refs.map((r) => [r.id, r]));
+const L = (rs: { id: string }[]) => rs.map((r) => byId.get(r.id)!).filter(Boolean).map((r) => ({ label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : r.data.url ?? url(`references/#${r.id}`), title: r.data.title }));
+const sortedRefs = [...refs].sort((a, b) => a.data.authors[0].localeCompare(b.data.authors[0]) || a.data.year - b.data.year);
+const get = async (col: string, rs: { id: string }[]) => (rs.length ? ((await getEntries(rs.map((r) => ({ collection: col as any, id: r.id })))) as any[]) : []);
+const theories = await get('theories', d.theories);
+const posTheories = new Map((await get('theories', d.positions.filter((p) => p.theory).map((p) => p.theory!))).map((t) => [t.id, t.data.shortTitle ?? t.data.title]));
+const mechanisms = await get('mechanisms', d.mechanisms);
+const instruments = await get('instruments', d.instruments);
+const paradigms = await get('painParadigms', d.paradigms);
+const conditions = await get('conditions', d.conditions);
+const idx = all.findIndex((x) => x.id === debate.id);
+const prev = all[idx - 1], next = all[idx + 1];
+const reviewLabel = { stub: 'Stub: only the basic facts are filled in.', draft: 'Draft: not yet reviewed by a domain expert.', reviewed: '' }[d.review];
+const verdict = (c: (typeof cases)[number], pid: string) => c.data.verdicts.find((v) => v.debate.id === debate.id && v.position === pid);
+---
+
+<Base title={d.title} description={d.summary}>
+  <p class="crumbs"><a href={url('philosophy/')}>Pain Philosophy</a> / {PHIL_AREAS[d.area].label}</p>
+  <header class="q-head">
+    <p class="eyebrow">{PHIL_AREAS[d.area].label} · {d.positions.length} positions</p>
+    <h1>{d.title}</h1>
+    <p class="lede">{d.summary}</p>
+  </header>
+  {reviewLabel && <div data-pagefind-ignore><Notice>{reviewLabel} Positions are presented as their defenders argue them; the site does not take sides. Spotted an error? <a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>Report it on GitHub</a>.</Notice></div>}
+
+  <nav class="pjump" aria-label="Positions" data-pagefind-ignore>
+    {d.positions.map((p, i) => <a href={`#pos-${p.id}`}><span class="pn">{i + 1}</span>{p.name}</a>)}
+  </nav>
+
+  <section class="positions">
+    {d.positions.map((p, i) => (
+      <article class="card pos" id={`pos-${p.id}`}>
+        <p class="pos-n">Position {i + 1}</p>
+        <h2>{p.name}</h2>
+        <p class="claim">{p.claim}</p>
+        <p class="who"><span class="lk">Defended by</span> {L(p.proponents).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}{p.theory && <> · <a href={url(`theories/${p.theory.id}/`)}>Theory page: {posTheories.get(p.theory.id) ?? p.theory.id}</a></>}</p>
+        <div class="fa">
+          <div>
+            <h3 class="h-for">For</h3>
+            {p.for.length ? <ul>{p.for.map((x) => <li>{x.text} <span class="refl">{L(x.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>)}</ul> : <p class="muted">No arguments recorded yet.</p>}
+          </div>
+          <div>
+            <h3 class="h-against">Against</h3>
+            {p.against.length ? <ul>{p.against.map((x) => <li>{x.text} <span class="refl">{L(x.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>)}</ul> : <p class="muted">No objections recorded yet.</p>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  {cases.length > 0 && (
+    <section class="cases">
+      <h2>Cases that test the positions</h2>
+      <div class="cm-wrap">
+        <table class="cm">
+          <thead><tr><th scope="col">Case</th>{d.positions.map((p, i) => <th scope="col" title={p.name}><span class="pn">{i + 1}</span><span class="pnm">{p.name}</span></th>)}</tr></thead>
+          <tbody>
+            {cases.map((c) => (
+              <tr>
+                <th scope="row"><a href={url(`philosophy/cases/#c-${c.id}`)}>{c.data.name}</a><span class="ck">{CASE_KINDS[c.data.kind].label}</span></th>
+                {d.positions.map((p) => { const v = verdict(c, p.id); return (
+                  <td>{v ? <span class={`fit f-${v.fit}`} title={`${FITS[v.fit].label}: ${v.note}`}><i aria-hidden="true"></i><span class="ft">{FITS[v.fit].label}</span></span> : <span class="none" aria-label="no verdict">·</span>}</td>
+                ); })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul class="vlist">
+        {cases.flatMap((c) => c.data.verdicts.filter((v) => v.debate.id === debate.id).map((v) => {
+          const p = d.positions.find((x) => x.id === v.position);
+          return <li><span class={`fit f-${v.fit}`}><i aria-hidden="true"></i></span> <strong>{c.data.name}</strong> and <em>{p?.name ?? v.position}</em>: {FITS[v.fit].label.toLowerCase()}. {v.note} <span class="refl">{L(v.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>;
+        }))}
+      </ul>
+    </section>
+  )}
+
+  <div class="theory-layout">
+    <article class="prose article">
+      <Content />
+      {d.tests.length > 0 && <>
+        <h2 id="tests">What could settle it?</h2>
+        <ul>{d.tests.map((t) => <li>{t.text} {t.refs.length > 0 && <span class="refl">{L(t.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span>}</li>)}</ul>
+      </>}
+      <h2 id="references">References</h2>
+      <ul class="refs">
+        {sortedRefs.map((r) => { const f = formatReference(r.data); return <li>{f.text} {f.doiUrl ? <a class="doi" href={f.doiUrl}>DOI ↗</a> : r.data.url && <a class="doi" href={r.data.url}>Link ↗</a>}</li>; })}
+      </ul>
+      <p class="muted" style="font-size:.85rem">Last updated {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/debates/${debate.id}.md`}>View source</a></p>
+      <nav class="pn-nav" aria-label="Other questions">
+        {prev ? <a href={debateUrl(prev.id)}>← {prev.data.title}</a> : <span></span>}
+        {next && <a href={debateUrl(next.id)}>{next.data.title} →</a>}
+      </nav>
+    </article>
+    <aside class="side" data-pagefind-ignore>
+      {theories.length > 0 && <section class="card"><h2>Theories</h2><ul>{theories.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></li>)}</ul></section>}
+      {(mechanisms.length > 0 || paradigms.length > 0 || instruments.length > 0 || conditions.length > 0 || d.pages.length > 0) && (
+        <section class="card">
+          <h2>In the science</h2>
+          <ul>
+            {mechanisms.map((m) => <li><a href={url(`mechanisms/${m.id}/`)}>{m.data.title}</a> <span class="muted">mechanism</span></li>)}
+            {paradigms.map((p) => <li><a href={url(`assessment/paradigms/#p-${p.id}`)}>{p.data.name}</a> <span class="muted">paradigm</span></li>)}
+            {instruments.map((i) => <li><a href={instrumentUrl(i.id)}>{i.data.title}</a> <span class="muted">measure</span></li>)}
+            {conditions.map((c) => <li><a href={url(`conditions/${c.id}/`)}>{c.data.title}</a> <span class="muted">condition</span></li>)}
+            {d.pages.map((p) => <li><a href={url(p.path)}>{p.label}</a></li>)}
+          </ul>
+        </section>
+      )}
+      <section class="card"><h2>Other questions</h2><ul>{all.filter((x) => x.id !== debate.id).map((x) => <li><a href={debateUrl(x.id)}>{x.data.title}</a></li>)}</ul></section>
+    </aside>
+  </div>
+
+  <style>
+    .q-head { max-width: 52rem; }
+    .q-head h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+    .pjump { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.2rem; }
+    .pjump a { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; padding: .25rem .65rem .25rem .3rem; border: 1px solid var(--line-strong); border-radius: 999px; text-decoration: none; color: var(--ink-2); background: var(--surface); }
+    .pjump a:hover { border-color: var(--accent); color: var(--accent-ink); }
+    .pn { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--d5); color: var(--bg); font: 700 .7rem var(--font); flex: none; }
+    .positions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2.2rem; }
+    @media (max-width: 900px) { .positions { grid-template-columns: minmax(0, 1fr); } }
+    .pos { padding: 1rem 1.15rem; border-top: 3px solid var(--d5); scroll-margin-top: 5rem; }
+    .pos:target { outline: 2px solid var(--accent); }
+    .pos-n { font: 600 .68rem var(--font); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin: 0; }
+    .pos h2 { font-size: 1.2rem; margin: .15rem 0 .4rem; }
+    .claim { font: 500 1rem/1.5 var(--serif); margin: 0 0 .5rem; }
+    .who { font-size: .84rem; color: var(--ink-2); margin: 0 0 .6rem; }
+    .lk { font: 600 .68rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin-right: .2rem; }
+    .fa { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 1.2rem; }
+    @media (max-width: 560px) { .fa { grid-template-columns: 1fr; } }
+    .fa h3 { font: 600 .72rem var(--font); text-transform: uppercase; letter-spacing: .07em; margin: .4rem 0 .3rem; }
+    .h-for { color: var(--ev-support); }
+    .h-against { color: var(--ev-contra); }
+    .fa ul { margin: 0; padding-left: 1rem; display: grid; gap: .4rem; font-size: .88rem; }
+    .refl { font-size: .78rem; color: var(--ink-3); }
+    .refl a, .who a, .vlist a, .cm a { text-decoration: none; }
+    .cases { margin-bottom: 2.2rem; }
+    .cm-wrap { overflow-x: auto; }
+    .cm { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .86rem; }
+    .cm th, .cm td { border-bottom: 1px solid var(--line); padding: .45rem .5rem; text-align: center; vertical-align: middle; }
+    .cm thead th { font: 600 .74rem var(--font); color: var(--ink-2); vertical-align: bottom; }
+    .cm thead th .pnm { display: block; max-width: 9rem; margin: .2rem auto 0; line-height: 1.2; }
+    .cm tbody th { text-align: left; font-weight: 600; }
+    .ck { display: block; font: 400 .74rem var(--font); color: var(--ink-3); }
+    .fit { display: inline-flex; align-items: center; gap: .3rem; font-size: .76rem; color: var(--ink-2); }
+    .fit i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid; }
+    .f-fits i { background: var(--ev-support); border-color: var(--ev-support); }
+    .f-strained i { background: color-mix(in srgb, var(--ev-mixed) 35%, var(--surface)); border-color: var(--ev-mixed); border-radius: 3px; }
+    .f-counter i { background: var(--surface); border-color: var(--ev-contra); position: relative; }
+    .f-counter i::after { content: ''; position: absolute; inset: 4px -2px auto -2px; height: 2px; background: var(--ev-contra); transform: rotate(-45deg); }
+    @media (max-width: 700px) { .ft { display: none; } }
+    .none { color: var(--line-strong); }
+    .vlist { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .45rem; font-size: .88rem; max-width: 60rem; }
+    .vlist .fit { vertical-align: -2px; }
+    .article { min-width: 0; }
+    .pn-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; font-size: .9rem; }
+    .pn-nav a { text-decoration: none; }
+  </style>
+</Base>

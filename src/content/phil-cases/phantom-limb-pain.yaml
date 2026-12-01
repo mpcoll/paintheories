@@ -1,0 +1,27 @@
+name: Phantom limb pain
+kind: clinical
+summary: People feel pain located in a limb that has been amputated. The pain has a place in the body, but the body part is not there.
+description: Phantom limb pain is felt in the missing limb itself. For perceptual theories it is a case of misrepresentation, comparable to a visual illusion.
+refs: [tye1995]
+verdicts:
+  - debate: what-is-pain
+    position: perceptual
+    fit: fits
+    note: Treated as a non-veridical bodily perception, comparable to a visual illusion, which representationalism is designed to accommodate.
+    refs: [tye1995]
+  - debate: where-is-pain
+    position: represented
+    fit: fits
+    note: The experience represents a disturbance in a limb that is not there; perceptual theories treat this as misrepresentation of location.
+    refs: [tye1995]
+  - debate: where-is-pain
+    position: bodily
+    fit: counter
+    note: Used as a counterexample to identifying a pain with a physical condition of the body part where it is felt, since that part is missing.
+    refs: [aydede2019b]
+  - debate: where-is-pain
+    position: central
+    fit: fits
+    note: Melzack takes phantoms, including those of people born without the limb, as evidence for a brain network that generates the experience of the body.
+    refs: [melzack1990, melzack1997]
+review: draft

@@ -1,0 +1,32 @@
+name: Pain asymbolia
+kind: clinical
+summary: After certain brain lesions, people recognise painful stimuli as painful and can describe them, yet show little distress. The case most often used to test theories of what makes pain unpleasant.
+description: Patients with pain asymbolia report pain but appear not to mind it. Grahek used the condition to argue that the sensory and affective components of pain can come apart and as a counterexample to accounts that make painfulness depend on motivation; its interpretation remains disputed.
+refs: [grahek2007, bain2013, klein2015b]
+verdicts:
+  - debate: what-is-pain
+    position: perceptual
+    fit: counter
+    note: Used to challenge accounts on which painfulness consists in sensory content, since the sensory content seems preserved while the pain does not hurt.
+    refs: [grahek2007]
+  - debate: what-is-pain
+    position: evaluative
+    fit: fits
+    note: Described as pains with sensory but not evaluative content, pains that do not hurt.
+    refs: [bain2013]
+  - debate: what-is-pain
+    position: imperative
+    fit: strained
+    note: Treated by Grahek as a counterexample to motivational accounts; Klein replies that it reflects a loss of concern for one's own bodily integrity, not a fact about pain's intrinsic nature.
+    refs: [grahek2007, klein2015b]
+  - debate: is-pain-bad
+    position: evaluative
+    fit: fits
+    note: Described as pains without evaluative content, pains that do not hurt; on the evaluative view they lack the unpleasantness that makes pain bad.
+    refs: [bain2013, bain2017b]
+  - debate: is-pain-bad
+    position: attitude
+    fit: fits
+    note: The case directly bears on views on which pain sensations are only contingently unpleasant. Patients identify their experiences as pain but show no distress, which Grahek describes as pain without painfulness.
+    refs: [grahek2007, aydede2019b, hall1989]
+review: draft

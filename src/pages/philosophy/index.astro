@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/data';
+import { getDebates, getPhilCases, debateUrl } from '../../lib/philosophy';
+import { PHIL_AREAS } from '../../data/philosophy-taxonomy';
+
+const debates = await getDebates();
+const cases = await getPhilCases();
+---
+
+<Base title="Pain philosophy" description="Philosophical questions about pain for pain scientists and students: what pain is, whether it is bad, where it is, whether it can be known from outside, who can feel it, what we owe people in pain, and how traditions have understood it.">
+  <header class="page-head">
+    <p class="eyebrow">Pain Philosophy</p>
+    <h1>Questions about pain</h1>
+    <p class="lede">Every pain study rests on assumptions about what pain is, how it can be known and why it matters. This module sets out the main philosophical questions for pain scientists and students. Each question lists the positions defended in the literature, the best arguments for and against them, the cases that test them, and where the science on this site bears on the answer. The site presents positions; it does not adjudicate them.</p>
+  </header>
+
+  <div class="tools">
+    <a class="card tool" href={url('philosophy/definition/')}>
+      <strong>Defining pain</strong>
+      <span>The IASP definitions of 1979 and 2020, the 2019 proposal and rival definitions, compared word by word, with the reasons for each change.</span>
+    </a>
+    <a class="card tool" href={url('philosophy/cases/')}>
+      <strong>Cases and positions</strong>
+      <span>{cases.length} clinical cases, experiments and thought experiments, and how each position handles them.</span>
+    </a>
+  </div>
+
+  <section class="qs" aria-label="Questions">
+    {debates.map((d) => (
+      <a class="card q" href={debateUrl(d.id)}>
+        <span class="qa">{PHIL_AREAS[d.data.area].label}</span>
+        <span class="qt">{d.data.title}</span>
+        <span class="qs-s">{d.data.summary}</span>
+        <span class="qp">{d.data.positions.map((p) => <span>{p.name}</span>)}</span>
+      </a>
+    ))}
+  </section>
+
+  <p class="muted fine">All entries are drafts for expert review. Every position is attributed to the authors who defend it, and every argument to the source that makes it.</p>
+
+  <style>
+    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+    @media (max-width: 700px) { .tools { grid-template-columns: 1fr; } }
+    .tool { display: grid; gap: .25rem; padding: 1rem 1.1rem; text-decoration: none; color: inherit; border-left: 4px solid var(--d5); }
+    .tool strong { font: 600 1.05rem var(--serif); color: var(--accent-ink); }
+    .tool span { font-size: .9rem; color: var(--ink-2); }
+    .qa { font: 600 .68rem var(--font); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
+    .qs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    @media (max-width: 400px) { .qs { grid-template-columns: minmax(0, 1fr); } }
+    .q { display: grid; gap: .4rem; align-content: start; padding: 1rem 1.1rem; text-decoration: none; color: inherit; border-top: 3px solid var(--d5); }
+    .q:hover { border-color: var(--accent); }
+    .qt { font: 600 1.25rem/1.25 var(--serif); color: var(--ink); }
+    .qs-s { font-size: .88rem; color: var(--ink-2); }
+    .qp { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .qp span { font-size: .72rem; padding: .05rem .45rem; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-3); }
+    .fine { font-size: .82rem; margin-top: 1.5rem; }
+  </style>
+</Base>

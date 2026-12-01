@@ -1,0 +1,12 @@
+name: Seeing the body reduces pain
+kind: experimental
+summary: Looking at one's own hand, directly or in a mirror, reduced the pain and the brain responses evoked by laser stimuli on that hand, compared with looking at an object or at another person's hand.
+description: Participants looked at their own hand or at a neutral object while an infrared laser stimulated the hand. Seeing the body reduced ratings of pain intensity and unpleasantness and the N2/P2 laser-evoked potential. The effect was specific to one's own hand, and Haggard and colleagues use it to argue that pain perception is tied to cognitive representations of the body.
+refs: [longo2009, haggard2013]
+verdicts:
+  - debate: where-is-pain
+    position: body-map
+    fit: fits
+    note: Haggard and colleagues argue that pain is strongly influenced when cognitive representations of the body are activated by viewing the body, which they call visual analgesia.
+    refs: [haggard2013, longo2009]
+review: draft

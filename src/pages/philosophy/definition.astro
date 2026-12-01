@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url, cite, resolveRefs } from '../../lib/data';
+import { DEFINITIONS, NOTES_2020, ETYMOLOGY, FOOTNOTE, CHANGES } from '../../data/pain-definitions';
+import { debateUrl } from '../../lib/philosophy';
+
+const refs = await resolveRefs([...new Set(DEFINITIONS.flatMap((d) => d.refs))].map((id) => ({ id, collection: 'references' })));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const R = (id: string) => rl.get(id)!;
+---
+
+<Base title="Defining pain" description="The IASP definitions of pain of 1979 and 2020, the 2019 proposal and rival definitions, compared word by word, with the six 2020 notes and the reasons for each change.">
+  <header class="page-head">
+    <p class="eyebrow">Pain Philosophy · definition</p>
+    <h1>Defining pain</h1>
+    <p class="lede">In 2020 the International Association for the Study of Pain replaced the definition it had used since 1979. The revision took two years, a public consultation and advice from philosophers and ethicists <a href={R('raja2020').href} title={R('raja2020').title}>[{R('raja2020').label}]</a>. Small changes of wording carry large commitments: who can count as being in pain, how it can be known, and how pain relates to tissue damage.</p>
+  </header>
+
+  <section class="card cmp" id="cmp" data-pagefind-ignore>
+    <h2>Compare two definitions</h2>
+    <div class="sel">
+      <label>From <select id="d-a">{DEFINITIONS.map((d) => <option value={d.id} selected={d.id === 'iasp1979'}>{d.label}</option>)}</select></label>
+      <label>To <select id="d-b">{DEFINITIONS.map((d) => <option value={d.id} selected={d.id === 'iasp2020'}>{d.label}</option>)}</select></label>
+    </div>
+    <p class="diff" id="d-out" aria-live="polite"></p>
+    <p class="key"><del>removed</del> <ins>added</ins> unchanged</p>
+  </section>
+
+  <section class="vers">
+    <h2>The definitions</h2>
+    <ol class="vl">
+      {DEFINITIONS.map((d) => (
+        <li class={d.official ? 'card v off' : 'card v'}>
+          <p class="v-h">{d.label}{d.official && <span class="badge">Official IASP</span>}</p>
+          <blockquote>“{d.text}”</blockquote>
+          <p class="v-s">{d.note && <>{d.note} </>}{d.refs.map((k, i) => <>{i > 0 && '; '}<a href={R(k).href} title={R(k).title}>{R(k).label}</a></>)}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="two">
+    <div class="card notes">
+      <h2>The 2020 notes</h2>
+      <ul>{NOTES_2020.map((n) => <li>{n}</li>)}</ul>
+      <p class="ety"><strong>Etymology:</strong> {ETYMOLOGY}</p>
+      <p class="fn">{FOOTNOTE}</p>
+      <p class="fn">Quoted from <a href={R('raja2020').href} title={R('raja2020').title}>{R('raja2020').label}</a>.</p>
+    </div>
+    <div class="changes">
+      <h2>What changed, and why</h2>
+      <ul class="chl">{CHANGES.map((c) => <li><strong>{c.phrase}</strong><span>{c.why}</span></li>)}</ul>
+      <p class="fn">Reasons as given by the task force <a href={R('raja2020').href} title={R('raja2020').title}>[{R('raja2020').label}]</a>.</p>
+    </div>
+  </section>
+
+  <section class="prose more">
+    <h2>Questions the definition raises</h2>
+    <ul>
+      <li>"A sensory and emotional experience": how do the two sides relate? See <a href={debateUrl('what-is-pain')}>What is pain?</a></li>
+      <li>"A person's report of an experience as pain should be respected": what, then, can measures of brain activity add? See <a href={debateUrl('knowing-pain')}>Can pain be known from outside?</a></li>
+      <li>"A human or a non-human animal": what evidence would show that an animal, a newborn or a person who cannot communicate is in pain? See <a href={debateUrl('who-can-feel-pain')}>Who can feel pain?</a></li>
+    </ul>
+  </section>
+
+  <script type="application/json" id="d-data" set:html={JSON.stringify(Object.fromEntries(DEFINITIONS.map((d) => [d.id, d.text])))} />
+
+  <style>
+    .cmp { padding: 1.1rem 1.2rem; margin-bottom: 2rem; }
+    .cmp h2 { margin: 0 0 .6rem; font-size: 1.1rem; }
+    .sel { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; font-size: .9rem; }
+    .sel select { font: inherit; margin-left: .4rem; padding: .25rem .4rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); max-width: 100%; }
+    .diff { font: 500 1.25rem/1.6 var(--serif); margin: 1rem 0 .4rem; }
+    .diff del, .key del { color: var(--ev-contra); text-decoration: line-through; background: color-mix(in srgb, var(--ev-contra) 10%, transparent); border-radius: 3px; padding: 0 .1em; }
+    .diff ins, .key ins { color: var(--ev-support); text-decoration: none; background: color-mix(in srgb, var(--ev-support) 14%, transparent); border-bottom: 2px solid var(--ev-support); border-radius: 3px; padding: 0 .1em; }
+    .key { font-size: .78rem; color: var(--ink-3); margin: 0; display: flex; gap: .8rem; }
+    .vers h2, .changes h2, .notes h2 { font-size: 1.15rem; }
+    .vl { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; }
+    .v { padding: .8rem 1rem; }
+    .v.off { border-left: 4px solid var(--d5); }
+    .v-h { font: 600 .9rem var(--font); margin: 0 0 .3rem; display: flex; justify-content: space-between; gap: .5rem; }
+    .badge { font: 600 .64rem var(--font); text-transform: uppercase; letter-spacing: .06em; padding: .08rem .4rem; border-radius: 5px; background: var(--ink); color: var(--bg); white-space: nowrap; }
+    blockquote { margin: 0 0 .4rem; font: 500 1rem/1.5 var(--serif); color: var(--ink); }
+    .v-s { font-size: .78rem; color: var(--ink-3); margin: 0; }
+    .v-s a, .fn a, .more a { text-decoration: none; }
+    .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem 2rem; margin-bottom: 2rem; align-items: start; }
+    @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+    .notes { padding: 1rem 1.2rem; }
+    .notes h2 { margin-top: 0; }
+    .notes ul { padding-left: 1.1rem; display: grid; gap: .4rem; font-size: .95rem; }
+    .ety { font-size: .88rem; color: var(--ink-2); }
+    .fn { font-size: .8rem; color: var(--ink-3); margin: .3rem 0 0; }
+    .changes h2 { margin-top: 0; }
+    .chl { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+    .chl li { display: grid; gap: .2rem; padding-left: .8rem; border-left: 3px solid var(--line-strong); }
+    .chl strong { font-size: .92rem; }
+    .chl span { font-size: .88rem; color: var(--ink-2); }
+    .more { max-width: 50rem; }
+  </style>
+
+  <script>
+    const data: Record<string, string> = JSON.parse(document.getElementById('d-data')!.textContent!);
+    const a = document.getElementById('d-a') as HTMLSelectElement;
+    const b = document.getElementById('d-b') as HTMLSelectElement;
+    const out = document.getElementById('d-out')!;
+    const tok = (s: string) => s.match(/[\w'’-]+|[^\s\w]/g) ?? [];
+    const norm = (w: string) => w.toLowerCase();
+    const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
+    function diff(x: string[], y: string[]) {
+      const n = x.length, m = y.length;
+      const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+      for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = norm(x[i]) === norm(y[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+      const ops: [string, string][] = []; let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (norm(x[i]) === norm(y[j])) { ops.push(['=', y[j]]); i++; j++; }
+        else if (L[i + 1][j] >= L[i][j + 1]) ops.push(['-', x[i++]]);
+        else ops.push(['+', y[j++]]);
+      }
+      while (i < n) ops.push(['-', x[i++]]);
+      while (j < m) ops.push(['+', y[j++]]);
+      return ops;
+    }
+    function render() {
+      const ops = diff(tok(data[a.value]), tok(data[b.value]));
+      let html = '', cur = '', buf: string[] = [];
+      const flush = () => { if (!buf.length) return; const t = esc(buf.join(' ').replace(/ ([,.;:])/g, '$1')); html += cur === '-' ? `<del>${t}</del> ` : cur === '+' ? `<ins>${t}</ins> ` : `${t} `; buf = []; };
+      for (const [op, w] of ops) { if (op !== cur) { flush(); cur = op; } buf.push(w); }
+      flush();
+      out.innerHTML = html.replace(/ ([,.;:])/g, '$1').replace(/ (<(?:ins|del)>)([,.;:])/g, '$1$2');
+    }
+    a.addEventListener('change', render); b.addEventListener('change', render); render();
+  </script>
+</Base>

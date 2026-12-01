@@ -1,0 +1,12 @@
+name: Sex disparity in emergency department analgesia
+kind: clinical
+summary: In 21,851 emergency department discharge notes from Israel and the United States, female patients with pain complaints were less likely than male patients to be prescribed pain medication, even after adjusting for their reported pain scores.
+description: The disparity persisted after adjusting for reported pain scores and patient, physician and department variables, and appeared with both male and female physicians. Female patients' pain scores were 10% less likely to be recorded by nurses, and female patients spent an additional 30 minutes in the emergency department. In a preregistered vignette experiment, nurses (N = 109) rated an otherwise identical patient's pain as less intense when the patient was described as female (mean 72.00 vs 80.37 on a 0 to 100 scale; P = 0.051, d = 0.38).
+refs: [guzikevits2024]
+verdicts:
+  - debate: whose-pain-is-believed
+    position: group-bias
+    fit: fits
+    note: The authors argue that the findings reflect an undertreatment of female patients' pain, building on research showing that women's pain is stereotypically judged as less intense than men's.
+    refs: [guzikevits2024]
+review: draft

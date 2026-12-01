@@ -1,0 +1,12 @@
+name: Mindfulness meditation during noxious stimulation
+kind: experimental
+summary: After four days of mindfulness meditation training, healthy volunteers who meditated during noxious stimulation rated pain unpleasantness 57% and pain intensity 40% lower than at rest, and the two reductions were associated with different brain regions.
+description: In an arterial spin labelling fMRI study, meditation reduced pain-related activation of contralateral primary somatosensory cortex. Reductions in intensity ratings were associated with greater activity in anterior cingulate cortex and anterior insula; reductions in unpleasantness were associated with orbitofrontal cortex activation and thalamic deactivation. The authors note that meditation has long been thought to enable a nonevaluative representation of sensory events.
+refs: [zeidan2011]
+verdicts:
+  - debate: what-is-pain
+    position: multidimensional
+    fit: fits
+    note: The case bears directly on the view; unpleasantness and intensity fell by different amounts, and each reduction was associated with different brain regions, as a multidimensional account with interacting systems expects.
+    refs: [zeidan2011]
+review: draft

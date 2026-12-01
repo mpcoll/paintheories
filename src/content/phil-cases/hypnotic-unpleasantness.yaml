@@ -1,0 +1,17 @@
+name: Hypnotic change in unpleasantness
+kind: experimental
+summary: Hypnotic suggestions changed how unpleasant noxious heat felt without changing how intense it felt, and anterior cingulate activity followed the unpleasantness.
+description: In highly hypnotisable volunteers, suggestions to increase or decrease unpleasantness changed unpleasantness ratings and anterior cingulate cortex activity, while intensity ratings and primary somatosensory cortex activity stayed the same.
+refs: [rainville1997]
+verdicts:
+  - debate: what-is-pain
+    position: multidimensional
+    fit: fits
+    note: A direct demonstration that the affective dimension can change while the sensory dimension stays constant.
+    refs: [rainville1997]
+  - debate: what-is-pain
+    position: perceptual
+    fit: strained
+    note: Representational accounts must explain how unpleasantness can change while sensory content stays the same.
+    refs: [aydede2013]
+review: draft

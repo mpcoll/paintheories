@@ -1,0 +1,17 @@
+name: Referred pain
+kind: clinical
+summary: Pain can be felt in a place other than where it arises, as when pain from spinal structures is felt in a limb. It can be produced in the laboratory by injecting hypertonic saline into a muscle.
+description: Somatic referred pain is pain felt in a limb but arising from spinal structures. In the laboratory, hypertonic saline injected into a muscle such as tibialis anterior produces local pain around the injection site and pain referred to a separate area, and participants can draw both areas. Referred pain shows that where pain is felt and where its cause lies can come apart.
+refs: [bogduk2009, gravennielsen1997, gravennielsen2003]
+verdicts:
+  - debate: where-is-pain
+    position: represented
+    fit: fits
+    note: Treated by perceptual theories as a misrepresentation of where a disturbance is, comparable to a visual illusion.
+    refs: [tye1995, pitcher1970]
+  - debate: where-is-pain
+    position: bodily
+    fit: strained
+    note: The case directly bears on the bodily view. If pains are states of the body parts where they are felt, the view must say that the pain is a state of the referral area, where there is no damage, rather than of the tissue that causes it.
+    refs: [hyman2003, bogduk2009]
+review: draft
