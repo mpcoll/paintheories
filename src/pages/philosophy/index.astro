@@ -20,6 +20,14 @@ const cases = await getPhilCases();
       <strong>Defining pain</strong>
       <span>The IASP definitions of 1979 and 2020, the 2019 proposal and rival definitions, compared word by word, with the reasons for each change.</span>
     </a>
+    <a class="card tool" href={url('philosophy/reading/')}>
+      <strong>Reading paths</strong>
+      <span>Ordered reading lists through the sources, from a first overview to sentience, ethics and traditions.</span>
+    </a>
+    <a class="card tool" href={url('philosophy/glossary/')}>
+      <strong>Glossary</strong>
+      <span>Plain definitions of the philosophical terms used here, each with its source.</span>
+    </a>
     <a class="card tool" href={url('philosophy/cases/')}>
       <strong>Cases and positions</strong>
       <span>{cases.length} clinical cases, experiments and thought experiments, and how each position handles them.</span>
@@ -40,7 +48,7 @@ const cases = await getPhilCases();
   <p class="muted fine">All entries are drafts for expert review. Every position is attributed to the authors who defend it, and every argument to the source that makes it.</p>
 
   <style>
-    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+    .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
     @media (max-width: 700px) { .tools { grid-template-columns: 1fr; } }
     .tool { display: grid; gap: .25rem; padding: 1rem 1.1rem; text-decoration: none; color: inherit; border-left: 4px solid var(--d5); }
     .tool strong { font: 600 1.05rem var(--serif); color: var(--accent-ink); }

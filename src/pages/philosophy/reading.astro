@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url, cite, formatReference, resolveRefs } from '../../lib/data';
+import { debateUrl, getDebates } from '../../lib/philosophy';
+
+/** Curated reading paths. Notes describe each work only by what its title and its use on this site establish. */
+const PATHS = [
+  {
+    id: 'start', title: 'Start here', intro: 'Three entry points: the standard encyclopedia overview, the reasoning behind the current definition, and a book built around one clinical puzzle.',
+    items: [
+      { k: 'aydede2019b', note: 'Encyclopedia overview of philosophical theories of pain.' },
+      { k: 'raja2020', note: 'The IASP task force explains the 2020 definition and the choices behind each word.', link: { label: 'Defining pain', path: 'philosophy/definition/' } },
+      { k: 'aydede2019', note: 'A philosopher asks whether the IASP definition needed updating.' },
+      { k: 'grahek2007', note: 'A book-length study of pain asymbolia and what it shows about the sensory and affective sides of pain.' },
+    ],
+  },
+  {
+    id: 'nature', title: 'What pain is, and why it is bad', intro: 'Representational theories and the problem of unpleasantness.', debates: ['what-is-pain', 'is-pain-bad'],
+    items: [
+      { k: 'tye1995', note: 'A representationalist account of consciousness that treats pain as a test case.' },
+      { k: 'aydede2013', note: 'Why affect is a problem for representationalism.' },
+      { k: 'cutter2011', note: 'Representing damage as bad as the source of painfulness.' },
+      { k: 'bain2013', note: 'The evaluativist reading of pain asymbolia.' },
+      { k: 'klein2015', note: 'Pain as a command: the imperativist book.' },
+      { k: 'corns2014', note: 'Unpleasantness and motivation come apart.' },
+      { k: 'kahane2009', note: 'Is pain bad because we dislike it?' },
+      { k: 'massin2017', note: 'The case that pain is bad by nature.' },
+      { k: 'cassel1982', note: 'Suffering, not pain alone, as the concern of medicine.' },
+    ],
+  },
+  {
+    id: 'body', title: 'Pain and the body', intro: 'Where pains are, and what ordinary talk of pain locations means.', debates: ['where-is-pain'],
+    items: [
+      { k: 'hyman2003', note: 'Pains are where we say they are.' },
+      { k: 'reuter2018', note: 'Experimental philosophy on where people place pain.' },
+      { k: 'borg2019', note: 'Is the ordinary concept of pain ambiguous between feeling and bodily condition?' },
+    ],
+  },
+  {
+    id: 'knowing', title: 'Knowing and measuring pain', intro: 'From the problem of other minds to brain-based pain markers.', debates: ['knowing-pain', 'is-social-pain-pain'],
+    items: [
+      { k: 'avramides2023', note: 'Encyclopedia entry on the problem of other minds.' },
+      { k: 'candlish2019', note: "Encyclopedia entry on Wittgenstein's private language argument." },
+      { k: 'poldrack2006', note: 'The limits of reverse inference from brain activity to mental states.' },
+      { k: 'wager2013', note: 'An fMRI signature of physical pain.', link: { label: 'Neuroimaging', path: 'biology/imaging/' } },
+      { k: 'mouraux2009', note: 'Laser-evoked potentials are not specific to nociception.', link: { label: 'EEG', path: 'assessment/eeg/' } },
+      { k: 'hu2019', note: 'A neural indicator of pain sensitivity across individuals and species.' },
+      { k: 'davis2017', note: 'An IASP task force on brain imaging tests for chronic pain: medical, legal and ethical issues.' },
+      { k: 'eisenberger2003', note: 'An fMRI study of social exclusion, the starting point of the social pain overlap view.' },
+      { k: 'woo2014', note: 'Separate brain representations for physical pain and social rejection.' },
+    ],
+  },
+  {
+    id: 'moral', title: 'Who can feel pain?', intro: 'Sentience, precaution, and the hardest cases. Read the paired papers together.', debates: ['who-can-feel-pain'],
+    items: [
+      { k: 'birch2017', note: 'A precautionary framework for animal sentience.' },
+      { k: 'birch2021', note: 'The evidence review on cephalopods and decapods; both groups are covered by the UK Animal Welfare (Sentience) Act 2022.' },
+      { k: 'key2016', note: 'The argument that fish do not feel pain.' },
+      { k: 'sneddon2016', note: 'A reply, read alongside Key.' },
+      { k: 'anand1987', note: 'A review of the evidence on pain in the neonate and fetus.' },
+      { k: 'derbyshire2020', note: 'A reconsideration of fetal pain.' },
+      { k: 'rcog2022', note: "The Royal College's 2022 evidence review on fetal awareness." },
+      { k: 'birch2024', note: 'A book on sentience in uncertain cases, including AI systems.' },
+    ],
+  },
+  {
+    id: 'ethics', title: 'Ethics of pain', intro: 'Rights, trust and bias.', debates: ['what-we-owe', 'whose-pain-is-believed'],
+    items: [
+      { k: 'brennan2007', note: 'Pain management as a human right.' },
+      { k: 'sullivan2023', note: 'A critique of the right to pain relief and its role in the opioid epidemic.' },
+      { k: 'fricker2007', note: 'The book that named epistemic injustice.' },
+      { k: 'buchman2016', note: 'Epistemic injustice applied to chronic pain.' },
+      { k: 'hoffman2016', note: 'False beliefs about biological differences and racial bias in pain assessment.' },
+      { k: 'miller2005', note: 'Deception in placebo research.' },
+    ],
+  },
+  {
+    id: 'traditions', title: 'Traditions and culture', intro: 'How philosophical, religious and cultural traditions have understood pain.', debates: ['traditions'],
+    items: [
+      { k: 'siderits2023', note: 'Encyclopedia entry on the Buddha and early Buddhist thought.' },
+      { k: 'durand2023', note: 'Encyclopedia entry on Stoicism.' },
+      { k: 'leder1990', note: 'A phenomenology of the body, including how pain makes it reappear.' },
+      { k: 'scarry1985', note: 'Pain and the limits of language.' },
+      { k: 'morris1991', note: 'A cultural history of pain.' },
+      { k: 'bourke2013', note: 'A historian asks what pain is.' },
+    ],
+  },
+];
+const refs = await resolveRefs([...new Set(PATHS.flatMap((p) => p.items.map((i) => i.k)))].map((id) => ({ id, collection: 'references' })));
+const byId = new Map(refs.map((r) => [r.id, r]));
+const dTitle = new Map((await getDebates()).map((d) => [d.id, d.data.title]));
+---
+
+<Base title="Reading paths in pain philosophy" description="Guided reading lists for pain scientists and students: what pain is, pain and the body, knowing and measuring pain, who can feel pain, ethics, and traditions.">
+  <header class="page-head">
+    <p class="eyebrow">Pain Philosophy · reading</p>
+    <h1>Reading paths</h1>
+    <p class="lede">Short, ordered reading lists through the sources cited in this module, for pain scientists and students. Start with the first path, then follow the questions that matter for your work.</p>
+  </header>
+
+  <nav class="rp-jump" aria-label="Paths" data-pagefind-ignore>
+    {PATHS.map((p, i) => <a href={`#r-${p.id}`}><span>{i + 1}</span>{p.title}</a>)}
+  </nav>
+
+  {PATHS.map((p, i) => (
+    <section class="card rp" id={`r-${p.id}`}>
+      <p class="rp-n">Path {i + 1}</p>
+      <h2>{p.title}</h2>
+      <p class="rp-i">{p.intro}{p.debates && <> Related: {p.debates.map((d, k) => <>{k > 0 && ', '}<a href={debateUrl(d)}>{dTitle.get(d) ?? d}</a></>)}.</>}</p>
+      <ol class="rl">
+        {p.items.map((it) => { const r = byId.get(it.k)!; const f = formatReference(r.data); return (
+          <li>
+            <p class="rl-n">{it.note}{it.link && <> <a class="rl-l" href={url(it.link.path)}>{it.link.label} →</a></>}</p>
+            <p class="rl-r">{f.text} {f.doiUrl ? <a href={f.doiUrl}>DOI ↗</a> : r.data.url && <a href={r.data.url}>Link ↗</a>}</p>
+          </li>
+        ); })}
+      </ol>
+    </section>
+  ))}
+
+  <style>
+    .rp-jump { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.4rem; }
+    .rp-jump a { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; padding: .25rem .65rem .25rem .3rem; border: 1px solid var(--line-strong); border-radius: 999px; text-decoration: none; color: var(--ink-2); background: var(--surface); }
+    .rp-jump span { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--d5); color: var(--bg); font: 700 .7rem var(--font); }
+    .rp { padding: 1rem 1.2rem; margin-bottom: 1.2rem; border-left: 4px solid var(--d5); scroll-margin-top: 5rem; }
+    .rp-n { font: 600 .68rem var(--font); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin: 0; }
+    .rp h2 { margin: .15rem 0 .3rem; font-size: 1.25rem; }
+    .rp-i { color: var(--ink-2); margin: 0 0 .7rem; font-size: .95rem; }
+    .rp-i a, .rl a { text-decoration: none; }
+    .rl { margin: 0; padding-left: 1.4rem; display: grid; gap: .6rem; }
+    .rl-n { margin: 0; font-weight: 500; }
+    .rl-l { font-weight: 400; font-size: .86rem; }
+    .rl-r { margin: .1rem 0 0; font-size: .82rem; color: var(--ink-3); }
+  </style>
+</Base>

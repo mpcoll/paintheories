@@ -1,0 +1,17 @@
+name: Pain in people who cannot report it
+kind: clinical
+summary: People with advanced dementia, and critically ill patients who are intubated or unconscious, often cannot say whether or how much they hurt. Observational tools score behaviour such as facial expression instead, and are validated against self-report or other scales where possible.
+description: The Pain Assessment in Advanced Dementia (PAINAD) scale, a five-item observational tool scored from 0 to 10, was developed with 19 residents with advanced dementia who were aphasic or lacked the ability to report their degree of pain; its scores correlated with a discomfort scale and differed before and after pain medication. The Critical-Care Pain Observation Tool was validated in 105 cardiac surgery patients in intensive care, assessed while unconscious and intubated, conscious and intubated, and after extubation; scores were associated with the patients' self-reports and were higher during repositioning than at rest. In 42 people with dementia and 54 controls, facial responses to pressure pain were increased in the patients and closely related to stimulus intensity, while their capacity to give self-report ratings was diminished.
+refs: [warden2003, gelinas2006, kunz2007]
+verdicts:
+  - debate: knowing-pain
+    position: self-report
+    fit: strained
+    note: Self-report is not available from many people with dementia or brain damage, and the IASP notes say that inability to communicate does not negate the possibility of pain, so here the view must rest on other evidence; observational tools are themselves validated against reports where patients can give them.
+    refs: [hadjistavropoulos2002, raja2020, gelinas2006]
+  - debate: knowing-pain
+    position: observation
+    fit: fits
+    note: Observational measures were developed for exactly these patients. In dementia, facial responses tracked stimulus intensity while the capacity for self-report was diminished.
+    refs: [hadjistavropoulos2002, kunz2007, warden2003]
+review: draft

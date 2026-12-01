@@ -500,4 +500,16 @@ const philCases = defineCollection({
   }),
 });
 
-export const collections = { references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments, painModels, painParadigms, debates, philCases };
+const glossary = defineCollection({
+  loader: file('src/data/phil-glossary.yaml'),
+  schema: z.object({
+    term: z.string(),
+    aliases: z.array(z.string()).default([]),
+    definition: z.string().max(450),
+    refs: z.array(reference('references')).min(1),
+    debates: z.array(reference('debates')).default([]),
+    seeAlso: z.array(z.string()).default([]), // other glossary ids
+  }),
+});
+
+export const collections = { references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments, painModels, painParadigms, debates, philCases, glossary };

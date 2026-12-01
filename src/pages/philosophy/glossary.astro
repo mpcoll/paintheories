@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, cite, resolveRefs } from '../../lib/data';
+import { getDebates, debateUrl } from '../../lib/philosophy';
+
+const terms = (await getCollection('glossary')).sort((a, b) => a.data.term.localeCompare(b.data.term));
+const debates = new Map((await getDebates()).map((d) => [d.id, d.data.title]));
+const termName = new Map(terms.map((t) => [t.id, t.data.term]));
+const refs = await resolveRefs([...new Set(terms.flatMap((t) => t.data.refs.map((r) => r.id)))].map((id) => ({ id, collection: 'references' })));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : x.data.url ?? url(`references/#${x.id}`), title: x.data.title }]));
+const letters = [...new Set(terms.map((t) => t.data.term[0].toUpperCase()))];
+---
+
+<Base title="Glossary of pain philosophy" description="Plain definitions of the philosophical terms used on Pain Knowledge, from qualia and representationalism to sentience and epistemic injustice, each with its source.">
+  <header class="page-head">
+    <p class="eyebrow">Pain Philosophy · glossary</p>
+    <h1>Glossary</h1>
+    <p class="lede">{terms.length} terms that pain scientists meet in the philosophy of pain, each defined in plain words with the source the definition rests on and the questions where it matters.</p>
+  </header>
+
+  <div class="gl-bar" data-pagefind-ignore>
+    <label class="gl-s"><span class="vh">Filter terms</span><input id="gl-q" type="search" placeholder="Filter terms" autocomplete="off" /></label>
+    <nav class="gl-l" aria-label="Letters">{letters.map((l) => <a href={`#l-${l}`}>{l}</a>)}</nav>
+  </div>
+
+  <dl class="gl" id="gl">
+    {terms.map((t, i) => {
+      const L = t.data.term[0].toUpperCase();
+      const first = i === 0 || terms[i - 1].data.term[0].toUpperCase() !== L;
+      return (
+        <div class="gi" id={`g-${t.id}`} data-s={`${t.data.term} ${t.data.aliases.join(' ')} ${t.data.definition}`.toLowerCase()}>
+          {first && <span class="anchor" id={`l-${L}`}></span>}
+          <dt>{t.data.term}{t.data.aliases.length > 0 && <span class="al"> ({t.data.aliases.join(', ')})</span>}</dt>
+          <dd>
+            <p>{t.data.definition} <span class="refl">{t.data.refs.map((r, k) => { const c = rl.get(r.id)!; return <>{k > 0 && '; '}<a href={c.href} title={c.title}>{c.label}</a></>; })}</span></p>
+            {(t.data.debates.length > 0 || t.data.seeAlso.length > 0) && (
+              <p class="gx">
+                {t.data.debates.length > 0 && <span>In: {t.data.debates.map((d, k) => <>{k > 0 && ' · '}<a href={debateUrl(d.id)}>{debates.get(d.id) ?? d.id}</a></>)}</span>}
+                {t.data.seeAlso.filter((s) => termName.has(s)).length > 0 && <span>See also: {t.data.seeAlso.filter((s) => termName.has(s)).map((s, k) => <>{k > 0 && ', '}<a href={`#g-${s}`}>{termName.get(s)}</a></>)}</span>}
+              </p>
+            )}
+          </dd>
+        </div>
+      );
+    })}
+  </dl>
+  <p class="muted none" id="gl-none" hidden>No term matches.</p>
+
+  <style>
+    .gl-bar { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-bottom: 1.2rem; }
+    .gl-s input { font: inherit; padding: .4rem .7rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); width: min(22rem, 100%); }
+    .gl-l { display: flex; flex-wrap: wrap; gap: .2rem; }
+    .gl-l a { font: 600 .82rem var(--font); text-decoration: none; padding: .1rem .4rem; border-radius: 5px; color: var(--accent-ink); }
+    .gl-l a:hover { background: var(--accent-soft); }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .gl { margin: 0; display: grid; gap: 0; max-width: 54rem; }
+    .gi { position: relative; padding: .8rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 5rem; }
+    .gi:target { background: var(--accent-soft); }
+    .anchor { position: absolute; top: -5rem; }
+    .gi dt { font: 600 1.1rem var(--serif); }
+    .al { font: 400 .88rem var(--font); color: var(--ink-3); }
+    .gi dd { margin: .25rem 0 0; }
+    .gi dd p { margin: 0; }
+    .refl { font-size: .8rem; color: var(--ink-3); }
+    .refl a, .gx a { text-decoration: none; }
+    .gx { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; font-size: .84rem; color: var(--ink-3); margin-top: .3rem !important; }
+  </style>
+
+  <script>
+    const q = document.getElementById('gl-q') as HTMLInputElement;
+    const items = document.querySelectorAll<HTMLElement>('#gl .gi');
+    const none = document.getElementById('gl-none')!;
+    q.addEventListener('input', () => {
+      const v = q.value.trim().toLowerCase(); let n = 0;
+      items.forEach((it) => { const ok = !v || it.dataset.s!.includes(v); it.hidden = !ok; if (ok) n++; });
+      none.hidden = n > 0;
+    });
+  </script>
+</Base>

@@ -220,3 +220,10 @@ Mind and body (batch a: is-pain-bad, where-is-pain, is-social-pain-pain):
 - Verdicts that are our reading of the case: pleasant-pain (attitude fits, axiological strained), pain-without-minding (attitude fits, phenomenal strained), congenital insensitivity (valuable fits), referred-pain (bodily strained), pain-asymbolia (attitude fits).
 - No separate imperativist position on pain's badness; no philosopher defending "pain is in the brain" (the central position uses Melzack only).
 - Reference metadata corrected after merging: bourke2013 and lee2005 titles, birch2024 and sullivan2023 publisher (and sullivan2023 type: book). Web sources carry their url.
+
+Glossary and new cases (batch g, 2026-12-01):
+- 31 glossary terms drawn from SEP entries, abstracts or the LSE report; SEP entries added as manual references with URLs (tye2025, levin2023, smart2007, bickle2020, ramsey2024, lycan2023, smith2013, coseru2012, grasswick2026, weatherson2026).
+- Verdicts that are our reading: thermal grill vs homeostatic (fits; links Craig & Bushnell's temperature-pain integration to craig2003); nociplastic case vs epistemic injustice (second sentence inferred from tosas2021) and vs multidimensional (rests on raja2020's rationale for "or resembling").
+- Mad pain and Martian pain follows Weatherson's SEP summary; Lewis's text not read; no verdicts given.
+- Hall's itch command quoted via the SEP Pain entry, not Hall directly. Dys-appearance rests on zeiler2010 and papers citing Leder.
+- Argument maps are derived automatically from the arguments and their sources; an arrow means a cited work makes that objection, not that the authors engaged each other directly.

@@ -1,0 +1,22 @@
+name: Chronic pain without identifiable tissue damage
+kind: clinical
+summary: Many people have chronic pain that is more widespread or intense than identifiable tissue or nerve damage would lead one to expect, as in fibromyalgia. Such pain is now called nociplastic, and the 2020 IASP definition covers pain that only resembles pain from tissue damage.
+description: Nociplastic pain was proposed as a third mechanistic descriptor alongside nociceptive and neuropathic pain. Its symptoms include multifocal pain that is more widespread or intense, or both, than would be expected given the amount of identifiable tissue or nerve damage, with other symptoms such as fatigue and problems of sleep, memory and mood. It can occur in isolation, as in fibromyalgia or tension-type headache, or together with nociceptive or neuropathic pain, as in chronic low back pain. The 2020 IASP definition describes pain as associated with, "or resembling that associated with", actual or potential tissue damage; the task force notes that pain can occur without tissue damage and required the definition to apply to all conditions regardless of pathophysiology.
+refs: [kosek2016, fitzcharles2021, raja2020]
+verdicts:
+  - debate: knowing-pain
+    position: self-report
+    fit: fits
+    note: The case directly bears on the self-report view. The 1979 IASP note said that many people report pain in the absence of tissue damage or any likely pathophysiological cause, and that if they regard their experience as pain and report it as pain, it should be accepted as pain; the 2020 notes say that a person's report of an experience as pain should be respected.
+    refs: [aydede2019b, raja2020]
+  - debate: whose-pain-is-believed
+    position: epistemic-injustice
+    fit: fits
+    note: Tosas traces most of the downgrading of pain sufferers' credibility to the difficulty of communicating pain or to the widespread belief that pathology is always the result of objective tissue damage. The case directly bears on the second cause, since here no sufficient tissue damage is found.
+    refs: [tosas2021]
+  - debate: what-is-pain
+    position: multidimensional
+    fit: fits
+    note: The IASP definition that this position adopts was revised to cover experiences resembling those associated with tissue damage, because pain can occur without it.
+    refs: [raja2020]
+review: draft

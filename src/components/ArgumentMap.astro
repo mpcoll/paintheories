@@ -1,0 +1,179 @@
+---
+/**
+ * Argument map for a philosophy debate, derived only from sourced data:
+ * - positions on an inner ring;
+ * - an objection to position A drawn from position B when the objection cites a work that defends B;
+ * - otherwise from a critic node (one per cited work), on the outer ring near its targets;
+ * - dashed green edges when a supporting argument for A cites a work that defends B.
+ * Clicking an edge or a critic shows the argument and its source.
+ */
+interface Arg { text: string; refs: { id: string }[] }
+interface Pos { id: string; name: string; proponents: { id: string }[]; for: Arg[]; against: Arg[] }
+interface Props { positions: Pos[]; labels: Record<string, string>; id: string }
+const { positions, labels, id } = Astro.props;
+
+const W = 780, H = 640, cx = W / 2, cy = H / 2, R1 = 165, R2 = 280;
+const n = positions.length;
+const ang = (i: number) => -Math.PI / 2 + (2 * Math.PI * i) / n;
+const P = positions.map((p, i) => ({ ...p, a: ang(i), x: cx + R1 * Math.cos(ang(i)), y: cy + R1 * Math.sin(ang(i)) }));
+const defends = (ref: string) => P.filter((p) => p.proponents.some((r) => r.id === ref));
+
+type Edge = { from: string; to: string; kind: 'objects' | 'supports'; text: string; refs: string[] };
+const edges: Edge[] = [];
+const critics = new Map<string, { id: string; targets: number[] }>();
+P.forEach((p, ti) => {
+  p.against.forEach((arg) => {
+    arg.refs.forEach((r) => {
+      const ds = defends(r.id).filter((d) => d.id !== p.id);
+      if (ds.length) ds.forEach((d) => edges.push({ from: `p:${d.id}`, to: p.id, kind: 'objects', text: arg.text, refs: arg.refs.map((x) => x.id) }));
+      else if (!p.proponents.some((x) => x.id === r.id)) {
+        const c = critics.get(r.id) ?? { id: r.id, targets: [] };
+        c.targets.push(ti); critics.set(r.id, c);
+        edges.push({ from: `c:${r.id}`, to: p.id, kind: 'objects', text: arg.text, refs: arg.refs.map((x) => x.id) });
+      }
+    });
+  });
+  p.for.forEach((arg) => arg.refs.forEach((r) => defends(r.id).filter((d) => d.id !== p.id).forEach((d) => edges.push({ from: `p:${d.id}`, to: p.id, kind: 'supports', text: arg.text, refs: arg.refs.map((x) => x.id) }))));
+});
+// de-duplicate identical edges (same from, to, kind, text)
+const seen = new Set<string>();
+const E = edges.filter((e) => { const k = `${e.from}|${e.to}|${e.kind}|${e.text}`; if (seen.has(k)) return false; seen.add(k); return true; });
+
+// critic placement: circular mean of targets' angles, then spread to a minimum separation
+const C = [...critics.values()].map((c) => {
+  const sx = c.targets.reduce((s, t) => s + Math.cos(P[t].a), 0), sy = c.targets.reduce((s, t) => s + Math.sin(P[t].a), 0);
+  return { ...c, a: Math.atan2(sy, sx) };
+}).sort((a, b) => a.a - b.a);
+const minSep = C.length ? Math.min((2 * Math.PI) / C.length, 0.3) : 0;
+for (let it = 0; it < 60; it++) for (let i = 0; i < C.length; i++) {
+  const a = C[i], b = C[(i + 1) % C.length];
+  let d = b.a - a.a; if (i === C.length - 1) d += 2 * Math.PI;
+  if (C.length > 1 && d < minSep) { const push = (minSep - d) / 2; a.a -= push; b.a += push; }
+}
+const CX = C.map((c) => ({ ...c, x: cx + R2 * Math.cos(c.a), y: cy + R2 * Math.sin(c.a) }));
+const pt = (key: string): { x: number; y: number } => key.startsWith('p:') ? P.find((p) => p.id === key.slice(2))! : CX.find((c) => c.id === key.slice(2))!;
+const wrap = (s: string, max = 16) => { const out: string[] = []; let line = ''; for (const w of s.split(' ')) { if ((line + ' ' + w).trim().length > max && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); } if (line) out.push(line); return out; };
+const boxH = (s: string) => wrap(s).length * 13 + 12;
+// distance from a node centre to its edge along direction (ux, uy): boxes for positions, circles for critics
+const reach = (key: string, ux: number, uy: number) => {
+  if (!key.startsWith('p:')) return 11;
+  const h = boxH(posName[key.slice(2)]) / 2 + 3, w = 59;
+  return Math.min(Math.abs(ux) > 1e-6 ? w / Math.abs(ux) : Infinity, Math.abs(uy) > 1e-6 ? h / Math.abs(uy) : Infinity);
+};
+const seg = (ka: string, kb: string, bend: number) => {
+  const a = pt(ka), b = pt(kb);
+  const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  const ra = reach(ka, ux, uy), rb = reach(kb, -ux, -uy) + 2;
+  const sx = a.x + ux * ra, sy = a.y + uy * ra, ex = b.x - ux * rb, ey = b.y - uy * rb;
+  const mx = (sx + ex) / 2 - uy * bend, my = (sy + ey) / 2 + ux * bend;
+  return `M${sx.toFixed(1)},${sy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`;
+};
+const posName = Object.fromEntries(P.map((p) => [p.id, p.name]));
+const edgeData = E.map((e, i) => ({ ...e, i, d: seg(e.from, `p:${e.to}`, e.from.startsWith('p:') ? 22 : 0) }));
+const panel = edgeData.map((e) => ({ i: e.i, kind: e.kind, from: e.from.startsWith('p:') ? posName[e.from.slice(2)] : labels[e.from.slice(2)] ?? e.from.slice(2), to: posName[e.to], text: e.text, refs: e.refs.map((r) => labels[r] ?? r) }));
+---
+{E.length > 0 && (
+<section class="am card" id={id} data-pagefind-ignore>
+  <div class="am-head">
+    <h2>Argument map</h2>
+    <p class="am-key"><span class="k obj"></span>objects to <span class="k sup"></span>supports <span class="k crit"></span>critic not defending a position here</p>
+  </div>
+  <div class="am-grid">
+    <div class="am-svgwrap">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of which sources object to or support which positions in this debate">
+        <defs>
+          <marker id={`${id}-ao`} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-o" /></marker>
+          <marker id={`${id}-as`} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-s" /></marker>
+        </defs>
+        {edgeData.map((e) => (
+          <g class={`ed ${e.kind}`} data-e={e.i} tabindex="0" role="button" aria-label={`${panel[e.i].from} ${e.kind === 'objects' ? 'objects to' : 'supports'} ${panel[e.i].to}`}>
+            <path d={e.d} class="hit" />
+            <path d={e.d} class="ln" marker-end={`url(#${id}-${e.kind === 'objects' ? 'ao' : 'as'})`} />
+          </g>
+        ))}
+        {CX.map((c) => {
+          const lab = labels[c.id] ?? c.id; const lines = wrap(lab, 14);
+          return (
+            <g class="cr" data-c={c.id} tabindex="0" role="button" aria-label={`Critic: ${lab}`}>
+              <circle cx={c.x} cy={c.y} r="8" />
+              {lines.map((l, k) => <text x={c.x + (Math.cos(c.a) >= 0 ? 12 : -12)} y={c.y + 4 + (k - (lines.length - 1) / 2) * 12} text-anchor={Math.cos(c.a) >= 0 ? 'start' : 'end'}>{l}</text>)}
+            </g>
+          );
+        })}
+        {P.map((p) => { const lines = wrap(p.name); const h = boxH(p.name); return (
+          <g class="pn">
+            <rect x={p.x - 56} y={p.y - h / 2} width="112" height={h} rx="8" />
+            {lines.map((l, k) => <text x={p.x} y={p.y - h / 2 + 18 + k * 13} text-anchor="middle">{l}</text>)}
+          </g>
+        ); })}
+      </svg>
+    </div>
+    <div class="am-panel" aria-live="polite">
+      <p class="am-hint">Select an arrow or a critic to read the argument. Arrows come only from sources cited on this page.</p>
+      <div class="am-out"></div>
+    </div>
+  </div>
+  <script type="application/json" class="am-data" set:html={JSON.stringify(panel)} />
+</section>
+)}
+
+<style>
+  .am { padding: 1rem 1.1rem; margin-bottom: 2.2rem; }
+  .am-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; }
+  .am-head h2 { margin: 0; font-size: 1.15rem; }
+  .am-key { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; font-size: .78rem; color: var(--ink-3); margin: 0; }
+  .k { display: inline-block; width: 18px; height: 0; border-top: 2px solid; margin-left: .4rem; }
+  .k.obj { border-color: var(--ev-contra); }
+  .k.sup { border-color: var(--ev-support); border-top-style: dashed; }
+  .k.crit { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--ink-3); }
+  .am-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem 1.4rem; margin-top: .5rem; align-items: start; }
+  @media (max-width: 900px) { .am-grid { grid-template-columns: minmax(0, 1fr); } }
+  .am-svgwrap { overflow-x: auto; }
+  .am-svgwrap svg { width: 100%; min-width: 520px; height: auto; display: block; }
+  .ed { cursor: pointer; outline: none; }
+  .ed .hit { fill: none; stroke: transparent; stroke-width: 12; }
+  .ed .ln { fill: none; stroke-width: 1.8; opacity: .75; }
+  .ed.objects .ln { stroke: var(--ev-contra); }
+  .ed.supports .ln { stroke: var(--ev-support); stroke-dasharray: 5 4; }
+  .ed:hover .ln, .ed:focus .ln, .ed.on .ln { stroke-width: 3.2; opacity: 1; }
+  .ah-o { fill: var(--ev-contra); }
+  .ah-s { fill: var(--ev-support); }
+  .pn rect { fill: var(--surface); stroke: var(--d5); stroke-width: 2; }
+  .pn text { font: 600 11px var(--font); fill: var(--ink); }
+  .cr { cursor: pointer; outline: none; }
+  .cr circle { fill: var(--ink-3); }
+  .cr text { font: 500 10.5px var(--font); fill: var(--ink-2); }
+  .cr:hover circle, .cr:focus circle, .cr.on circle { fill: var(--accent); }
+  .am-panel { font-size: .9rem; }
+  .am-hint { color: var(--ink-3); font-size: .84rem; margin: 0 0 .5rem; }
+  .am-out :global(.ai) { border-left: 3px solid var(--ev-contra); padding: .2rem 0 .2rem .7rem; margin: 0 0 .7rem; }
+  .am-out :global(.ai.supports) { border-left-color: var(--ev-support); }
+  .am-out :global(.ai-h) { font-weight: 600; margin: 0 0 .2rem; }
+  .am-out :global(.ai-r) { font-size: .78rem; color: var(--ink-3); margin: .2rem 0 0; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.am').forEach((root) => {
+    const data: { i: number; kind: string; from: string; to: string; text: string; refs: string[] }[] = JSON.parse(root.querySelector('.am-data')!.textContent!);
+    const out = root.querySelector<HTMLElement>('.am-out')!;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const show = (items: typeof data) => {
+      out.innerHTML = items.map((d) => `<div class="ai ${d.kind}"><p class="ai-h">${esc(d.from)} ${d.kind === 'objects' ? 'objects to' : 'supports'} ${esc(d.to)}</p><p>${esc(d.text)}</p><p class="ai-r">${esc(d.refs.join('; '))}</p></div>`).join('');
+    };
+    const clear = () => root.querySelectorAll('.on').forEach((x) => x.classList.remove('on'));
+    root.querySelectorAll<SVGGElement>('.ed').forEach((g) => {
+      const act = () => { clear(); g.classList.add('on'); show([data[+g.dataset.e!]]); };
+      g.addEventListener('click', act); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+    });
+    root.querySelectorAll<SVGGElement>('.cr').forEach((g) => {
+      const act = () => {
+        clear(); g.classList.add('on');
+        const from = g.getAttribute('aria-label')!.replace('Critic: ', '');
+        const items = data.filter((d) => d.from === from);
+        root.querySelectorAll<SVGGElement>('.ed').forEach((e) => { if (data[+e.dataset.e!].from === from) e.classList.add('on'); });
+        show(items);
+      };
+      g.addEventListener('click', act); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+    });
+  });
+</script>

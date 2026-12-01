@@ -1,0 +1,22 @@
+name: Itch and pain
+kind: everyday
+summary: Itch and pain are both unpleasant bodily sensations, yet itch is tied to scratching in a way pain is not. In mice, removing certain spinal or sensory neurons greatly reduced scratching to itchy stimuli while pain behaviour was unaffected.
+description: Hall notes that many bodily sensations are closely connected with specific actions, itches with scratching and hunger with eating, and that these connections have the feel of conceptual connections. The 2020 IASP definition keeps a reference to tissue damage partly to distinguish pain from other aversive experiences such as itch, nausea and dizziness. In mice, ablating spinal lamina I neurons that express the gastrin-releasing peptide receptor produced profound scratching deficits to all pruritogens tested while pain behaviours were unaffected; ablating MrgprA3-positive sensory neurons reduced scratching while pain sensitivity remained intact, although these neurons also respond to noxious heat.
+refs: [hall2008, raja2020, sun2009, han2012]
+verdicts:
+  - debate: what-is-pain
+    position: imperative
+    fit: fits
+    note: Hall built the imperative account from itch, whose content he gives as "Scratch!", to explain the tie between bodily sensations and actions; on his account a pain commands something like "Stop doing what you're doing with this bodily part". Itch and pain then differ in what they command.
+    refs: [hall2008, aydede2019b]
+  - debate: what-is-pain
+    position: perceptual
+    fit: strained
+    note: Lycan notes that even weak representationalism is somewhat controversial for pains and itches, since it is not obvious that they represent anything. Hall ascribes to itch an imperative rather than, strictly speaking, a representational content.
+    refs: [lycan2023, hall2008]
+  - debate: what-is-pain
+    position: homeostatic
+    fit: fits
+    note: Craig counts itch, with temperature, hunger and thirst, among the homeostatic emotions to which he assigns pain; each is both a distinct sensation and a motivation.
+    refs: [craig2003]
+review: draft

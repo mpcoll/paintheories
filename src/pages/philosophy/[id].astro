@@ -2,6 +2,7 @@
 import { getEntries, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
+import ArgumentMap from '../../components/ArgumentMap.astro';
 import { url, cite, formatReference, resolveRefs } from '../../lib/data';
 import { getDebates, getPhilCases, debateUrl, casesFor, type Debate } from '../../lib/philosophy';
 import { instrumentUrl } from '../../lib/assessment';
@@ -24,6 +25,7 @@ const refIds = [...new Set([
 const refs = await resolveRefs(refIds.map((id) => ({ id, collection: 'references' })));
 const byId = new Map(refs.map((r) => [r.id, r]));
 const L = (rs: { id: string }[]) => rs.map((r) => byId.get(r.id)!).filter(Boolean).map((r) => ({ label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : r.data.url ?? url(`references/#${r.id}`), title: r.data.title }));
+const refLabels = Object.fromEntries(refs.map((r) => [r.id, cite(r)]));
 const sortedRefs = [...refs].sort((a, b) => a.data.authors[0].localeCompare(b.data.authors[0]) || a.data.year - b.data.year);
 const get = async (col: string, rs: { id: string }[]) => (rs.length ? ((await getEntries(rs.map((r) => ({ collection: col as any, id: r.id })))) as any[]) : []);
 const theories = await get('theories', d.theories);
@@ -71,6 +73,8 @@ const verdict = (c: (typeof cases)[number], pid: string) => c.data.verdicts.find
       </article>
     ))}
   </section>
+
+  <ArgumentMap positions={d.positions as any} labels={refLabels} id={`am-${debate.id}`} />
 
   {cases.length > 0 && (
     <section class="cases">

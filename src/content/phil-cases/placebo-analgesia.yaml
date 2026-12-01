@@ -1,0 +1,17 @@
+name: Placebo analgesia
+kind: experimental
+summary: An inert treatment presented as a painkiller can reduce reported pain. Imaging found reduced activity in pain-related brain regions and in the spinal cord, but a pooled analysis found that a brain signature of nociceptive pain changed very little.
+description: Placebo treatments have no intrinsic pharmacological effects and may produce analgesia by altering expectations; it was disputed whether they change sensory pain transmission, pain affect, or only compliance with the investigators' suggestions. In two fMRI experiments, placebo analgesia was related to decreased activity in the thalamus, insula and anterior cingulate cortex, and to increased prefrontal activity during anticipation of pain. Spinal fMRI showed strongly reduced pain-related activity in the spinal cord under placebo. A participant-level meta-analysis of 20 studies with 603 healthy participants found moderate placebo effects on pain reports (g = -0.66) but very small effects on the neurologic pain signature (g = -0.08); the authors conclude that placebo treatments affect pain via brain mechanisms largely independent of effects on bottom-up nociceptive processing.
+refs: [wager2004, eippert2009b, zunhammer2018]
+verdicts:
+  - debate: knowing-pain
+    position: self-report
+    fit: fits
+    note: Lower pain reports under placebo might reflect compliance with suggestions rather than a change in experience. Wager and colleagues took the decreased activity in pain-sensitive regions as evidence that placebos alter the experience of pain, which supports reading the reports as reports of experience.
+    refs: [wager2004]
+  - debate: knowing-pain
+    position: neural-markers
+    fit: strained
+    note: The case directly bears on validating brain measures against report. Under placebo, pain reports fell moderately while a validated signature of nociceptive pain barely changed; its authors attribute the analgesia to mechanisms largely independent of nociceptive processing, so a marker of nociceptive pain and the person's report can come apart.
+    refs: [zunhammer2018]
+review: draft

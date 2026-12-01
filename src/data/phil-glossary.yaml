@@ -1,0 +1,225 @@
+# Glossary for the Pain Philosophy module (collection `glossary`). One item per term; every definition is
+# supported by its refs. Ids are lowercase-hyphenated.
+- id: nociception
+  term: Nociception
+  definition: The neural processes of encoding and processing noxious stimuli. The IASP distinguishes it from pain, which is an experience; pain cannot be inferred solely from activity in sensory neurons.
+  refs: [loeser2008, raja2020]
+  debates: [what-is-pain, knowing-pain, who-can-feel-pain]
+  seeAlso: []
+- id: phenomenal-character
+  term: Phenomenal character
+  aliases: [what it is like]
+  definition: What it is like, subjectively, to undergo an experience, such as the difference between seeing a bright turquoise patch and a dull brown one, or feeling a sharp pain in a finger. The qualities a person is aware of when attending to it are sometimes called qualia. Strong representationalists hold that the right kind of representation suffices for these qualities.
+  refs: [tye2025, lycan2023]
+  debates: [what-is-pain, is-pain-bad]
+  seeAlso: [qualia, representationalism]
+- id: qualia
+  term: Qualia
+  aliases: [quale]
+  definition: In the broad sense, the introspectively accessible, phenomenal aspects of mental life, such as how a sharp pain feels; in this sense it is hard to deny that there are qualia. In a narrower sense, qualia are intrinsic, non-representational features of experience that alone fix its phenomenal character. Disputes concern which states have qualia and how they relate to the physical world.
+  refs: [tye2025]
+  debates: [what-is-pain]
+  seeAlso: [phenomenal-character, representationalism, eliminativism]
+- id: representationalism
+  term: Representationalism
+  aliases: [intentionalism, representational theory of consciousness]
+  definition: The view that the sensory qualities of experience are explained by what it represents. Strong representationalism, defended by Dretske, Tye and Lycan, holds that representation of a certain kind suffices for a sensory quality. A pain is felt in a part of the body as if that part is disordered in a certain way; critics ask whether this captures pain's awfulness.
+  refs: [lycan2023, tye1995, aydede2013]
+  debates: [what-is-pain, where-is-pain]
+  seeAlso: [perceptual-view, qualia, phenomenal-character]
+- id: perceptual-view
+  term: Perceptual view of pain
+  aliases: [perceptualism, perceptual theory of pain]
+  definition: The view that feeling pain normally involves perceiving a condition of one's own body, usually tissue damage or a condition likely to lead to it, through a somatosensory modality like touch or proprioception. Most defenders, such as Armstrong and Pitcher, identify pains with experiences rather than with the damage, so an experience can misrepresent the damage, as in an illusion.
+  refs: [aydede2019b]
+  debates: [what-is-pain, where-is-pain]
+  seeAlso: [representationalism, evaluative-content, imperative-content]
+- id: imperative-content
+  term: Imperative content (imperativism)
+  aliases: [imperativism, imperative view]
+  definition: Content in the form of a command rather than a description. Imperativists hold that bodily sensations have it. For Hall, an itch commands "Scratch!" and a pain something like "Stop doing what you're doing with this bodily part"; Hall and Martinez combine imperative with descriptive content, while Klein holds that pain's content is purely imperative, a command to protect a body part.
+  refs: [hall2008, aydede2019b, klein2015]
+  debates: [what-is-pain]
+  seeAlso: [evaluative-content, perceptual-view, pain-affect]
+- id: evaluative-content
+  term: Evaluative content (evaluativism)
+  aliases: [evaluativism, evaluative view]
+  definition: Content that presents something as good or bad. On Bain's evaluativism, being in unpleasant pain consists in undergoing an experience that represents a bodily disturbance and also represents it as bad for the subject in the bodily sense. Bain describes the pains of pain asymbolia as lacking this evaluative content, pains that do not hurt.
+  refs: [aydede2019b, bain2013]
+  debates: [what-is-pain, is-pain-bad]
+  seeAlso: [imperative-content, pain-affect, pain-asymbolia]
+- id: pain-affect
+  term: Pain affect (unpleasantness)
+  aliases: [unpleasantness, affective dimension of pain]
+  definition: The unpleasantness of pain, as distinct from sensory features such as intensity. The IASP defines pain as an unpleasant sensory and emotional experience. Hypnotic suggestion changed how unpleasant noxious stimuli felt without changing their perceived intensity. Philosophers dispute whether affect is a matter of representation, evaluation, command or motivation.
+  refs: [raja2020, rainville1997, aydede2019b]
+  debates: [what-is-pain, is-pain-bad]
+  seeAlso: [evaluative-content, imperative-content, reactive-dissociation]
+- id: functionalism
+  term: Functionalism
+  aliases: [role functionalism]
+  definition: The view that what makes a state a pain, or any other mental state, is not its internal constitution but its function, its causal relations to sensory stimulation, other mental states and behaviour. A simplistic example characterizes pain as the state that tends to be caused by bodily injury, to produce the belief that something is wrong with the body and the desire to be out of that state, and to cause wincing or moaning.
+  refs: [levin2023]
+  debates: [what-is-pain, who-can-feel-pain]
+  seeAlso: [identity-theory, multiple-realizability]
+- id: identity-theory
+  term: Mind-brain identity theory
+  aliases: [identity theory, type identity theory]
+  definition: The view that states and processes of the mind are identical to states and processes of the brain, so that an experience of pain just is a brain process, not merely correlated with one. Early identity theorists, such as Smart, argued that it makes sense, and may be true, to identify pain with C-fibre stimulation, although the two terms differ in meaning.
+  refs: [smart2007, levin2023]
+  debates: [what-is-pain]
+  seeAlso: [functionalism, multiple-realizability, eliminativism]
+- id: multiple-realizability
+  term: Multiple realizability
+  aliases: [multiple realization]
+  definition: The thesis that a single mental kind, such as pain, can be realized by many distinct physical kinds. Putnam noted that humans, other mammals, birds, reptiles and even octopuses seem capable of pain, so a brain-state theory would need a physical-chemical kind common to all of them. The thesis was the premise of the most influential argument against mind-brain identity theories.
+  refs: [bickle2020]
+  debates: [who-can-feel-pain]
+  seeAlso: [functionalism, identity-theory]
+- id: eliminativism
+  term: Eliminativism
+  aliases: [eliminative materialism]
+  definition: The claim that our common-sense understanding of the mind is deeply wrong and that some or all of the mental states it posits do not exist. About pain, Dennett argued that the ordinary concept is incoherent, citing reports of pain that is not unpleasant; Hardcastle argued that the neural basis of pain is so complex that no one thing answers to the folk concept.
+  refs: [ramsey2024, aydede2019b]
+  debates: [what-is-pain]
+  seeAlso: [reactive-dissociation, qualia, identity-theory]
+- id: reactive-dissociation
+  term: Reactive dissociation
+  aliases: [pain without unpleasantness]
+  definition: Dennett's term for cases in which the unpleasantness of pain is reduced or removed while its sensory aspect is preserved, as reported after prefrontal lobotomy or cingulotomy, under hypnotic suggestion, and with nitrous oxide or morphine. Patients say they are in pain but do not seem bothered. Aydede stresses differences among these cases, and between them and pain asymbolia.
+  refs: [aydede2019b]
+  debates: [what-is-pain, is-pain-bad]
+  seeAlso: [pain-asymbolia, pain-affect, eliminativism]
+- id: pain-asymbolia
+  term: Pain asymbolia
+  aliases: [asymbolia for pain]
+  definition: A rare condition after brain damage in which people feel pain but appear indifferent to it, and often to visual and verbal threats as well. In one series of six patients the insular cortex was damaged in all. Grahek took it to show that the sensory and affective sides of pain can come apart; Klein argues that asymbolics have lost a general capacity to care about their bodily integrity.
+  refs: [berthier1988, bain2013, grahek2007, klein2015b]
+  debates: [what-is-pain, is-pain-bad]
+  seeAlso: [reactive-dissociation, evaluative-content, pain-affect]
+- id: interoception
+  term: Interoception
+  aliases: []
+  definition: The sense of the physiological condition of the body. Craig described an afferent neural system in primates and humans that represents all aspects of the body's physiological condition and might provide a foundation for subjective feelings, emotion and self-awareness, and he argued that pain belongs with these interoceptive feelings.
+  refs: [craig2002, craig2003]
+  debates: [what-is-pain]
+  seeAlso: [homeostatic-emotion]
+- id: homeostatic-emotion
+  term: Homeostatic emotion
+  aliases: []
+  definition: Craig's term for feelings, such as those of temperature, itch, hunger and thirst, that are both a distinct sensation and a motivation reflecting a homeostatic behavioural drive. He argued that pain is one of them, generated by specific sensory channels in a central homeostatic afferent pathway rather than as part of the exteroceptive sense of touch.
+  refs: [craig2003]
+  debates: [what-is-pain]
+  seeAlso: [interoception, pain-affect]
+- id: enactivism
+  term: Enactivism
+  aliases: [enactive approach]
+  definition: Applied to pain by Stilwell and Harman, the view that pain is a relational and emergent process of sense-making through a lived body inseparable from its world, not something in an immaterial mind or in the brain or tissues; pain is embodied, embedded, enacted, emotive and extended. Coninx and Stilwell describe chronic pain as a change in the field of affordances, the possibilities for action a person perceives.
+  refs: [stilwell2019, coninx2021]
+  debates: [what-is-pain]
+  seeAlso: [phenomenology]
+- id: phenomenology
+  term: Phenomenology
+  aliases: []
+  definition: The study of structures of consciousness as experienced from the first-person point of view. Its central structure is intentionality, an experience's being directed toward something. It came into its own in the early 20th century with Husserl, Heidegger, Sartre and Merleau-Ponty; phenomenologists of the body describe how pain and illness change the way the body appears to the person.
+  refs: [smith2013, zeiler2010]
+  debates: [traditions, what-is-pain]
+  seeAlso: [dys-appearance, enactivism]
+- id: dys-appearance
+  term: Dys-appearance
+  aliases: [dys-appearing body]
+  definition: Leder's term for the body's coming to explicit awareness when it appears as "ill" or "bad", as often happens in pain or illness. It contrasts with dis-appearance, in which one is only prereflectively aware of one's body. Zeiler adds eu-appearance, in which the body stands forth as good, easy or well.
+  refs: [leder1990, zeiler2010]
+  debates: [traditions]
+  seeAlso: [phenomenology]
+- id: other-minds-problem
+  term: Problem of other minds
+  aliases: [other minds]
+  definition: Most commonly, the epistemological problem of how one knows, or can justify believing, that other beings have thoughts, feelings and other mental states. Standard replies appeal to analogy or to best explanation; others appeal to testimony or to criteria. Some philosophers, following Wittgenstein, take the real problem to be conceptual, why we so much as think there are other feeling beings.
+  refs: [avramides2023]
+  debates: [knowing-pain, who-can-feel-pain]
+  seeAlso: [criterion, private-language-argument]
+- id: private-language-argument
+  term: Private language argument
+  aliases: [private language]
+  definition: Wittgenstein's argument that there cannot be a language whose words refer to what only the speaker can know, his immediate private sensations, so that no one else could understand it. A personal code that could in principle be deciphered is not private in this sense. In §256 Wittgenstein suggests that natural languages are not private, because our sensations are expressed.
+  refs: [candlish2019, wittgenstein2009]
+  debates: [knowing-pain]
+  seeAlso: [criterion, other-minds-problem]
+- id: criterion
+  term: Criterion (Wittgenstein)
+  aliases: [criteria, criterial view]
+  definition: In Wittgenstein, what one cites in answer to "How do you know?" when the answer rests on the grammar, or use, of a word, as opposed to a symptom, which he associates with making hypotheses. A criterial relation between pain and behaviour is meant to be neither logical entailment nor inductive inference. Wright reads criteria as defeasible; McDowell links them to perceiving another's pain.
+  refs: [avramides2023]
+  debates: [knowing-pain]
+  seeAlso: [other-minds-problem, private-language-argument]
+- id: reverse-inference
+  term: Reverse inference
+  aliases: []
+  definition: Inferring that a mental process, such as pain, is engaged from the activation of a particular brain region. Such inferences are not deductively valid but can provide some evidence; how much depends on how selectively the region responds to that process. Poldrack urged caution when selectivity cannot be established or is known to be weak.
+  refs: [poldrack2006]
+  debates: [knowing-pain, is-social-pain-pain]
+  seeAlso: []
+- id: sentience
+  term: Sentience
+  aliases: [sentient]
+  definition: The capacity to have feelings, such as pain, distress, hunger, thirst, pleasure, warmth, joy, comfort and excitement. A sentient being need not be able to reflect on its feelings or understand those of others. Some animal welfare bodies define it more narrowly, as the capacity to experience pain, distress or harm.
+  refs: [birch2021]
+  debates: [who-can-feel-pain, what-we-owe]
+  seeAlso: [precautionary-principle, nociception]
+- id: precautionary-principle
+  term: Precautionary principle (animal sentience)
+  aliases: [benefit of the doubt]
+  definition: The idea that when the evidence of sentience is inconclusive, we should give the animal the benefit of the doubt, or err on the side of caution, in animal protection. Birch constructs a version tailored to animal sentience with a practical framework, and later a precautionary framework for uncertain cases in humans, other animals and AI.
+  refs: [birch2017, birch2024]
+  debates: [who-can-feel-pain, what-we-owe]
+  seeAlso: [sentience]
+- id: epistemic-injustice
+  term: Epistemic injustice
+  aliases: []
+  definition: A wrong done to someone specifically in their capacity as a knower, analysed by Fricker in two main forms, testimonial and hermeneutical injustice. Applied to pain, it names an unfair and harmful downgrading of the credibility of people in pain that prevents them from receiving appropriate care.
+  refs: [grasswick2026, fricker2007, tosas2021]
+  debates: [whose-pain-is-believed]
+  seeAlso: [testimonial-injustice, hermeneutical-injustice]
+- id: testimonial-injustice
+  term: Testimonial injustice
+  aliases: [credibility deficit]
+  definition: The form of epistemic injustice in which a speaker is given less credibility than deserved because of an identity prejudice held by the hearer, as when a woman is less likely to be believed because of the hearer's prejudice about her gender. Fricker holds that it wrongs the speaker as a knower, so it is both an ethical and an epistemic wrong.
+  refs: [grasswick2026, fricker2007]
+  debates: [whose-pain-is-believed]
+  seeAlso: [epistemic-injustice, hermeneutical-injustice]
+- id: hermeneutical-injustice
+  term: Hermeneutical injustice
+  aliases: []
+  definition: The form of epistemic injustice that arises when a group lacks the collective interpretive resources it needs to understand and express significant parts of its social experience. Fricker's example is women who experienced what is now called sexual harassment before it was named and recognised.
+  refs: [grasswick2026, fricker2007]
+  debates: [whose-pain-is-believed]
+  seeAlso: [epistemic-injustice, testimonial-injustice]
+- id: dukkha
+  term: Dukkha
+  aliases: [duḥkha, unsatisfactoriness, suffering (Buddhism)]
+  definition: Pali (Sanskrit duḥkha) for unsatisfactoriness or suffering, which the first of the four noble truths recognises as pervasive in conditioned existence. It means not mere pain but existential suffering. Abhidharma traditions distinguish suffering proper, which includes aches and pains as well as sadness, from the unsatisfactoriness of impermanent things and of change.
+  refs: [coseru2012, siderits2023]
+  debates: [traditions]
+  seeAlso: [second-arrow]
+- id: second-arrow
+  term: Second arrow
+  aliases: [Sallatha Sutta, two arrows]
+  definition: 'An image from the Sallatha Sutta (SN 36.6). Touched by a feeling of pain, the uninstructed person sorrows and grieves and so "feels two pains, physical & mental", as if shot with a second arrow right after the first; the well-instructed disciple "feels one pain: physical, but not mental".'
+  refs: [thanissaro1997]
+  debates: [traditions]
+  seeAlso: [dukkha]
+- id: indifferents
+  term: Indifferents (Stoicism)
+  aliases: [adiaphora, preferred indifferents]
+  definition: Things the Stoics held to be neither good nor bad because they neither benefit nor harm, including life, health, pleasure and wealth and their opposites such as death, disease and pain; only virtue is good. Mainstream Stoics held that some indifferents, such as health, are preferred and have value, so a virtuous person normally selects them over their opposites.
+  refs: [durand2023]
+  debates: [traditions, is-pain-bad]
+  seeAlso: []
+- id: nociplastic-pain
+  term: Nociplastic pain
+  aliases: []
+  definition: A third mechanistic category of pain, distinct from nociceptive pain caused by inflammation and tissue damage and from neuropathic pain caused by nerve damage. The pain is more widespread or intense, or both, than identifiable tissue or nerve damage would lead one to expect; augmented central processing and altered pain modulation are thought to play prominent roles.
+  refs: [fitzcharles2021, kosek2016]
+  debates: [what-is-pain, knowing-pain, whose-pain-is-believed]
+  seeAlso: [nociception]

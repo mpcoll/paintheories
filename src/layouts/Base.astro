@@ -61,9 +61,11 @@ const assessmentSub: [string, string, boolean][] = [
 ];
 const inPhilosophy = is('philosophy/');
 const philosophySub: [string, string, boolean][] = [
-  ['philosophy/', 'Questions', inPhilosophy && !['definition', 'cases'].some((p) => is(`philosophy/${p}/`))],
+  ['philosophy/', 'Questions', inPhilosophy && !['definition', 'cases', 'reading', 'glossary'].some((p) => is(`philosophy/${p}/`))],
   ['philosophy/definition/', 'Defining pain', is('philosophy/definition/')],
   ['philosophy/cases/', 'Cases and positions', is('philosophy/cases/')],
+  ['philosophy/glossary/', 'Glossary', is('philosophy/glossary/')],
+  ['philosophy/reading/', 'Reading paths', is('philosophy/reading/')],
 ];
 const conditionsSub: [string, string, boolean][] = [
   ['conditions/', 'Overview', inConditions && !['prevalence', 'classification', 'descriptors', 'crosswalk'].some((p) => is(`conditions/${p}/`))],
