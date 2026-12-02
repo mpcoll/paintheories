@@ -1,19 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getReferences, getTheories, formatReference, url } from '../lib/data';
+import { getLang, tr } from '../i18n';
 
+const lang = getLang(Astro);
+const T = tr(lang);
 const refs = await getReferences();
 const theories = await getTheories();
 const citedBy = (id: string) =>
   theories.filter((t) => [...t.data.foundational, ...t.data.keyReferences].some((r) => r.id === id));
 ---
-<Base title="References" description="Bibliography of all sources cited on Pain Knowledge.">
+<Base title={T('References', 'Références')} description={T('Bibliography of all sources cited on Pain Knowledge.', 'Bibliographie de toutes les sources citées sur Pain Knowledge.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Bibliography</p>
-    <h1>References</h1>
-    <p class="lede">{refs.length} sources. Every entry with a DOI was retrieved from and checked against Crossref; entries without a DOI were entered by hand.</p>
+    <p class="eyebrow">{T('Bibliography', 'Bibliographie')}</p>
+    <h1>{T('References', 'Références')}</h1>
+    <p class="lede">{refs.length} {T('sources. Every entry with a DOI was retrieved from and checked against Crossref; entries without a DOI were entered by hand.', 'sources. Chaque référence qui a un DOI a été récupérée dans Crossref et vérifiée; les références sans DOI ont été saisies à la main. Les références restent dans leur langue d’origine.')}</p>
   </header>
-  <p><a class="btn" href={url('data/references.bib')} download>Download BibTeX</a></p>
+  <p><a class="btn" href={url('data/references.bib')} download>{T('Download BibTeX', 'Télécharger le BibTeX')}</a></p>
   <ol class="refs" style="list-style:none;padding:0;max-width:var(--measure)">
     {refs.map((r) => {
       const f = formatReference(r.data);
@@ -22,8 +25,8 @@ const citedBy = (id: string) =>
         <li class="ref-entry" id={r.id}>
           {f.text} {f.doiUrl && <a href={f.doiUrl}>https://doi.org/{r.data.doi}</a>}
           {r.data.note && <span class="muted"> {r.data.note}</span>}
-          {users.length > 0 && <div class="muted" style="font-size:.82rem">Cited for: {users.map((t, i) => <>{i > 0 && ', '}<a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></>)}</div>}
-          <div class="muted" style="font-size:.75rem"><code>{r.id}</code>{r.data.source === 'manual' && ' · entered manually'}</div>
+          {users.length > 0 && <div class="muted" style="font-size:.82rem">{T('Cited for:', 'Citée pour :')} {users.map((t, i) => <>{i > 0 && ', '}<a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></>)}</div>}
+          <div class="muted" style="font-size:.75rem"><code>{r.id}</code>{r.data.source === 'manual' && T(' · entered manually', ' · saisie à la main')}</div>
         </li>
       );
     })}

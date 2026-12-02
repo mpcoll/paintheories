@@ -1,40 +1,53 @@
 ---
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/data';
+import { getLang, tr } from '../i18n';
 import { KINDS, DOMAINS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS } from '../data/taxonomy';
 
+const lang = getLang(Astro);
+const T = tr(lang);
 const vocabs = [
-  ['Kind', KINDS],
-  ['Domain', DOMAINS],
-  ['Level of explanation', LEVELS],
-  ['Question addressed', QUESTIONS],
-  ['Pain type', PAIN_TYPES],
-  ['Status', STATUSES],
-  ['Relation', RELATIONS],
+  [T('Kind', 'Type'), KINDS],
+  [T('Domain', 'Domaine'), DOMAINS],
+  [T('Level of explanation', 'Niveau d’explication'), LEVELS],
+  [T('Question addressed', 'Question abordée'), QUESTIONS],
+  [T('Pain type', 'Type de douleur'), PAIN_TYPES],
+  [T('Status', 'Statut'), STATUSES],
+  [T('Relation', 'Relation'), RELATIONS],
 ] as const;
 const year = new Date().getFullYear();
 ---
-<Base title="About" description="Aims, inclusion criteria, classification scheme and how to cite Pain Knowledge.">
+<Base title={T('About', 'À propos')} description={T('Aims, inclusion criteria, classification scheme and how to cite Pain Knowledge.', 'Objectifs, critères d’inclusion, système de classification et façon de citer Pain Knowledge.')} translated={lang === 'fr'}>
   <div class="prose">
-    <h1>About Pain Knowledge</h1>
-    <p class="lede">Pain Knowledge is an open portal on pain science, built from structured, evidence-linked entries. Its first module, Pain Theories, is a growing, openly reusable overview of scientific theories and models of pain, for researchers and advanced students.</p>
+    <h1>{T('About Pain Knowledge', 'À propos de Pain Knowledge')}</h1>
+    <p class="lede">{T('Pain Knowledge is an open portal on pain science, built from structured, evidence-linked entries. Its first module, Pain Theories, is a growing, openly reusable overview of scientific theories and models of pain, for researchers and advanced students.', 'Pain Knowledge est un portail ouvert sur la science de la douleur, construit à partir de fiches structurées et reliées aux données probantes. Son premier module, Théories de la douleur, est un survol en croissance, librement réutilisable, des théories et modèles scientifiques de la douleur, destiné aux chercheuses, aux chercheurs et aux étudiantes et étudiants avancés.')}</p>
 
-    <h2 id="scope">Scope and inclusion criteria</h2>
-    <p>An entry is included if it offers an explicit account of what pain is, how nociceptive signals are processed, why pain varies across people and contexts, why pain persists, why pain leads to disability, or what pain is for. The map focuses on scientific theories; philosophical, evolutionary and sociocultural accounts are included where they make claims that bear on scientific research.</p>
-    <p>Entries are classified into three kinds:</p>
+    <h2 id="scope">{T('Scope and inclusion criteria', 'Portée et critères d’inclusion')}</h2>
+    <p>{T('An entry is included if it offers an explicit account of what pain is, how nociceptive signals are processed, why pain varies across people and contexts, why pain persists, why pain leads to disability, or what pain is for. The map focuses on scientific theories; philosophical, evolutionary and sociocultural accounts are included where they make claims that bear on scientific research.', 'Une fiche est incluse si elle propose une explication explicite de ce qu’est la douleur, de la façon dont les signaux nociceptifs sont traités, de la raison pour laquelle la douleur varie selon les personnes et les contextes, de sa persistance, de l’incapacité qu’elle entraîne ou de sa fonction. La carte porte sur les théories scientifiques; les explications philosophiques, évolutionnistes et socioculturelles sont incluses lorsqu’elles avancent des affirmations qui concernent la recherche scientifique.')}</p>
+    <p>{T('Entries are classified into three kinds:', 'Les fiches sont classées en trois types :')}</p>
     <ul>{Object.values(KINDS).map((k) => <li><strong>{k.label}.</strong> {k.description}</li>)}</ul>
-    <p>Narrower <a href={url('mechanisms/')}>mechanisms and constructs</a> (e.g. central sensitization as a cellular process, pain catastrophizing) are listed separately and linked from the theories that invoke them.</p>
+    {lang === 'fr' ? <p>Les <a href={url('mechanisms/')}>mécanismes et construits</a> plus circonscrits (p. ex. la sensibilisation centrale comme processus cellulaire, la dramatisation de la douleur) sont présentés séparément et reliés aux théories qui les invoquent.</p> : <p>Narrower <a href={url('mechanisms/')}>mechanisms and constructs</a> (e.g. central sensitization as a cellular process, pain catastrophizing) are listed separately and linked from the theories that invoke them.</p>}
 
-    <h2 id="method">How entries are written</h2>
+    <h2 id="method">{T('How entries are written', 'Rédaction des fiches')}</h2>
+    {lang === 'fr' ? (
+    <ul>
+      <li>Chaque fiche a la même structure : affirmations centrales, prédictions vérifiables, données favorables, données défavorables et critiques, héritage et notes pédagogiques.</li>
+      <li>Chaque fiche cite les publications qui ont proposé la théorie ainsi que les principales recensions, mises à l’épreuve et critiques.</li>
+      <li>Les références qui ont un DOI sont récupérées dans <a href="https://www.crossref.org/">Crossref</a> et vérifiées. Les travaux plus anciens sans DOI sont saisis à la main et signalés.</li>
+      <li>Les fiches portent la mention <em>ébauche</em>, <em>version préliminaire</em> ou <em>révisée</em>. Les versions préliminaires n’ont pas encore été vérifiées par une ou un spécialiste du domaine.</li>
+      <li>La version française est traduite à partir de l’anglais; chaque traduction reste une version préliminaire jusqu’à sa révision. Les textes officiels (définitions de l’IASP, titres de la CIM-11, recommandations des lignes directrices) ne sont cités en français que dans leur version française officielle.</li>
+    </ul>
+    ) : (
     <ul>
       <li>Each entry has the same structure: core claims, testable predictions, evidence for, evidence against and critiques, legacy, and teaching notes.</li>
       <li>Each entry cites the publications that proposed the theory and key reviews, tests and critiques.</li>
       <li>References with a DOI are retrieved from and checked against <a href="https://www.crossref.org/">Crossref</a>. Older works without a DOI are entered by hand and flagged.</li>
       <li>Entries are marked <em>stub</em>, <em>draft</em> or <em>reviewed</em>. Drafts have not yet been checked by a domain expert.</li>
     </ul>
+    )}
 
-    <h2 id="classification">Classification scheme</h2>
-    <p>Every entry is classified using the controlled vocabularies below. They can be revised as the map grows.</p>
+    <h2 id="classification">{T('Classification scheme', 'Système de classification')}</h2>
+    <p>{T('Every entry is classified using the controlled vocabularies below. They can be revised as the map grows.', 'Chaque fiche est classée à l’aide des vocabulaires contrôlés ci-dessous. Ils peuvent être révisés à mesure que la carte s’enrichit.')}</p>
   </div>
   {vocabs.map(([title, v]) => (
     <>
@@ -46,14 +59,14 @@ const year = new Date().getFullYear();
   ))}
 
   <div class="prose">
-    <h2 id="cite">How to cite</h2>
-    <p>Coll, M.-P. ({year}). <em>Pain Knowledge: Pain Theories</em> [Website and dataset]. https://painknowledge.com/theories/</p>
-    <p>Please also cite the original publications for any theory you discuss. A <a href="https://github.com/mpcoll/paintheories/blob/main/CITATION.cff">CITATION.cff</a> file is provided in the repository.</p>
+    <h2 id="cite">{T('How to cite', 'Comment citer')}</h2>
+    <p>Coll, M.-P. ({year}). <em>Pain Knowledge: Pain Theories</em> [{T('Website and dataset', 'Site Web et jeu de données')}]. https://painknowledge.com/theories/</p>
+    {lang === 'fr' ? <p>Veuillez aussi citer les publications originales de toute théorie dont vous traitez. Un fichier <a href="https://github.com/mpcoll/paintheories/blob/main/CITATION.cff">CITATION.cff</a> est fourni dans le dépôt.</p> : <p>Please also cite the original publications for any theory you discuss. A <a href="https://github.com/mpcoll/paintheories/blob/main/CITATION.cff">CITATION.cff</a> file is provided in the repository.</p>}
 
-    <h2 id="contribute">Corrections and contributions</h2>
-    <p>Corrections, missing theories and suggested references are welcome as <a href="https://github.com/mpcoll/paintheories/issues">GitHub issues</a> or pull requests. Every entry has a link to its source file.</p>
+    <h2 id="contribute">{T('Corrections and contributions', 'Corrections et contributions')}</h2>
+    {lang === 'fr' ? <p>Les corrections, les théories manquantes et les suggestions de références sont les bienvenues sous forme d’<a href="https://github.com/mpcoll/paintheories/issues">issues GitHub</a> ou de demandes de tirage (<em>pull requests</em>). Chaque fiche comporte un lien vers son fichier source.</p> : <p>Corrections, missing theories and suggested references are welcome as <a href="https://github.com/mpcoll/paintheories/issues">GitHub issues</a> or pull requests. Every entry has a link to its source file.</p>}
 
-    <h2 id="license">Licence</h2>
-    <p>Content is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code is licensed under the MIT licence.</p>
+    <h2 id="license">{T('Licence', 'Licence')}</h2>
+    {lang === 'fr' ? <p>Le contenu est diffusé sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Le code est diffusé sous licence MIT.</p> : <p>Content is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code is licensed under the MIT licence.</p>}
   </div>
 </Base>

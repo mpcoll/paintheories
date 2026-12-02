@@ -1,17 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/data';
+import { getLang, tr } from '../i18n';
+const lang = getLang(Astro);
+const T = tr(lang);
 ---
-<Base title="Search" description="Full-text search across all theories, mechanisms and references." searchable={false}>
+<Base title={T('Search', 'Recherche')} description={T('Full-text search across all theories, mechanisms and references.', 'Recherche plein texte dans tout le portail.')} searchable={false} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Find</p>
-    <h1>Search</h1>
-    <p class="lede">Full-text search across theories, mechanisms and references.</p>
+    <p class="eyebrow">{T('Find', 'Trouver')}</p>
+    <h1>{T('Search', 'Recherche')}</h1>
+    <p class="lede">{T('Full-text search across theories, mechanisms and references.', 'Recherche plein texte dans les pages en français du portail. Les pages pas encore traduites y figurent avec leur contenu anglais.')}</p>
   </header>
   <link href={url('pagefind/pagefind-ui.css')} rel="stylesheet" />
   <div id="search"></div>
-  <noscript>Search needs JavaScript. Use the <a href={url('theories/all/')}>theories table</a> instead.</noscript>
-  <script is:inline define:vars={{ base: url() }}>
+  <noscript>{lang === 'fr' ? <>La recherche nécessite JavaScript. Utilisez plutôt le <a href={url('theories/all/')}>tableau des théories</a>.</> : <>Search needs JavaScript. Use the <a href={url('theories/all/')}>theories table</a> instead.</>}</noscript>
+  <script is:inline define:vars={{ base: url(), noIndex: T('The search index is built with <code>npm run build</code> and is not available in the dev server.', 'L’index de recherche est créé par <code>npm run build</code> et n’est pas disponible dans le serveur de développement.') }}>
     const s = document.createElement('script');
     s.src = base + 'pagefind/pagefind-ui.js';
     s.onload = () => {
@@ -21,7 +24,7 @@ import { url } from '../lib/data';
     };
     s.onerror = () => {
       document.getElementById('search').innerHTML =
-        '<p class="muted">The search index is built with <code>npm run build</code> and is not available in the dev server.</p>';
+        '<p class="muted">' + noIndex + '</p>';
     };
     document.head.append(s);
   </script>

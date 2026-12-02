@@ -580,4 +580,20 @@ const historyEssays = defineCollection({
   }),
 });
 
-export const collections = { references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments, painModels, painParadigms, debates, philCases, glossary, historyEvents, historyPeople, historyEssays };
+/**
+ * Translations of entry content. One file per entry and language:
+ * src/content/translations/<lang>/<collection>/<id>.md (or .yaml for data collections).
+ * `data` holds the translated text fields only (same shape as the English entry; arrays are matched
+ * by position); the Markdown body, if any, replaces the English body. See docs/TRANSLATION_GUIDE.md.
+ */
+const translations = defineCollection({
+  loader: glob({ pattern: '**/*.{md,yaml}', base: './src/content/translations' }),
+  schema: z.object({
+    review: z.enum(['draft', 'reviewed']).default('draft'),
+    // the English entry's `updated` date (or the date of the English text) that was translated
+    sourceUpdated: z.coerce.date().optional(),
+    data: z.record(z.string(), z.any()).default({}),
+  }),
+});
+
+export const collections = { translations, references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments, painModels, painParadigms, debates, philCases, glossary, historyEvents, historyPeople, historyEssays };

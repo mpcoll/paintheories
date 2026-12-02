@@ -1,30 +1,33 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/data';
+import { getLang, tr } from '../../i18n';
+const lang = getLang(Astro);
+const T = tr(lang);
 ---
-<Base title="Data" description="Download Pain Knowledge as structured data.">
+<Base title={T('Data', 'Données')} description={T('Download Pain Knowledge as structured data.', 'Télécharger Pain Knowledge sous forme de données structurées.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Open data</p>
-    <h1>Data</h1>
-    <p class="lede">Everything on this site is generated from structured files. You can download it for analysis, reviews or teaching material. Licensed CC BY 4.0. Please <a href={url('about/#cite')}>cite</a> the map.</p>
+    <p class="eyebrow">{T('Open data', 'Données ouvertes')}</p>
+    <h1>{T('Data', 'Données')}</h1>
+    {lang === 'fr' ? <p class="lede">Tout le contenu du site est généré à partir de fichiers structurés. Vous pouvez le télécharger pour vos analyses, recensions ou documents pédagogiques. Licence CC BY 4.0. Veuillez <a href={url('about/#cite')}>citer</a> la carte. Les fichiers sont en anglais.</p> : <p class="lede">Everything on this site is generated from structured files. You can download it for analysis, reviews or teaching material. Licensed CC BY 4.0. Please <a href={url('about/#cite')}>cite</a> the map.</p>}
   </header>
   <div class="table-wrap prose">
     <table>
-      <thead><tr><th>File</th><th>Contents</th></tr></thead>
+      <thead><tr><th>{T('File', 'Fichier')}</th><th>{T('Contents', 'Contenu')}</th></tr></thead>
       <tbody>
-        <tr><td><a href={url('data/theories.json')}>theories.json</a></td><td>All theories with every field, plus the controlled vocabularies.</td></tr>
-        <tr><td><a href={url('data/treatments.json')}>treatments.json</a></td><td>Pain treatments with evidence records, guideline recommendations and sources, plus the vocabularies.</td></tr>
-        <tr><td><a href={url('data/instruments.json')}>instruments.json</a></td><td>Pain assessment instruments (clinical and experimental) with what they measure, measurement properties, IMMPACT domain, terms of use and sources; experimental pain models; plus the vocabularies.</td></tr>
-        <tr><td><a href={url('data/history.json')}>history.json</a></td><td>History of pain: dated events by lane, people and essays, with sources and image licences.</td></tr>
-        <tr><td><a href={url('data/philosophy.json')}>philosophy.json</a></td><td>Philosophical questions about pain with positions, arguments, cases and verdicts, plus the definitions of pain compared on the site.</td></tr>
-        <tr><td><a href={url('data/conditions.json')}>conditions.json</a></td><td>Pain conditions with ICD-11 codes, IASP descriptors, prevalence and sources, plus the vocabularies.</td></tr>
-        <tr><td><a href={url('data/theories.csv')}>theories.csv</a></td><td>One row per theory; list fields are separated by "; ".</td></tr>
-        <tr><td><a href={url('data/evidence.csv')}>evidence.csv</a></td><td>One row per key finding: theory, direction (supports / contradicts / mixed), study type, finding and citation keys.</td></tr>
-        <tr><td><a href={url('data/gaps.json')}>gaps.json</a></td><td>Open questions with each theory's competing prediction and a proposed decisive study.</td></tr>
-        <tr><td><a href={url('data/edges.csv')}>edges.csv</a></td><td>Theory-to-theory relations as an edge list (source, relation, target).</td></tr>
-        <tr><td><a href={url('data/references.bib')}>references.bib</a></td><td>Full bibliography in BibTeX; keys match the citation keys used on the site.</td></tr>
+        <tr><td><a href={url('data/theories.json')}>theories.json</a></td><td>{T('All theories with every field, plus the controlled vocabularies.', 'Toutes les théories avec tous leurs champs, ainsi que les vocabulaires contrôlés.')}</td></tr>
+        <tr><td><a href={url('data/treatments.json')}>treatments.json</a></td><td>{T('Pain treatments with evidence records, guideline recommendations and sources, plus the vocabularies.', 'Traitements de la douleur avec les données probantes, les recommandations des lignes directrices et les sources, ainsi que les vocabulaires.')}</td></tr>
+        <tr><td><a href={url('data/instruments.json')}>instruments.json</a></td><td>{T('Pain assessment instruments (clinical and experimental) with what they measure, measurement properties, IMMPACT domain, terms of use and sources; experimental pain models; plus the vocabularies.', 'Instruments d’évaluation de la douleur (cliniques et expérimentaux) avec ce qu’ils mesurent, leurs qualités métrologiques, leur domaine IMMPACT, leurs conditions d’utilisation et leurs sources; modèles expérimentaux de douleur; ainsi que les vocabulaires.')}</td></tr>
+        <tr><td><a href={url('data/history.json')}>history.json</a></td><td>{T('History of pain: dated events by lane, people and essays, with sources and image licences.', 'Histoire de la douleur : événements datés par thème, personnes et essais, avec les sources et les licences des images.')}</td></tr>
+        <tr><td><a href={url('data/philosophy.json')}>philosophy.json</a></td><td>{T('Philosophical questions about pain with positions, arguments, cases and verdicts, plus the definitions of pain compared on the site.', 'Questions philosophiques sur la douleur avec les positions, les arguments, les cas et les verdicts, ainsi que les définitions de la douleur comparées sur le site.')}</td></tr>
+        <tr><td><a href={url('data/conditions.json')}>conditions.json</a></td><td>{T('Pain conditions with ICD-11 codes, IASP descriptors, prevalence and sources, plus the vocabularies.', 'Affections douloureuses avec les codes de la CIM-11, les descripteurs de l’IASP, la prévalence et les sources, ainsi que les vocabulaires.')}</td></tr>
+        <tr><td><a href={url('data/theories.csv')}>theories.csv</a></td><td>{T('One row per theory; list fields are separated by "; ".', 'Une ligne par théorie; les champs de type liste sont séparés par « ; ».')}</td></tr>
+        <tr><td><a href={url('data/evidence.csv')}>evidence.csv</a></td><td>{T('One row per key finding: theory, direction (supports / contradicts / mixed), study type, finding and citation keys.', 'Une ligne par résultat clé : théorie, direction (appuie / contredit / mitigé), type d’étude, résultat et clés de citation.')}</td></tr>
+        <tr><td><a href={url('data/gaps.json')}>gaps.json</a></td><td>{T("Open questions with each theory's competing prediction and a proposed decisive study.", 'Questions ouvertes avec la prédiction concurrente de chaque théorie et une étude décisive proposée.')}</td></tr>
+        <tr><td><a href={url('data/edges.csv')}>edges.csv</a></td><td>{T('Theory-to-theory relations as an edge list (source, relation, target).', 'Relations entre théories sous forme de liste d’arêtes (source, relation, cible).')}</td></tr>
+        <tr><td><a href={url('data/references.bib')}>references.bib</a></td><td>{T('Full bibliography in BibTeX; keys match the citation keys used on the site.', 'Bibliographie complète en BibTeX; les clés correspondent aux clés de citation utilisées sur le site.')}</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="muted" style="margin-top:1rem">Source files: <a href="https://github.com/mpcoll/paintheories/tree/main/src/content">src/content</a> (Markdown with YAML front matter) and <a href="https://github.com/mpcoll/paintheories/blob/main/src/data/references.yaml">references.yaml</a>.</p>
+  <p class="muted" style="margin-top:1rem">{T('Source files:', 'Fichiers sources :')} <a href="https://github.com/mpcoll/paintheories/tree/main/src/content">src/content</a> ({T('Markdown with YAML front matter', 'Markdown avec en-tête YAML')}) {T('and', 'et')} <a href="https://github.com/mpcoll/paintheories/blob/main/src/data/references.yaml">references.yaml</a>.</p>
 </Base>

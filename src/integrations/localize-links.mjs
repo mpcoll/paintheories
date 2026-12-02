@@ -13,6 +13,15 @@ const SECTIONS = ['theories', 'biology', 'mechanisms', 'conditions', 'treatments
 const PAGE = new RegExp(`(["'(=])/((?:${SECTIONS.join('|')})/(?:[^"'()#?\\s.]*/)?)((?:\\?[^"'()#\\s]*)?(?:#[^"'()\\s]*)?)(?=["')\\s])`, 'g');
 const ROOT = /(href=["'])\/(["'#])/g;
 
+// OQLF typography in French text nodes: non-breaking space before ":" and inside « ».
+// Applied outside <script>, <style>, <pre> and <code>, and only to text between tags.
+const TEXT = /<(script|style|pre|code|textarea)\b[\s\S]*?<\/\1(?=>)|>([^<]+)(?=<)/gi;
+export function frTypography(html) {
+  return html.replace(TEXT, (m, tag, text) =>
+    tag ? m : `>${text.replace(/ :(?=\s|$)/g, '\u00a0:').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')}`,
+  );
+}
+
 async function walk(dir) {
   const out = [];
   for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -34,7 +43,8 @@ export default function localizeLinks({ locale = 'fr' } = {}) {
         for (const f of files) {
           const s = await readFile(f, 'utf8');
           // language-switch links (data-keep-lang before href) must keep pointing at the English page
-          const r = s.replace(/data-keep-lang href="\//g, 'data-keep-lang href="\u0000/').replace(PAGE, (m, pre, path, hash = '') => (path.startsWith('data/') && !path.endsWith('/') ? m : `${pre}/${locale}/${path}${hash}`)).replace(ROOT, `$1/${locale}/$2`).replace(/\u0000/g, '');
+          let r = s.replace(/data-keep-lang href="\//g, 'data-keep-lang href="\u0000/').replace(PAGE, (m, pre, path, hash = '') => (path.startsWith('data/') && !path.endsWith('/') ? m : `${pre}/${locale}/${path}${hash}`)).replace(ROOT, `$1/${locale}/$2`).replace(/\u0000/g, '');
+          r = frTypography(r);
           if (r !== s) await writeFile(f, r);
         }
         logger.info(`localized links in ${files.length} ${locale} pages`);
