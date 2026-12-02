@@ -58,7 +58,7 @@ function fmtT(s: number) {
   if (s < 60) return `${+s.toPrecision(2)} s`;
   if (s < 3600) return `${Math.round(s / 60)} min`;
   if (s < 86400) return `${Math.round(s / 3600)} h`;
-  if (s < 3.1e7) return `${Math.round(s / 86400)} days`;
+  if (s < 3.1e7) { const n = Math.round(s / 86400); return `${n} ${n === 1 ? "day" : "days"}`; }
   return `${Math.round(s / 3.15e7)} year`;
 }
 function fmtTFr(s: number) {
