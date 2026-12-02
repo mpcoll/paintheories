@@ -3,49 +3,61 @@ import Base from '../../layouts/Base.astro';
 import DomainBadge from '../../components/DomainBadge.astro';
 import { getTheories, url } from '../../lib/data';
 import { KINDS, DOMAINS, LEVELS, QUESTIONS, STATUSES, PAIN_TYPES } from '../../data/taxonomy';
+import { getLang, tr, vocab } from '../../i18n';
+import { KINDS_FR, DOMAINS_FR, LEVELS_FR, QUESTIONS_FR, STATUSES_FR, PAIN_TYPES_FR } from '../../i18n/vocab/theories';
 
+const lang = getLang(Astro);
+const T = tr(lang);
+const K = vocab(lang, KINDS, KINDS_FR);
+const S = vocab(lang, STATUSES, STATUSES_FR);
 const theories = await getTheories();
+type Opt = { label: string };
+const opts = <V extends Record<string, Opt>>(en: V, fr: Partial<Record<keyof V, Opt>>) => {
+  const V = vocab(lang, en, fr);
+  return Object.keys(en).map((k) => [k, V(k).label] as const);
+};
+const ALL_M = T('All', 'Tous'), ALL_F = T('All', 'Toutes');
 const filters = [
-  ['domain', 'Domain', DOMAINS],
-  ['kind', 'Kind', KINDS],
-  ['status', 'Status', STATUSES],
-  ['levels', 'Level', LEVELS],
-  ['questions', 'Question', QUESTIONS],
-  ['painTypes', 'Pain type', PAIN_TYPES],
+  ['domain', T('Domain', 'Domaine'), ALL_M, opts(DOMAINS, DOMAINS_FR)],
+  ['kind', T('Kind', 'Type'), ALL_M, opts(KINDS, KINDS_FR)],
+  ['status', T('Status', 'Statut'), ALL_M, opts(STATUSES, STATUSES_FR)],
+  ['levels', T('Level', 'Niveau'), ALL_M, opts(LEVELS, LEVELS_FR)],
+  ['questions', T('Question', 'Question'), ALL_F, opts(QUESTIONS, QUESTIONS_FR)],
+  ['painTypes', T('Pain type', 'Type de douleur'), ALL_M, opts(PAIN_TYPES, PAIN_TYPES_FR)],
 ] as const;
 ---
 
-<Base title="All theories" description="Filterable table of all theories and models of pain on the map.">
+<Base title={T('All theories', 'Toutes les théories')} description={T('Filterable table of all theories and models of pain on the map.', 'Tableau filtrable de toutes les théories et de tous les modèles de la douleur présents sur la carte.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Catalogue</p>
-    <h1>Theories and models</h1>
-    <p class="lede">{theories.length} entries. Filter by classification or search by name, author or claim. Click a column heading to sort.</p>
+    <p class="eyebrow">{T('Catalogue', 'Catalogue')}</p>
+    <h1>{T('Theories and models', 'Théories et modèles')}</h1>
+    <p class="lede">{T(`${theories.length} entries. Filter by classification or search by name, author or claim. Click a column heading to sort.`, `${theories.length} entrées. Filtrez par classification ou cherchez par nom de théorie, nom de personne ou affirmation. Cliquez sur l’en-tête d’une colonne pour trier.`)}</p>
   </header>
 
   <form class="filters" id="filters" data-pagefind-ignore>
-    <label>Search<input type="search" name="q" placeholder="e.g. Melzack, fear, spinal" /></label>
-    {filters.map(([key, label, vocab]) => (
+    <label>{T('Search', 'Recherche')}<input type="search" name="q" placeholder={T('e.g. Melzack, fear, spinal', 'p. ex. Melzack, Descartes')} /></label>
+    {filters.map(([key, label, all, options]) => (
       <label>{label}
         <select name={key}>
-          <option value="">All</option>
-          {Object.entries(vocab).map(([k, v]) => <option value={k}>{v.label}</option>)}
+          <option value="">{all}</option>
+          {options.map(([k, l]) => <option value={k}>{l}</option>)}
         </select>
       </label>
     ))}
-    <button class="btn" type="reset">Clear</button>
+    <button class="btn" type="reset">{T('Clear', 'Effacer')}</button>
   </form>
-  <p class="muted" id="count" aria-live="polite" style="font-size:.9rem"></p>
+  <p class="muted" id="count" aria-live="polite" style="font-size:.9rem" data-tpl={T('{shown} of {total} shown', '{shown} sur {total} affichées')}></p>
 
   <div class="table-wrap">
     <table id="theory-table">
       <thead>
         <tr>
-          <th><button data-sort="title">Name</button></th>
-          <th><button data-sort="year">Year</button></th>
-          <th><button data-sort="domain">Domain</button></th>
-          <th><button data-sort="kind">Kind</button></th>
-          <th><button data-sort="status">Status</button></th>
-          <th>Summary</th>
+          <th><button data-sort="title">{T('Name', 'Nom')}</button></th>
+          <th><button data-sort="year">{T('Year', 'Année')}</button></th>
+          <th><button data-sort="domain">{T('Domain', 'Domaine')}</button></th>
+          <th><button data-sort="kind">{T('Kind', 'Type')}</button></th>
+          <th><button data-sort="status">{T('Status', 'Statut')}</button></th>
+          <th>{T('Summary', 'Résumé')}</th>
         </tr>
       </thead>
       <tbody>
@@ -64,8 +76,8 @@ const filters = [
             <td><a href={url(`theories/${t.id}/`)}><strong>{t.data.title}</strong></a><br /><span class="muted" style="font-size:.82rem">{t.data.proponents.slice(0, 3).join(', ')}</span></td>
             <td>{t.data.year}</td>
             <td><DomainBadge domain={t.data.domain} /></td>
-            <td>{KINDS[t.data.kind].label}</td>
-            <td>{STATUSES[t.data.status].label}</td>
+            <td>{K(t.data.kind).label}</td>
+            <td>{S(t.data.status).label}</td>
             <td style="min-width:280px">{t.data.summary}</td>
           </tr>
         ))}
@@ -94,7 +106,7 @@ const filters = [
         row.hidden = !ok;
         if (ok) shown++;
       }
-      count.textContent = `${shown} of ${rows.length} shown`;
+      count.textContent = (count.dataset.tpl ?? '').replace('{shown}', String(shown)).replace('{total}', String(rows.length));
       const params = new URLSearchParams();
       for (const [k, v] of fd.entries()) if (v) params.set(k, String(v));
       history.replaceState(null, '', params.size ? `?${params}` : location.pathname);

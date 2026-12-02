@@ -2,22 +2,28 @@
 import Base from '../../layouts/Base.astro';
 import { getTheories, url } from '../../lib/data';
 import { DOMAINS, DOMAIN_STYLE, KINDS } from '../../data/taxonomy';
+import { getLang, tr, vocab } from '../../i18n';
+import { DOMAINS_FR, KINDS_FR } from '../../i18n/vocab/theories';
 
+const lang = getLang(Astro);
+const T = tr(lang);
+const D = vocab(lang, DOMAINS, DOMAINS_FR);
+const K = vocab(lang, KINDS, KINDS_FR);
 const theories = await getTheories();
-const era = (y: number) => (y < 1800 ? 'Before 1800' : y < 1900 ? '19th century' : `${Math.floor(y / 10) * 10}s`);
+const era = (y: number) => (y < 1800 ? T('Before 1800', 'Avant 1800') : y < 1900 ? T('19th century', 'XIXe siècle') : T(`${Math.floor(y / 10) * 10}s`, `Années ${Math.floor(y / 10) * 10}`));
 const groups = new Map<string, typeof theories>();
 for (const t of theories) groups.set(era(t.data.year), [...(groups.get(era(t.data.year)) ?? []), t]);
 ---
 
-<Base title="Timeline" description="Chronology of pain theories from Descartes to the present.">
+<Base title={T('Timeline', 'Chronologie')} description={T('Chronology of pain theories from Descartes to the present.', 'Chronologie des théories de la douleur, de Descartes à aujourd’hui.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">History</p>
-    <h1>Timeline</h1>
-    <p class="lede">Theories in order of their founding publication. Symbols show the domain.</p>
+    <p class="eyebrow">{T('History', 'Histoire')}</p>
+    <h1>{T('Timeline', 'Chronologie')}</h1>
+    <p class="lede">{T('Theories in order of their founding publication. Symbols show the domain.', 'Les théories dans l’ordre de leur publication fondatrice. Les symboles indiquent le domaine.')}</p>
   </header>
-  <ul class="legend" aria-label="Legend">
-    {Object.entries(DOMAINS).map(([k, v]) => (
-      <li><span class={`sym dom-${k}`} aria-hidden="true">{DOMAIN_STYLE[k as keyof typeof DOMAIN_STYLE].symbol}</span>{v.label}</li>
+  <ul class="legend" aria-label={T('Legend', 'Légende')}>
+    {Object.keys(DOMAINS).map((k) => (
+      <li><span class={`sym dom-${k}`} aria-hidden="true">{DOMAIN_STYLE[k as keyof typeof DOMAIN_STYLE].symbol}</span>{D(k as keyof typeof DOMAINS).label}</li>
     ))}
   </ul>
 
@@ -32,7 +38,7 @@ for (const t of theories) groups.set(era(t.data.year), [...(groups.get(era(t.dat
               <span class={`node dom-${t.data.domain}`} aria-hidden="true">{DOMAIN_STYLE[t.data.domain].symbol}</span>
               <div class="body">
                 <a href={url(`theories/${t.id}/`)}><strong>{t.data.title}</strong></a>
-                <span class="muted"> · {t.data.proponents.slice(0, 2).join(', ')} · {KINDS[t.data.kind].label}</span>
+                <span class="muted"> · {t.data.proponents.slice(0, 2).join(', ')} · {K(t.data.kind).label}</span>
                 <p>{t.data.summary}</p>
               </div>
             </li>

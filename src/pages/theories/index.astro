@@ -3,26 +3,29 @@ import Base from '../../layouts/Base.astro';
 import Constellation from '../../components/Constellation.astro';
 import Notice from '../../components/Notice.astro';
 import { getTheories, url } from '../../lib/data';
+import { getLang, tr } from '../../i18n';
 
+const lang = getLang(Astro);
+const T = tr(lang);
 const theories = await getTheories();
 ---
-<Base title="Pain Theories" description="An open, structured map of scientific theories and models of pain.">
+<Base title={T('Pain Theories', 'Théories de la douleur')} description={T('An open, structured map of scientific theories and models of pain.', 'Une carte ouverte et structurée des théories et modèles scientifiques de la douleur.')} translated={lang === 'fr'}>
   <section class="hero">
-    <p class="eyebrow">An open atlas for pain research</p>
-    <h1>Theories of pain, <em>mapped.</em></h1>
-    <p class="lede">From Descartes to predictive processing: scientific theories and models of pain described in a common format, and linked to the mechanisms they invoke, the theories they build on or challenge, and the evidence for and against them.</p>
+    <p class="eyebrow">{T('An open atlas for pain research', 'Un atlas ouvert pour la recherche sur la douleur')}</p>
+    {lang === 'fr' ? <h1>Les théories de la douleur, <em>cartographiées.</em></h1> : <h1>Theories of pain, <em>mapped.</em></h1>}
+    <p class="lede">{T('From Descartes to predictive processing: scientific theories and models of pain described in a common format, and linked to the mechanisms they invoke, the theories they build on or challenge, and the evidence for and against them.', 'De Descartes au traitement prédictif : les théories et modèles scientifiques de la douleur décrits dans un format commun et reliés aux mécanismes qu’ils invoquent, aux théories sur lesquelles ils s’appuient ou qu’ils contestent, et aux données qui les appuient ou les contredisent.')}</p>
     <p class="cta">
-      <a class="btn btn-primary" href={url('theories/map/')}>Explore the map <span aria-hidden="true">→</span></a>
-      <a class="btn" href={url('theories/all/')}>Browse all theories</a>
-      <a class="btn" href={url('theories/compare/?ids=gate-control-theory,neuromatrix-theory,predictive-processing')}>Compare theories</a>
+      <a class="btn btn-primary" href={url('theories/map/')}>{T('Explore the map', 'Explorer la carte')} <span aria-hidden="true">→</span></a>
+      <a class="btn" href={url('theories/all/')}>{T('Browse all theories', 'Parcourir toutes les théories')}</a>
+      <a class="btn" href={url('theories/compare/?ids=gate-control-theory,neuromatrix-theory,predictive-processing')}>{T('Compare theories', 'Comparer des théories')}</a>
     </p>
   </section>
 
-  <section class="card overview" aria-label="Overview of all theories">
+  <section class="card overview" aria-label={T('Overview of all theories', 'Vue d’ensemble de toutes les théories')}>
     <Constellation theories={theories} />
   </section>
 
-  <div style="margin-top:1.25rem"><Notice>The map is under construction. Current entries are drafts under expert review, and many more theories are being added.</Notice></div>
+  <div style="margin-top:1.25rem"><Notice>{T('The map is under construction. Current entries are drafts under expert review, and many more theories are being added.', 'La carte est en construction. Les entrées actuelles sont des versions préliminaires en cours de révision par des spécialistes, et de nombreuses autres théories sont en cours d’ajout.')}</Notice></div>
 
   <style>
     .hero { padding: 1.5rem 0 2.25rem; max-width: 860px; }

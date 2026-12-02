@@ -2,9 +2,14 @@
 import type { Theory } from '../lib/data';
 import { url } from '../lib/data';
 import { KINDS, STATUSES } from '../data/taxonomy';
+import { getLang, vocab } from '../i18n';
+import { KINDS_FR, STATUSES_FR } from '../i18n/vocab/theories';
 import DomainBadge from './DomainBadge.astro';
 interface Props { theory: Theory }
 const { id, data } = Astro.props.theory;
+const lang = getLang(Astro);
+const K = vocab(lang, KINDS, KINDS_FR);
+const S = vocab(lang, STATUSES, STATUSES_FR);
 ---
 <article class={`card tcard d-${data.domain}`}>
   <p class="meta">{data.year} · {data.proponents.slice(0, 2).join(', ')}{data.proponents.length > 2 ? ' et al.' : ''}</p>
@@ -12,7 +17,7 @@ const { id, data } = Astro.props.theory;
   <p class="sum">{data.summary}</p>
   <div class="tags">
     <DomainBadge domain={data.domain} />
-    <span class="tag">{KINDS[data.kind].label}</span>
-    <span class="tag">{STATUSES[data.status].label}</span>
+    <span class="tag">{K(data.kind).label}</span>
+    <span class="tag">{S(data.status).label}</span>
   </div>
 </article>

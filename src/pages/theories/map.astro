@@ -7,6 +7,13 @@ import MapFilters from '../../components/MapFilters.astro';
 import SizeToggle from '../../components/SizeToggle.astro';
 import { computeMetrics, scales } from '../../lib/metrics';
 import { filterCounts } from '../../lib/filters';
+import { getLang, tr, vocab } from '../../i18n';
+import { DOMAINS_FR, RELATIONS_FR } from '../../i18n/vocab/theories';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const D = vocab(lang, DOMAINS, DOMAINS_FR);
+const R = vocab(lang, RELATIONS, RELATIONS_FR);
 
 const theoryEntries = await getTheories();
 const theories = theoryEntries.map(theoryRecord);
@@ -19,46 +26,57 @@ const mechanisms = (await getCollection('mechanisms')).map((m) => ({
 const metrics = computeMetrics(theoryEntries);
 const { out: SC, maxC, maxI } = scales(metrics);
 const sizes = Object.fromEntries([...SC].map(([id, v]) => [id, { ...v, citationsN: metrics.get(id)!.citations, influenceN: metrics.get(id)!.influence }]));
-const payload = { theories, mechanisms, domainStyle: DOMAIN_STYLE, relations: RELATIONS, domains: DOMAINS, sizes };
+const domains = Object.fromEntries(Object.keys(DOMAINS).map((k) => [k, D(k as keyof typeof DOMAINS)]));
+const relations = Object.fromEntries(Object.keys(RELATIONS).map((k) => [k, R(k as keyof typeof RELATIONS)]));
+const i18n = {
+  locale: lang === 'fr' ? 'fr-CA' : 'en-US',
+  mechanism: T('Mechanism', 'Mécanisme'),
+  openPage: T('Open page →', 'Ouvrir la page →'),
+  citations: T('Citations of founding work(s):', 'Citations des publications fondatrices :'),
+  unknown: T('unknown', 'inconnues'),
+  influence: T('Influence on this map:', 'Influence sur cette carte :'),
+  select: T('Select a node to see details.', 'Sélectionnez un nœud pour en voir les détails.'),
+};
+const payload = { theories, mechanisms, domainStyle: DOMAIN_STYLE, relations, domains, sizes, i18n };
 ---
 
-<Base title="Network map" description="Interactive network of pain theories and how they relate." searchable={false}>
+<Base title={T('Network map', 'Carte du réseau')} description={T('Interactive network of pain theories and how they relate.', 'Réseau interactif des théories de la douleur et de leurs relations.')} searchable={false} translated={lang === 'fr'}>
   <header class="map-head">
-    <h1>Network map</h1>
-    <p class="muted">Colour and shape show the domain; lines show relations. Click a node for details, double-click to open its page.</p>
+    <h1>{T('Network map', 'Carte du réseau')}</h1>
+    <p class="muted">{T('Colour and shape show the domain; lines show relations. Click a node for details, double-click to open its page.', 'La couleur et la forme indiquent le domaine; les lignes indiquent les relations. Cliquez sur un nœud pour en voir les détails, double-cliquez pour ouvrir sa page.')}</p>
   </header>
 
   <div class="card map-controls" data-pagefind-ignore>
     <div class="row">
-      <label class="ctl">Layout
+      <label class="ctl">{T('Layout', 'Disposition')}
         <select id="layout">
-          <option value="time">Time × domain</option>
-          <option value="force">Force-directed</option>
+          <option value="time">{T('Time × domain', 'Temps × domaine')}</option>
+          <option value="force">{T('Force-directed', 'Par forces')}</option>
         </select>
       </label>
-      <label class="ctl-check"><input type="checkbox" id="show-mech" /> Show mechanisms</label>
-      <button class="btn" id="fit" type="button">Reset view</button>
+      <label class="ctl-check"><input type="checkbox" id="show-mech" /> {T('Show mechanisms', 'Afficher les mécanismes')}</label>
+      <button class="btn" id="fit" type="button">{T('Reset view', 'Réinitialiser la vue')}</button>
     </div>
     <MapFilters counts={filterCounts(theoryEntries)} />
     <SizeToggle maxCitations={maxC} maxInfluence={maxI} />
-    <ul class="legend" aria-label="Legend">
-      {Object.entries(DOMAINS).map(([k, v]) => (
+    <ul class="legend" aria-label={T('Legend', 'Légende')}>
+      {Object.entries(domains).map(([k, v]) => (
         <li><span class={`sym dom-${k}`} aria-hidden="true">{DOMAIN_STYLE[k as keyof typeof DOMAIN_STYLE].symbol}</span>{v.label}</li>
       ))}
       <li class="sep" aria-hidden="true"></li>
-      <li><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="currentColor" stroke-width="2" /></svg>builds on / extends</li>
-      <li><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" /></svg>challenges</li>
-      <li><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round" /></svg>integrates / related to</li>
+      <li><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="currentColor" stroke-width="2" /></svg>{T('builds on / extends', 's’appuie sur / prolonge')}</li>
+      <li><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" /></svg>{T('challenges', 'conteste')}</li>
+      <li><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round" /></svg>{T('integrates / related to', 'intègre / en lien avec')}</li>
     </ul>
   </div>
 
   <div class="map-shell">
-    <div id="cy" role="img" aria-label="Network diagram of pain theories. The same information is available in the theories table."></div>
+    <div id="cy" role="img" aria-label={T('Network diagram of pain theories. The same information is available in the theories table.', 'Diagramme en réseau des théories de la douleur. Les mêmes renseignements se trouvent dans le tableau des théories.')}></div>
     <aside id="panel" class="card" aria-live="polite">
-      <p class="muted" style="margin:0">Select a node to see details.</p>
+      <p class="muted" style="margin:0">{i18n.select}</p>
     </aside>
   </div>
-  <p class="muted" style="font-size:.85rem">Prefer a list? The same information is in the <a href={url('theories/all/')}>theories table</a>.</p>
+  <p class="muted" style="font-size:.85rem">{T('Prefer a list? The same information is in the', 'Vous préférez une liste? Les mêmes renseignements se trouvent dans le')} <a href={url('theories/all/')}>{T('theories table', 'tableau des théories')}</a>.</p>
 
   <script type="application/json" id="map-data" set:html={JSON.stringify(payload)} />
 
@@ -105,8 +123,10 @@ const payload = { theories, mechanisms, domainStyle: DOMAIN_STYLE, relations: RE
       domainStyle: Record<string, { slot: number; shape: string }>;
       relations: Record<string, { label: string; inverse?: string }>;
       domains: Record<string, { label: string }>;
+      i18n: Record<'locale' | 'mechanism' | 'openPage' | 'citations' | 'unknown' | 'influence' | 'select', string>;
     };
     const data: Payload = JSON.parse(document.getElementById('map-data')!.textContent!);
+    const L = data.i18n;
     const domainOrder = Object.keys(data.domains);
     const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -231,7 +251,7 @@ const payload = { theories, mechanisms, domainStyle: DOMAIN_STYLE, relations: RE
       hood.removeClass('faded');
       hood.edges().addClass('hl');
       if (node.data('kind') === 'mechanism') {
-        panel.innerHTML = `<p class="muted" style="margin:0 0 .25rem;font-size:.8rem">Mechanism</p><h3>${esc(rec.title)}</h3><p>${esc(rec.summary)}</p><a href="${rec.url}">Open page →</a>`;
+        panel.innerHTML = `<p class="muted" style="margin:0 0 .25rem;font-size:.8rem">${esc(L.mechanism)}</p><h3>${esc(rec.title)}</h3><p>${esc(rec.summary)}</p><a href="${rec.url}">${esc(L.openPage)}</a>`;
         return;
       }
       const rels = node.connectedEdges().filter((e) => e.data('rel') !== 'mechanism').map((e: cytoscape.EdgeSingular) => {
@@ -243,16 +263,16 @@ const payload = { theories, mechanisms, domainStyle: DOMAIN_STYLE, relations: RE
       });
       panel.innerHTML = `<p class="muted" style="margin:0 0 .25rem;font-size:.8rem">${rec.year} · ${esc(data.domains[rec.domain].label)}</p>
         <h3>${esc(rec.title)}</h3><p>${esc(rec.summary)}</p>
-        <p class="muted" style="font-size:.8rem;margin:.2rem 0 .6rem">Citations of founding work(s): ${(data as any).sizes[rec.id].citationsN === null ? 'unknown' : '≈ ' + (data as any).sizes[rec.id].citationsN.toLocaleString('en-US')} · Influence on this map: ${(data as any).sizes[rec.id].influenceN}</p>
+        <p class="muted" style="font-size:.8rem;margin:.2rem 0 .6rem">${esc(L.citations)} ${(data as any).sizes[rec.id].citationsN === null ? esc(L.unknown) : '≈ ' + (data as any).sizes[rec.id].citationsN.toLocaleString(L.locale)} · ${esc(L.influence)} ${(data as any).sizes[rec.id].influenceN}</p>
         ${rels.length ? `<ul style="padding-left:1.1rem">${rels.join('')}</ul>` : ''}
-        <a href="${rec.url}">Open page →</a>`;
+        <a href="${rec.url}">${esc(L.openPage)}</a>`;
     }
     cy.on('tap', 'node[kind="theory"], node[kind="mechanism"]', (e) => show(e.target));
     cy.on('dbltap', 'node[kind="theory"], node[kind="mechanism"]', (e) => { location.href = e.target.data('rec').url; });
     cy.on('tap', (e) => {
       if (e.target === cy) {
         cy.elements().removeClass('faded hl');
-        panel.innerHTML = '<p class="muted" style="margin:0">Select a node to see details.</p>';
+        panel.innerHTML = `<p class="muted" style="margin:0">${esc(L.select)}</p>`;
       }
     });
 

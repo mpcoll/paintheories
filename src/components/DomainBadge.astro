@@ -1,6 +1,9 @@
 ---
 import { DOMAINS, DOMAIN_STYLE } from '../data/taxonomy';
+import { getLang, vocab } from '../i18n';
+import { DOMAINS_FR } from '../i18n/vocab/theories';
 interface Props { domain: keyof typeof DOMAINS }
 const { domain } = Astro.props;
+const D = vocab(getLang(Astro), DOMAINS, DOMAINS_FR);
 ---
-<span class="tag"><span class={`dom dom-${domain}`} aria-hidden="true">{DOMAIN_STYLE[domain].symbol}</span>{DOMAINS[domain].label}</span>
+<span class="tag"><span class={`dom dom-${domain}`} aria-hidden="true">{DOMAIN_STYLE[domain].symbol}</span>{D(domain).label}</span>

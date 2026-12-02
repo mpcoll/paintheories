@@ -7,10 +7,18 @@ import { getEntries } from 'astro:content';
 import type { Theory, Reference } from '../lib/data';
 import { cite, url } from '../lib/data';
 import { EVIDENCE_METHODS } from '../data/taxonomy';
+import { getLang, tr, vocab } from '../i18n';
+import { EVIDENCE_METHODS_FR } from '../i18n/vocab/theories';
 
 interface Props { evidence: Theory['data']['evidence'] }
 const { evidence } = Astro.props;
 
+const lang = getLang(Astro);
+const T = tr(lang);
+const M = vocab(lang, EVIDENCE_METHODS, EVIDENCE_METHODS_FR);
+const countLabel = (dir: 'supports' | 'contradicts' | 'mixed', n: number) =>
+  ({ supports: T('supporting', 'en appui'), contradicts: T('contradicting', n > 1 ? 'contraires' : 'contraire'), mixed: T('mixed', n > 1 ? 'mitigés' : 'mitigé') })[dir];
+const headLabel = { supports: T('Supporting evidence', 'Données à l’appui'), contradicts: T('Contradicting evidence', 'Données contraires'), mixed: T('Mixed or debated evidence', 'Données mitigées ou débattues') };
 const allRefIds = [...new Set(evidence.flatMap((e) => e.refs.map((r) => r.id)))];
 const refs = allRefIds.length
   ? ((await getEntries(allRefIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[])
@@ -26,21 +34,21 @@ const groups = order
 
 {evidence.length > 0 && (
   <section class="evidence" aria-labelledby="key-findings">
-    <h2 id="key-findings">Key findings</h2>
+    <h2 id="key-findings">{T('Key findings', 'Résultats clés')}</h2>
     <p class="ev-summary">
       {groups.map((g) => (
-        <span class={`ev-count ev-${g.dir}`}><span aria-hidden="true">{icon[g.dir]}</span> {g.items.length} {({ supports: 'supporting', contradicts: 'contradicting', mixed: 'mixed' } as const)[g.dir]}</span>
+        <span class={`ev-count ev-${g.dir}`}><span aria-hidden="true">{icon[g.dir]}</span> {g.items.length} {countLabel(g.dir, g.items.length)}</span>
       ))}
     </p>
     {groups.map((g) => (
       <>
-        <h3 class={`ev-head ev-${g.dir}`}><span class="ev-icon" aria-hidden="true">{icon[g.dir]}</span>{g.dir === 'supports' ? 'Supporting evidence' : g.dir === 'contradicts' ? 'Contradicting evidence' : 'Mixed or debated evidence'}</h3>
+        <h3 class={`ev-head ev-${g.dir}`}><span class="ev-icon" aria-hidden="true">{icon[g.dir]}</span>{headLabel[g.dir]}</h3>
         <ul class="ev-list">
           {g.items.map((e) => (
             <li class={`ev-item ev-${g.dir}`}>
               <p class="ev-finding">{e.finding}</p>
               <p class="ev-meta">
-                {e.method && <span class="tag">{EVIDENCE_METHODS[e.method].label}</span>}
+                {e.method && <span class="tag">{M(e.method).label}</span>}
                 {e.refs.map((r) => {
                   const ref = refById.get(r.id)!;
                   const href = ref.data.doi ? `https://doi.org/${ref.data.doi}` : url(`references/#${r.id}`);
@@ -52,7 +60,7 @@ const groups = order
         </ul>
       </>
     ))}
-    <p class="muted ev-note">Findings are summarised from the cited papers; follow the links for methods, samples and effect sizes.</p>
+    <p class="muted ev-note">{T('Findings are summarised from the cited papers; follow the links for methods, samples and effect sizes.', 'Les résultats sont résumés à partir des articles cités; suivez les liens pour connaître les méthodes, les échantillons et les tailles d’effet.')}</p>
   </section>
 )}
 

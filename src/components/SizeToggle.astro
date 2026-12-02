@@ -4,8 +4,11 @@
  * with detail { mode: 'equal' | 'citations' | 'influence' } and keeps ?size= in the URL.
  */
 import { CITATION_DATE, SCALE_MIN, SCALE_MAX } from '../lib/metrics';
+import { getLang, tr, fmtNum } from '../i18n';
 interface Props { maxCitations: number; maxInfluence: number }
 const { maxCitations, maxInfluence } = Astro.props;
+const lang = getLang(Astro);
+const T = tr(lang);
 const r = (v: number, max: number) => 7.5 * (SCALE_MIN + (SCALE_MAX - SCALE_MIN) * Math.sqrt(v / max));
 const citEx = [100, 1000, 10000].filter((v) => v <= maxCitations);
 // Lay out legend circles left to right with room for their labels.
@@ -16,23 +19,23 @@ const infL = place(infEx, maxInfluence, 22);
 const wOf = (L: { rr: number; cx: number }[], lw: number) => (L.length ? L[L.length - 1].cx + L[L.length - 1].rr + 6 + lw : 0);
 ---
 <div class="size-toggle" data-pagefind-ignore>
-  <div class="st-row" role="group" aria-label="Marker size">
-    <span class="st-label">Size</span>
-    <button type="button" class="chip" data-size="equal" aria-pressed="true">Equal</button>
-    <button type="button" class="chip" data-size="citations" aria-pressed="false">Citations</button>
-    <button type="button" class="chip" data-size="influence" aria-pressed="false">Influence</button>
+  <div class="st-row" role="group" aria-label={T('Marker size', 'Taille des marqueurs')}>
+    <span class="st-label">{T('Size', 'Taille')}</span>
+    <button type="button" class="chip" data-size="equal" aria-pressed="true">{T('Equal', 'Égale')}</button>
+    <button type="button" class="chip" data-size="citations" aria-pressed="false">{T('Citations', 'Citations')}</button>
+    <button type="button" class="chip" data-size="influence" aria-pressed="false">{T('Influence', 'Influence')}</button>
   </div>
   <div class="st-legend" data-for="citations" hidden>
     <svg width={wOf(citL, 44)} height="40" aria-hidden="true">
-      {citL.map(({ v, rr, cx }) => <g><circle cx={cx} cy="20" r={rr} class="st-dot" /><text x={cx + rr + 4} y="24" class="st-t">{v.toLocaleString('en-US')}</text></g>)}
+      {citL.map(({ v, rr, cx }) => <g><circle cx={cx} cy="20" r={rr} class="st-dot" /><text x={cx + rr + 4} y="24" class="st-t">{lang === 'fr' ? fmtNum(lang, v) : v.toLocaleString('en-US')}</text></g>)}
     </svg>
-    <p>Approximate citations of each theory's founding publications, all fields (OpenAlex, retrieved {CITATION_DATE}). Hollow markers: founding works not indexed. Marker area grows with the count.</p>
+    <p>{T(`Approximate citations of each theory's founding publications, all fields (OpenAlex, retrieved ${CITATION_DATE}). Hollow markers: founding works not indexed. Marker area grows with the count.`, `Nombre approximatif de citations des publications fondatrices de chaque théorie, toutes disciplines confondues (OpenAlex, données extraites le ${CITATION_DATE}). Marqueurs vides : publications fondatrices non indexées. L’aire du marqueur augmente avec le nombre.`)}</p>
   </div>
   <div class="st-legend" data-for="influence" hidden>
     <svg width={wOf(infL, 22)} height="40" aria-hidden="true">
       {infL.map(({ v, rr, cx }) => <g><circle cx={cx} cy="20" r={rr} class="st-dot" /><text x={cx + rr + 4} y="24" class="st-t">{v}</text></g>)}
     </svg>
-    <p>Influence within this map: how many other theories here build on, extend, integrate, challenge or relate to it.</p>
+    <p>{T('Influence within this map: how many other theories here build on, extend, integrate, challenge or relate to it.', 'Influence au sein de cette carte : nombre d’autres théories présentes ici qui s’appuient sur elle, la prolongent, l’intègrent, la contestent ou sont en lien avec elle.')}</p>
   </div>
 </div>
 
