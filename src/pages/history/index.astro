@@ -1,0 +1,143 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import HistoryTimeline from '../../components/HistoryTimeline.astro';
+import { url, cite, resolveRefs } from '../../lib/data';
+import { getTimeline, getEssays, getPeople, essayUrl, personUrl, fmtYear, ERA_ORDER } from '../../lib/history';
+import { ERAS, LANES, LANE_COLOUR } from '../../data/history-taxonomy';
+
+const timeline = await getTimeline();
+const essays = await getEssays();
+const people = await getPeople();
+const events = await getCollection('historyEvents');
+const refs = await resolveRefs([...new Set(timeline.flatMap((i) => i.refs))].map((id) => ({ id, collection: 'references' })));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : x.data.url ?? url(`references/#${x.id}`), title: x.data.title }]));
+const items = timeline.map((i) => ({ ...i, refLabels: i.refs.map((k) => rl.get(k)).filter(Boolean) as { label: string; href: string; title: string }[], anchor: `e-${i.id}` }));
+const eventById = new Map(events.map((e) => [e.id, e]));
+const linkNames = async (col: string, ids: string[]) => (ids.length ? new Map(((await getEntries(ids.map((id) => ({ collection: col as any, id })))) as any[]).map((x) => [x.id, x.data.shortTitle ?? x.data.title ?? x.data.name])) : new Map());
+const thNames = await linkNames('theories', [...new Set(events.flatMap((e) => e.data.theories.map((t) => t.id)))]);
+const trNames = await linkNames('treatments', [...new Set(events.flatMap((e) => e.data.treatments.map((t) => t.id)))]);
+const personName = new Map(people.map((p) => [p.id, p.data.name]));
+const eras = ERA_ORDER.map((k) => ({ k, label: ERAS[k].label, essay: essays.find((e) => e.data.kind === 'era' && e.data.era === k), items: items.filter((i) => i.era === k && i.kind === 'event') }));
+const turning = essays.filter((e) => e.data.kind === 'turning');
+---
+
+<Base title="History of pain" description="A history of pain: how it has been explained, studied, treated, measured, organised and lived, from antiquity to today, with a lane timeline, era essays, turning points and people.">
+  <header class="page-head">
+    <p class="eyebrow">Pain History</p>
+    <h1>A history of pain</h1>
+    <p class="lede">How pain has been explained, studied, treated, measured, organised and lived, from ancient remedies to the 2020 definition. Science and medicine sit next to religion, war, law, inequality and ethics, because each shaped the other. Every event is dated from a historical source or the original publication.</p>
+  </header>
+
+  <HistoryTimeline items={items} />
+
+  <section class="eras">
+    <h2>Eras</h2>
+    <div class="era-grid">
+      {eras.map((e) => (
+        <a class="card era" href={e.essay ? essayUrl(e.essay.id) : `#era-${e.k}`}>
+          {e.essay?.data.image && <img src={url(e.essay.data.image.file)} alt={e.essay.data.image.alt} loading="lazy" />}
+          <span class="era-l">{e.label}</span>
+          {e.essay && <span class="era-s">{e.essay.data.summary}</span>}
+          <span class="era-n">{e.items.length} events</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {turning.length > 0 && (
+    <section class="turning">
+      <h2>Turning points</h2>
+      <div class="tp-grid">
+        {turning.map((t) => (
+          <a class="card tp" href={essayUrl(t.id)}>
+            {t.data.image && <img src={url(t.data.image.file)} alt={t.data.image.alt} loading="lazy" />}
+            <span class="tp-y">{t.data.year}</span>
+            <span class="tp-t">{t.data.title}</span>
+            <span class="tp-s">{t.data.summary}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {people.length > 0 && (
+    <section class="ppl">
+      <div class="ppl-h"><h2>People</h2><a href={url('history/people/')}>All people →</a></div>
+      <ul class="ppl-l">{people.map((p) => <li><a href={personUrl(p.id)}>{p.data.name}</a> <span>{p.data.born ? fmtYear(p.data.born, p.data.approx) : ''}{p.data.died ? `–${p.data.died}` : ''}</span></li>)}</ul>
+    </section>
+  )}
+
+  <section class="all">
+    <h2>All events</h2>
+    {eras.filter((e) => e.items.length).map((e) => (
+      <div class="ae" id={`era-${e.k}`}>
+        <h3>{e.label}{e.essay && <a class="ae-l" href={essayUrl(e.essay.id)}>Read the era essay →</a>}</h3>
+        <ol class="ev">
+          {e.items.map((i) => { const ev = eventById.get(i.id)!; const d = ev.data; return (
+            <li id={i.anchor} class="evi" style={`--c:${LANE_COLOUR[d.lane]}`}>
+              <span class="ev-y">{fmtYear(d.year, d.approx)}{d.endYear ? `–${d.endYear}` : ''}</span>
+              <div class="ev-b">
+                <p class="ev-t">{d.title} <span class="ev-l">{LANES[d.lane].label}</span></p>
+                <p class="ev-s">{d.summary}</p>
+                <p class="ev-r">{i.refLabels.map((r, k) => <>{k > 0 && '; '}<a href={r.href} title={r.title}>{r.label}</a></>)}</p>
+                {(d.people.length > 0 || d.theories.length > 0 || d.treatments.length > 0 || d.pages.length > 0) && (
+                  <p class="ev-x">
+                    {d.people.map((p) => <a href={personUrl(p.id)}>{personName.get(p.id) ?? p.id}</a>)}
+                    {d.theories.map((t) => <a href={url(`theories/${t.id}/`)}>{thNames.get(t.id) ?? t.id}</a>)}
+                    {d.treatments.map((t) => <a href={url(`treatments/${t.id}/`)}>{trNames.get(t.id) ?? t.id}</a>)}
+                    {d.pages.map((p) => <a href={url(p.path)}>{p.label}</a>)}
+                  </p>
+                )}
+              </div>
+              {d.image && (
+                <figure class="ev-f">
+                  <img src={url(d.image.file)} alt={d.image.alt} loading="lazy" />
+                  <figcaption>{d.image.caption} <a href={d.image.source}>{d.image.credit}, {d.image.licence}</a></figcaption>
+                </figure>
+              )}
+            </li>
+          ); })}
+        </ol>
+      </div>
+    ))}
+  </section>
+
+  <p class="muted fine">All entries are drafts for expert review. Images are public domain or openly licensed; each credit links to its licence page.</p>
+
+  <style>
+    section { margin-bottom: 2.2rem; }
+    .era-grid, .tp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .era, .tp { display: grid; gap: .35rem; align-content: start; padding: 1rem 1.1rem; text-decoration: none; color: inherit; overflow: hidden; }
+    .era img, .tp img { width: calc(100% + 2.2rem); margin: -1rem -1.1rem .4rem; height: 140px; object-fit: cover; }
+    .era-l { font: 600 1.1rem var(--serif); }
+    .era-s, .tp-s { font-size: .88rem; color: var(--ink-2); }
+    .era-n { font-size: .76rem; color: var(--ink-3); }
+    .tp { border-left: 4px solid var(--accent); }
+    .tp-y { font: 600 .74rem var(--font); color: var(--ink-3); letter-spacing: .06em; }
+    .tp-t { font: 600 1.15rem var(--serif); }
+    .ppl-h { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .ppl-h a { text-decoration: none; }
+    .ppl-l { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
+    .ppl-l a { text-decoration: none; font-weight: 500; }
+    .ppl-l span { font-size: .8rem; color: var(--ink-3); }
+    .ae h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; align-items: baseline; margin: 1.6rem 0 .6rem; }
+    .ae-l { font: 500 .86rem var(--font); text-decoration: none; }
+    .ev { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+    .evi { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: .2rem 1rem; padding: .7rem 0 .7rem .8rem; border-bottom: 1px solid var(--line); border-left: 3px solid var(--c); scroll-margin-top: 5rem; }
+    .evi:target { background: var(--accent-soft); }
+    @media (max-width: 700px) { .evi { grid-template-columns: minmax(0, 1fr); } }
+    .ev-y { font: 650 .95rem var(--mono); color: var(--ink-2); }
+    .ev-t { font-weight: 600; margin: 0; }
+    .ev-l { font: 500 .72rem var(--font); color: var(--ink-3); margin-left: .3rem; }
+    .ev-s { margin: .2rem 0; font-size: .92rem; color: var(--ink-2); }
+    .ev-r { margin: 0; font-size: .78rem; color: var(--ink-3); }
+    .ev-r a, .ev-x a, .ev-f a { text-decoration: none; }
+    .ev-x { display: flex; flex-wrap: wrap; gap: .2rem .8rem; margin: .25rem 0 0; font-size: .82rem; }
+    .ev-f { margin: 0; width: 160px; }
+    @media (max-width: 700px) { .ev-f { width: min(260px, 100%); } }
+    .ev-f img { width: 100%; height: auto; border-radius: 6px; display: block; }
+    .ev-f figcaption { font-size: .7rem; color: var(--ink-3); margin-top: .2rem; }
+    .fine { font-size: .82rem; }
+  </style>
+</Base>

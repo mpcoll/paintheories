@@ -1,0 +1,12 @@
+name: Harold Merskey
+roles: [psychiatrist]
+summary: Chaired the IASP Subcommittee on Taxonomy, whose recommendations of 1978 included the definition of pain that IASP used from 1979 to 2020.
+contributions:
+  - text: Chaired the Subcommittee on Taxonomy that recommended definitions of "pain terms" to the IASP Council in 1978, including the definition of pain adopted in 1979.
+    refs: [raja2020]
+  - text: Recognised pain as "a psychological concept and not a physical measure", to be distinguished from noxious stimulation.
+    refs: [raja2020]
+pages:
+  - label: Defining pain
+    path: philosophy/definition/
+review: draft

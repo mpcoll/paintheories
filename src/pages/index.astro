@@ -11,6 +11,8 @@ const conditions = await getCollection('conditions');
 const treatments = await getCollection('treatments');
 const instruments = await getCollection('instruments');
 const debates = await getCollection('debates');
+const historyEvents = await getCollection('historyEvents');
+const historyPeople = await getCollection('historyPeople');
 const philCases = await getCollection('philCases');
 const findings = theories.reduce((n, t) => n + t.data.evidence.length, 0);
 
@@ -70,6 +72,14 @@ const modules: Module[] = [
     blurb: 'The questions under pain science: what pain is, whether it is bad, whether it can be known from outside, who can feel it, what we owe people in pain, and how traditions have understood it.',
     stats: [`${debates.length} questions`, `${philCases.length} cases`, 'IASP definitions compared'],
     icon: 'M12 3 A9 9 0 1 1 11.99 3 M9.5 9.5 A2.5 2.5 0 1 1 12 12 V14 M12 17 V17.5',
+  },
+  {
+    name: 'Pain History',
+    href: 'history/',
+    status: 'early',
+    blurb: 'How pain has been explained, treated, measured, organised and lived, from ancient remedies to the 2020 definition, with science and medicine next to religion, war, law, inequality and ethics.',
+    stats: [`${historyEvents.length} events`, `${historyPeople.length} people`, 'lane timeline'],
+    icon: 'M12 3 A9 9 0 1 1 11.99 3 M12 7 V12 L15.5 14',
   },
 ];
 const statusLabel = { live: 'Available', early: 'Early version', planned: 'Planned' };
