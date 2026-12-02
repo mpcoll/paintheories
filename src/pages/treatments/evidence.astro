@@ -3,6 +3,16 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/data';
 import { getTreatments, treatmentUrl, bestEvidence, MODALITY_ORDER, GROUP_ORDER, SIZE_ORDER, CERTAINTY_ORDER } from '../../lib/treatments';
 import { MODALITIES, GROUPS, EFFECT_SIZES, CERTAINTY } from '../../data/treatments-taxonomy';
+import { getLang, tr, t as ui, vocab } from '../../i18n';
+import { MODALITIES_FR, GROUPS_FR, EFFECT_SIZES_FR, CERTAINTY_FR } from '../../i18n/vocab/treatments';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const M = vocab(lang, MODALITIES, MODALITIES_FR);
+const G = vocab(lang, GROUPS, GROUPS_FR);
+const S = vocab(lang, EFFECT_SIZES, EFFECT_SIZES_FR);
+const C = vocab(lang, CERTAINTY, CERTAINTY_FR);
+const lc = (s: string) => s.toLocaleLowerCase(lang);
 
 const treatments = await getTreatments();
 const groups = GROUP_ORDER.filter((g) => treatments.some((t) => t.data.evidence.some((e) => e.group === g)));
@@ -10,31 +20,31 @@ const byModality = MODALITY_ORDER.map((m) => ({ key: m, items: treatments.filter
 const nRecords = treatments.reduce((n, t) => n + t.data.evidence.length, 0);
 ---
 
-<Base title="Evidence map: pain treatments" description="Matrix of pain treatments by condition group: size of the best-supported effect and its GRADE certainty, with sources.">
+<Base title={T('Evidence map: pain treatments', 'Carte des données probantes : traitements de la douleur')} description={T('Matrix of pain treatments by condition group: size of the best-supported effect and its GRADE certainty, with sources.', 'Matrice des traitements de la douleur par groupe d’affections : taille de l’effet le mieux étayé et sa certitude GRADE, avec les sources.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Treatments · evidence map</p>
-    <h1>Evidence map</h1>
-    <p class="lede">Each cell shows the best-supported result for a treatment in a condition group: the size of the effect and how certain the evidence is. Empty cells mean no evidence record on this site yet, not absence of evidence. {nRecords} records from systematic reviews, meta-analyses and trials.</p>
+    <p class="eyebrow">{ui(lang, 'mod.treatments')} · {T('evidence map', 'carte des données probantes')}</p>
+    <h1>{T('Evidence map', 'Carte des données probantes')}</h1>
+    <p class="lede">{T(`Each cell shows the best-supported result for a treatment in a condition group: the size of the effect and how certain the evidence is. Empty cells mean no evidence record on this site yet, not absence of evidence. ${nRecords} records from systematic reviews, meta-analyses and trials.`, `Chaque cellule présente le résultat le mieux étayé d’un traitement dans un groupe d’affections : la taille de l’effet et le degré de certitude des données probantes. Une cellule vide signifie qu’aucune fiche ne figure encore sur ce site, et non que les données probantes sont absentes. ${nRecords} fiches tirées de revues systématiques, de méta-analyses et d’essais.`)}</p>
   </header>
 
   <div class="em-key card" aria-hidden="true">
-    <div><p class="k-h">Effect size (marker size)</p>
-      {SIZE_ORDER.map((s) => <span class="k"><i class={`m s-${s} c-moderate`}></i>{EFFECT_SIZES[s].label}</span>)}
+    <div><p class="k-h">{T('Effect size (marker size)', 'Taille d’effet (taille du marqueur)')}</p>
+      {SIZE_ORDER.map((s) => <span class="k"><i class={`m s-${s} c-moderate`}></i>{S(s).label}</span>)}
     </div>
-    <div><p class="k-h">Certainty, GRADE (fill)</p>
-      {CERTAINTY_ORDER.map((c) => <span class="k"><i class={`m s-moderate c-${c}`}></i>{CERTAINTY[c].label}</span>)}
+    <div><p class="k-h">{T('Certainty, GRADE (fill)', 'Certitude GRADE (remplissage)')}</p>
+      {CERTAINTY_ORDER.map((c) => <span class="k"><i class={`m s-moderate c-${c}`}></i>{C(c).label}</span>)}
     </div>
-    <p class="k-note">Size labels follow fixed rules for NNT and standardised mean differences; see <a href={url('treatments/reading-evidence/')}>Reading the evidence</a>.</p>
+    <p class="k-note">{T('Size labels follow fixed rules for NNT and standardised mean differences; see', 'Les étiquettes de taille suivent des règles fixes pour le NNT et les différences de moyennes standardisées; voir')} <a href={url('treatments/reading-evidence/')}>{ui(lang, 'sub.readingEvidence')}</a>.</p>
   </div>
 
   <div class="em-wrap">
     <table class="em">
       <thead>
-        <tr><th scope="col">Treatment</th>{groups.map((g) => <th scope="col" class="gh" title={GROUPS[g].description}><span>{GROUPS[g].label}</span></th>)}</tr>
+        <tr><th scope="col">{T('Treatment', 'Traitement')}</th>{groups.map((g) => <th scope="col" class="gh" title={G(g).description}><span>{G(g).label}</span></th>)}</tr>
       </thead>
       {byModality.map((m) => (
         <tbody>
-          <tr class="mrow"><th colspan={groups.length + 1} scope="colgroup">{MODALITIES[m.key].label}</th></tr>
+          <tr class="mrow"><th colspan={groups.length + 1} scope="colgroup">{M(m.key).label}</th></tr>
           {m.items.map((t) => (
             <tr>
               <th scope="row"><a href={treatmentUrl(t.id)}>{t.data.title}</a></th>
@@ -44,11 +54,11 @@ const nRecords = treatments.reduce((n, t) => n + t.data.evidence.length, 0);
                 return (
                   <td>
                     {e ? (
-                      <a class="cell" href={`${treatmentUrl(t.id)}#evidence-summary`} title={`${t.data.title}, ${GROUPS[g].label}: ${EFFECT_SIZES[e.size].label.toLowerCase()} effect, ${CERTAINTY[e.certainty].label.toLowerCase()} certainty. ${e.effect} vs ${e.comparator.toLowerCase()} (${e.outcome.toLowerCase()}).${n > 1 ? ` ${n} records.` : ''}`}>
+                      <a class="cell" href={`${treatmentUrl(t.id)}#evidence-summary`} title={T(`${t.data.title}, ${GROUPS[g].label}: ${EFFECT_SIZES[e.size].label.toLowerCase()} effect, ${CERTAINTY[e.certainty].label.toLowerCase()} certainty. ${e.effect} vs ${e.comparator.toLowerCase()} (${e.outcome.toLowerCase()}).${n > 1 ? ` ${n} records.` : ''}`, `${t.data.title}, ${G(g).label} — effet : ${lc(S(e.size).label)}, certitude : ${lc(C(e.certainty).label)}. ${e.effect} vs ${e.comparator.toLowerCase()} (${e.outcome.toLowerCase()}).${n > 1 ? ` ${n} fiches.` : ''}`)}>
                         <i class={`m s-${e.size} c-${e.certainty}`}></i>
-                        <span class="sr">{EFFECT_SIZES[e.size].label} effect, {CERTAINTY[e.certainty].label} certainty</span>
+                        <span class="sr">{T(`${EFFECT_SIZES[e.size].label} effect, ${CERTAINTY[e.certainty].label} certainty`, `Effet : ${lc(S(e.size).label)}, certitude : ${lc(C(e.certainty).label)}`)}</span>
                       </a>
-                    ) : <span class="none" aria-label="no record">·</span>}
+                    ) : <span class="none" aria-label={T('no record', 'aucune fiche')}>·</span>}
                   </td>
                 );
               })}

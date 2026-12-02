@@ -5,6 +5,8 @@ import Notice from '../../components/Notice.astro';
 import { url, cite, formatReference, resolveRefs, type Mechanism, type Theory } from '../../lib/data';
 import { getTreatments, treatmentUrl, GROUP_ORDER, REC_ORDER, type Treatment } from '../../lib/treatments';
 import { MODALITIES, TARGETS, GROUPS, EFFECT_SIZES, CERTAINTY, RECOMMENDATIONS, GUIDELINES } from '../../data/treatments-taxonomy';
+import { getLang, tr, t as ui, vocab } from '../../i18n';
+import { MODALITIES_FR, TARGETS_FR, GROUPS_FR, EFFECT_SIZES_FR, CERTAINTY_FR, RECOMMENDATIONS_FR, GUIDELINES_FR } from '../../i18n/vocab/treatments';
 
 export async function getStaticPaths() {
   const all = await getTreatments();
@@ -24,80 +26,96 @@ const mechanisms = d.mechanisms.length ? ((await getEntries(d.mechanisms)) as Me
 const theories = d.theories.length ? ((await getEntries(d.theories)) as Theory[]) : [];
 const related = d.related.map((r) => all.find((t) => t.id === r.id)).filter(Boolean) as Treatment[];
 const conditionNames = new Map((await getEntries([...new Set(d.evidence.filter((e) => e.condition).map((e) => e.condition!.id))].map((id) => ({ collection: 'conditions' as const, id })))).map((c: any) => [c.id, c.data.title]));
-const reviewLabel = { stub: 'Stub: only the basic facts are filled in.', draft: 'Draft: not yet reviewed by a domain expert.', reviewed: '' }[d.review];
+const lang = getLang(Astro);
+const T = tr(lang);
+const M = vocab(lang, MODALITIES, MODALITIES_FR);
+const TG = vocab(lang, TARGETS, TARGETS_FR);
+const G = vocab(lang, GROUPS, GROUPS_FR);
+const S = vocab(lang, EFFECT_SIZES, EFFECT_SIZES_FR);
+const C = vocab(lang, CERTAINTY, CERTAINTY_FR);
+const R = vocab(lang, RECOMMENDATIONS, RECOMMENDATIONS_FR);
+const GL = vocab(lang, GUIDELINES, GUIDELINES_FR);
+// Guideline quotations stay in English (official wording).
+const en = lang === 'fr' ? 'en' : undefined;
+const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.draft'), reviewed: '' }[d.review];
+const nGroups = new Set(d.evidence.map((e) => e.group)).size;
+const evCount = T(
+  `${d.evidence.length} record${d.evidence.length === 1 ? '' : 's'} in ${nGroups} condition group${nGroups === 1 ? '' : 's'}`,
+  `${d.evidence.length} fiche${d.evidence.length > 1 ? 's' : ''} dans ${nGroups} groupe${nGroups > 1 ? 's' : ''} d’affections`,
+);
 ---
 
 <Base title={d.title} description={d.summary}>
-  <p class="crumbs"><a href={url('treatments/')}>Pain Treatments</a> / {MODALITIES[d.modality].label}</p>
+  <p class="crumbs"><a href={url('treatments/')}>{ui(lang, 'mod.treatments')}</a> / {M(d.modality).label}</p>
   <header class="t-head">
-    <p class="eyebrow">{MODALITIES[d.modality].label} · {d.class}</p>
+    <p class="eyebrow">{M(d.modality).label} · {d.class}</p>
     <h1>{d.title}</h1>
-    {d.aliases.length > 0 && <p class="aka">Also: {d.aliases.join('; ')}</p>}
+    {d.aliases.length > 0 && <p class="aka">{T('Also: ', 'Aussi appelé : ')}{d.aliases.join('; ')}</p>}
     <p class="lede">{d.summary}</p>
   </header>
-  {reviewLabel && <div data-pagefind-ignore><Notice>{reviewLabel} This is a teaching and research summary, not medical advice. Spotted an error? <a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>Report it on GitHub</a>.</Notice></div>}
+  {reviewLabel && <div data-pagefind-ignore><Notice>{`${reviewLabel} ${T('This is a teaching and research summary, not medical advice.', 'Il s’agit d’un résumé d’enseignement et de recherche, et non d’un avis médical.')} ${ui(lang, 'review.report')} `}<a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>{ui(lang, 'review.reportLink')}</a>.</Notice></div>}
 
   <div class="theory-layout">
     <article class="prose article">
       <Content />
 
-      <h2 id="mechanism">How it is thought to work</h2>
+      <h2 id="mechanism">{T('How it is thought to work', 'Comment on pense qu’il agit')}</h2>
       <p>{d.mechanism.summary} <span class="refl">{links(d.mechanism.refs).map((l, i) => <>{i > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></p>
 
-      <h2 id="evidence-summary">Evidence summary</h2>
+      <h2 id="evidence-summary">{T('Evidence summary', 'Résumé des données probantes')}</h2>
       {evidence.length ? (
         <div class="ev-wrap">
           <table class="ev">
-            <thead><tr><th>Population</th><th>Compared with</th><th>Result</th><th>Effect</th><th>Certainty</th></tr></thead>
+            <thead><tr><th>Population</th><th>{T('Compared with', 'Comparé à')}</th><th>{T('Result', 'Résultat')}</th><th>{T('Effect', 'Effet')}</th><th>{T('Certainty', 'Certitude')}</th></tr></thead>
             <tbody>
               {evidence.map((e) => (
                 <tr>
-                  <td><strong>{GROUPS[e.group].label}</strong>{e.condition && <span class="sub">{conditionNames.get(e.condition.id) ?? e.condition.id}</span>}</td>
+                  <td><strong>{G(e.group).label}</strong>{e.condition && <span class="sub">{conditionNames.get(e.condition.id) ?? e.condition.id}</span>}</td>
                   <td>{e.comparator}</td>
                   <td>{e.effect}<span class="sub">{e.outcome}</span><span class="refl">{links(e.refs).map((l, i) => <>{i > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></td>
-                  <td><span class={`sz s-${e.size}`}>{EFFECT_SIZES[e.size].label}</span></td>
-                  <td><span class={`ct c-${e.certainty}`}>{CERTAINTY[e.certainty].label}</span></td>
+                  <td><span class={`sz s-${e.size}`}>{S(e.size).label}</span></td>
+                  <td><span class={`ct c-${e.certainty}`}>{C(e.certainty).label}</span></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      ) : <p class="muted">No evidence records yet.</p>}
-      <p class="muted fn">Effect labels follow fixed rules; see <a href={url('treatments/reading-evidence/')}>Reading the evidence</a>.</p>
+      ) : <p class="muted">{T('No evidence records yet.', 'Aucune fiche de données probantes pour l’instant.')}</p>}
+      <p class="muted fn">{T('Effect labels follow fixed rules; see', 'Les étiquettes d’effet suivent des règles fixes; voir')} <a href={url('treatments/reading-evidence/')}>{ui(lang, 'sub.readingEvidence')}</a>.</p>
 
       {d.harms && <>
-        <h2 id="harms">Harms</h2>
+        <h2 id="harms">{T('Harms', 'Préjudices')}</h2>
         <p>{d.harms.summary} <span class="refl">{links(d.harms.refs).map((l, i) => <>{i > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></p>
       </>}
 
       {guidelines.length > 0 && <>
-        <h2 id="guidelines">What guidelines say</h2>
+        <h2 id="guidelines">{T('What guidelines say', 'Ce que disent les lignes directrices')}</h2>
         <ul class="gl">
           {guidelines.map((g) => { const l = links([{ id: GUIDELINES[g.guideline].ref }])[0]; return (
-            <li><span class={`rec r-${g.recommendation}`}>{RECOMMENDATIONS[g.recommendation].label}</span> <a href={l.href} title={l.title}>{GUIDELINES[g.guideline].label}</a>, {g.population.charAt(0).toLowerCase() + g.population.slice(1)}. <span class="note">{g.note}</span></li>
+            <li><span class={`rec r-${g.recommendation}`}>{R(g.recommendation).label}</span> <a href={l.href} title={l.title}>{GL(g.guideline).label}</a>, {g.population.charAt(0).toLowerCase() + g.population.slice(1)}. <span class="note" lang={en}>{g.note}</span></li>
           ); })}
         </ul>
       </>}
 
-      <h2 id="references">References</h2>
+      <h2 id="references">{T('References', 'Références')}</h2>
       <ul class="refs">
-        {sortedRefs.map((r) => { const f = formatReference(r.data); return <li>{f.text} {f.doiUrl ? <a class="doi" href={f.doiUrl}>DOI ↗</a> : r.data.url && <a class="doi" href={r.data.url}>Link ↗</a>}</li>; })}
+        {sortedRefs.map((r) => { const f = formatReference(r.data); return <li>{f.text} {f.doiUrl ? <a class="doi" href={f.doiUrl}>DOI ↗</a> : r.data.url && <a class="doi" href={r.data.url}>{T('Link ↗', 'Lien ↗')}</a>}</li>; })}
       </ul>
-      <p class="muted" style="font-size:.85rem">Last updated {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/treatments/${treatment.id}.md`}>View source</a></p>
+      <p class="muted" style="font-size:.85rem">{T('Last updated', 'Dernière mise à jour :')} {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/treatments/${treatment.id}.md`}>{T('View source', 'Voir la source')}</a></p>
     </article>
     <aside class="side" data-pagefind-ignore>
       <section class="card">
-        <h2>At a glance</h2>
+        <h2>{T('At a glance', 'En bref')}</h2>
         <dl class="facts">
-          <dt>Type</dt><dd>{MODALITIES[d.modality].label}</dd>
-          <dt>Class</dt><dd>{d.class}</dd>
-          <dt>Acts on</dt><dd>{d.targets.map((t) => TARGETS[t].label).join(', ')}</dd>
-          <dt>Evidence</dt><dd>{d.evidence.length} record{d.evidence.length === 1 ? '' : 's'} in {new Set(d.evidence.map((e) => e.group)).size} condition group{new Set(d.evidence.map((e) => e.group)).size === 1 ? '' : 's'}</dd>
+          <dt>Type</dt><dd>{M(d.modality).label}</dd>
+          <dt>{T('Class', 'Classe')}</dt><dd>{d.class}</dd>
+          <dt>{T('Acts on', 'Agit sur')}</dt><dd>{d.targets.map((t) => TG(t).label).join(', ')}</dd>
+          <dt>{T('Evidence', 'Données probantes')}</dt><dd>{evCount}</dd>
         </dl>
       </section>
-      {theories.length > 0 && <section class="card"><h2>Theories behind it</h2><ul>{theories.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></li>)}</ul></section>}
-      {mechanisms.length > 0 && <section class="card"><h2>Mechanisms</h2><ul>{mechanisms.map((m) => <li><a href={url(`mechanisms/${m.id}/`)}>{m.data.title}</a></li>)}</ul></section>}
-      {related.length > 0 && <section class="card"><h2>Related treatments</h2><ul>{related.map((t) => <li><a href={treatmentUrl(t.id)}>{t.data.title}</a></li>)}</ul></section>}
+      {theories.length > 0 && <section class="card"><h2>{T('Theories behind it', 'Théories sous-jacentes')}</h2><ul>{theories.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></li>)}</ul></section>}
+      {mechanisms.length > 0 && <section class="card"><h2>{ui(lang, 'sub.mechanisms')}</h2><ul>{mechanisms.map((m) => <li><a href={url(`mechanisms/${m.id}/`)}>{m.data.title}</a></li>)}</ul></section>}
+      {related.length > 0 && <section class="card"><h2>{T('Related treatments', 'Traitements connexes')}</h2><ul>{related.map((t) => <li><a href={treatmentUrl(t.id)}>{t.data.title}</a></li>)}</ul></section>}
     </aside>
   </div>
 

@@ -7,35 +7,41 @@
 import { MODALITIES, TARGETS } from '../data/treatments-taxonomy';
 import { TARGET_ORDER, MODALITY_ORDER, treatmentUrl, type Treatment } from '../lib/treatments';
 import { url } from '../lib/data';
+import { getLang, tr, vocab } from '../i18n';
+import { MODALITIES_FR, TARGETS_FR } from '../i18n/vocab/treatments';
 
 interface Props { treatments: Treatment[] }
 const { treatments } = Astro.props;
+const lang = getLang(Astro);
+const T = tr(lang);
+const M = vocab(lang, MODALITIES, MODALITIES_FR);
+const TG = vocab(lang, TARGETS, TARGETS_FR);
 const levels = [...TARGET_ORDER].reverse(); // behaviour at the top, periphery at the bottom
 const LINK: Record<string, string> = { periphery: 'biology/periphery/', spinal: 'biology/periphery/#gate', descending: 'biology/?pathway=descending', brain: 'biology/imaging/', mind: 'theories/', behaviour: 'theories/' };
 const present = MODALITY_ORDER.filter((m) => treatments.some((t) => t.data.modality === m));
 ---
 <div class="tf card" id="tf">
-  <div class="tf-bar" role="group" aria-label="Highlight a modality">
-    <button type="button" class="chip" data-mod="" aria-pressed="true">All</button>
-    {present.map((m) => <button type="button" class="chip" data-mod={m} aria-pressed="false">{MODALITIES[m].label}</button>)}
+  <div class="tf-bar" role="group" aria-label={T('Highlight a modality', 'Mettre en évidence une modalité')}>
+    <button type="button" class="chip" data-mod="" aria-pressed="true">{T('All', 'Toutes')}</button>
+    {present.map((m) => <button type="button" class="chip" data-mod={m} aria-pressed="false">{M(m).label}</button>)}
   </div>
   <ol class="tf-levels">
     {levels.map((lv, i) => (
       <li class={`lv lv-${lv}`}>
         <div class="lv-h">
-          <a href={url(LINK[lv])} class="lv-name">{TARGETS[lv].label}</a>
-          <span class="lv-d">{TARGETS[lv].description}</span>
+          <a href={url(LINK[lv])} class="lv-name">{TG(lv).label}</a>
+          <span class="lv-d">{TG(lv).description}</span>
         </div>
         <ul class="lv-t">
           {treatments.filter((t) => t.data.targets.includes(lv)).map((t) => (
-            <li><a class="tchip" href={treatmentUrl(t.id)} data-mod={t.data.modality} title={`${t.data.title}: ${MODALITIES[t.data.modality].label}`}>{t.data.aliases[0] && t.data.title.length > 28 ? t.data.aliases[0] : t.data.title}</a></li>
+            <li><a class="tchip" href={treatmentUrl(t.id)} data-mod={t.data.modality} title={`${t.data.title}${T(': ', ' : ')}${M(t.data.modality).label}`}>{t.data.aliases[0] && t.data.title.length > 28 ? t.data.aliases[0] : t.data.title}</a></li>
           ))}
         </ul>
         {i < levels.length - 1 && <span class="arrow" aria-hidden="true"></span>}
       </li>
     ))}
   </ol>
-  <p class="tf-foot">Levels run from the body (bottom) to thoughts and behaviour (top). Placement follows each treatment's proposed mechanism, which for many treatments is uncertain. Select a level for the biology behind it.</p>
+  <p class="tf-foot">{T("Levels run from the body (bottom) to thoughts and behaviour (top). Placement follows each treatment's proposed mechanism, which for many treatments is uncertain. Select a level for the biology behind it.", 'Les niveaux vont du corps (en bas) aux pensées et au comportement (en haut). La position suit le mécanisme proposé pour chaque traitement, qui demeure incertain pour bon nombre d’entre eux. Sélectionnez un niveau pour voir la biologie qui le sous-tend.')}</p>
 </div>
 
 <style>

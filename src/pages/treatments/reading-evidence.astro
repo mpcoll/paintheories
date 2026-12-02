@@ -4,80 +4,94 @@ import Base from '../../layouts/Base.astro';
 import { cite, url, type Reference } from '../../lib/data';
 import { CERTAINTY, EFFECT_SIZES, RECOMMENDATIONS } from '../../data/treatments-taxonomy';
 import { CERTAINTY_ORDER } from '../../lib/treatments';
+import { getLang, tr, t as ui, vocab } from '../../i18n';
+import { CERTAINTY_FR, EFFECT_SIZES_FR, RECOMMENDATIONS_FR } from '../../i18n/vocab/treatments';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const S = vocab(lang, EFFECT_SIZES, EFFECT_SIZES_FR);
+const C = vocab(lang, CERTAINTY, CERTAINTY_FR);
+const R = vocab(lang, RECOMMENDATIONS, RECOMMENDATIONS_FR);
+// Templates for the NNT demo script ({n}, {total}, {extra} are filled in on the client).
+const demo = {
+  pct: T('{n}%', '{n}\u00a0%'),
+  pl: T('{n} respond', '{n} répondent'),
+  tx: T('{total} respond, {extra} of them because of the treatment', '{total} répondent, dont {extra} grâce au traitement'),
+};
 
 const ids = ['guyatt2008', 'finnerup2015', 'soliman2025', 'lunn2014', 'williams2020'];
 const refs = new Map(((await getEntries(ids.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
 const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`) }; };
 const A = (id: string) => `<a href="${L(id).href}">${L(id).label}</a>`;
-const toc = [['nnt', 'Number needed to treat'], ['size', 'Effect sizes'], ['grade', 'Certainty (GRADE)'], ['recs', 'Recommendations'], ['bias', 'Why effects look bigger or smaller']];
+const toc = [['nnt', T('Number needed to treat', 'Nombre de sujets à traiter')], ['size', T('Effect sizes', 'Tailles d’effet')], ['grade', T('Certainty (GRADE)', 'Certitude (GRADE)')], ['recs', T('Recommendations', 'Recommandations')], ['bias', T('Why effects look bigger or smaller', 'Pourquoi les effets semblent plus grands ou plus petits')]];
 ---
 
-<Base title="Reading the evidence on pain treatments" description="How to read treatment evidence for pain: number needed to treat and harm, placebo response, standardised effect sizes, GRADE certainty and recommendation strength.">
+<Base title={T('Reading the evidence on pain treatments', 'Lire les données probantes sur les traitements de la douleur')} description={T('How to read treatment evidence for pain: number needed to treat and harm, placebo response, standardised effect sizes, GRADE certainty and recommendation strength.', 'Comment lire les données probantes sur les traitements de la douleur : nombre de sujets à traiter et nombre de sujets à traiter pour nuire, réponse placebo, tailles d’effet standardisées, certitude GRADE et force des recommandations.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Treatments · reading the evidence</p>
-    <h1>Reading the evidence</h1>
-    <p class="lede">The same trial result can be described in very different ways. These are the measures used across this module, and the rules we use to label them.</p>
-    <nav class="toc" aria-label="On this page">{toc.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
+    <p class="eyebrow">{ui(lang, 'mod.treatments')} · {T('reading the evidence', 'lire les données probantes')}</p>
+    <h1>{ui(lang, 'sub.readingEvidence')}</h1>
+    <p class="lede">{T('The same trial result can be described in very different ways. These are the measures used across this module, and the rules we use to label them.', 'Un même résultat d’essai peut être décrit de façons très différentes. Voici les mesures utilisées dans ce module et les règles que nous appliquons pour les étiqueter.')}</p>
+    <nav class="toc" aria-label={T('On this page', 'Sur cette page')}>{toc.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
   </header>
 
   <section id="nnt">
-    <h2>Number needed to treat (NNT)</h2>
-    <p class="intro">Many pain trials count "responders", for example people whose pain halves. The NNT is how many people need the treatment for <strong>one more</strong> to respond than with placebo. In pain trials many people improve with placebo too, which the NNT already subtracts. Neuropathic pain trials, for instance, show modest effects and large placebo responses (<Fragment set:html={A('finnerup2015')} />).</p>
-    <div class="card nnt" id="nnt-demo">
+    <h2>{T('Number needed to treat (NNT)', 'Nombre de sujets à traiter (NNT)')}</h2>
+    <p class="intro" set:html={T(`Many pain trials count "responders", for example people whose pain halves. The NNT is how many people need the treatment for <strong>one more</strong> to respond than with placebo. In pain trials many people improve with placebo too, which the NNT already subtracts. Neuropathic pain trials, for instance, show modest effects and large placebo responses (${A('finnerup2015')}).`, `Beaucoup d’essais sur la douleur comptent les « répondeurs », par exemple les personnes dont la douleur diminue de moitié. Le NNT (de l’anglais <i lang="en">number needed to treat</i>) est le nombre de personnes qui doivent recevoir le traitement pour qu’<strong>une de plus</strong> réponde qu’avec le placebo. Dans les essais sur la douleur, beaucoup de personnes s’améliorent aussi avec le placebo, ce que le NNT soustrait déjà. Les essais sur la douleur neuropathique, par exemple, montrent des effets modestes et des réponses placebo importantes (${A('finnerup2015')}).`)} />
+    <div class="card nnt" id="nnt-demo" data-labels={JSON.stringify(demo)}>
       <div class="nnt-controls">
-        <label><span>People who respond with placebo</span><span class="row"><input type="range" min="0" max="60" value="30" data-k="pl" /><output data-o="pl">30%</output></span></label>
+        <label><span>{T('People who respond with placebo', 'Personnes qui répondent au placebo')}</span><span class="row"><input type="range" min="0" max="60" value="30" data-k="pl" /><output data-o="pl">{demo.pct.replace('{n}', '30')}</output></span></label>
         <label><span>NNT</span><span class="row"><input type="range" min="2" max="20" value="7" data-k="nnt" /><output data-o="nnt">7</output></span></label>
-        <div class="presets"><span>Try:</span>
-          <button type="button" data-p="30,5">duloxetine, diabetic neuropathy (NNT 5)</button>
-          <button type="button" data-p="30,9">α2δ-ligands, neuropathic pain (NNT 8.9, shown as 9)</button>
+        <div class="presets"><span>{T('Try:', 'Essayez :')}</span>
+          <button type="button" data-p="30,5">{T('duloxetine, diabetic neuropathy (NNT 5)', 'duloxétine, neuropathie diabétique (NNT 5)')}</button>
+          <button type="button" data-p="30,9">{T('α2δ-ligands, neuropathic pain (NNT 8.9, shown as 9)', 'ligands α2δ, douleur neuropathique (NNT 8,9, affiché comme 9)')}</button>
           <button type="button" data-p="30,3">NNT 3</button>
         </div>
-        <p class="nnt-note">Placebo response is set for illustration; it varies widely between trials.</p>
+        <p class="nnt-note">{T('Placebo response is set for illustration; it varies widely between trials.', 'La réponse placebo est fixée à titre d’illustration; elle varie beaucoup d’un essai à l’autre.')}</p>
       </div>
       <div class="nnt-out">
-        <div class="arm"><p class="arm-h">100 people on placebo</p><div class="ngrid" data-arm="pl"></div><p class="arm-n" data-n="pl"></p></div>
-        <div class="arm"><p class="arm-h">100 people on the treatment</p><div class="ngrid" data-arm="tx"></div><p class="arm-n" data-n="tx"></p></div>
-        <p class="nnt-key"><span><i class="d resp"></i>would respond anyway</span><span><i class="d extra"></i>respond because of the treatment</span><span><i class="d"></i>no response</span></p>
+        <div class="arm"><p class="arm-h">{T('100 people on placebo', '100 personnes sous placebo')}</p><div class="ngrid" data-arm="pl"></div><p class="arm-n" data-n="pl"></p></div>
+        <div class="arm"><p class="arm-h">{T('100 people on the treatment', '100 personnes sous traitement')}</p><div class="ngrid" data-arm="tx"></div><p class="arm-n" data-n="tx"></p></div>
+        <p class="nnt-key"><span><i class="d resp"></i>{T('would respond anyway', 'répondraient de toute façon')}</span><span><i class="d extra"></i>{T('respond because of the treatment', 'répondent grâce au traitement')}</span><span><i class="d"></i>{T('no response', 'aucune réponse')}</span></p>
       </div>
     </div>
-    <p class="intro">The number needed to harm (NNH) works the same way for adverse effects. NeuPSIG reports both: for SNRIs in neuropathic pain, an NNT of 7.4 and an NNH of 13.9 (<Fragment set:html={A('soliman2025')} />).</p>
+    <p class="intro" set:html={T(`The number needed to harm (NNH) works the same way for adverse effects. NeuPSIG reports both: for SNRIs in neuropathic pain, an NNT of 7.4 and an NNH of 13.9 (${A('soliman2025')}).`, `Le nombre de sujets à traiter pour nuire (NNH, de l’anglais <i lang="en">number needed to harm</i>) fonctionne de la même façon pour les effets indésirables. NeuPSIG rapporte les deux : pour les IRSN dans la douleur neuropathique, un NNT de 7,4 et un NNH de 13,9 (${A('soliman2025')}).`)} />
   </section>
 
   <section id="size">
-    <h2>Effect sizes and our labels</h2>
-    <p class="intro">When trials measure pain on a scale rather than counting responders, reviews pool a standardised mean difference (SMD), in standard-deviation units. For example, CBT versus usual care for chronic pain gives an SMD of −0.22 for pain (<Fragment set:html={A('williams2020')} />). On this site, effect sizes are labelled with fixed rules so that treatments can be compared:</p>
+    <h2>{T('Effect sizes and our labels', 'Tailles d’effet et nos étiquettes')}</h2>
+    <p class="intro" set:html={T(`When trials measure pain on a scale rather than counting responders, reviews pool a standardised mean difference (SMD), in standard-deviation units. For example, CBT versus usual care for chronic pain gives an SMD of −0.22 for pain (${A('williams2020')}). On this site, effect sizes are labelled with fixed rules so that treatments can be compared:`, `Lorsque les essais mesurent la douleur sur une échelle plutôt que de compter les répondeurs, les revues regroupent une différence de moyennes standardisée (DMS; <i lang="en">SMD</i> en anglais), exprimée en unités d’écart type. Par exemple, la thérapie cognitivo-comportementale (TCC) comparée aux soins habituels pour la douleur chronique donne une DMS de −0,22 pour la douleur (${A('williams2020')}). Sur ce site, les tailles d’effet sont étiquetées selon des règles fixes afin que les traitements puissent être comparés :`)} />
     <table class="rules">
-      <thead><tr><th>Label</th><th>NNT for response vs placebo (e.g. ≥50% relief)</th><th>SMD (pain)</th></tr></thead>
+      <thead><tr><th>{T('Label', 'Étiquette')}</th><th>{T('NNT for response vs placebo (e.g. ≥50% relief)', 'NNT pour la réponse vs placebo (p. ex. soulagement ≥ 50 %)')}</th><th>{T('SMD (pain)', 'DMS (douleur)')}</th></tr></thead>
       <tbody>
-        <tr><th>{EFFECT_SIZES.large.label}</th><td>4 or less</td><td>0.8 or more</td></tr>
-        <tr><th>{EFFECT_SIZES.moderate.label}</th><td>more than 4, up to 7</td><td>0.5 to under 0.8</td></tr>
-        <tr><th>{EFFECT_SIZES.small.label}</th><td>more than 7</td><td>under 0.5 (and the interval excludes zero)</td></tr>
-        <tr><th>{EFFECT_SIZES.none.label}</th><td colspan="2">No difference from the comparator</td></tr>
-        <tr><th>{EFFECT_SIZES.unclear.label}</th><td colspan="2">Too little or inconsistent evidence</td></tr>
+        <tr><th>{S('large').label}</th><td>{T('4 or less', '4 ou moins')}</td><td>{T('0.8 or more', '0,8 ou plus')}</td></tr>
+        <tr><th>{S('moderate').label}</th><td>{T('more than 4, up to 7', 'plus de 4, jusqu’à 7')}</td><td>{T('0.5 to under 0.8', 'de 0,5 à moins de 0,8')}</td></tr>
+        <tr><th>{S('small').label}</th><td>{T('more than 7', 'plus de 7')}</td><td>{T('under 0.5 (and the interval excludes zero)', 'moins de 0,5 (et l’intervalle exclut zéro)')}</td></tr>
+        <tr><th>{S('none').label}</th><td colspan="2">{T('No difference from the comparator', 'Aucune différence par rapport au comparateur')}</td></tr>
+        <tr><th>{S('unclear').label}</th><td colspan="2">{T('Too little or inconsistent evidence', 'Données probantes trop rares ou incohérentes')}</td></tr>
       </tbody>
     </table>
-    <p class="muted fn">These thresholds are our editorial convention, not a standard; every entry also gives the numbers as the source reports them.</p>
+    <p class="muted fn">{T('These thresholds are our editorial convention, not a standard; every entry also gives the numbers as the source reports them.', 'Ces seuils sont notre convention éditoriale, et non une norme; chaque fiche donne aussi les chiffres tels que la source les rapporte.')}</p>
   </section>
 
   <section id="grade">
-    <h2>Certainty of evidence (GRADE)</h2>
-    <p class="intro">GRADE rates how confident we can be that an estimate is close to the truth, taking into account risk of bias, inconsistency, indirectness, imprecision and publication bias (<Fragment set:html={A('guyatt2008')} />).</p>
-    <ul class="levels">{CERTAINTY_ORDER.map((c) => <li class={`lv c-${c}`}><span class="lvm" aria-hidden="true"></span><strong>{CERTAINTY[c].label}</strong> {CERTAINTY[c].description}</li>)}</ul>
+    <h2>{T('Certainty of evidence (GRADE)', 'Certitude des données probantes (GRADE)')}</h2>
+    <p class="intro" set:html={T(`GRADE rates how confident we can be that an estimate is close to the truth, taking into account risk of bias, inconsistency, indirectness, imprecision and publication bias (${A('guyatt2008')}).`, `GRADE évalue le degré de confiance que l’on peut avoir dans le fait qu’une estimation est proche de la réalité, en tenant compte du risque de biais, de l’incohérence, du caractère indirect, de l’imprécision et du biais de publication (${A('guyatt2008')}).`)} />
+    <ul class="levels">{CERTAINTY_ORDER.map((c) => <li class={`lv c-${c}`}><span class="lvm" aria-hidden="true"></span><strong>{C(c).label}</strong> {C(c).description}</li>)}</ul>
   </section>
 
   <section id="recs">
-    <h2>Strength of recommendations</h2>
-    <p class="intro">Guidelines combine evidence with harms, costs and values. A strong recommendation means most informed people would choose the option; a weak (conditional) one means the choice depends on the person (<Fragment set:html={A('guyatt2008')} />). We map guideline wording onto four labels:</p>
-    <ul class="recs">{Object.entries(RECOMMENDATIONS).map(([k, v]) => <li><span class={`rec r-${k}`}>{v.label}</span> {v.description}</li>)}</ul>
+    <h2>{T('Strength of recommendations', 'Force des recommandations')}</h2>
+    <p class="intro" set:html={T(`Guidelines combine evidence with harms, costs and values. A strong recommendation means most informed people would choose the option; a weak (conditional) one means the choice depends on the person (${A('guyatt2008')}). We map guideline wording onto four labels:`, `Les lignes directrices combinent les données probantes avec les préjudices, les coûts et les valeurs. Une recommandation forte signifie que la plupart des personnes bien informées choisiraient l’option; une recommandation faible (conditionnelle) signifie que le choix dépend de la personne (${A('guyatt2008')}). Nous faisons correspondre le libellé des lignes directrices à quatre étiquettes (les verbes de NICE restent en anglais, entre guillemets) :`)} />
+    <ul class="recs">{(Object.keys(RECOMMENDATIONS) as (keyof typeof RECOMMENDATIONS)[]).map((k) => <li><span class={`rec r-${k}`}>{R(k).label}</span> {R(k).description}</li>)}</ul>
   </section>
 
   <section id="bias">
-    <h2>Why effects can look bigger or smaller</h2>
+    <h2>{T('Why effects can look bigger or smaller', 'Pourquoi les effets peuvent sembler plus grands ou plus petits')}</h2>
     <ul class="intro">
-      <li><strong>Publication bias.</strong> In neuropathic pain, analysis suggested a 10% overstatement of treatment effects, and published trials reported larger effects than unpublished ones (<Fragment set:html={A('finnerup2015')} />).</li>
-      <li><strong>Who runs the trial.</strong> Almost every duloxetine trial was performed or sponsored by the manufacturer (<Fragment set:html={A('lunn2014')} />).</li>
-      <li><strong>The comparator.</strong> A therapy can beat usual care yet barely beat another active treatment, as CBT does (<Fragment set:html={A('williams2020')} />).</li>
-      <li><strong>Expectations.</strong> Placebo responses are part of every treatment effect; see <a href={url('theories/expectancy-placebo-analgesia/')}>expectancy and placebo</a> and the <a href={url('biology/imaging/#modulation')}>imaging of placebo</a>.</li>
+      <li set:html={T(`<strong>Publication bias.</strong> In neuropathic pain, analysis suggested a 10% overstatement of treatment effects, and published trials reported larger effects than unpublished ones (${A('finnerup2015')}).`, `<strong>Biais de publication.</strong> Dans la douleur neuropathique, l’analyse a suggéré une surestimation de 10 % des effets des traitements, et les essais publiés rapportaient des effets plus importants que les essais non publiés (${A('finnerup2015')}).`)} />
+      <li set:html={T(`<strong>Who runs the trial.</strong> Almost every duloxetine trial was performed or sponsored by the manufacturer (${A('lunn2014')}).`, `<strong>Qui mène l’essai.</strong> Presque tous les essais sur la duloxétine ont été réalisés ou commandités par le fabricant (${A('lunn2014')}).`)} />
+      <li set:html={T(`<strong>The comparator.</strong> A therapy can beat usual care yet barely beat another active treatment, as CBT does (${A('williams2020')}).`, `<strong>Le comparateur.</strong> Une thérapie peut surpasser les soins habituels tout en surpassant à peine un autre traitement actif, comme c’est le cas de la TCC (${A('williams2020')}).`)} />
+      <li><strong>{T('Expectations.', 'Les attentes.')}</strong> {T('Placebo responses are part of every treatment effect; see', 'Les réponses placebo font partie de tout effet thérapeutique; voir')} <a href={url('theories/expectancy-placebo-analgesia/')}>{T('expectancy and placebo', 'attentes et placebo')}</a> {T('and the ', 'et l’')}<a href={url('biology/imaging/#modulation')}>{T('imaging of placebo', 'imagerie du placebo')}</a>.</li>
     </ul>
   </section>
 
@@ -123,17 +137,18 @@ const toc = [['nnt', 'Number needed to treat'], ['size', 'Effect sizes'], ['grad
 
   <script>
     const root = document.getElementById('nnt-demo')!;
+    const lab = JSON.parse(root.dataset.labels!) as { pct: string; pl: string; tx: string };
     const inp = Object.fromEntries([...root.querySelectorAll<HTMLInputElement>('input[data-k]')].map((i) => [i.dataset.k!, i]));
     const grids = Object.fromEntries([...root.querySelectorAll<HTMLElement>(".ngrid")].map((g) => { g.innerHTML = Array.from({ length: 100 }, () => '<i class="d"></i>').join(''); return [g.dataset.arm!, [...g.children] as HTMLElement[]]; }));
     function update() {
       const pl = +inp.pl.value, nnt = +inp.nnt.value;
       const extra = Math.min(100 - pl, Math.round(100 / nnt));
-      root.querySelector('output[data-o="pl"]')!.textContent = `${pl}%`;
+      root.querySelector('output[data-o="pl"]')!.textContent = lab.pct.replace('{n}', String(pl));
       root.querySelector('output[data-o="nnt"]')!.textContent = String(nnt);
       grids.pl.forEach((d, i) => (d.className = `d${i < pl ? ' resp' : ''}`));
       grids.tx.forEach((d, i) => (d.className = `d${i < pl ? ' resp' : i < pl + extra ? ' extra' : ''}`));
-      root.querySelector('[data-n="pl"]')!.textContent = `${pl} respond`;
-      root.querySelector('[data-n="tx"]')!.textContent = `${pl + extra} respond, ${extra} of them because of the treatment`;
+      root.querySelector('[data-n="pl"]')!.textContent = lab.pl.replace('{n}', String(pl));
+      root.querySelector('[data-n="tx"]')!.textContent = lab.tx.replace('{total}', String(pl + extra)).replace('{extra}', String(extra));
     }
     Object.values(inp).forEach((i) => i.addEventListener('input', update));
     root.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) => b.addEventListener('click', () => { const [p, n] = b.dataset.p!.split(','); inp.pl.value = p; inp.nnt.value = n; update(); }));
