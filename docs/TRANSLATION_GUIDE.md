@@ -70,3 +70,23 @@ traduite"). Links inside `/fr/` pages are rewritten to `/fr/...` after the build
 | draft / reviewed | version préliminaire / révisé |
 | overview | survol |
 | open question / gap | question ouverte / lacune |
+
+## Entry content (waves)
+
+Translations of collection entries live in `src/content/translations/<lang>/<collection>/<id>.md`
+(Markdown collections: translated fields in front matter under `data:`, translated body below) or
+`.yaml` (YAML collections: `review`, `sourceUpdated`, `data:` only). Example:
+`src/content/translations/fr/theories/gate-control-theory.md`.
+
+- `data` mirrors the English entry but holds only text fields (title, shortTitle, summary, claims,
+  notes, findings, captions...). Never copy keys, ids, references, years, codes or numbers: they come
+  from the English entry. Arrays are matched by position: give every item in the same order (an item
+  can be `{}` or omitted at the end when it has nothing to translate).
+- `sourceUpdated` = the English entry's `updated` date that was translated (or today for entries
+  without `updated`). `npm run tr:check` reports a translation as stale when the English entry is newer.
+- The body keeps every citation `[@key]` exactly (same keys, same number of headings). Translate,
+  never summarise or add; keep hedges ("suggests", "in rats", "small sample").
+- Proper names, titles of works and quoted official texts stay as published (see above).
+- Use typographic apostrophes (’) in French text.
+- `review: draft` until the owner checks the translation.
+- Run `npm run tr:check` (structure and citations) and `npm run check && npm run build`.
