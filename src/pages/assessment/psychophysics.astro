@@ -2,6 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import { url, cite, resolveRefs } from '../../lib/data';
 import { getInstruments, instrumentUrl } from '../../lib/assessment';
+import { getLang, tr, t } from '../../i18n';
+
+const lang = getLang(Astro);
+const Tr = tr(lang);
+const fr = lang === 'fr';
+/** One decimal, with a decimal comma in French. */
+const d1 = (n: number) => (fr ? n.toFixed(1).replace('.', ',') : n.toFixed(1));
+/** Decimal mark only (signs and minus kept as in English). */
+const dec = (s: string) => (fr ? s.replace('.', ',') : s);
 
 const refs = await resolveRefs(['rolke2006', 'baron2017', 'yarnitsky2015', 'yarnitsky2010', 'price1977', 'price1983', 'rainville1997', 'rainville1999', 'yarnitsky1990', 'yarnitsky1994', 'defrin2006', 'grill2002'].map((id) => ({ id, collection: 'references' as const })));
 const r = Object.fromEntries(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
@@ -11,24 +20,24 @@ const link = (id: string, text: string) => (instruments.some((i) => i.id === id)
 
 /** The 13 DFNS QST parameters (Rolke et al. 2006). PHS and DMA are shown as present/absent. */
 const params = [
-  { k: 'CDT', name: 'Cold detection threshold', group: 'Thermal' },
-  { k: 'WDT', name: 'Warm detection threshold', group: 'Thermal' },
-  { k: 'TSL', name: 'Thermal sensory limen (alternating warm and cold)', group: 'Thermal' },
-  { k: 'CPT', name: 'Cold pain threshold', group: 'Thermal' },
-  { k: 'HPT', name: 'Heat pain threshold', group: 'Thermal' },
-  { k: 'PPT', name: 'Pressure pain threshold (blunt pressure)', group: 'Mechanical' },
-  { k: 'MPT', name: 'Mechanical pain threshold (pinprick)', group: 'Mechanical' },
-  { k: 'MPS', name: 'Mechanical pain sensitivity (pinprick stimulus-response)', group: 'Mechanical' },
-  { k: 'WUR', name: 'Wind-up ratio (pain summation to repeated pinprick)', group: 'Mechanical' },
-  { k: 'MDT', name: 'Mechanical detection threshold (von Frey)', group: 'Mechanical' },
-  { k: 'VDT', name: 'Vibration detection threshold (64 Hz tuning fork)', group: 'Mechanical' },
+  { k: 'CDT', name: Tr('Cold detection threshold', 'Seuil de détection du froid'), group: 'Thermal' },
+  { k: 'WDT', name: Tr('Warm detection threshold', 'Seuil de détection du chaud'), group: 'Thermal' },
+  { k: 'TSL', name: Tr('Thermal sensory limen (alternating warm and cold)', 'Seuil de discrimination thermique (alternance chaud et froid)'), group: 'Thermal' },
+  { k: 'CPT', name: Tr('Cold pain threshold', 'Seuil de douleur au froid'), group: 'Thermal' },
+  { k: 'HPT', name: Tr('Heat pain threshold', 'Seuil de douleur à la chaleur'), group: 'Thermal' },
+  { k: 'PPT', name: Tr('Pressure pain threshold (blunt pressure)', 'Seuil de douleur à la pression (embout émoussé)'), group: 'Mechanical' },
+  { k: 'MPT', name: Tr('Mechanical pain threshold (pinprick)', 'Seuil de douleur mécanique (piqûre)'), group: 'Mechanical' },
+  { k: 'MPS', name: Tr('Mechanical pain sensitivity (pinprick stimulus-response)', 'Sensibilité à la douleur mécanique (stimulus-réponse à la piqûre)'), group: 'Mechanical' },
+  { k: 'WUR', name: Tr('Wind-up ratio (pain summation to repeated pinprick)', 'Rapport de wind-up (sommation de la douleur à des piqûres répétées)'), group: 'Mechanical' },
+  { k: 'MDT', name: Tr('Mechanical detection threshold (von Frey)', 'Seuil de détection mécanique (von Frey)'), group: 'Mechanical' },
+  { k: 'VDT', name: Tr('Vibration detection threshold (64 Hz tuning fork)', 'Seuil de détection de la vibration (diapason de 64 Hz)'), group: 'Mechanical' },
 ];
 /** Illustrative z-scores, positive = gain of function. Shapes follow the cluster descriptions in Baron et al. 2017; numbers are invented for teaching. */
 const profiles = [
-  { id: 'normal', label: 'Within reference range', note: 'Every parameter within the range of healthy people of the same age, sex and body region.', z: [0.2, -0.3, 0.1, 0.4, -0.2, 0.3, -0.4, 0.2, 0.1, -0.1, 0.3], phs: false, dma: false },
-  { id: 'loss', label: 'Sensory loss', note: 'Cluster 1 (42% of patients): loss of small and large fibre function, with paradoxical heat sensations.', z: [-2.6, -2.4, -2.5, -0.9, -1.4, -0.4, -1.9, -1.1, 0.1, -2.5, -2.1], phs: true, dma: false },
-  { id: 'thermal', label: 'Thermal hyperalgesia', note: 'Cluster 2 (33%): preserved sensory function with heat and cold hyperalgesia and mild dynamic mechanical allodynia.', z: [-0.3, -0.5, -0.4, 1.9, 2.3, 0.4, 0.3, 0.6, 0.1, -0.2, 0.1], phs: false, dma: true },
-  { id: 'mech', label: 'Mechanical hyperalgesia', note: 'Cluster 3 (24%): loss of small fibre function with pinprick hyperalgesia and dynamic mechanical allodynia.', z: [-1.9, -2.1, -2.0, -0.3, -0.6, 0.5, 2.2, 1.8, 0.4, -0.7, -0.4], phs: false, dma: true },
+  { id: 'normal', label: Tr('Within reference range', 'Dans les valeurs de référence'), note: Tr('Every parameter within the range of healthy people of the same age, sex and body region.', 'Tous les paramètres se situent dans l’intervalle des personnes en bonne santé de même âge, de même sexe et pour la même région du corps.'), z: [0.2, -0.3, 0.1, 0.4, -0.2, 0.3, -0.4, 0.2, 0.1, -0.1, 0.3], phs: false, dma: false },
+  { id: 'loss', label: Tr('Sensory loss', 'Perte sensorielle'), note: Tr('Cluster 1 (42% of patients): loss of small and large fibre function, with paradoxical heat sensations.', 'Groupe 1 (42 % des personnes) : perte de fonction des petites et des grosses fibres, avec sensations de chaleur paradoxales.'), z: [-2.6, -2.4, -2.5, -0.9, -1.4, -0.4, -1.9, -1.1, 0.1, -2.5, -2.1], phs: true, dma: false },
+  { id: 'thermal', label: Tr('Thermal hyperalgesia', 'Hyperalgésie thermique'), note: Tr('Cluster 2 (33%): preserved sensory function with heat and cold hyperalgesia and mild dynamic mechanical allodynia.', 'Groupe 2 (33 %) : fonction sensorielle préservée, avec hyperalgésie à la chaleur et au froid et légère allodynie mécanique dynamique.'), z: [-0.3, -0.5, -0.4, 1.9, 2.3, 0.4, 0.3, 0.6, 0.1, -0.2, 0.1], phs: false, dma: true },
+  { id: 'mech', label: Tr('Mechanical hyperalgesia', 'Hyperalgésie mécanique'), note: Tr('Cluster 3 (24%): loss of small fibre function with pinprick hyperalgesia and dynamic mechanical allodynia.', 'Groupe 3 (24 %) : perte de fonction des petites fibres, avec hyperalgésie à la piqûre et allodynie mécanique dynamique.'), z: [-1.9, -2.1, -2.0, -0.3, -0.6, 0.5, 2.2, 1.8, 0.4, -0.7, -0.4], phs: false, dma: true },
 ];
 const W = 640, H = 300, L = 56, R = 16, T = 18, B = 62;
 const zMax = 3.5;
@@ -37,154 +46,154 @@ const y = (z: number) => T + ((zMax - Math.max(-zMax, Math.min(zMax, z))) * (H -
 const path = (z: number[]) => z.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
 ---
 
-<Base title="Psychophysics of pain" description="How pain is measured with controlled stimuli: intensity and unpleasantness ratings, thresholds (method of limits and levels), quantitative sensory testing profiles, temporal summation, offset analgesia and conditioned pain modulation.">
+<Base title={Tr('Psychophysics of pain', 'Psychophysique de la douleur')} description={Tr('How pain is measured with controlled stimuli: intensity and unpleasantness ratings, thresholds (method of limits and levels), quantitative sensory testing profiles, temporal summation, offset analgesia and conditioned pain modulation.', 'Comment la douleur est mesurée au moyen de stimulus contrôlés : évaluations de l’intensité et du désagrément, seuils (méthode des limites et méthode des niveaux), profils des tests sensoriels quantitatifs, sommation temporelle, analgésie de décrément et modulation conditionnée de la douleur.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Assessment · psychophysics</p>
-    <h1>Psychophysics</h1>
-    <p class="lede">Psychophysics relates a controlled stimulus (heat, cold, pinprick, pressure, vibration) to what the person reports. In the laboratory it measures how much a stimulus hurts and at what point it starts to hurt; in patients it shows which sensory channels have lost or gained function, and how the nervous system amplifies or dampens pain. The stimuli themselves are described on <a href={url('assessment/experimental/')}>Experimental pain models</a>.</p>
+    <p class="eyebrow">{t(lang, 'mod.assessment')} · {Tr('psychophysics', 'psychophysique')}</p>
+    <h1>{t(lang, 'sub.psychophysics')}</h1>
+    <p class="lede">{Tr('Psychophysics relates a controlled stimulus (heat, cold, pinprick, pressure, vibration) to what the person reports. In the laboratory it measures how much a stimulus hurts and at what point it starts to hurt; in patients it shows which sensory channels have lost or gained function, and how the nervous system amplifies or dampens pain. The stimuli themselves are described on', 'La psychophysique met en relation un stimulus contrôlé (chaleur, froid, piqûre, pression, vibration) et ce que la personne rapporte. En laboratoire, elle mesure à quel point un stimulus fait mal et à partir de quel point il commence à faire mal; chez les patientes et patients, elle montre quels canaux sensoriels ont perdu ou gagné en fonction, et comment le système nerveux amplifie ou atténue la douleur. Les stimulus eux-mêmes sont décrits à la page')} <a href={url('assessment/experimental/')}>{Tr('Experimental pain models', 'Modèles expérimentaux de douleur')}</a>.</p>
   </header>
 
   <section class="rate">
-    <h2>Rating pain: intensity and unpleasantness</h2>
+    <h2>{Tr('Rating pain: intensity and unpleasantness', 'Évaluer la douleur : intensité et désagrément')}</h2>
     <div class="cols2">
       <div class="prose">
-        <p>The most common laboratory measure is a rating after each stimulus, on a numeric or visual analogue scale. Two separate questions can be asked: how <em>intense</em> the sensation is, and how <em>unpleasant</em> it is. With heat stimuli of 43 to 51 °C for 5 seconds, sensory and affective visual analogue scales followed power functions with exponents of 2.1 and 3.8: unpleasantness rose more steeply with temperature than intensity did, with similar functions in chronic pain patients and volunteers <a href={r.price1983.href} title={r.price1983.title}>[{r.price1983.label}]</a>.</p>
-        <p>The two can also be pulled apart. Hypnotic suggestions changed the unpleasantness of noxious heat without changing its perceived intensity; activity in anterior cingulate cortex followed the change in unpleasantness, while primary somatosensory cortex activation was unaltered <a href={r.rainville1997.href} title={r.rainville1997.title}>[{r.rainville1997.label}]</a>. Suggestions aimed at the sensation changed intensity ratings, with secondary changes in unpleasantness <a href={r.rainville1999.href} title={r.rainville1999.title}>[{r.rainville1999.label}]</a>.</p>
-        <p class="go"><Fragment set:html={link('pain-intensity-and-unpleasantness-ratings', 'Intensity and unpleasantness ratings →')} /> · <Fragment set:html={link('continuous-pain-ratings', 'Continuous ratings →')} /></p>
+        <p>{fr ? <>La mesure la plus courante en laboratoire est une évaluation après chaque stimulus, sur une échelle numérique ou une échelle visuelle analogique. Deux questions distinctes peuvent être posées&nbsp;: à quel point la sensation est <em>intense</em>, et à quel point elle est <em>désagréable</em>. Avec des stimulus thermiques de 43 à 51&nbsp;°C pendant 5&nbsp;secondes, les échelles visuelles analogiques sensorielle et affective suivaient des fonctions puissance d’exposants 2,1 et 3,8&nbsp;: le désagrément augmentait plus fortement avec la température que l’intensité, avec des fonctions semblables chez des patientes et patients ayant une douleur chronique et chez des personnes volontaires</> : <>The most common laboratory measure is a rating after each stimulus, on a numeric or visual analogue scale. Two separate questions can be asked: how <em>intense</em> the sensation is, and how <em>unpleasant</em> it is. With heat stimuli of 43 to 51 °C for 5 seconds, sensory and affective visual analogue scales followed power functions with exponents of 2.1 and 3.8: unpleasantness rose more steeply with temperature than intensity did, with similar functions in chronic pain patients and volunteers</>} <a href={r.price1983.href} title={r.price1983.title}>[{r.price1983.label}]</a>.</p>
+        <p>{Tr('The two can also be pulled apart. Hypnotic suggestions changed the unpleasantness of noxious heat without changing its perceived intensity; activity in anterior cingulate cortex followed the change in unpleasantness, while primary somatosensory cortex activation was unaltered', 'Les deux peuvent aussi être dissociés. Des suggestions hypnotiques ont modifié le désagrément d’une chaleur nociceptive sans changer son intensité perçue; l’activité du cortex cingulaire antérieur suivait le changement de désagrément, alors que l’activation du cortex somatosensoriel primaire restait inchangée')} <a href={r.rainville1997.href} title={r.rainville1997.title}>[{r.rainville1997.label}]</a>. {Tr('Suggestions aimed at the sensation changed intensity ratings, with secondary changes in unpleasantness', 'Des suggestions visant la sensation ont modifié les évaluations d’intensité, avec des changements secondaires du désagrément')} <a href={r.rainville1999.href} title={r.rainville1999.title}>[{r.rainville1999.label}]</a>.</p>
+        <p class="go"><Fragment set:html={link('pain-intensity-and-unpleasantness-ratings', Tr('Intensity and unpleasantness ratings →', 'Évaluations de l’intensité et du désagrément →'))} /> · <Fragment set:html={link('continuous-pain-ratings', Tr('Continuous ratings →', 'Évaluations en continu →'))} /></p>
       </div>
-      <figure class="card dis" aria-label="Summary of dissociation experiments">
+      <figure class="card dis" aria-label={Tr('Summary of dissociation experiments', 'Résumé des expériences de dissociation')}>
         <table>
-          <thead><tr><th scope="col">Suggestion targets</th><th scope="col">Unpleasantness</th><th scope="col">Intensity</th></tr></thead>
+          <thead><tr><th scope="col">{Tr('Suggestion targets', 'Cible de la suggestion')}</th><th scope="col">{Tr('Unpleasantness', 'Désagrément')}</th><th scope="col">{Tr('Intensity', 'Intensité')}</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unpleasantness</th><td><span class="chg">changes</span></td><td><span class="same">unchanged</span></td></tr>
-            <tr><th scope="row">Intensity</th><td><span class="chg2">follows</span></td><td><span class="chg">changes</span></td></tr>
+            <tr><th scope="row">{Tr('Unpleasantness', 'Désagrément')}</th><td><span class="chg">{Tr('changes', 'change')}</span></td><td><span class="same">{Tr('unchanged', 'inchangée')}</span></td></tr>
+            <tr><th scope="row">{Tr('Intensity', 'Intensité')}</th><td><span class="chg2">{Tr('follows', 'suit')}</span></td><td><span class="chg">{Tr('changes', 'change')}</span></td></tr>
           </tbody>
         </table>
-        <figcaption>Hypnotic modulation of noxious heat: the affective dimension can change on its own, the sensory dimension carries the affective one with it. <a href={r.rainville1997.href} title={r.rainville1997.title}>{r.rainville1997.label}</a>; <a href={r.rainville1999.href} title={r.rainville1999.title}>{r.rainville1999.label}</a>.</figcaption>
+        <figcaption>{Tr('Hypnotic modulation of noxious heat: the affective dimension can change on its own, the sensory dimension carries the affective one with it.', 'Modulation hypnotique d’une chaleur nociceptive : la dimension affective peut changer seule, la dimension sensorielle entraîne la dimension affective avec elle.')} <a href={r.rainville1997.href} title={r.rainville1997.title}>{r.rainville1997.label}</a>; <a href={r.rainville1999.href} title={r.rainville1999.title}>{r.rainville1999.label}</a>.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="thr" id="thr">
-    <h2>Measuring a threshold: limits versus levels</h2>
+    <h2>{Tr('Measuring a threshold: limits versus levels', 'Mesurer un seuil : méthode des limites ou méthode des niveaux')}</h2>
     <div class="cols2">
       <div class="prose">
-        <p>In the <strong>method of limits</strong> the temperature rises steadily and the person presses a button the moment it becomes painful. The temperature keeps rising during their reaction time, so the reading is artefactually high, and the steeper the rise, the larger the artefact <a href={r.yarnitsky1990.href} title={r.yarnitsky1990.title}>[{r.yarnitsky1990.label}]</a>. In 16 volunteers, heat pain thresholds measured with reaction time were higher than those measured without it, and the difference grew with the rate of rise <a href={r.yarnitsky1990.href} title={r.yarnitsky1990.title}>[{r.yarnitsky1990.label}]</a>.</p>
-        <p>The <strong>method of levels</strong> avoids this: stimuli of preset temperature are given and the person says whether each was painful, so reaction time does not enter. For thermal detection thresholds it showed no bias between sessions and better repeatability than the method of limits <a href={r.yarnitsky1994.href} title={r.yarnitsky1994.title}>[{r.yarnitsky1994.label}]</a>. With the method of limits, heat pain thresholds rose from 42 °C on the chest to 44.5 °C on the foot; with the method of levels they did not differ between body regions <a href={r.defrin2006.href} title={r.defrin2006.title}>[{r.defrin2006.label}]</a>.</p>
-        <p class="go"><Fragment set:html={link('pain-threshold-and-tolerance', 'Pain threshold and tolerance →')} /></p>
+        <p>{fr ? <>Dans la <strong>méthode des limites</strong>, la température augmente régulièrement et la personne appuie sur un bouton dès que la sensation devient douloureuse. La température continue d’augmenter pendant son temps de réaction, de sorte que la valeur lue est artificiellement élevée, et plus la montée est rapide, plus l’artefact est grand</> : <>In the <strong>method of limits</strong> the temperature rises steadily and the person presses a button the moment it becomes painful. The temperature keeps rising during their reaction time, so the reading is artefactually high, and the steeper the rise, the larger the artefact</>} <a href={r.yarnitsky1990.href} title={r.yarnitsky1990.title}>[{r.yarnitsky1990.label}]</a>. {Tr('In 16 volunteers, heat pain thresholds measured with reaction time were higher than those measured without it, and the difference grew with the rate of rise', 'Chez 16 personnes volontaires, les seuils de douleur à la chaleur mesurés avec le temps de réaction étaient plus élevés que ceux mesurés sans lui, et la différence augmentait avec la vitesse de montée')} <a href={r.yarnitsky1990.href} title={r.yarnitsky1990.title}>[{r.yarnitsky1990.label}]</a>.</p>
+        <p>{fr ? <>La <strong>méthode des niveaux</strong> évite ce problème&nbsp;: des stimulus de température prédéfinie sont appliqués et la personne dit si chacun était douloureux, de sorte que le temps de réaction n’intervient pas. Pour les seuils de détection thermique, elle n’a montré aucun biais entre les séances et une meilleure répétabilité que la méthode des limites</> : <>The <strong>method of levels</strong> avoids this: stimuli of preset temperature are given and the person says whether each was painful, so reaction time does not enter. For thermal detection thresholds it showed no bias between sessions and better repeatability than the method of limits</>} <a href={r.yarnitsky1994.href} title={r.yarnitsky1994.title}>[{r.yarnitsky1994.label}]</a>. {Tr('With the method of limits, heat pain thresholds rose from 42 °C on the chest to 44.5 °C on the foot; with the method of levels they did not differ between body regions', 'Avec la méthode des limites, les seuils de douleur à la chaleur passaient de 42 °C sur le thorax à 44,5 °C sur le pied; avec la méthode des niveaux, ils ne différaient pas entre les régions du corps')} <a href={r.defrin2006.href} title={r.defrin2006.title}>[{r.defrin2006.label}]</a>.</p>
+        <p class="go"><Fragment set:html={link('pain-threshold-and-tolerance', Tr('Pain threshold and tolerance →', 'Seuil et tolérance à la douleur →'))} /></p>
       </div>
-      <div class="card demo" data-pagefind-ignore>
-        <p class="demo-h">Reaction-time artefact</p>
+      <div class="card demo" data-pagefind-ignore data-lang={lang}>
+        <p class="demo-h">{Tr('Reaction-time artefact', 'Artefact du temps de réaction')}</p>
         <svg viewBox="0 0 320 190" class="tsvg" aria-labelledby="thr-title" role="img">
-          <title id="thr-title">Temperature ramp in the method of limits: the recorded threshold overshoots the moment pain begins by the ramp rate times the reaction time</title>
+          <title id="thr-title">{Tr('Temperature ramp in the method of limits: the recorded threshold overshoots the moment pain begins by the ramp rate times the reaction time', 'Rampe de température dans la méthode des limites : le seuil enregistré dépasse le moment où la douleur commence d’une valeur égale à la vitesse de la rampe multipliée par le temps de réaction')}</title>
           <line x1="40" x2="310" y1="160" y2="160" class="ax" /><line x1="40" x2="40" y1="12" y2="160" class="ax" />
           <text x="34" y="164" class="tk" text-anchor="end">32</text>
           <text x="34" y="20" class="tk" text-anchor="end">50</text>
           <text x="12" y="90" class="tk" transform="rotate(-90 12 90)" text-anchor="middle">°C</text>
-          <text x="310" y="178" class="tk" text-anchor="end">time</text>
+          <text x="310" y="178" class="tk" text-anchor="end">{Tr('time', 'temps')}</text>
           <line id="thr-true" x1="40" x2="310" class="truel" />
-          <text id="thr-true-l" x="306" class="tk tl" text-anchor="end">pain begins (set at 44 °C)</text>
+          <text id="thr-true-l" x="306" class="tk tl" text-anchor="end">{Tr('pain begins (set at 44 °C)', 'début de la douleur (fixé à 44 °C)')}</text>
           <polyline id="thr-ramp" class="ramp" />
           <rect id="thr-rt" class="rtband" />
           <circle id="thr-stop" r="4.5" class="stop" />
         </svg>
-        <label class="sl"><span>Ramp rate <output id="thr-r-o">1.5</output> °C/s</span><input id="thr-r" type="range" min="0.5" max="5" step="0.5" value="1.5" /></label>
-        <label class="sl"><span>Reaction time <output id="thr-t-o">0.6</output> s</span><input id="thr-t" type="range" min="0.2" max="1.2" step="0.1" value="0.6" /></label>
-        <p class="res2">Method of limits records <strong id="thr-lim">44.9 °C</strong>, <span id="thr-over">0.9 °C</span> above the onset of pain. Method of levels: <strong>44.0 °C</strong>, whatever the reaction time.</p>
-        <p class="fn">Illustrative numbers: the overshoot here is simply ramp rate × reaction time. Real thresholds also depend on ramp rate for other reasons: without reaction time, faster rises gave lower heat pain thresholds <a href={r.yarnitsky1990.href} title={r.yarnitsky1990.title}>[{r.yarnitsky1990.label}]</a>.</p>
+        <label class="sl"><span>{Tr('Ramp rate', 'Vitesse de la rampe')} <output id="thr-r-o">{d1(1.5)}</output> °C/s</span><input id="thr-r" type="range" min="0.5" max="5" step="0.5" value="1.5" /></label>
+        <label class="sl"><span>{Tr('Reaction time', 'Temps de réaction')} <output id="thr-t-o">{d1(0.6)}</output> s</span><input id="thr-t" type="range" min="0.2" max="1.2" step="0.1" value="0.6" /></label>
+        <p class="res2">{Tr('Method of limits records', 'La méthode des limites enregistre')} <strong id="thr-lim">{d1(44.9)} °C</strong>, <span id="thr-over">{d1(0.9)} °C</span> {Tr('above the onset of pain. Method of levels:', 'au-dessus du début de la douleur. Méthode des niveaux :')} <strong>{d1(44.0)} °C</strong>{Tr(', whatever the reaction time.', ', quel que soit le temps de réaction.')}</p>
+        <p class="fn">{Tr('Illustrative numbers: the overshoot here is simply ramp rate × reaction time. Real thresholds also depend on ramp rate for other reasons: without reaction time, faster rises gave lower heat pain thresholds', 'Valeurs illustratives : le dépassement est ici simplement la vitesse de la rampe × le temps de réaction. Les seuils réels dépendent aussi de la vitesse de la rampe pour d’autres raisons : sans temps de réaction, des montées plus rapides donnaient des seuils de douleur à la chaleur plus bas')} <a href={r.yarnitsky1990.href} title={r.yarnitsky1990.title}>[{r.yarnitsky1990.label}]</a>.</p>
       </div>
     </div>
   </section>
 
   <section class="qst">
-    <h2>Quantitative sensory testing: a sensory profile</h2>
-    <p class="intro">The German Research Network on Neuropathic Pain (DFNS) protocol gives a full somatosensory profile for one body region in about 30 minutes. Each result is converted to a z-score against reference values from 180 healthy people, matched for body region, age and sex <a href={r.rolke2006.href} title={r.rolke2006.title}>[{r.rolke2006.label}]</a>. In the plot below, values above zero mean more sensitive than expected (gain of function), values below zero less sensitive (loss).</p>
+    <h2>{Tr('Quantitative sensory testing: a sensory profile', 'Tests sensoriels quantitatifs : un profil sensoriel')}</h2>
+    <p class="intro">{Tr('The German Research Network on Neuropathic Pain (DFNS) protocol gives a full somatosensory profile for one body region in about 30 minutes. Each result is converted to a z-score against reference values from 180 healthy people, matched for body region, age and sex', 'Le protocole du German Research Network on Neuropathic Pain (DFNS) fournit un profil somatosensoriel complet d’une région du corps en une trentaine de minutes. Chaque résultat est converti en score z par rapport aux valeurs de référence de 180 personnes en bonne santé, appariées selon la région du corps, l’âge et le sexe')} <a href={r.rolke2006.href} title={r.rolke2006.title}>[{r.rolke2006.label}]</a>. {Tr('In the plot below, values above zero mean more sensitive than expected (gain of function), values below zero less sensitive (loss).', 'Dans le graphique ci-dessous, les valeurs supérieures à zéro indiquent une sensibilité plus grande que prévu (gain de fonction), les valeurs inférieures à zéro, une sensibilité moindre (perte).')}</p>
 
     <div class="card qcard" id="qst" data-pagefind-ignore>
-      <div class="qtabs" role="tablist" aria-label="Example profiles">
+      <div class="qtabs" role="tablist" aria-label={Tr('Example profiles', 'Exemples de profils')}>
         {profiles.map((p, n) => <button type="button" role="tab" data-p={p.id} aria-selected={n === 1 ? 'true' : 'false'}>{p.label}</button>)}
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} class="qsvg" role="img" aria-labelledby="qst-title">
-        <title id="qst-title">Example QST profile as z-scores for 11 parameters, with the healthy reference band from −1.96 to +1.96</title>
+        <title id="qst-title">{Tr('Example QST profile as z-scores for 11 parameters, with the healthy reference band from −1.96 to +1.96', 'Exemple de profil QST en scores z pour 11 paramètres, avec la bande de référence des personnes en bonne santé de −1,96 à +1,96')}</title>
         <rect x={L} y={y(1.96)} width={W - L - R} height={y(-1.96) - y(1.96)} class="ref" />
         {[-3, -2, -1, 0, 1, 2, 3].map((v) => <><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} class={v === 0 ? 'zero' : 'gl'} /><text x={L - 8} y={y(v) + 4} class="tick" text-anchor="end">{v > 0 ? `+${v}` : v}</text></>)}
-        <text x={14} y={y(2.6)} class="side" transform={`rotate(-90 14 ${y(2.6)})`} text-anchor="middle">gain</text>
-        <text x={14} y={y(-2.6)} class="side" transform={`rotate(-90 14 ${y(-2.6)})`} text-anchor="middle">loss</text>
+        <text x={14} y={y(2.6)} class="side" transform={`rotate(-90 14 ${y(2.6)})`} text-anchor="middle">{Tr('gain', 'gain')}</text>
+        <text x={14} y={y(-2.6)} class="side" transform={`rotate(-90 14 ${y(-2.6)})`} text-anchor="middle">{Tr('loss', 'perte')}</text>
         <line x1={x(4.5)} x2={x(4.5)} y1={T} y2={H - B + 40} class="sep" />
-        <text x={(L + x(4.5)) / 2} y={H - 8} class="grp" text-anchor="middle">Thermal</text>
-        <text x={(x(4.5) + W - R) / 2} y={H - 8} class="grp" text-anchor="middle">Mechanical</text>
+        <text x={(L + x(4.5)) / 2} y={H - 8} class="grp" text-anchor="middle">{Tr('Thermal', 'Thermique')}</text>
+        <text x={(x(4.5) + W - R) / 2} y={H - 8} class="grp" text-anchor="middle">{Tr('Mechanical', 'Mécanique')}</text>
         {params.map((p, i) => <text x={x(i)} y={H - B + 18} class="pl" text-anchor="middle"><title>{p.name}</title>{p.k}</text>)}
         {profiles.map((p, n) => (
           <g class="prof" data-p={p.id} style={n === 1 ? '' : 'display:none'}>
             <path d={path(p.z)} class="line" />
-            {p.z.map((v, i) => <circle cx={x(i)} cy={y(v)} r="5" class={Math.abs(v) > 1.96 ? 'out' : 'in'}><title>{`${params[i].name}: z = ${v > 0 ? '+' : ''}${v.toFixed(1)}`}</title></circle>)}
+            {p.z.map((v, i) => <circle cx={x(i)} cy={y(v)} r="5" class={Math.abs(v) > 1.96 ? 'out' : 'in'}><title>{`${params[i].name}${fr ? '\u00a0:' : ':'} z = ${v > 0 ? '+' : ''}${dec(v.toFixed(1))}`}</title></circle>)}
           </g>
         ))}
       </svg>
       <div class="qfoot">
-        <p class="pd" aria-live="polite">{profiles.map((p, n) => <span data-p={p.id} hidden={n !== 1}><strong>{p.label}.</strong> {p.note} <span class="flags">Paradoxical heat sensations: {p.phs ? 'present' : 'absent'} · Dynamic mechanical allodynia: {p.dma ? 'present' : 'absent'}</span></span>)}</p>
-        <p class="legend"><span class="lk ref-k"></span>Healthy reference range (z within ±1.96) <span class="lk out-k"></span>Outside the range</p>
+        <p class="pd" aria-live="polite">{profiles.map((p, n) => <span data-p={p.id} hidden={n !== 1}><strong>{p.label}.</strong> {p.note} <span class="flags">{Tr('Paradoxical heat sensations:', 'Sensations de chaleur paradoxales :')} {p.phs ? Tr('present', 'présentes') : Tr('absent', 'absentes')} · {Tr('Dynamic mechanical allodynia:', 'Allodynie mécanique dynamique :')} {p.dma ? Tr('present', 'présente') : Tr('absent', 'absente')}</span></span>)}</p>
+        <p class="legend"><span class="lk ref-k"></span>{Tr('Healthy reference range (z within ±1.96)', 'Intervalle de référence des personnes en bonne santé (z entre ±1,96)')} <span class="lk out-k"></span>{Tr('Outside the range', 'Hors de l’intervalle')}</p>
       </div>
     </div>
-    <p class="fn">Profile shapes follow the three subgroups that a cluster analysis of 13 QST parameters found and replicated in 902 and 233 patients with peripheral neuropathic pain <a href={r.baron2017.href} title={r.baron2017.title}>[{r.baron2017.label}]</a>. <strong>The z-scores are invented for illustration.</strong> Paradoxical heat sensations and dynamic mechanical allodynia are absent in healthy people, so they are shown as present or absent rather than as z-scores. Hover a parameter for its full name.</p>
+    <p class="fn">{Tr('Profile shapes follow the three subgroups that a cluster analysis of 13 QST parameters found and replicated in 902 and 233 patients with peripheral neuropathic pain', 'La forme des profils suit les trois sous-groupes qu’une analyse de regroupement de 13 paramètres QST a dégagés et reproduits chez 902 et 233 patientes et patients ayant une douleur neuropathique périphérique')} <a href={r.baron2017.href} title={r.baron2017.title}>[{r.baron2017.label}]</a>. <strong>{Tr('The z-scores are invented for illustration.', 'Les scores z sont inventés à titre d’illustration.')}</strong> {Tr('Paradoxical heat sensations and dynamic mechanical allodynia are absent in healthy people, so they are shown as present or absent rather than as z-scores. Hover a parameter for its full name.', 'Les sensations de chaleur paradoxales et l’allodynie mécanique dynamique sont absentes chez les personnes en bonne santé; elles sont donc indiquées comme présentes ou absentes plutôt qu’en scores z. Survolez un paramètre pour voir son nom complet.')}</p>
 
     <div class="prose cols">
       <div>
-        <h3>Reading a profile</h3>
-        <p>Detection thresholds (CDT, WDT, MDT, VDT) mainly test whether a sensory channel conducts: cold and pinprick depend largely on thinly myelinated Aδ fibres, warmth on unmyelinated C fibres, touch and vibration on thick Aβ fibres. Pain thresholds and stimulus-response measures (CPT, HPT, PPT, MPT, MPS) test how strongly the system responds. A person can show loss in one channel and gain in another, as in the mechanical hyperalgesia profile. See <a href={url('biology/periphery/')}>Nociceptors and the gate</a> and <a href={url('biology/sensitization/')}>Sensitization</a>.</p>
+        <h3>{Tr('Reading a profile', 'Lire un profil')}</h3>
+        <p>{Tr('Detection thresholds (CDT, WDT, MDT, VDT) mainly test whether a sensory channel conducts: cold and pinprick depend largely on thinly myelinated Aδ fibres, warmth on unmyelinated C fibres, touch and vibration on thick Aβ fibres. Pain thresholds and stimulus-response measures (CPT, HPT, PPT, MPT, MPS) test how strongly the system responds. A person can show loss in one channel and gain in another, as in the mechanical hyperalgesia profile. See', 'Les seuils de détection (CDT, WDT, MDT, VDT) vérifient surtout si un canal sensoriel conduit : le froid et la piqûre dépendent largement des fibres Aδ finement myélinisées, le chaud des fibres C non myélinisées, le toucher et la vibration des grosses fibres Aβ. Les seuils de douleur et les mesures stimulus-réponse (CPT, HPT, PPT, MPT, MPS) vérifient l’intensité de la réponse du système. Une personne peut présenter une perte dans un canal et un gain dans un autre, comme dans le profil d’hyperalgésie mécanique. Voir')} <a href={url('biology/periphery/')}>{Tr('Nociceptors and the gate', 'Nocicepteurs et portillon')}</a> {Tr('and', 'et')} <a href={url('biology/sensitization/')}>{t(lang, 'sub.sensitization')}</a>.</p>
       </div>
       <div>
-        <h3>Limits</h3>
-        <p>Because the healthy range already reaches the ends of what can be measured, heat and cold hypoalgesia and mechanical hyperesthesia can hardly be diagnosed in one person, though they can be compared between groups. Comparing the affected side with the other side improves sensitivity by a factor of 1.1 to 2.5 <a href={r.rolke2006.href} title={r.rolke2006.title}>[{r.rolke2006.label}]</a>. QST depends on attention and cooperation, takes trained examiners and equipment, and is not a diagnosis by itself.</p>
+        <h3>{Tr('Limits', 'Limites')}</h3>
+        <p>{Tr('Because the healthy range already reaches the ends of what can be measured, heat and cold hypoalgesia and mechanical hyperesthesia can hardly be diagnosed in one person, though they can be compared between groups. Comparing the affected side with the other side improves sensitivity by a factor of 1.1 to 2.5', 'Comme l’intervalle des personnes en bonne santé atteint déjà les limites de ce qui peut être mesuré, l’hypoalgésie à la chaleur et au froid et l’hyperesthésie mécanique peuvent difficilement être diagnostiquées chez une seule personne, même si elles peuvent être comparées entre des groupes. Comparer le côté atteint à l’autre côté améliore la sensibilité d’un facteur de 1,1 à 2,5')} <a href={r.rolke2006.href} title={r.rolke2006.title}>[{r.rolke2006.label}]</a>. {Tr('QST depends on attention and cooperation, takes trained examiners and equipment, and is not a diagnosis by itself.', 'Les QST dépendent de l’attention et de la coopération, exigent du personnel formé et de l’équipement, et ne constituent pas un diagnostic en soi.')}</p>
       </div>
     </div>
   </section>
 
   <section class="dyn">
-    <h2>Dynamic tests: amplification and inhibition</h2>
-    <p class="intro">These tests look at how pain changes over time or under a second stimulus, rather than at a single threshold.</p>
+    <h2>{Tr('Dynamic tests: amplification and inhibition', 'Tests dynamiques : amplification et inhibition')}</h2>
+    <p class="intro">{Tr('These tests look at how pain changes over time or under a second stimulus, rather than at a single threshold.', 'Ces tests examinent comment la douleur change au fil du temps ou sous l’effet d’un second stimulus, plutôt qu’un seuil unique.')}</p>
     <div class="dgrid three">
       <div class="card dc">
         <svg viewBox="0 0 260 132" class="mini" aria-hidden="true">
           {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <rect x={18 + i * 23} y="98" width="7" height="12" class="stim" />)}
           <polyline points={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `${21.5 + i * 23},${84 - 50 * (1 - Math.exp(-i / 3.5))}`).join(' ')} class="resp" />
           {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <circle cx={21.5 + i * 23} cy={84 - 50 * (1 - Math.exp(-i / 3.5))} r="3.5" class="rdot" />)}
-          <text x="4" y="16" class="mt">pain rating</text><text x="256" y="128" class="mt" text-anchor="end">same stimulus, repeated</text>
+          <text x="4" y="16" class="mt">{Tr('pain rating', 'évaluation de la douleur')}</text><text x="256" y="128" class="mt" text-anchor="end">{Tr('same stimulus, repeated', 'même stimulus, répété')}</text>
         </svg>
-        <h3>Temporal summation</h3>
-        <p>The same painful stimulus repeated at a short interval feels increasingly painful. In a classic experiment, second pain grew with each heat pulse when pulses came every 3 seconds or faster; the summation was attributed to central mechanisms, in line with the summated responses of dorsal horn neurons to repeated C-fibre input <a href={r.price1977.href} title={r.price1977.title}>[{r.price1977.label}]</a>. The DFNS protocol includes it as the wind-up ratio to repeated pinprick <a href={r.rolke2006.href} title={r.rolke2006.title}>[{r.rolke2006.label}]</a>.</p>
-        <p class="go"><Fragment set:html={link('temporal-summation', 'Temporal summation →')} /></p>
+        <h3>{Tr('Temporal summation', 'Sommation temporelle')}</h3>
+        <p>{Tr('The same painful stimulus repeated at a short interval feels increasingly painful. In a classic experiment, second pain grew with each heat pulse when pulses came every 3 seconds or faster; the summation was attributed to central mechanisms, in line with the summated responses of dorsal horn neurons to repeated C-fibre input', 'Le même stimulus douloureux répété à court intervalle est ressenti comme de plus en plus douloureux. Dans une expérience classique, la seconde douleur augmentait à chaque impulsion de chaleur lorsque les impulsions survenaient toutes les 3 secondes ou plus rapidement; la sommation a été attribuée à des mécanismes centraux, en accord avec la sommation des réponses des neurones de la corne dorsale à une afférence répétée des fibres C')} <a href={r.price1977.href} title={r.price1977.title}>[{r.price1977.label}]</a>. {Tr('The DFNS protocol includes it as the wind-up ratio to repeated pinprick', 'Le protocole DFNS l’inclut sous la forme du rapport de wind-up à des piqûres répétées')} <a href={r.rolke2006.href} title={r.rolke2006.title}>[{r.rolke2006.label}]</a>.</p>
+        <p class="go"><Fragment set:html={link('temporal-summation', Tr('Temporal summation →', 'Sommation temporelle →'))} /></p>
       </div>
       <div class="card dc">
         <svg viewBox="0 0 260 120" class="mini" aria-hidden="true">
-          <rect x="22" y="40" width="40" height="52" class="bar1" /><text x="42" y="108" class="mt" text-anchor="middle">test alone</text>
-          <rect x="150" y="62" width="40" height="30" class="bar1" /><text x="170" y="108" class="mt" text-anchor="middle">test + conditioning</text>
-          <rect x="196" y="22" width="44" height="70" class="cond" rx="4" /><text x="218" y="16" class="mt" text-anchor="middle">e.g. cold water</text>
+          <rect x="22" y="40" width="40" height="52" class="bar1" /><text x="42" y="108" class="mt" text-anchor="middle">{Tr('test alone', 'test seul')}</text>
+          <rect x="150" y="62" width="40" height="30" class="bar1" /><text x="170" y="108" class="mt" text-anchor="middle">{Tr('test + conditioning', 'test + conditionnement')}</text>
+          <rect x="196" y="22" width="44" height="70" class="cond" rx="4" /><text x="218" y="16" class="mt" text-anchor="middle">{Tr('e.g. cold water', 'p. ex. eau froide')}</text>
           <path d="M70 48 C 110 40, 120 60, 142 66" class="arr" /><polygon points="142,66 133,59 131,69" class="arrh" />
-          <text x="4" y="16" class="mt">pain to test stimulus</text>
+          <text x="4" y="16" class="mt">{Tr('pain to test stimulus', 'douleur au stimulus test')}</text>
         </svg>
-        <h3>Conditioned pain modulation</h3>
-        <p>A test stimulus is rated alone, then during or after a second painful "conditioning" stimulus elsewhere on the body, such as a hand in cold water. Pain at one site is reduced by the second painful stimulus elsewhere: pain inhibits pain <a href={r.yarnitsky2010.href} title={r.yarnitsky2010.title}>[{r.yarnitsky2010.label}]</a>. A smaller reduction is read as less efficient endogenous inhibition. Protocols vary between laboratories, which led to consensus recommendations on how to test it <a href={r.yarnitsky2015.href} title={r.yarnitsky2015.title}>[{r.yarnitsky2015.label}]</a>.</p>
-        <p class="go"><Fragment set:html={link('conditioned-pain-modulation', 'Conditioned pain modulation →')} /> · <a href={url('theories/')}>Theories of pain modulation</a></p>
+        <h3>{Tr('Conditioned pain modulation', 'Modulation conditionnée de la douleur')}</h3>
+        <p>{Tr('A test stimulus is rated alone, then during or after a second painful "conditioning" stimulus elsewhere on the body, such as a hand in cold water. Pain at one site is reduced by the second painful stimulus elsewhere: pain inhibits pain', 'Un stimulus test est évalué seul, puis pendant ou après un second stimulus douloureux « conditionnant » appliqué ailleurs sur le corps, par exemple une main dans l’eau froide. La douleur à un site est réduite par le second stimulus douloureux appliqué ailleurs : la douleur inhibe la douleur')} <a href={r.yarnitsky2010.href} title={r.yarnitsky2010.title}>[{r.yarnitsky2010.label}]</a>. {Tr('A smaller reduction is read as less efficient endogenous inhibition. Protocols vary between laboratories, which led to consensus recommendations on how to test it', 'Une réduction plus faible est interprétée comme une inhibition endogène moins efficace. Les protocoles varient d’un laboratoire à l’autre, ce qui a mené à des recommandations consensuelles sur la façon de la tester')} <a href={r.yarnitsky2015.href} title={r.yarnitsky2015.title}>[{r.yarnitsky2015.label}]</a>.</p>
+        <p class="go"><Fragment set:html={link('conditioned-pain-modulation', Tr('Conditioned pain modulation →', 'Modulation conditionnée de la douleur →'))} /> · <a href={url('theories/')}>{Tr('Theories of pain modulation', 'Théories de la modulation de la douleur')}</a></p>
       </div>
       <div class="card dc">
         <svg viewBox="0 0 260 132" class="mini" aria-hidden="true">
           <polyline points="10,110 40,40 120,40 128,30 150,30 158,40 240,40" class="stim2" />
           <polyline points="10,118 46,62 120,62 130,48 150,48 160,96 240,92" class="resp" />
-          <text x="4" y="14" class="mt">temperature (grey), pain (blue)</text>
-          <text x="256" y="128" class="mt" text-anchor="end">time</text>
-          <text x="166" y="112" class="mt">−1 °C, pain drops</text>
+          <text x="4" y="14" class="mt">{Tr('temperature (grey), pain (blue)', 'température (gris), douleur (bleu)')}</text>
+          <text x="256" y="128" class="mt" text-anchor="end">{Tr('time', 'temps')}</text>
+          <text x="166" y="112" class="mt">{Tr('−1 °C, pain drops', '−1 °C, la douleur chute')}</text>
         </svg>
-        <h3>Offset analgesia</h3>
-        <p>When a noxious heat stimulus is lowered by 1 to 3 °C, pain falls far more than the temperature change predicts: in the first study, as much as 271% more than for an equal increase, and as much as for a drop to clearly innocuous temperatures <a href={r.grill2002.href} title={r.grill2002.title}>[{r.grill2002.label}]</a>. It is measured with continuous ratings.</p>
-        <p class="go"><Fragment set:html={link('offset-analgesia', 'Offset analgesia →')} /></p>
+        <h3>{Tr('Offset analgesia', 'Analgésie de décrément')}</h3>
+        <p>{Tr('When a noxious heat stimulus is lowered by 1 to 3 °C, pain falls far more than the temperature change predicts: in the first study, as much as 271% more than for an equal increase, and as much as for a drop to clearly innocuous temperatures', 'Lorsqu’un stimulus thermique nociceptif est abaissé de 1 à 3 °C, la douleur diminue bien plus que ne le prédit le changement de température : dans la première étude, jusqu’à 271 % de plus que pour une hausse équivalente, et autant que pour une baisse vers des températures nettement inoffensives')} <a href={r.grill2002.href} title={r.grill2002.title}>[{r.grill2002.label}]</a>. {Tr('It is measured with continuous ratings.', 'Elle se mesure au moyen d’évaluations en continu.')}</p>
+        <p class="go"><Fragment set:html={link('offset-analgesia', Tr('Offset analgesia →', 'Analgésie de décrément →'))} /></p>
       </div>
     </div>
   </section>
 
   {psych.length > 0 && (
     <section>
-      <h2>Psychophysical tests on this site</h2>
+      <h2>{Tr('Psychophysical tests on this site', 'Tests psychophysiques sur ce site')}</h2>
       <ul class="plist">{psych.map((i) => <li><a href={instrumentUrl(i.id)}><strong>{i.data.title}</strong></a> <span class="muted">{i.data.summary}</span></li>)}</ul>
     </section>
   )}
@@ -286,6 +295,8 @@ const path = (z: number[]) => z.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)
 
   <script>
     const r = document.getElementById('thr-r') as HTMLInputElement | null;
+    const frDemo = (document.querySelector('.demo') as HTMLElement | null)?.dataset.lang === 'fr';
+    const f1 = (n: number) => (frDemo ? n.toFixed(1).replace('.', ',') : n.toFixed(1));
     const t = document.getElementById('thr-t') as HTMLInputElement | null;
     if (r && t) {
       const X0 = 40, X1 = 310, Y0 = 160, Y1 = 12, T0 = 32, TM = 50, TT = 44, tSpan = 16;
@@ -298,8 +309,8 @@ const path = (z: number[]) => z.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)
       function upd() {
         const rate = +r!.value, rt = +t!.value;
         const tOn = (TT - T0) / rate, tStop = tOn + rt, stopT = TT + rate * rt;
-        el('thr-r-o').textContent = rate.toFixed(1);
-        el('thr-t-o').textContent = rt.toFixed(1);
+        el('thr-r-o').textContent = f1(rate);
+        el('thr-t-o').textContent = f1(rt);
         const pts = [[0, T0], [Math.min(tStop, tSpan), Math.min(T0 + rate * Math.min(tStop, tSpan), TM)]];
         el('thr-ramp').setAttribute('points', pts.map(([a, b]) => `${xs(a).toFixed(1)},${ys(b).toFixed(1)}`).join(' '));
         const rt0 = xs(Math.min(tOn, tSpan)), rt1 = xs(Math.min(tStop, tSpan));
@@ -308,8 +319,8 @@ const path = (z: number[]) => z.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)
         band.setAttribute('y', String(Y1)); band.setAttribute('height', String(Y0 - Y1));
         const stop = el('thr-stop');
         stop.setAttribute('cx', String(xs(Math.min(tStop, tSpan)))); stop.setAttribute('cy', String(ys(Math.min(stopT, TM))));
-        el('thr-lim').textContent = `${stopT.toFixed(1)} °C`;
-        el('thr-over').textContent = `${(stopT - TT).toFixed(1)} °C`;
+        el('thr-lim').textContent = `${f1(stopT)} °C`;
+        el('thr-over').textContent = `${f1(stopT - TT)} °C`;
       }
       r.addEventListener('input', upd); t.addEventListener('input', upd); upd();
     }

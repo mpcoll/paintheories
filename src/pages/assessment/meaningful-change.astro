@@ -3,6 +3,16 @@ import Base from '../../layouts/Base.astro';
 import { url, cite, resolveRefs } from '../../lib/data';
 import { getInstruments, instrumentUrl } from '../../lib/assessment';
 import { PROPERTY_KINDS } from '../../data/assessment-taxonomy';
+import { getLang, tr, t, vocab, fmtNum } from '../../i18n';
+import { PROPERTY_KINDS_FR } from '../../i18n/vocab/assessment';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const PK = vocab(lang, PROPERTY_KINDS, PROPERTY_KINDS_FR);
+/** Percentages: "43%" in English, "43 %" (non-breaking space) in French. */
+const pc = (n: number | string) => (lang === 'fr' ? `${n}\u00a0%` : `${n}%`);
+/** One decimal, with a decimal comma in French. */
+const d1 = (n: number) => (lang === 'fr' ? n.toFixed(1).replace('.', ',') : n.toFixed(1));
 
 const refs = await resolveRefs(['farrar2001', 'moore2010', 'dworkin2008'].map((id) => ({ id, collection: 'references' as const })));
 const r = Object.fromEntries(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
@@ -12,56 +22,71 @@ const micCite = new Map(micRefs.map((x) => [x.id, { label: cite(x), href: x.data
 
 /** Moore et al. 2010 responder levels (percentage reduction from baseline). */
 const tiers = [
-  { min: 70, label: 'Extensive', key: 'ext' },
-  { min: 50, label: 'Substantial', key: 'sub' },
-  { min: 30, label: 'Moderate', key: 'mod' },
-  { min: 15, label: 'Minimally important', key: 'min' },
+  { min: 70, label: T('Extensive', 'Considérable'), key: 'ext' },
+  { min: 50, label: T('Substantial', 'Substantiel'), key: 'sub' },
+  { min: 30, label: T('Moderate', 'Modéré'), key: 'mod' },
+  { min: 15, label: T('Minimally important', 'Minimalement important'), key: 'min' },
 ];
 const baselines = [3, 4, 5, 6, 7, 8, 9, 10];
+/** Strings for the calculator script; {pct} and {diff} are filled in on the client. */
+const S = {
+  lang,
+  point: T('point', 'point'),
+  points: T('points', 'points'),
+  worse: T('Worse', 'Aggravation'),
+  below: T('Below 15%', 'Moins de 15 %'),
+  noBase: T('With no pain at baseline there is nothing to reduce.', 'Sans douleur au départ, il n’y a rien à réduire.'),
+  noChange: T('No change.', 'Aucun changement.'),
+  increased: T('Pain increased.', 'La douleur a augmenté.'),
+  both: T('Meets both benchmarks from Farrar et al. 2001: about 2 points and about 30%.', 'Atteint les deux repères de Farrar et al. 2001 : environ 2 points et environ 30 %.'),
+  rel: T('A {pct} reduction meets the 30% benchmark even though it is under 2 points: at a low starting score, small raw changes are large relative changes.', 'Une réduction de {pct} atteint le repère de 30 % même si elle est inférieure à 2 points : à partir d’un score de départ bas, de petits changements bruts sont de grands changements relatifs.'),
+  pts: T('A {diff}-point reduction, but only {pct}: from a high starting score, 2 points may fall short of a clinically important change.', 'Une réduction de {diff} points, mais de seulement {pct} : à partir d’un score de départ élevé, 2 points peuvent ne pas suffire à un changement cliniquement important.'),
+  none: T('Below both benchmarks for a clinically important change.', 'Sous les deux repères d’un changement cliniquement important.'),
+};
 ---
 
-<Base title="Meaningful change in pain scores" description="How much does a pain rating have to fall to matter? Clinically important change on the 0 to 10 scale, absolute versus percentage change, and responder levels, with a calculator.">
+<Base title={T('Meaningful change in pain scores', 'Changement significatif des scores de douleur')} description={T('How much does a pain rating have to fall to matter? Clinically important change on the 0 to 10 scale, absolute versus percentage change, and responder levels, with a calculator.', 'De combien une évaluation de la douleur doit-elle baisser pour compter? Changement cliniquement important sur l’échelle de 0 à 10, changement absolu ou en pourcentage, et niveaux de réponse, avec un calculateur.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Assessment · meaningful change</p>
-    <h1>Meaningful change</h1>
-    <p class="lede">A drop from 8 to 6 and a drop from 3 to 1 are both 2 points on a 0 to 10 scale, but they are not the same experience. To decide whether a change matters, researchers relate score changes to how much better people say they feel.</p>
+    <p class="eyebrow">{t(lang, 'mod.assessment')} · {T('meaningful change', 'changement significatif')}</p>
+    <h1>{t(lang, 'sub.meaningfulChange')}</h1>
+    <p class="lede">{T('A drop from 8 to 6 and a drop from 3 to 1 are both 2 points on a 0 to 10 scale, but they are not the same experience. To decide whether a change matters, researchers relate score changes to how much better people say they feel.', 'Une baisse de 8 à 6 et une baisse de 3 à 1 représentent toutes deux 2 points sur une échelle de 0 à 10, mais ce n’est pas la même expérience. Pour décider si un changement compte, les équipes de recherche mettent en relation les changements de score et l’amélioration que les personnes disent ressentir.')}</p>
   </header>
 
   <section class="card calc" id="mc" data-pagefind-ignore>
-    <h2>Try it</h2>
-    <p class="hint">Set a pain intensity rating before and after treatment (0 = no pain, 10 = worst pain imaginable).</p>
+    <h2>{T('Try it', 'Essayez')}</h2>
+    <p class="hint">{T('Set a pain intensity rating before and after treatment (0 = no pain, 10 = worst pain imaginable).', 'Réglez une évaluation de l’intensité de la douleur avant et après le traitement (0 = aucune douleur, 10 = pire douleur imaginable).')}</p>
     <div class="sliders">
-      <label>Before <output id="mc-b-o">7</output><input id="mc-b" type="range" min="0" max="10" step="0.5" value="7" /></label>
-      <label>After <output id="mc-a-o">4</output><input id="mc-a" type="range" min="0" max="10" step="0.5" value="4" /></label>
+      <label>{T('Before', 'Avant')} <output id="mc-b-o">7</output><input id="mc-b" type="range" min="0" max="10" step="0.5" value="7" /></label>
+      <label>{T('After', 'Après')} <output id="mc-a-o">4</output><input id="mc-a" type="range" min="0" max="10" step="0.5" value="4" /></label>
     </div>
     <div class="res">
-      <div class="stat"><span class="sv" id="mc-abs">3 points</span><span class="sl">change</span></div>
-      <div class="stat"><span class="sv" id="mc-pct">43%</span><span class="sl">relative change</span></div>
-      <div class="stat wide"><span class="sv" id="mc-tier">Moderate</span><span class="sl">responder level <a href={r.moore2010.href} title={r.moore2010.title}>({r.moore2010.label})</a></span></div>
+      <div class="stat"><span class="sv" id="mc-abs">{T('3 points', '3 points')}</span><span class="sl">{T('change', 'changement')}</span></div>
+      <div class="stat"><span class="sv" id="mc-pct">{pc(43)}</span><span class="sl">{T('relative change', 'changement relatif')}</span></div>
+      <div class="stat wide"><span class="sv" id="mc-tier">{T('Moderate', 'Modéré')}</span><span class="sl">{T('responder level', 'niveau de réponse')} <a href={r.moore2010.href} title={r.moore2010.title}>({r.moore2010.label})</a></span></div>
     </div>
     <div class="bar" aria-hidden="true">
       <div class="band b-none" style="left:0;width:15%"></div>
       {tiers.slice().reverse().map((t, n, arr) => <div class={`band b-${t.key}`} style={`left:${t.min}%;width:${(arr[n + 1]?.min ?? 100) - t.min}%`}></div>)}
       <div class="mark" id="mc-mark" style="left:43%"></div>
-      <div class="ticks">{[0, 15, 30, 50, 70, 100].map((v) => <span style={`left:${v}%`}>{v}%</span>)}</div>
+      <div class="ticks">{[0, 15, 30, 50, 70, 100].map((v) => <span style={`left:${v}%`}>{pc(v)}</span>)}</div>
     </div>
     <p class="verdict" id="mc-verdict" aria-live="polite"></p>
   </section>
 
   <section class="prose two">
     <div>
-      <h2>Anchoring change to what people report</h2>
-      <p>Farrar and colleagues compared changes on the 0 to 10 numerical rating scale with the 7-point Patient Global Impression of Change in 2724 people from 10 pregabalin trials in diabetic neuropathy, postherpetic neuralgia, chronic low back pain, fibromyalgia and osteoarthritis. Taking "much improved" or "very much improved" as clinically important, a reduction of about 2 points or about 30% corresponded to a clinically important difference. The relationship with percentage change held regardless of baseline pain, while higher baseline scores needed larger raw changes <a href={r.farrar2001.href} title={r.farrar2001.title}>[{r.farrar2001.label}]</a>.</p>
-      <p>This is an <em>anchor-based</em> estimate: the anchor is the person's own global rating. IMMPACT recommends using two or more methods to judge clinical importance <a href={r.dworkin2008.href} title={r.dworkin2008.title}>[{r.dworkin2008.label}]</a>.</p>
+      <h2>{T('Anchoring change to what people report', 'Ancrer le changement dans ce que les personnes rapportent')}</h2>
+      <p>{T('Farrar and colleagues compared changes on the 0 to 10 numerical rating scale with the 7-point Patient Global Impression of Change in 2724 people from 10 pregabalin trials in diabetic neuropathy, postherpetic neuralgia, chronic low back pain, fibromyalgia and osteoarthritis. Taking "much improved" or "very much improved" as clinically important, a reduction of about 2 points or about 30% corresponded to a clinically important difference. The relationship with percentage change held regardless of baseline pain, while higher baseline scores needed larger raw changes', 'Farrar et ses collègues ont comparé les changements sur l’échelle numérique de 0 à 10 avec la Patient Global Impression of Change en 7 points chez 2724 personnes issues de 10 essais sur la prégabaline portant sur la neuropathie diabétique, la névralgie post-zostérienne, la lombalgie chronique, la fibromyalgie et l’arthrose. En considérant comme cliniquement importantes les réponses « much improved » et « very much improved » (amélioration importante ou très importante), une réduction d’environ 2 points ou d’environ 30 % correspondait à une différence cliniquement importante. La relation avec le changement en pourcentage se maintenait quel que soit le niveau de douleur initial, alors que des scores initiaux plus élevés exigeaient des changements bruts plus grands')} <a href={r.farrar2001.href} title={r.farrar2001.title}>[{r.farrar2001.label}]</a>.</p>
+      <p>{lang === 'fr' ? <>Il s’agit d’une estimation <em>fondée sur une ancre</em>&nbsp;: l’ancre est l’évaluation globale de la personne elle-même. IMMPACT recommande d’utiliser au moins deux méthodes pour juger de l’importance clinique</> : <>This is an <em>anchor-based</em> estimate: the anchor is the person's own global rating. IMMPACT recommends using two or more methods to judge clinical importance</>} <a href={r.dworkin2008.href} title={r.dworkin2008.title}>[{r.dworkin2008.label}]</a>.</p>
     </div>
     <div>
-      <h2>The same 2 points</h2>
-      <p class="fig-cap">What a 2-point reduction means in relative terms, and how many points a 30% reduction needs, by starting score (arithmetic only).</p>
+      <h2>{T('The same 2 points', 'Les mêmes 2 points')}</h2>
+      <p class="fig-cap">{T('What a 2-point reduction means in relative terms, and how many points a 30% reduction needs, by starting score (arithmetic only).', 'Ce que représente une réduction de 2 points en termes relatifs, et combien de points exige une réduction de 30 %, selon le score de départ (simple calcul).')}</p>
       <table class="pts">
-        <thead><tr><th scope="col">Before</th><th scope="col">2 points is</th><th scope="col">30% is</th></tr></thead>
+        <thead><tr><th scope="col">{T('Before', 'Avant')}</th><th scope="col">{T('2 points is', '2 points représentent')}</th><th scope="col">{T('30% is', '30 % représentent')}</th></tr></thead>
         <tbody>
           {baselines.map((b) => { const p = Math.round((2 / b) * 100); return (
-            <tr><th scope="row">{b}</th><td><span class="pbar" style={`--w:${Math.min(p, 100)}%`}></span>{p}%</td><td>{(b * 0.3).toFixed(1)} points</td></tr>
+            <tr><th scope="row">{b}</th><td><span class="pbar" style={`--w:${Math.min(p, 100)}%`}></span>{pc(p)}</td><td>{d1(b * 0.3)} {T('points', 'points')}</td></tr>
           ); })}
         </tbody>
       </table>
@@ -69,19 +94,19 @@ const baselines = [3, 4, 5, 6, 7, 8, 9, 10];
   </section>
 
   <section class="prose resp">
-    <h2>Responder levels</h2>
-    <p>Trials often report the proportion of people who reach a given level of relief. In seven placebo-controlled trials of etoricoxib in osteoarthritis (3554 patients), Moore and colleagues counted responders at four levels of pain relief from baseline: at least 15% (minimally important), 30% (moderate), 50% (substantial) and 70% (extensive). Response rates fell as the threshold rose, from 60 to 80% of patients at 15% to 20 to 30% at 70% <a href={r.moore2010.href} title={r.moore2010.title}>[{r.moore2010.label}]</a>. Responder counts are what the number needed to treat is calculated from; see <a href={url('treatments/reading-evidence/')}>Reading the evidence</a>.</p>
-    <h3>Cautions</h3>
+    <h2>{T('Responder levels', 'Niveaux de réponse')}</h2>
+    <p>{T('Trials often report the proportion of people who reach a given level of relief. In seven placebo-controlled trials of etoricoxib in osteoarthritis (3554 patients), Moore and colleagues counted responders at four levels of pain relief from baseline: at least 15% (minimally important), 30% (moderate), 50% (substantial) and 70% (extensive). Response rates fell as the threshold rose, from 60 to 80% of patients at 15% to 20 to 30% at 70%', 'Les essais rapportent souvent la proportion de personnes qui atteignent un niveau donné de soulagement. Dans sept essais contrôlés par placebo sur l’étoricoxib dans l’arthrose (3554 personnes), Moore et ses collègues ont dénombré les personnes répondantes à quatre niveaux de soulagement de la douleur par rapport au départ : au moins 15 % (minimalement important), 30 % (modéré), 50 % (substantiel) et 70 % (considérable). Les taux de réponse diminuaient à mesure que le seuil augmentait, de 60 à 80 % des personnes à 15 % jusqu’à 20 à 30 % à 70 %')} <a href={r.moore2010.href} title={r.moore2010.title}>[{r.moore2010.label}]</a>. {T('Responder counts are what the number needed to treat is calculated from; see', 'C’est à partir du nombre de personnes répondantes que l’on calcule le nombre de sujets à traiter; voir')} <a href={url('treatments/reading-evidence/')}>{t(lang, 'sub.readingEvidence')}</a>.</p>
+    <h3>{T('Cautions', 'Mises en garde')}</h3>
     <ul>
-      <li>These thresholds come from groups of trial participants. Whether a given change matters to one person is for that person to say.</li>
-      <li>Thresholds depend on the instrument, the population and the anchor. A value for one scale does not transfer to another.</li>
-      <li>Improvement and worsening need not have the same threshold.</li>
+      <li>{T('These thresholds come from groups of trial participants. Whether a given change matters to one person is for that person to say.', 'Ces seuils proviennent de groupes de personnes participant à des essais. C’est à chaque personne de dire si un changement donné compte pour elle.')}</li>
+      <li>{T('Thresholds depend on the instrument, the population and the anchor. A value for one scale does not transfer to another.', 'Les seuils dépendent de l’instrument, de la population et de l’ancre. Une valeur établie pour une échelle ne se transpose pas à une autre.')}</li>
+      <li>{T('Improvement and worsening need not have the same threshold.', 'L’amélioration et l’aggravation n’ont pas nécessairement le même seuil.')}</li>
     </ul>
   </section>
 
   {withMic.length > 0 && (
     <section class="mic">
-      <h2>{PROPERTY_KINDS.mic.label} on this site</h2>
+      <h2>{T(`${PK('mic').label} on this site`, `${PK('mic').label} sur ce site`)}</h2>
       <ul class="mic-list">
         {withMic.map((i) => i.data.properties.filter((p) => p.kind === 'mic').map((p) => (
           <li><a href={instrumentUrl(i.id)}><strong>{i.data.short}</strong> {i.data.title}</a><span class="mv">{p.value}</span><span class="mr">{p.population && <>{p.population} · </>}{p.refs.map((x, n) => { const c = micCite.get(x.id)!; return <>{n > 0 && '; '}<a href={c.href} title={c.title}>{c.label}</a></>; })}</span></li>
@@ -91,6 +116,7 @@ const baselines = [3, 4, 5, 6, 7, 8, 9, 10];
   )}
 
   <script type="application/json" id="mc-tiers" set:html={JSON.stringify(tiers)} />
+  <script type="application/json" id="mc-i18n" set:html={JSON.stringify(S)} />
 
   <style>
     .calc { padding: 1.1rem 1.2rem; margin-bottom: 2.2rem; }
@@ -138,29 +164,35 @@ const baselines = [3, 4, 5, 6, 7, 8, 9, 10];
 
   <script>
     const tiers: { min: number; label: string }[] = JSON.parse(document.getElementById('mc-tiers')!.textContent!);
+    const S: Record<string, string> = JSON.parse(document.getElementById('mc-i18n')!.textContent!);
+    const fr = S.lang === 'fr';
+    const pc = (n: number) => (fr ? `${n}\u00a0%` : `${n}%`);
     const b = document.getElementById('mc-b') as HTMLInputElement;
     const a = document.getElementById('mc-a') as HTMLInputElement;
     const $ = (id: string) => document.getElementById(id)!;
-    const fmt = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+    const fmt = (x: number) => (Number.isInteger(x) ? String(x) : fr ? x.toFixed(1).replace('.', ',') : x.toFixed(1));
+    const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
     function update() {
       const before = +b.value, after = +a.value, diff = before - after;
       $('mc-b-o').textContent = fmt(before);
       $('mc-a-o').textContent = fmt(after);
-      $('mc-abs').textContent = `${diff > 0 ? '−' : diff < 0 ? '+' : ''}${fmt(Math.abs(diff))} point${Math.abs(diff) === 1 ? '' : 's'}`;
+      const plural = fr ? Math.abs(diff) >= 2 : Math.abs(diff) !== 1;
+      $('mc-abs').textContent = `${diff > 0 ? '−' : diff < 0 ? '+' : ''}${fmt(Math.abs(diff))} ${plural ? S.points : S.point}`;
       const pct = before > 0 ? (diff / before) * 100 : NaN;
-      $('mc-pct').textContent = Number.isNaN(pct) ? '–' : `${pct > 0 ? '−' : pct < 0 ? '+' : ''}${Math.round(Math.abs(pct))}%`;
+      $('mc-pct').textContent = Number.isNaN(pct) ? '–' : `${pct > 0 ? '−' : pct < 0 ? '+' : ''}${pc(Math.round(Math.abs(pct)))}`;
       const t = pct > 0 ? tiers.find((x) => pct >= x.min) : undefined;
-      $('mc-tier').textContent = Number.isNaN(pct) ? '–' : diff < 0 ? 'Worse' : t ? t.label : 'Below 15%';
+      $('mc-tier').textContent = Number.isNaN(pct) ? '–' : diff < 0 ? S.worse : t ? t.label : S.below;
       ($('mc-mark') as HTMLElement).style.left = `${Math.max(0, Math.min(100, Number.isNaN(pct) ? 0 : pct))}%`;
       let v: string;
-      if (before === 0) v = 'With no pain at baseline there is nothing to reduce.';
-      else if (diff <= 0) v = diff === 0 ? 'No change.' : 'Pain increased.';
+      if (before === 0) v = S.noBase;
+      else if (diff <= 0) v = diff === 0 ? S.noChange : S.increased;
       else {
         const pts = diff >= 2, rel = pct >= 30;
-        v = pts && rel ? 'Meets both benchmarks from Farrar et al. 2001: about 2 points and about 30%.'
-          : rel ? `A ${Math.round(pct)}% reduction meets the 30% benchmark even though it is under 2 points: at a low starting score, small raw changes are large relative changes.`
-          : pts ? `A ${fmt(diff)}-point reduction, but only ${Math.round(pct)}%: from a high starting score, 2 points may fall short of a clinically important change.`
-          : 'Below both benchmarks for a clinically important change.';
+        const vals = { pct: pc(Math.round(pct)), diff: fmt(diff) };
+        v = pts && rel ? S.both
+          : rel ? fill(S.rel, vals)
+          : pts ? fill(S.pts, vals)
+          : S.none;
       }
       $('mc-verdict').textContent = v;
     }

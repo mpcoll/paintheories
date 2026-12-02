@@ -4,6 +4,14 @@ import Base from '../../layouts/Base.astro';
 import { url, cite, resolveRefs } from '../../lib/data';
 import { getInstruments, instrumentUrl } from '../../lib/assessment';
 import { MODEL_MODALITIES, MODEL_TISSUES, MODEL_USES } from '../../data/assessment-taxonomy';
+import { getLang, tr, t, vocab } from '../../i18n';
+import { MODEL_MODALITIES_FR, MODEL_TISSUES_FR, MODEL_USES_FR } from '../../i18n/vocab/assessment';
+
+const lang = getLang(Astro);
+const Tr = tr(lang);
+const MOD = vocab(lang, MODEL_MODALITIES, MODEL_MODALITIES_FR);
+const TIS = vocab(lang, MODEL_TISSUES, MODEL_TISSUES_FR);
+const USE = vocab(lang, MODEL_USES, MODEL_USES_FR);
 
 const models = (await getCollection('painModels')).sort((a, b) => a.data.duration[0] - b.data.duration[0]);
 const instruments = await getInstruments();
@@ -43,39 +51,39 @@ for (const t of TISSUE_ORDER) {
   y += h;
 }
 const H = y + 40;
-const ticks: [number, string][] = [[0.01, '10 ms'], [1, '1 s'], [60, '1 min'], [3600, '1 h'], [86400, '1 day'], [7 * 86400, '1 week'], [60 * 86400, '2 months']];
+const ticks: [number, string][] = [[0.01, '10 ms'], [1, '1 s'], [60, '1 min'], [3600, '1 h'], [86400, Tr('1 day', '1 jour')], [7 * 86400, Tr('1 week', '1 semaine')], [60 * 86400, Tr('2 months', '2 mois')]];
 ---
 
-<Base title="Experimental pain models" description="Human experimental pain models (heat, cold, pressure, electrical, ischaemic, chemical, exercise and visceral): how pain is induced, what each models, the fibres it engages, what is measured, and its limits.">
+<Base title={Tr('Experimental pain models', 'Modèles expérimentaux de douleur')} description={Tr('Human experimental pain models (heat, cold, pressure, electrical, ischaemic, chemical, exercise and visceral): how pain is induced, what each models, the fibres it engages, what is measured, and its limits.', 'Modèles expérimentaux de douleur chez l’humain (chaleur, froid, pression, stimulation électrique, ischémie, substances chimiques, exercice et douleur viscérale) : comment la douleur est induite, ce que chacun modélise, les fibres qu’il sollicite, ce qui est mesuré et ses limites.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Assessment · experimental</p>
-    <h1>Experimental pain models</h1>
-    <p class="lede">In the laboratory, pain is created on purpose: a controlled stimulus of known intensity, timing and location, given to a volunteer who can stop it. Models differ in which tissue and fibres they engage, how long the pain lasts and whether they leave the system sensitized. Choosing one is choosing which aspect of clinical pain you want to approximate.</p>
+    <p class="eyebrow">{t(lang, 'mod.assessment')} · {Tr('experimental', 'expérimental')}</p>
+    <h1>{Tr('Experimental pain models', 'Modèles expérimentaux de douleur')}</h1>
+    <p class="lede">{Tr('In the laboratory, pain is created on purpose: a controlled stimulus of known intensity, timing and location, given to a volunteer who can stop it. Models differ in which tissue and fibres they engage, how long the pain lasts and whether they leave the system sensitized. Choosing one is choosing which aspect of clinical pain you want to approximate.', 'En laboratoire, la douleur est créée volontairement : un stimulus contrôlé, d’intensité, de moment et de localisation connus, est appliqué à une personne volontaire qui peut l’arrêter. Les modèles diffèrent selon le tissu et les fibres qu’ils sollicitent, la durée de la douleur et le fait qu’ils laissent ou non le système sensibilisé. Choisir un modèle, c’est choisir quel aspect de la douleur clinique on veut approcher.')}</p>
   </header>
 
-  {models.length === 0 ? <p class="muted">Models are being added.</p> : <>
+  {models.length === 0 ? <p class="muted">{Tr('Models are being added.', 'Les modèles sont en cours d’ajout.')}</p> : <>
   <section class="card figc" id="pm" data-pagefind-ignore>
     <div class="fbar">
-      <h2>{models.length} models by duration and tissue</h2>
-      <div class="uses" role="group" aria-label="Highlight by use">
-        <button type="button" data-u="" aria-pressed="true">All</button>
-        {usesPresent.map((u) => <button type="button" data-u={u} aria-pressed="false" style={useSlot(u)} title={MODEL_USES[u].description}><i></i>{MODEL_USES[u].label}</button>)}
+      <h2>{Tr(`${models.length} models by duration and tissue`, `${models.length} modèles selon la durée et le tissu`)}</h2>
+      <div class="uses" role="group" aria-label={Tr('Highlight by use', 'Mettre en évidence selon l’usage')}>
+        <button type="button" data-u="" aria-pressed="true">{Tr('All', 'Tous')}</button>
+        {usesPresent.map((u) => <button type="button" data-u={u} aria-pressed="false" style={useSlot(u)} title={USE(u).description}><i></i>{USE(u).label}</button>)}
       </div>
     </div>
     <div class="fwrap">
       <svg viewBox={`0 0 ${W} ${H}`} class="pmsvg" role="img" aria-labelledby="pm-t">
-        <title id="pm-t">Experimental pain models placed by how long the pain or induced hyperalgesia lasts (log scale, 10 ms to 2 months) and the tissue they target</title>
+        <title id="pm-t">{Tr('Experimental pain models placed by how long the pain or induced hyperalgesia lasts (log scale, 10 ms to 2 months) and the tissue they target', 'Modèles expérimentaux de douleur placés selon la durée de la douleur ou de l’hyperalgésie induite (échelle logarithmique, de 10 ms à 2 mois) et selon le tissu ciblé')}</title>
         {ticks.map(([s, lab], n) => <><line x1={lx(s)} x2={lx(s)} y1={T - 6} y2={H - 34} class="gl" /><text x={lx(s)} y={H - 18} class="tick" text-anchor={n === ticks.length - 1 ? 'end' : 'middle'}>{lab}</text></>)}
-        <text x={L + (W - L - R) / 2} y={H - 2} class="axl" text-anchor="middle">How long the pain (or induced hyperalgesia) lasts, log scale</text>
+        <text x={L + (W - L - R) / 2} y={H - 2} class="axl" text-anchor="middle">{Tr('How long the pain (or induced hyperalgesia) lasts, log scale', 'Durée de la douleur (ou de l’hyperalgésie induite), échelle logarithmique')}</text>
         {bands.map((b, n) => (
           <g>
             {n % 2 === 0 && <rect x={L} y={b.y} width={W - L - R} height={b.h} class="band" />}
-            <text x={L - 10} y={b.y + b.h / 2 + 4} class="bl" text-anchor="end">{MODEL_TISSUES[b.tissue as keyof typeof MODEL_TISSUES].label}</text>
+            <text x={L - 10} y={b.y + b.h / 2 + 4} class="bl" text-anchor="end">{TIS(b.tissue as keyof typeof MODEL_TISSUES).label}</text>
             {b.items.map((it) => {
               const cy = b.y + bandPad + it.row * rowH + rowH / 2;
               return (
                 <a href={`#m-${it.m.id}`} class="mk" data-uses={it.m.data.uses.join(' ')} style={useSlot(it.m.data.uses[0])}>
-                  <title>{`${it.m.data.name}: ${it.m.data.durationNote}`}</title>
+                  <title>{`${it.m.data.name}${lang === 'fr' ? '\u00a0:' : ':'} ${it.m.data.durationNote}`}</title>
                   <rect x={it.x1} y={cy - 6} width={it.x2 - it.x1} height="12" rx="6" class="bar" />
                   <text x={it.labelRight ? it.x2 + 6 : it.x1 - 6} y={cy + 4} class="ml" text-anchor={it.labelRight ? 'start' : 'end'}>{it.m.data.name}</text>
                 </a>
@@ -85,7 +93,7 @@ const ticks: [number, string][] = [[0.01, '10 ms'], [1, '1 s'], [60, '1 min'], [
         ))}
       </svg>
     </div>
-    <p class="fn">Bar colour shows each model's main use; bars span the typical duration reported in its sources (see each card). Durations are approximate and vary with the protocol. Select a model to read about it.</p>
+    <p class="fn">{Tr("Bar colour shows each model's main use; bars span the typical duration reported in its sources (see each card). Durations are approximate and vary with the protocol. Select a model to read about it.", 'La couleur de chaque barre indique l’usage principal du modèle; les barres couvrent la durée typique rapportée dans ses sources (voir chaque fiche). Les durées sont approximatives et varient selon le protocole. Sélectionnez un modèle pour en savoir plus.')}</p>
   </section>
 
   <section class="grid-m">
@@ -93,26 +101,26 @@ const ticks: [number, string][] = [[0.01, '10 ms'], [1, '1 s'], [60, '1 min'], [
       const d = m.data;
       return (
         <article class="card mc" id={`m-${m.id}`} data-uses={d.uses.join(' ')}>
-          <p class="mc-eb">{MODEL_MODALITIES[d.modality].label} · {MODEL_TISSUES[d.tissue].label}</p>
+          <p class="mc-eb">{MOD(d.modality).label} · {TIS(d.tissue).label}</p>
           <h3>{d.name}{d.aliases.length > 0 && <span class="al"> ({d.aliases.join(', ')})</span>}</h3>
-          <p class="pills">{d.uses.map((u) => <span class="pill" style={useSlot(u)}><i></i>{MODEL_USES[u].label}</span>)}</p>
+          <p class="pills">{d.uses.map((u) => <span class="pill" style={useSlot(u)}><i></i>{USE(u).label}</span>)}</p>
           <p class="sum">{d.summary}</p>
           <details class="more-d">
-            <summary>Procedure, fibres, time course, strengths and limits</summary>
+            <summary>{Tr('Procedure, fibres, time course, strengths and limits', 'Procédure, fibres, évolution temporelle, forces et limites')}</summary>
             <dl class="mdl">
-              <dt>Procedure</dt><dd>{d.procedure}</dd>
-              <dt>Fibres and tissue</dt><dd>{d.fibres}</dd>
-              <dt>Time course</dt><dd>{d.durationNote}</dd>
-              <dt>Strengths</dt><dd>{d.strengths}</dd>
-              <dt>Limits</dt><dd>{d.limits}</dd>
+              <dt>{Tr('Procedure', 'Procédure')}</dt><dd>{d.procedure}</dd>
+              <dt>{Tr('Fibres and tissue', 'Fibres et tissu')}</dt><dd>{d.fibres}</dd>
+              <dt>{Tr('Time course', 'Évolution temporelle')}</dt><dd>{d.durationNote}</dd>
+              <dt>{Tr('Strengths', 'Forces')}</dt><dd>{d.strengths}</dd>
+              <dt>{Tr('Limits', 'Limites')}</dt><dd>{d.limits}</dd>
             </dl>
           </details>
           <dl class="mdl">
-            {d.measures.length > 0 && <><dt>Typically measured</dt><dd>{d.measures.map((x, i) => <>{i > 0 && ', '}<a href={instrumentUrl(x.id)}>{instName.get(x.id) ?? x.id}</a></>)}</dd></>}
-            {d.mechanisms.length > 0 && <><dt>Mechanisms</dt><dd>{d.mechanisms.map((x, i) => <>{i > 0 && ', '}<a href={url(`mechanisms/${x.id}/`)}>{mechs.get(x.id) ?? x.id}</a></>)}</dd></>}
+            {d.measures.length > 0 && <><dt>{Tr('Typically measured', 'Mesures habituelles')}</dt><dd>{d.measures.map((x, i) => <>{i > 0 && ', '}<a href={instrumentUrl(x.id)}>{instName.get(x.id) ?? x.id}</a></>)}</dd></>}
+            {d.mechanisms.length > 0 && <><dt>{t(lang, 'sub.mechanisms')}</dt><dd>{d.mechanisms.map((x, i) => <>{i > 0 && ', '}<a href={url(`mechanisms/${x.id}/`)}>{mechs.get(x.id) ?? x.id}</a></>)}</dd></>}
           </dl>
           <p class="refl">{d.refs.map((r, i) => { const c = rl.get(r.id)!; return <>{i > 0 && '; '}<a href={c.href} title={c.title}>{c.label}</a></>; })}</p>
-          {d.review !== 'reviewed' && <p class="draft">Draft</p>}
+          {d.review !== 'reviewed' && <p class="draft">{Tr('Draft', 'Préliminaire')}</p>}
         </article>
       );
     })}
@@ -120,13 +128,13 @@ const ticks: [number, string][] = [[0.01, '10 ms'], [1, '1 s'], [60, '1 min'], [
   </>}
 
   <section class="prose more">
-    <h2>Related</h2>
+    <h2>{Tr('Related', 'Voir aussi')}</h2>
     <ul>
-      <li><a href={url('assessment/psychophysics/')}>Psychophysics</a>: thresholds, ratings, sensory profiles, temporal summation and conditioned pain modulation.</li>
-      <li><a href={url('biology/sensitization/')}>Sensitization</a>: primary and secondary hyperalgesia, as produced by capsaicin and other sensitization models.</li>
-      <li><a href={url('biology/periphery/')}>Nociceptors and the gate</a>: the fibre classes that different stimuli recruit.</li>
-      <li><a href={url('biology/imaging/')}>Neuroimaging</a>: brain responses to experimental pain, including laser-evoked potentials.</li>
-      <li><a href={url('assessment/?setting=experimental')}>All experimental measures</a>.</li>
+      <li><a href={url('assessment/psychophysics/')}>{t(lang, 'sub.psychophysics')}</a>{Tr(': thresholds, ratings, sensory profiles, temporal summation and conditioned pain modulation.', ' : seuils, évaluations, profils sensoriels, sommation temporelle et modulation conditionnée de la douleur.')}</li>
+      <li><a href={url('biology/sensitization/')}>{t(lang, 'sub.sensitization')}</a>{Tr(': primary and secondary hyperalgesia, as produced by capsaicin and other sensitization models.', ' : hyperalgésie primaire et secondaire, telle que produite par la capsaïcine et d’autres modèles de sensibilisation.')}</li>
+      <li><a href={url('biology/periphery/')}>{Tr('Nociceptors and the gate', 'Nocicepteurs et portillon')}</a>{Tr(': the fibre classes that different stimuli recruit.', ' : les classes de fibres que recrutent différents stimulus.')}</li>
+      <li><a href={url('biology/imaging/')}>{t(lang, 'sub.imaging')}</a>{Tr(': brain responses to experimental pain, including laser-evoked potentials.', ' : réponses cérébrales à la douleur expérimentale, y compris les potentiels évoqués par laser.')}</li>
+      <li><a href={url('assessment/?setting=experimental')}>{Tr('All experimental measures', 'Toutes les mesures expérimentales')}</a>.</li>
     </ul>
   </section>
 
@@ -157,6 +165,7 @@ const ticks: [number, string][] = [[0.01, '10 ms'], [1, '1 s'], [60, '1 min'], [
     .mc:target { outline: 2px solid var(--accent); }
     .mc.dim { opacity: .35; }
     .mc-eb { font: 600 .7rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: 0; }
+    :global(html[lang='fr']) .mc-eb { padding-right: 6.5rem; }
     .mc h3 { margin: .2rem 0 .3rem; font-size: 1.1rem; }
     .al { font: 400 .85rem var(--font); color: var(--ink-3); }
     .pills { margin: 0 0 .4rem; display: flex; flex-wrap: wrap; gap: .3rem; }

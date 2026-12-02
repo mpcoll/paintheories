@@ -4,12 +4,16 @@
  * Values are illustrative; the chart shows direction and pattern only, so there are no tick values.
  * Colour comes from the parent's --c custom property (the paradigm family); controls are grey.
  */
+import { getLang, tr } from '../i18n';
+
 interface Series { label: string; values: number[]; role: 'effect' | 'control' | 'other' }
 interface Props {
   e: { kind: 'bars' | 'lines'; yLabel: string; x: string[]; xRoles?: ('effect' | 'control')[]; series: Series[]; caption: string };
   id: string;
 }
 const { e, id } = Astro.props;
+const lang = getLang(Astro);
+const Tr = tr(lang);
 const W = 320, H = 196, L = 30, Rp = 8, T = 12, B = 44;
 const all = e.series.flatMap((s) => s.values);
 const lo = Math.min(0, ...all), hi = Math.max(...all);
@@ -33,7 +37,7 @@ const bw = Math.min(34, ((pw / n) * 0.66) / e.series.length);
 ---
 <figure class="ec">
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`}>
-    <title id={`${id}-t`}>{`Expected pattern (schematic): ${e.caption}`}</title>
+    <title id={`${id}-t`}>{`${Tr('Expected pattern (schematic):', 'Profil attendu (schéma) :')} ${e.caption}`}</title>
     <line x1={L} x2={L} y1={T} y2={T + ph} class="ax" />
     <line x1={L} x2={W - Rp} y1={y(0)} y2={y(0)} class="ax" />
     <text x={12} y={T + ph / 2} class="yl" text-anchor="middle" transform={`rotate(-90 12 ${T + ph / 2})`}>{e.yLabel}</text>
@@ -50,7 +54,7 @@ const bw = Math.min(34, ((pw / n) * 0.66) / e.series.length);
     {e.x.map((lab, i) => <text x={gx(i)} y={T + ph + 15} class="xl" text-anchor="middle">{wrap(lab).map((l, k) => <tspan x={gx(i)} dy={k === 0 ? 0 : 12}>{l}</tspan>)}</text>)}
   </svg>
   {multi && <p class="leg">{e.series.map((s) => <span><i class={s.role === 'control' ? 'ctl' : s.role === 'other' ? 'oth' : 'eff'} data-k={e.kind}></i>{s.label}</span>)}</p>}
-  <figcaption>{e.caption} <span class="sch">Schematic: expected pattern, not data.</span></figcaption>
+  <figcaption>{e.caption} <span class="sch">{Tr('Schematic: expected pattern, not data.', 'Schéma : profil attendu, pas des données.')}</span></figcaption>
 </figure>
 
 <style>
