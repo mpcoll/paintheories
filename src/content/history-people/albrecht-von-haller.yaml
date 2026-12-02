@@ -1,0 +1,14 @@
+name: Albrecht von Haller
+born: 1708
+died: 1777
+roles: [physiologist, anatomist, botanist]
+summary: >-
+  Swiss physiologist who taught at Göttingen for seventeen years. His experiments on "sensibility" (the capacity of a part to feel) and "irritability" (the capacity of muscle to contract) used an animal's signs of pain as the test of whether a part could feel.
+contributions:
+  - text: Defined a sensible part as one whose irritation produces signs of pain and disquiet in an animal, and from experiments on 190 animals concluded that nerves alone are sensible in themselves.
+    refs: [haller1755]
+  - text: Described his experiments as "a species of cruelty" he overcame only for the benefit of mankind.
+    refs: [haller1755]
+  - text: Studied the properties of the nervous and muscular systems, especially sensibility and irritability, and described the human arterial circulation in Icones anatomicae (1743 to 1756).
+    refs: [conti2013]
+review: draft

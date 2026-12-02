@@ -1,0 +1,18 @@
+name: John J. Bonica
+born: 1917
+died: 1994
+roles: [anaesthesiologist]
+summary: >-
+  Anaesthesiologist regarded as the founder of pain management as a medical specialty; author of The Management of Pain (1953) and founder of a multidisciplinary pain clinic at the University of Washington.
+contributions:
+  - text: >-
+      Recognised that Second World War veterans with chronic pain had no organised facilities for its management.
+    refs: [karassava2024]
+  - text: >-
+      Published The Management of Pain (1953), cited for its definition of chronic pain as pain persisting past normal healing time.
+    refs: [bonica1953, mogil2022]
+  - text: >-
+      Opened a multidisciplinary pain clinic at the University of Washington in 1960.
+    refs: [paladini2023]
+treatments: [interdisciplinary-programmes]
+review: draft

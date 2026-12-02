@@ -1,0 +1,37 @@
+# Batch c (history 1965 to today). DOIs checked with npm run ref:lookup.
+pert1973 = 10.1126/science.179.4077.1011
+simon1973 = 10.1073/pnas.70.7.1947
+terenius1973 = 10.1111/j.1600-0773.1973.tb01477.x
+hughes1975 = 10.1038/258577a0
+shealy1967 = 10.1213/00000539-196707000-00025
+wall1975 = 10.1016/0304-3959(75)90002-0
+vanzee2009 = 10.2105/ajph.2007.131714
+portenoy1986 = 10.1016/0304-3959(86)90091-6
+dowell2016 = 10.1001/jama.2016.1464
+coste2010 = 10.1126/science.1193270
+clark1999 = 10.1016/s0277-9536(99)00098-2
+clark2007 = 10.1016/s1470-2045(07)70138-9
+wood2021 = 10.1136/medhum-2020-012107
+charlton2001 = 10.1111/j.1365-2044.2001.02445.x
+lawson1988 = 10.1111/j.1523-536x.1988.tb01083.x
+anand2020 = 10.1002/pne2.12035
+carlson2016 = 10.2147/jpr.s97759
+mularski2006 = 10.1111/j.1525-1497.2006.00415.x
+tompkins2017 = 10.1016/j.drugalcdep.2016.12.002
+jeans2020 = 10.1080/24740527.2020.1757385
+terman1999 = 10.1073/pnas.96.14.7631
+loeser2010 = 10.1016/j.pain.2009.10.028
+brady2013 = 10.1038/npp.2013.269
+# Crossref has no author for these two, so they are manual (DOIs 10.1098/rspb.1991.0048 and 10.1136/bmj.331.7510.238)
+jones1991 = manual | Jones, A. K.; Brown, W. D.; Friston, K. J.; Qi, L. Y.; Frackowiak, R. S. | 1991 | Cortical and subcortical localization of response to pain in man using positron emission tomography | article | Proceedings of the Royal Society of London. Series B: Biological Sciences | 244 | 39-44
+richmond2005 = manual | Richmond, C. | 2005 | Dame Cicely Saunders | article | BMJ | 331 | 238
+# PubMed 3461421
+iasp1986 = manual | International Association for the Study of Pain, Subcommittee on Taxonomy | 1986 | Classification of chronic pain. Descriptions of chronic pain syndromes and definitions of pain terms | article | Pain Supplement | 3 | S1-226
+# url: https://www.iasp-pain.org/50th-anniversary/1973-1979
+iasp2023 = manual | International Association for the Study of Pain | 2023 | 1973 - 1979 (IASP 50th anniversary history) | other | IASP
+# url: https://www.who.int/news/item/25-05-2019-world-health-assembly-update
+who2019 = manual | World Health Organization | 2019 | World Health Assembly Update, 25 May 2019 | other | World Health Organization
+# url: https://www.nobelprize.org/prizes/medicine/2021/press-release/
+nobel2021 = manual | Nobel Assembly at Karolinska Institutet | 2021 | Press release: The Nobel Prize in Physiology or Medicine 2021 | other | NobelPrize.org
+# WHO Cancer pain relief (Geneva, 1986); existence and date also stated by carlson2016 and tompkins2017
+who1986 = manual | World Health Organization | 1986 | Cancer pain relief | book | World Health Organization

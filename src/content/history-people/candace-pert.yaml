@@ -1,0 +1,12 @@
+name: Candace Pert
+born: 1946
+died: 2013
+roles: [neuroscientist, pharmacologist]
+summary: >-
+  As a graduate student with Solomon Snyder at Johns Hopkins, demonstrated opiate receptors in nervous tissue (1973), one of three groups to report such binding that year.
+contributions:
+  - text: Developed a binding assay with radiolabelled naloxone and showed with Solomon Snyder that opiate receptors are confined to nervous tissue (1973); her obituarists call it the first demonstration of a receptor in brain.
+    refs: [pert1973, brady2013]
+  - text: Later proposed that neuropeptides and their receptors form a psychosomatic network across brain and body, and wrote the popular book "Molecules of Emotion" (1997).
+    refs: [brady2013]
+review: draft

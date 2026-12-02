@@ -1,0 +1,23 @@
+name: Ambroise Paré
+born: 1509
+died: 1590
+approx: true
+roles: [surgeon]
+summary: >-
+  French barber-surgeon who served four kings of France and transformed the treatment of war wounds. He held that a surgeon should operate gently to reduce pain, and he was among the first to describe phantom limb pain. Sources give his birth as 1509 or 1510.
+contributions:
+  - text: Maintained that a surgeon should operate gently to reduce pain and improve outcome, and introduced arterial ligation to prevent haemorrhage in amputations.
+    refs: [splavski2020]
+  - text: Gave one of the earliest descriptions of phantom limbs after amputation.
+    refs: [finger2003, splavski2020]
+  - text: Became the official surgeon to the king in 1562.
+    refs: [vincenot2025]
+conditions: [phantom-limb-pain]
+image:
+  file: history/ambroise-pare.jpg
+  alt: Engraved portrait of a bearded man in a ruff collar.
+  caption: Ambroise Paré in a posthumous engraving by William Holl.
+  credit: William Holl
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Ambroise_Par%C3%A9.jpg
+review: draft

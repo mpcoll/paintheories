@@ -1,0 +1,17 @@
+name: René Leriche
+born: 1879
+died: 1955
+roles: [surgeon]
+summary: >-
+  French surgeon who studied the sympathetic nervous system in pain after war wounds and wrote La chirurgie de la douleur (1937).
+contributions:
+  - text: >-
+      As a surgeon in the First World War, became interested in the sympathetic nervous system's role in pain after nerve wounds and amputations, and used periarterial sympathectomy for causalgia.
+    refs: [tan2015]
+  - text: >-
+      Wrote La chirurgie de la douleur (1937), translated into English as The Surgery of Pain (1939).
+    refs: [leriche1937]
+  - text: >-
+      Became Professor of Experimental Medicine at the Collège de France in 1937.
+    refs: [tan2015]
+review: draft

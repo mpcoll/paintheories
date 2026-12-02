@@ -1,0 +1,17 @@
+name: John Snow
+born: 1813
+died: 1858
+roles: [physician, anaesthetist]
+summary: >-
+  London physician who studied ether and chloroform, made their administration more careful, gave chloroform to Queen Victoria in childbirth and is also known for his work on cholera.
+contributions:
+  - text: >-
+      Studied ether and chloroform and improved the accuracy of their delivery; in labour he delayed chloroform until the second stage and limited the dose.
+    refs: [snowise2021]
+  - text: >-
+      Gave chloroform to Queen Victoria at the births of Prince Leopold (1853) and Princess Beatrice (1857).
+    refs: [snowise2021]
+  - text: >-
+      Influenced colleagues, including the Queen's own physicians, through his careful obstetric practice; Caton argues his role in the acceptance of obstetric anaesthesia has been overlooked.
+    refs: [caton2000]
+review: draft

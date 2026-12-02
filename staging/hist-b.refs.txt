@@ -1,0 +1,46 @@
+# Batch b (history 1800 to 1964). DOIs confirmed with npm run ref:lookup; manual entries confirmed as noted.
+# url: https://archive.org/details/researcheschemic00davy
+davy1800 = manual | Davy, H. | 1800 | Researches, chemical and philosophical; chiefly concerning nitrous oxide, or dephlogisticated nitrous air, and its respiration | book | J. Johnson
+izuo2004 = 10.1007/bf02968037
+krishnamurti2016 = 10.4103/0019-5049.193696
+fairbanks2023 = 10.3389/fpain.2023.960389
+haridas2013 = 10.1097/aln.0b013e3182a771ea
+firth2022 = 10.1097/as9.0000000000000166
+bigelow1846 = 10.1056/nejm184611180351601
+mckenzie2025 = 10.1177/0310057x241304419
+farr1983 = 10.1080/00033798300200171
+tee1984 = 10.1080/00033798400200501
+snowise2021 = 10.1177/09677720211013807
+caton2000 = 10.1097/00000542-200001000-00037
+connor1996 = 10.1111/j.1365-2044.1996.tb14964.x
+cronin2020 = 10.1177/0310057x20966606
+wall2006 = 10.1136/jme.2005.012559
+ojanuga1993 = 10.1136/jme.19.1.28
+bourke2014 = 10.1007/s10912-014-9283-7
+richards1967 = 10.1017/s0025727300011789
+holmes2020 = 10.1007/s40656-020-00344-9
+goerig2012 = 10.1097/aap.0b013e31825051f3
+sneader2000 = 10.1136/bmj.321.7276.1591
+clutton2020 = 10.3390/ani10101933
+wulf1998 = 10.1097/00000542-199808000-00028
+head1905 = 10.1093/brain/28.2.99
+compston2009 = 10.1093/brain/awp288
+jones2018 = 10.1007/s40122-018-0097-6
+taylor2023 = 10.1136/medhum-2022-012595
+shin2025 = 10.13081/kjmh.2025.34.713
+tan2015 = 10.11622/smedj.2015056
+hardy1940 = 10.1172/jci101168
+mogil2022 = 10.3389/fpain.2022.1031058
+beecher1955 = 10.1001/jama.1955.02960340022006
+kienle1997 = 10.1016/s0895-4356(97)00203-5
+karassava2024 = 10.5644/ama2006-124.439
+paladini2023 = 10.7759/cureus.44716
+clark1999 = 10.1016/s0277-9536(99)00098-2
+rattner2023 = 10.3389/fsoc.2023.1286208
+best2010 = 10.1136/qshc.2010.042200
+# Confirmed in Open Library (Masson & Cie, 1937); English translation The surgery of pain, Bailliere, Tindall and Cox, 1939.
+# url: https://openlibrary.org/search?q=leriche+chirurgie+douleur
+leriche1937 = manual | Leriche, R. | 1937 | La chirurgie de la douleur | book | Masson
+# Publisher and year as cited by Mogil 2022 (ref 73) and Karassava 2024.
+bonica1953 = manual | Bonica, J. J. | 1953 | The management of pain | book | Lea & Febiger
+head1893 = 10.1093/brain/16.1-2.1

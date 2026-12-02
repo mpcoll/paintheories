@@ -1,0 +1,12 @@
+year: 2016
+endYear: 2022
+title: CDC guidelines on prescribing opioids for pain
+lane: institutions
+summary: >-
+  The US Centers for Disease Control and Prevention issued 12 recommendations for primary care: nonopioid therapy is preferred for chronic pain outside active cancer treatment, palliative and end-of-life care, and no study had evaluated long-term benefit. The 2022 update covers acute, subacute and chronic pain and states that recommendations should not be applied as inflexible standards of care.
+refs: [dowell2016, dowell2022]
+treatments: [opioids]
+pages:
+  - label: Treatment guidelines
+    path: treatments/guidelines/
+review: draft

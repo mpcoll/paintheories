@@ -1,0 +1,10 @@
+year: 1967
+title: Electrical stimulation used to block pain
+lane: treatment
+summary: >-
+  Two years after the gate control theory, Patrick Wall and William Sweet reported that stimulating sensory nerves or roots supplying a painful area stopped pressure from evoking pain in eight patients, with relief outlasting stimulation in four. In the same year Norman Shealy and colleagues reported electrical inhibition of pain by stimulating the dorsal columns of the spinal cord. These reports are early steps towards TENS and spinal cord stimulation.
+refs: [wall1967, shealy1967]
+people: [patrick-wall]
+theories: [gate-control-theory]
+treatments: [tens, spinal-cord-stimulation]
+review: draft

@@ -1,0 +1,12 @@
+name: William T. G. Morton
+roles: [dentist]
+summary: >-
+  Boston dentist who gave ether at the public operation at Massachusetts General Hospital on 16 October 1846 and then campaigned to be recognised as the sole discoverer of ether anaesthesia.
+contributions:
+  - text: >-
+      Administered sulphuric ether through a glass inhaler to Edward Gilbert Abbott during an operation by John Collins Warren on 16 October 1846.
+    refs: [firth2022, bigelow1846]
+  - text: >-
+      Sought sole credit and financial reward for the discovery; his authorised biography of 1859 contained claims that Firth describes as unlikely, and the first account of Warren's words "Gentlemen! This is no humbug."
+    refs: [firth2022]
+review: draft

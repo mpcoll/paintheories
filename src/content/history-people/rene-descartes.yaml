@@ -1,0 +1,22 @@
+name: René Descartes
+born: 1596
+died: 1650
+roles: [philosopher, mathematician]
+summary: >-
+  French philosopher whose mechanical account of the body, with pain carried along nerve filaments to the brain, became the model later called the Cartesian or specificity view of pain. He also used phantom limb pain to argue that the senses can mislead.
+contributions:
+  - text: Described pain as fast-moving particles of fire travelling up a nerve from the foot to the brain, releasing animal spirits that move the foot away, in L'Homme (written about 1633, published 1664).
+    refs: [descartes1664, bourke2013]
+  - text: In the Meditations (1641), reported that people with amputated limbs still seemed to feel pain in the lost part, and took this as a reason to doubt the internal senses.
+    refs: [descartes1641, finger2003]
+theories: [cartesian-model]
+conditions: [phantom-limb-pain]
+debates: [where-is-pain]
+image:
+  file: history/rene-descartes.jpg
+  alt: Painted portrait of a man with shoulder-length dark hair, a moustache and a white collar.
+  caption: René Descartes, after Frans Hals.
+  credit: After Frans Hals
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg
+review: draft

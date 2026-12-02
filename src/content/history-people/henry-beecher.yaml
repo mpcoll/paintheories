@@ -1,0 +1,20 @@
+name: Henry K. Beecher
+born: 1904
+roles: [anaesthesiologist]
+summary: >-
+  Harvard anaesthesiologist who studied pain in wounded soldiers, quantified the placebo response and argued that clinical pain should be measured by its relief.
+contributions:
+  - text: >-
+      Appointed in 1941 to the first endowed chair in anaesthesiology in America at Harvard.
+    refs: [best2010]
+  - text: >-
+      Observed severely wounded soldiers in the Second World War, many of whom asked for no pain relief.
+    refs: [beecher1946]
+  - text: >-
+      Claimed in "The Powerful Placebo" (1955) that 35% of patients were relieved by placebo, a figure later disputed.
+    refs: [beecher1955, kienle1997]
+  - text: >-
+      Proposed measuring clinical pain by its relief, using subjective ratings, rather than by experimental pain thresholds.
+    refs: [mogil2022]
+theories: [meaning-context-account, expectancy-placebo-analgesia]
+review: draft

@@ -1,0 +1,16 @@
+name: Wilbert Fordyce
+born: 1923
+died: 2009
+roles: [psychologist]
+summary: >-
+  Psychologist who applied operant conditioning to chronic pain, treating pain behaviour as shaped by its consequences.
+contributions:
+  - text: Published "Operant conditioning in the treatment of chronic pain" (1973), the founding paper of the operant model.
+    refs: [fordyce1973]
+  - text: Set out the approach in the book "Behavioral methods for chronic pain and illness" (1976).
+    refs: [fordyce1976]
+  - text: His obituary in Pain, by John Loeser, gives his dates as 1923 to 2009.
+    refs: [loeser2010]
+theories: [operant-model]
+treatments: [interdisciplinary-programmes]
+review: draft

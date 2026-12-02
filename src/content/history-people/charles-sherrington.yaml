@@ -1,0 +1,10 @@
+name: Charles Sherrington
+roles: [physiologist]
+summary: >-
+  British physiologist whose 1906 lectures introduced the nociceptor and described pain as the "psychical adjunct of an imperative protective reflex".
+contributions:
+  - text: >-
+      Described "noci-ceptors" as receptors "attuned to react to direct noxa" and showed that their reflexes dominate other spinal reflexes.
+    refs: [sherrington1906]
+theories: [evolutionary-account]
+review: draft

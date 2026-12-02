@@ -1,0 +1,38 @@
+# Batch a (history, antiquity to 1799). DOIs confirmed with npm run ref:lookup.
+vincenot2025 = 10.1097/PR9.0000000000001241
+tashani2010 = 10.3402/ljm.v5i0.5253
+white2004 = 10.1093/rheumatology/keg005
+dave2024 = 10.1097/gox.0000000000005715
+roby2016 = 10.1163/9789004305564_013
+langbein1978 = 10.2307/1599287
+cohen1995 = 10.1017/s0269889700001897
+watters2013 = 10.1111/ans.12349
+michaleas2021 = 10.1016/j.toxrep.2021.02.012
+splavski2020 = 10.1016/j.wneu.2019.10.187
+finger2003 = 10.1227/01.neu.0000048478.42020.97
+aziz2000 = 10.1142/s0192415x00000180
+stone1763 = 10.1098/rstl.1763.0033
+wood2015 = 10.1098/rstb.2014.0317
+parker2026 = 10.1177/0310057x261486481
+# url: https://www.unodc.org/unodc/en/data-and-analysis/bulletin/bulletin_1967-01-01_3_page004.html
+kritikos1967 = manual | Kritikos, P. G.; Papadaki, S. P. | 1967 | The history of the poppy and of opium and their expansion in antiquity in the eastern Mediterranean area | article | Bulletin on Narcotics | 19 (3) | 17-38
+# PubMed 26050287 (no DOI)
+giuffra2013 = manual | Giuffra, V. | 2013 | Surgical pain management at the Medical School of Salerno (11th-13th centuries) | article | Vesalius | 19 (1) | 31-36
+# PubMed 24217847 (DOI 10.7417/CT.2013.1625 does not resolve at Crossref)
+conti2013 = manual | Conti, A. A. | 2013 | Albrecht von Haller: an encyclopaedic cosmopolite in the history of Swiss medicine | article | La Clinica Terapeutica | 164 (5) | e445-e448
+# url: https://archive.org/details/b31885986 (English translation; the Latin original was read at Göttingen on 22 April 1752)
+haller1755 = manual | Haller, A. von | 1755 | A dissertation on the sensible and irritable parts of animals | book | J. Nourse
+# url: https://archive.org/details/bim_eighteenth-century_a-philosophical-enquiry-_burke-edmund_1757
+burke1757 = manual | Burke, E. | 1757 | A philosophical enquiry into the origin of our ideas of the sublime and beautiful | book | R. and J. Dodsley
+# url: https://archive.org/details/bub_gb_Qc2w2id9DXIC (published without the author's name)
+beccaria1764 = manual | Beccaria, C. | 1764 | Dei delitti e delle pene | book | [publisher not named]
+# url: https://archive.org/details/b21442186
+moore1784 = manual | Moore, J. | 1784 | A method of preventing or diminishing pain in several operations of surgery | book | T. Cadell
+# url: https://archive.org/details/bim_eighteenth-century_an-introduction-to-the-p_bentham-jeremy_1789
+bentham1789 = manual | Bentham, J. | 1789 | An introduction to the principles of morals and legislation | book | T. Payne and Son
+naderi2003 = 10.1227/01.neu.0000064811.30933.7f
+wilson2013 = 10.1080/0964704X.2012.684610
+# url: https://en.wikisource.org/wiki/Meditations_on_First_Philosophy/Meditation_VI (English translation by J. Veitch)
+descartes1641 = manual | Descartes, R. | 1641 | Meditationes de prima philosophia | book | Paris
+jay2009 = 10.1098/rsnr.2009.0006
+west2014 = 10.1152/ajplung.00206.2014

@@ -1,0 +1,10 @@
+year: 1975
+title: The McGill Pain Questionnaire
+lane: measurement
+summary: >-
+  Ronald Melzack described the McGill Pain Questionnaire, built from words patients used for their pain and grouped into sensory, affective and evaluative classes, with an intensity scale. It was designed to give quantitative measures of clinical pain that can be treated statistically. Melzack later led a validated short form that has been translated into more than 20 languages.
+refs: [melzack1975, jeans2020]
+people: [ronald-melzack]
+theories: [three-dimensional-model]
+instruments: [mcgill-pain-questionnaire]
+review: draft

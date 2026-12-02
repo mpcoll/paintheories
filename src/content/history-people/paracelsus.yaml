@@ -1,0 +1,22 @@
+name: Paracelsus (Theophrastus von Hohenheim)
+born: 1493
+died: 1541
+roles: [physician, alchemist]
+summary: >-
+  German-Swiss physician who rejected the medicine of Galen and Avicenna, introduced chemical and mineral remedies and stressed the importance of dose. Laudanum, an opium tincture, is often attributed to him.
+contributions:
+  - text: Gave laudanum, described as "a tincture of opium that Paracelsus is thought to have invented", to Erasmus for gout in Basel in 1526.
+    refs: [michaleas2021]
+  - text: As town physician of Basel, publicly burnt the books of Galen and Avicenna; he was forced to leave the city in 1528.
+    refs: [michaleas2021, tashani2010]
+  - text: Was among the first to emphasise the importance of dosing in medicinal treatment.
+    refs: [michaleas2021]
+treatments: [opioids]
+image:
+  file: history/paracelsus.jpg
+  alt: Painted portrait of a man in a dark cap and coat, presumed to be Paracelsus.
+  caption: Presumed portrait of Paracelsus, one of many anonymous seventeenth-century copies after Quentin Massys.
+  credit: After Quinten Massijs
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Paracelsus.jpg
+review: draft

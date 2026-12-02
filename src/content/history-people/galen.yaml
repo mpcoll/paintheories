@@ -1,0 +1,25 @@
+name: Galen of Pergamon
+born: 129
+died: 216
+approx: true
+roles: [physician, anatomist, philosopher]
+summary: >-
+  Greek physician in imperial Rome whose writings shaped western medicine for over a thousand years and were later translated into Arabic. He treated pain as a sign of a breach of continuity and tried to give it a precise vocabulary. Sources differ on his death, giving about 200 or 216 CE.
+contributions:
+  - text: Held that the brain was the principal organ for perceiving pain, with nerves carrying pain sensation to it; he named three conditions for pain perception, an organ to receive the impression, a connecting passage and an organising centre.
+    refs: [tashani2010]
+  - text: Insisted that injury, a breach or interruption of continuity, was the only cause of pain, a view Avicenna later challenged.
+    refs: [tashani2010, vincenot2025]
+  - text: In On the Affected Parts, built a vocabulary of literal terms for pain sensations, agreed between patients and physicians, to make patients' reports usable for diagnosis.
+    refs: [roby2016]
+  - text: Described opium as "the strongest of the drugs which numb the senses and induce a deadening sleep".
+    refs: [kritikos1967]
+instruments: [mcgill-pain-questionnaire]
+image:
+  file: history/galen.jpg
+  alt: Lithograph portrait of a bearded man in a head covering, labelled as Galen.
+  caption: Galen as imagined in a lithograph by Pierre-Roch Vigneron.
+  credit: Pierre-Roch Vigneron
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Galen_detail.jpg
+review: draft

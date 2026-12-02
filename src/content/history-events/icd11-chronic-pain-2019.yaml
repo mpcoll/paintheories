@@ -1,0 +1,10 @@
+year: 2019
+title: ICD-11 recognises chronic pain
+lane: measurement
+summary: >-
+  On 25 May 2019 the World Health Assembly adopted the eleventh revision of the International Classification of Diseases, to come into effect on 1 January 2022. Its chronic pain codes were developed by an IASP working group in cooperation with WHO: chronic pain persists or recurs for more than 3 months, and "chronic primary pain" may be conceived as a disease in its own right, alongside six groups of chronic secondary pain.
+refs: [who2019, treede2019]
+pages:
+  - label: ICD-11 classification
+    path: conditions/classification/
+review: draft
