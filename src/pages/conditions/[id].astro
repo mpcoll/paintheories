@@ -8,7 +8,9 @@ import { url, cite, formatReference, resolveRefs, type Mechanism, type Theory } 
 import { getConditions, conditionUrl, DESC_ORDER, ROLE_ORDER, type Condition } from '../../lib/conditions';
 import { getTreatments, treatmentsForCondition, treatmentUrl } from '../../lib/treatments';
 import { getInstruments, instrumentsFor, instrumentUrl } from '../../lib/assessment';
-import { FAMILIES, REGIONS, ICD_CATEGORIES, DESCRIPTORS, DESCRIPTOR_ROLES, icdCategoryOf, icdBrowser } from '../../data/conditions-taxonomy';
+import { FAMILIES, REGIONS, ICD_CATEGORIES, DESCRIPTORS, DESCRIPTOR_ROLES, icdCategoryOf } from '../../data/conditions-taxonomy';
+import { getLang, tr, t as ui, vocab } from '../../i18n';
+import { FAMILIES_FR, REGIONS_FR, DESCRIPTORS_FR, DESCRIPTOR_ROLES_FR, icdTitle, icdBrowserL } from '../../i18n/vocab/conditions';
 
 export async function getStaticPaths() {
   const all = await getConditions();
@@ -32,55 +34,62 @@ const related = d.related.map((r) => all.find((c) => c.id === r.id)).filter(Bool
 const descriptors = [...d.descriptors].sort((a, b) => DESC_ORDER.indexOf(a.type) - DESC_ORDER.indexOf(b.type) || ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
 const instrumentsHere = instrumentsFor(await getInstruments(), 'conditions', condition.id);
 const treatmentsHere = treatmentsForCondition(await getTreatments(), condition.id);
-const reviewLabel = { stub: 'Stub: only the basic facts are filled in.', draft: 'Draft: not yet reviewed by a domain expert.', reviewed: '' }[d.review];
+const lang = getLang(Astro);
+const T = tr(lang);
+const F = vocab(lang, FAMILIES, FAMILIES_FR);
+const R = vocab(lang, REGIONS, REGIONS_FR);
+const D = vocab(lang, DESCRIPTORS, DESCRIPTORS_FR);
+const RO = vocab(lang, DESCRIPTOR_ROLES, DESCRIPTOR_ROLES_FR);
+const icdBrowser = (code: string) => icdBrowserL(lang, code);
+const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.draft'), reviewed: '' }[d.review];
 ---
 
 <Base title={d.title} description={d.summary}>
-  <p class="crumbs"><a href={url('conditions/')}>Pain Conditions</a> / {FAMILIES[d.family].label}</p>
+  <p class="crumbs"><a href={url('conditions/')}>{ui(lang, 'mod.conditions')}</a> / {F(d.family).label}</p>
   <header class="cond-head">
-    <p class="eyebrow">Chronic pain condition · {FAMILIES[d.family].label}</p>
+    <p class="eyebrow">{T('Chronic pain condition', 'Affection douloureuse chronique')} · {F(d.family).label}</p>
     <h1>{d.title}</h1>
-    {d.aliases.length > 0 && <p class="aka">Also known as {d.aliases.join('; ')}</p>}
+    {d.aliases.length > 0 && <p class="aka">{T('Also known as', 'Aussi appelée')} {d.aliases.join('; ')}</p>}
     <p class="lede">{d.summary}</p>
   </header>
-  {reviewLabel && <div data-pagefind-ignore><Notice>{reviewLabel} Spotted an error? <a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>Report it on GitHub</a>.</Notice></div>}
+  {reviewLabel && <div data-pagefind-ignore><Notice>{`${reviewLabel} ${ui(lang, 'review.report')} `}<a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>{ui(lang, 'review.reportLink')}</a>.</Notice></div>}
 
-  <section class="lenses" aria-label="Three classifications">
+  <section class="lenses" aria-label={T('Three classifications', 'Trois classifications')}>
     <div class="card lensc">
-      <p class="lens-h">Traditional</p>
-      <p class="lens-big">{FAMILIES[d.family].label}</p>
-      <p class="lens-sub">{d.regions.map((r) => REGIONS[r].label).join(', ')}</p>
+      <p class="lens-h">{T('Traditional', 'Traditionnel')}</p>
+      <p class="lens-big">{F(d.family).label}</p>
+      <p class="lens-sub">{d.regions.map((r) => R(r).label).join(', ')}</p>
       <BodyMap mode="show" regions={d.regions} id={`bm-${condition.id}`} />
     </div>
     <div class="card lensc">
-      <p class="lens-h">ICD-11 <a href={url('conditions/classification/')} class="lens-more">how it works</a></p>
+      <p class="lens-h">{T('ICD-11', 'CIM-11')} <a href={url('conditions/classification/')} class="lens-more">{T('how it works', 'fonctionnement')}</a></p>
       <ul class="icd-list">
         {d.icd.pain.map((p) => {
           const cat = icdCategoryOf(p.code)!;
           return (
             <li>
-              <a class="code" href={icdBrowser(p.code)} title="Open in the WHO ICD-11 browser">{p.code}</a> {p.title}
-              <span class={`kind kind-${ICD_CATEGORIES[cat].kind}`}>{ICD_CATEGORIES[cat].kind === 'primary' ? 'Chronic primary pain' : 'Chronic secondary pain'}</span>
+              <a class="code" href={icdBrowser(p.code)} title={T('Open in the WHO ICD-11 browser', 'Ouvrir dans le navigateur de la CIM-11 de l’OMS')}>{p.code}</a> {icdTitle(lang, p.code, p.title)}
+              <span class={`kind kind-${ICD_CATEGORIES[cat].kind}`}>{ICD_CATEGORIES[cat].kind === 'primary' ? icdTitle(lang, 'MG30.0', 'Chronic primary pain') : T('Chronic secondary pain', 'Douleur chronique secondaire')}</span>
               {p.when && <span class="when">{p.when}</span>}
-              {p.descriptors && <span class="when">Mechanism under this code: {p.descriptors.map((t) => DESCRIPTORS[t].label.toLowerCase()).join(', ')}</span>}
+              {p.descriptors && <span class="when">{T('Mechanism under this code:', 'Mécanisme sous ce code :')} {p.descriptors.map((t) => D(t).label.toLowerCase()).join(', ')}</span>}
             </li>
           );
         })}
       </ul>
       {d.icd.condition.length > 0 && <>
-        <p class="lens-h2">Code also the condition</p>
+        <p class="lens-h2">{T('Code also the condition', 'Coder aussi l’affection')}</p>
         <ul class="icd-list small">{d.icd.condition.map((c) => <li><a class="code" href={icdBrowser(c.code)}>{c.code}</a> {c.title}</li>)}</ul>
       </>}
       {d.icd.note && <p class="lens-note">{d.icd.note}</p>}
       <p class="lens-refs">{links(d.icd.refs).map((l, i) => <>{i > 0 && ' · '}<a href={l.href} title={l.title}>{l.label}</a></>)}</p>
     </div>
     <div class="card lensc">
-      <p class="lens-h">IASP mechanisms <a href={url('conditions/descriptors/')} class="lens-more">what they mean</a></p>
+      <p class="lens-h">{T('IASP mechanisms', 'Mécanismes (IASP)')} <a href={url('conditions/descriptors/')} class="lens-more">{T('what they mean', 'ce qu’ils signifient')}</a></p>
       <DescriptorPills condition={condition} />
       <ul class="desc-list">
         {descriptors.map((x) => (
           <li class={`desc-${x.type}`}>
-            <span class="dl-h"><span class="dsw" aria-hidden="true"></span>{DESCRIPTORS[x.type].label} <span class="dl-role">{DESCRIPTOR_ROLES[x.role].label.toLowerCase()}</span></span>
+            <span class="dl-h"><span class="dsw" aria-hidden="true"></span>{D(x.type).label} <span class="dl-role">{RO(x.role).label.toLowerCase()}</span></span>
             {x.note} <span class="lens-refs">{links(x.refs).map((l, i) => <>{i > 0 && ' · '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span>
           </li>
         ))}
@@ -91,64 +100,64 @@ const reviewLabel = { stub: 'Stub: only the basic facts are filled in.', draft: 
   <div class="theory-layout">
     <article class="prose article">
       <Content />
-      <h2 id="references">References</h2>
+      <h2 id="references">{T('References', 'Références')}</h2>
       <ul class="refs">
         {sortedRefs.map((r) => { const f = formatReference(r.data); return <li>{f.text} {f.doiUrl && <a class="doi" href={f.doiUrl}>DOI ↗</a>}</li>; })}
       </ul>
-      <p class="muted" style="font-size:.85rem">Last updated {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/conditions/${condition.id}.md`}>View source</a> · ICD-11 codes and titles © WHO, ICD-11 MMS 2026-01 (CC BY-ND 3.0 IGO)</p>
+      <p class="muted" style="font-size:.85rem">{T('Last updated', 'Dernière mise à jour :')} {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/conditions/${condition.id}.md`}>{T('View source', 'Voir la source')}</a> · {T('ICD-11 codes and titles © WHO, ICD-11 MMS 2026-01 (CC BY-ND 3.0 IGO)', 'Codes et titres de la CIM-11 © OMS, CIM-11 MSM 2026-01, titres français officiels (CC BY-ND 3.0 IGO)')}</p>
     </article>
     <aside class="side" data-pagefind-ignore>
       <section class="card">
-        <h2>At a glance</h2>
+        <h2>{T('At a glance', 'En bref')}</h2>
         <dl class="facts">
           {d.prevalence && <>
-            <dt>Prevalence</dt>
+            <dt>{T('Prevalence', 'Prévalence')}</dt>
             <dd>{d.prevalence.value}<span class="muted cit-src">{d.prevalence.population} · {links(d.prevalence.refs).map((l, i) => <>{i > 0 && ', '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></dd>
           </>}
           {d.criteria && <>
-            <dt>Criteria</dt>
+            <dt>{T('Criteria', 'Critères')}</dt>
             <dd><strong>{d.criteria.name}.</strong> {d.criteria.summary}<span class="muted cit-src">{links(d.criteria.refs).map((l, i) => <>{i > 0 && ', '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></dd>
           </>}
-          <dt>Family</dt><dd>{FAMILIES[d.family].label}</dd>
+          <dt>{T('Family', 'Famille')}</dt><dd>{F(d.family).label}</dd>
         </dl>
       </section>
       {treatmentsHere.length > 0 && (
         <section class="card">
-          <h2>Treatments with evidence</h2>
+          <h2>{T('Treatments with evidence', 'Traitements évalués')}</h2>
           <ul>{treatmentsHere.map((t) => <li><a href={treatmentUrl(t.id)}>{t.data.title}</a></li>)}</ul>
-          <a class="more" href={url('treatments/evidence/')}>Evidence map →</a>
+          <a class="more" href={url('treatments/evidence/')}>{T('Evidence map →', 'Carte des données probantes →')}</a>
         </section>
       )}
       {instrumentsHere.length > 0 && (
         <section class="card">
-          <h2>Assessment tools</h2>
+          <h2>{T('Assessment tools', 'Outils d’évaluation')}</h2>
           <ul>{instrumentsHere.map((i) => <li><a href={instrumentUrl(i.id)}>{i.data.title}</a></li>)}</ul>
         </section>
       )}
       {theories.length > 0 && (
         <section class="card">
-          <h2>Theories that address it</h2>
+          <h2>{T('Theories that address it', 'Théories qui s’y rapportent')}</h2>
           <ul>{theories.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></li>)}</ul>
         </section>
       )}
       {mechanisms.length > 0 && (
         <section class="card">
-          <h2>Mechanisms</h2>
+          <h2>{T('Mechanisms', 'Mécanismes')}</h2>
           <ul>{mechanisms.map((m) => <li><a href={url(`mechanisms/${m.id}/`)}>{m.data.title}</a></li>)}</ul>
         </section>
       )}
       {related.length > 0 && (
         <section class="card">
-          <h2>Related conditions</h2>
+          <h2>{T('Related conditions', 'Affections apparentées')}</h2>
           <ul>{related.map((c) => <li><a href={conditionUrl(c.id)}>{c.data.title}</a></li>)}</ul>
         </section>
       )}
       <section class="card">
-        <h2>Biology</h2>
+        <h2>{T('Biology', 'Biologie')}</h2>
         <ul>
-          <li><a href={url('biology/sensitization/')}>Sensitization, allodynia and hyperalgesia</a></li>
-          <li><a href={url('biology/periphery/')}>Nociceptors and the gate</a></li>
-          <li><a href={url('biology/')}>Pain circuits</a></li>
+          <li><a href={url('biology/sensitization/')}>{T('Sensitization, allodynia and hyperalgesia', 'Sensibilisation, allodynie et hyperalgésie')}</a></li>
+          <li><a href={url('biology/periphery/')}>{T('Nociceptors and the gate', 'Nocicepteurs et portillon')}</a></li>
+          <li><a href={url('biology/')}>{T('Pain circuits', 'Circuits de la douleur')}</a></li>
         </ul>
       </section>
     </aside>
