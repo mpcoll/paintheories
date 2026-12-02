@@ -1,0 +1,11 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: "Douleur du membre fantôme"
+  summary: "Des personnes ressentent une douleur située dans un membre qui a été amputé. La douleur a un emplacement dans le corps, mais la partie du corps n’est pas là."
+  description: "La douleur du membre fantôme est ressentie dans le membre manquant lui-même. Pour les théories perceptuelles, il s’agit d’un cas de représentation erronée, comparable à une illusion visuelle."
+  verdicts:
+    - note: "Traitée comme une perception corporelle non véridique, comparable à une illusion visuelle, dont le représentationnalisme est conçu pour rendre compte."
+    - note: "L’expérience représente une perturbation dans un membre qui n’est pas là; les théories perceptuelles traitent ce cas comme une représentation erronée de la localisation."
+    - note: "Invoquée comme contre-exemple à l’identification d’une douleur à un état physique de la partie du corps où elle est ressentie, puisque cette partie est absente."
+    - note: "Melzack considère les membres fantômes, y compris ceux de personnes nées sans le membre, comme des preuves d’un réseau cérébral qui engendre l’expérience du corps."

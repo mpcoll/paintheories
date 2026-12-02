@@ -1,0 +1,11 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: "État de conscience minimale"
+  summary: "Les patientes et patients en état de conscience minimale montrent une conscience limitée d’eux-mêmes ou de leur environnement, mais ne peuvent pas communiquer de façon constante. Leur cerveau répond à une stimulation nociceptive à peu près comme celui de personnes en bonne santé, contrairement à celui des patientes et patients en état végétatif."
+  description: "Dans une étude TEP, une stimulation électrique nociceptive du nerf médian chez cinq patientes et patients en état de conscience minimale a activé le thalamus et les cortex somatosensoriels primaire et secondaire ou insulaire, frontopariétal et cingulaire antérieur comme chez 15 témoins, aucune région n’étant moins activée que chez les témoins; toutes ces régions corticales étaient plus activées que chez 15 patientes et patients en état végétatif persistant. Dans l’état végétatif, une stimulation semblable a activé le mésencéphale, le thalamus controlatéral et le cortex somatosensoriel primaire, qui était fonctionnellement déconnecté des cortex associatifs d’ordre supérieur. La Nociception Coma Scale a été élaborée pour évaluer les réponses comportementales à une stimulation nociceptive chez ces patientes et patients."
+  verdicts:
+    - note: "Ces patientes et patients ne peuvent pas communiquer de façon constante et fiable, de sorte qu’un compte rendu n’est souvent pas possible; les notes de l’IASP énoncent que l’incapacité de communiquer n’exclut pas la possibilité d’une douleur."
+    - note: "La Nociception Coma Scale cote les réponses comportementales à une stimulation nociceptive chez les patientes et patients en état végétatif ou en état de conscience minimale; elle présente une bonne validité concomitante par rapport à d’autres échelles d’observation, un accord interjuges de bon à excellent et des scores différents selon les deux diagnostics."
+    - note: "Boly et ses collègues interprètent la préservation de l’activation et de la connectivité liées à la douleur comme une preuve objective possible d’une capacité de perception de la douleur chez ces patientes et patients."
+    - note: "Boly et ses collègues concluent que leurs résultats appuient l’idée que les patientes et patients en état de conscience minimale ont besoin d’un traitement analgésique."

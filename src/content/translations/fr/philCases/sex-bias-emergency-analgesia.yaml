@@ -1,0 +1,8 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: "Disparité selon le sexe dans l’analgésie aux urgences"
+  summary: "Dans 21 851 notes de sortie de services d’urgence d’Israël et des États-Unis, les patientes qui se plaignaient de douleur étaient moins susceptibles que les patients de se voir prescrire un médicament contre la douleur, même après ajustement pour leurs scores de douleur rapportés."
+  description: "La disparité persistait après ajustement pour les scores de douleur rapportés et pour des variables liées aux patients, aux médecins et aux services, et apparaissait aussi bien chez les médecins hommes que chez les médecins femmes. Les scores de douleur des patientes étaient 10 % moins susceptibles d’être consignés par le personnel infirmier, et les patientes passaient 30 minutes de plus aux urgences. Dans une expérience préenregistrée à partir de vignettes, des infirmières et infirmiers (N = 109) ont jugé la douleur d’une personne par ailleurs identique moins intense lorsqu’elle était décrite comme une patiente plutôt que comme un patient (moyenne de 72,00 contre 80,37 sur une échelle de 0 à 100; P = 0,051, d = 0,38)."
+  verdicts:
+    - note: "Les auteurs soutiennent que les résultats reflètent un sous-traitement de la douleur des patientes, en s’appuyant sur des recherches montrant que la douleur des femmes est jugée de façon stéréotypée comme moins intense que celle des hommes."
