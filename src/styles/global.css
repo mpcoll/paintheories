@@ -842,6 +842,7 @@ a.cite:hover {
   border-bottom-color: currentColor;
 }
 .ref-entry {
+  overflow-wrap: anywhere;
   border-radius: 8px;
   padding: 0.5rem 0.75rem;
   transition: background 0.3s;
@@ -930,4 +931,9 @@ a.cite:hover {
   * {
     transition: none !important;
   }
+}
+/* French nav labels are longer: tighten spacing so the language and theme buttons stay on the first line. */
+@media (min-width: 1100px) {
+  html[lang='fr'] .site-header .wrap { gap: 0.6rem; }
+  html[lang='fr'] .nav a { padding: 0.4rem 0.42rem; font-size: 0.9rem; }
 }
