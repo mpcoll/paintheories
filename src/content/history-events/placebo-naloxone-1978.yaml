@@ -1,0 +1,10 @@
+year: 1978
+title: Naloxone reverses placebo analgesia
+lane: biology
+summary: >-
+  In a double-blind study of pain after wisdom-tooth extraction, Jon Levine, Newton Gordon and Howard Fields found that the opioid antagonist naloxone increased pain in patients who had responded to a placebo but not in non-responders. They concluded that the data were consistent with the hypothesis that endorphin release mediates placebo analgesia.
+refs: [levine1978]
+theories: [expectancy-placebo-analgesia, endogenous-modulation-model]
+instruments: [visual-analogue-scale]
+treatments: [open-label-placebo]
+review: draft

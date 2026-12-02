@@ -1,0 +1,10 @@
+year: 1991
+title: Functional imaging maps pain in the human brain
+lane: biology
+summary: >-
+  Two 1991 studies used positron emission tomography to image the brain's response to painful heat in healthy volunteers. Talbot and colleagues in Montreal reported activation of contralateral anterior cingulate, secondary and primary somatosensory cortices; Jones and colleagues in London reported increased blood flow in contralateral cingulate cortex, thalamus and lenticular nucleus. These studies opened the era of human pain neuroimaging.
+refs: [talbot1991, jones1991]
+pages:
+  - label: Neuroimaging of pain
+    path: biology/imaging/
+review: draft

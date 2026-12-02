@@ -1,0 +1,27 @@
+name: Patrick Wall
+born: 1925
+died: 2001
+roles: [physician, neuroscientist]
+summary: >-
+  British physician and neuroscientist who proposed the gate control theory with Ronald Melzack (1965), tested electrical nerve stimulation for pain, and was the first editor-in-chief of the journal Pain.
+contributions:
+  - text: Co-author, with Ronald Melzack, of the gate control theory of pain (1965).
+    refs: [melzack1965, jeans2020]
+  - text: With William Sweet, reported in 1967 that electrical stimulation of sensory nerves supplying a painful area temporarily abolished pain in patients with chronic pain.
+    refs: [wall1967]
+  - text: Editor-in-chief of Pain, the IASP journal, from its first issue in 1975.
+    refs: [iasp2023, wall1975]
+  - text: Gave the 1979 John J. Bonica Lecture, "On the relation of injury to pain".
+    refs: [wall1979]
+  - text: Was made an honorary member of the Association of Anaesthetists of Great Britain and Ireland; his obituary there gives his dates as 1925 to 2001.
+    refs: [charlton2001]
+theories: [gate-control-theory]
+treatments: [tens]
+image:
+  file: history/patrick-wall.jpg
+  alt: Oil portrait of Patrick Wall, a balding man with a reddish beard and glasses, wearing a jacket and tie.
+  caption: Patrick Wall, oil painting by Yolanda Sonnabend, 1980s (Wellcome Collection).
+  credit: Yolanda Sonnabend; Wellcome Collection
+  licence: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Patrick_David_Wall_by_Sonnabend.jpg
+review: draft

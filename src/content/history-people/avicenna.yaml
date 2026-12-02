@@ -1,0 +1,14 @@
+name: Ibn Sina (Avicenna)
+born: 980
+died: 1037
+roles: [physician, philosopher]
+summary: >-
+  Persian physician and philosopher, born at Bukhara and died at Hamadan, whose Canon of Medicine combined Galen with eastern medical practice and was taught in European universities until the late sixteenth century. He gave pain an extended classification and a chapter on its relief.
+contributions:
+  - text: Argued against Galen that the true cause of pain is a change in the temperament (physical condition) of an organ, whether or not there is an injury, and noted that pain can persist after the stimulus has gone.
+    refs: [tashani2010]
+  - text: Extended Galen's four types of pain to fifteen, each related to a cause.
+    refs: [tashani2010]
+  - text: Described three general approaches to analgesia (temperament change, matter-dissolving drugs and anaesthetics), recommended walking, pleasant music and pleasurable experience as analgesics, and listed mandrake, opium and henbane for anaesthesia and analgesia before surgery while warning about their toxicity.
+    refs: [tashani2010, aziz2000]
+review: draft

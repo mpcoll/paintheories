@@ -1,0 +1,18 @@
+year: 1997
+title: The capsaicin receptor is cloned
+lane: biology
+summary: >-
+  David Julius's laboratory isolated a cDNA encoding the capsaicin receptor from sensory neurons by expression cloning. The receptor, later named TRPV1, is a non-selective cation channel of the TRP family that is also activated by heat in the noxious range, suggesting that it transduces painful heat.
+refs: [caterina1997, nobel2021]
+treatments: [topical-capsaicin]
+pages:
+  - label: Nociceptors and transducers
+    path: biology/periphery/
+image:
+  file: history/capsaicin-receptor-1997.jpg
+  alt: Computer model of the TRPV1 ion channel embedded in a lipid bilayer.
+  caption: Homology model of the TRPV1 channel in a cell membrane (2008 rendering).
+  credit: Boghog2
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Trpv1_pip2_bilayer.png
+review: draft

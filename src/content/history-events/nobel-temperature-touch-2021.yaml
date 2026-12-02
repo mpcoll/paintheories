@@ -1,0 +1,15 @@
+year: 2021
+title: Nobel Prize for receptors for temperature and touch
+lane: biology
+summary: >-
+  On 4 October 2021 the Nobel Assembly at Karolinska Institutet awarded the Nobel Prize in Physiology or Medicine jointly to David Julius and Ardem Patapoutian "for their discoveries of receptors for temperature and touch". The press release cited Julius's use of capsaicin to identify TRPV1, a heat sensor activated at temperatures perceived as painful, and Patapoutian's discovery of the Piezo mechanosensors.
+refs: [nobel2021, caterina1997, coste2010]
+treatments: [topical-capsaicin]
+image:
+  file: history/nobel-temperature-touch-2021.jpg
+  alt: Diagram of a sensory nerve ending with the heat sensor TRPV1 and the touch sensor Piezo2.
+  caption: Schematic of the molecular basis of heat (TRPV1) and touch (Piezo2) sensation, drawn for the 2021 prize.
+  credit: Guido4 (hegasy.de)
+  licence: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:22_Hegasy_EN_Nobel_Prize_2021_TRPV1_Piezo2.png
+review: draft

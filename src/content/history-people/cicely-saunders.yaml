@@ -1,0 +1,26 @@
+name: Cicely Saunders
+born: 1918
+died: 2005
+roles: [nurse, social worker, physician]
+summary: >-
+  Championed the hospice movement and opened St Christopher's Hospice in London (1967), initiating what became palliative care. Her concept of "total pain" treated the pain of dying patients as physical, psychological, social, emotional and spiritual at once.
+contributions:
+  - text: Enrolled as a student nurse at St Thomas' Hospital, London, in 1944, qualified as a social worker (then called a lady almoner) in 1947, and qualified in medicine at St Thomas' in 1957.
+    refs: [richmond2005]
+  - text: Opened St Christopher's Hospice in London in 1967.
+    refs: [richmond2005]
+  - text: Championed the hospice movement and initiated what became palliative care.
+    refs: [wood2021, clark2007]
+  - text: Formulated the concept of "total pain" in her writings of 1958 to 1967, including physical, psychological, social, emotional and spiritual elements; Clark shows that it had paradoxical and conflicting implications.
+    refs: [clark1999]
+  - text: Encouraged clinicians to listen to dying patients' own descriptions of pain, and used both case narratives and fragments of patients' words as evidence in arguing for cultural and institutional change.
+    refs: [wood2021]
+conditions: [cancer-pain]
+image:
+  file: history/cicely-saunders.jpg
+  alt: Head-and-shoulders photograph of Cicely Saunders in later life, wearing glasses.
+  caption: Cicely Saunders at the witness seminar "Innovation in Pain Management", 12 December 2002.
+  credit: History of Modern Biomedicine Research Group
+  licence: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Cicely_Saunders_(4x5_cropped).jpg
+review: draft

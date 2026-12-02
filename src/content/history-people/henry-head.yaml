@@ -1,0 +1,15 @@
+name: Henry Head
+roles: [neurologist]
+summary: >-
+  London neurologist who studied referred pain and, with W. H. R. Rivers, the recovery of sensation after cutting a nerve in his own arm.
+contributions:
+  - text: >-
+      Studied disturbances of sensation, with special reference to the pain of visceral disease, in a paper in Brain (1893) that was followed by further parts under the same title.
+    refs: [head1893]
+  - text: >-
+      Had the cutaneous branches of his radial nerve cut in 1903 and was examined by Rivers on 167 days over four years.
+    refs: [compston2009]
+  - text: >-
+      With Rivers and Sherren, proposed "protopathic" and "epicritic" forms of cutaneous sensibility (1905).
+    refs: [head1905]
+review: draft

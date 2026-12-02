@@ -1,0 +1,22 @@
+name: Friedrich Sertürner
+born: 1783
+died: 1841
+roles: [pharmacist]
+summary: >-
+  German pharmacist who isolated morphine from opium, the first alkaloid isolated from a plant.
+image:
+  file: history/friedrich-serturner.jpg
+  alt: Lithograph portrait of Friedrich Sertürner, a man with curly hair in a high-collared coat, seated beside books and an inkwell.
+  caption: Friedrich Sertürner, lithograph by Julius Giere, about 1830.
+  credit: Julius Giere
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Friedrich_Wilhelm_Adam_Sertuerner.jpg
+contributions:
+  - text: >-
+      Reported a crystalline sleep-inducing substance from opium in letters to Trommsdorff's Journal der Pharmacie in 1805 and 1806, and published a fuller account of "Morphium" in 1817.
+    refs: [krishnamurti2016, fairbanks2023]
+  - text: >-
+      Tested doses on himself and three young volunteers, describing effects that ranged from light-headedness to confusion and somnolence.
+    refs: [krishnamurti2016]
+treatments: [opioids]
+review: draft

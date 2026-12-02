@@ -1,0 +1,11 @@
+year: 1979
+title: IASP adopts a definition of pain
+lane: measurement
+summary: >-
+  The IASP Council adopted the definition recommended by its Subcommittee on Taxonomy, chaired by Harold Merskey: "An unpleasant sensory and emotional experience associated with actual or potential tissue damage, or described in terms of such damage." It became accepted globally and was adopted by the World Health Organization.
+refs: [raja2020]
+people: [harold-merskey]
+pages:
+  - label: Defining pain
+    path: philosophy/definition/
+review: draft

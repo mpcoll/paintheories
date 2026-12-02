@@ -1,0 +1,23 @@
+name: Ronald Melzack
+born: 1929
+died: 2019
+roles: [psychologist]
+summary: >-
+  Canadian psychologist at McGill University who proposed the gate control theory with Patrick Wall (1965), devised the McGill Pain Questionnaire and later the neuromatrix theory, and helped found IASP.
+contributions:
+  - text: With Patrick Wall, whom he met at MIT, published the gate control theory in Science in 1965, proposing a spinal gating mechanism influenced by large and small fibre input and by descending signals from the brain.
+    refs: [melzack1965, jeans2020]
+  - text: Developed the McGill Pain Questionnaire from the words patients used to describe their pain, grouped with the biostatistician Warren Torgerson; it became widely used in research and the clinic.
+    refs: [melzack1975, jeans2020]
+  - text: Was among the founders of IASP in the 1970s and its president from 1984 to 1987, and co-founded the McGill/Montreal General Hospital pain clinic, Canada's first multidisciplinary pain centre.
+    refs: [jeans2020]
+theories: [gate-control-theory, three-dimensional-model, neuromatrix-theory]
+instruments: [mcgill-pain-questionnaire]
+image:
+  file: history/ronald-melzack.jpg
+  alt: Ronald Melzack seated in a library, photographed in old age.
+  caption: Ronald Melzack in January 2010.
+  credit: Marty555
+  licence: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Melzack_Ronald.jpg
+review: draft

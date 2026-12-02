@@ -17954,3 +17954,1201 @@
   pages: 22-29
   doi: 10.1080/15265161.2011.652798
   source: crossref
+- id: vincenot2025
+  type: article
+  authors:
+    - Vincenot, M.
+    - Poisbeau, P.
+    - Morel-Ferland, N.
+    - Dumas, G.
+    - Léonard, G.
+  year: 2025
+  title: A 5000-year overview of the history of pain through ancient civilizations to modern pain theories
+  container: PAIN Reports
+  volume: "10"
+  issue: "3"
+  pages: e1241
+  doi: 10.1097/pr9.0000000000001241
+  source: crossref
+- id: tashani2010
+  type: article
+  authors:
+    - Tashani, O.
+    - Johnson, M.
+  year: 2010
+  title: Avicenna's concept of pain
+  container: Libyan Journal of Medicine
+  volume: "5"
+  issue: "1"
+  pages: "5253"
+  doi: 10.3402/ljm.v5i0.5253
+  source: crossref
+- id: white2004
+  type: article
+  authors:
+    - White, A.
+  year: 2004
+  title: A brief history of acupuncture
+  container: Rheumatology
+  volume: "43"
+  issue: "5"
+  pages: 662-663
+  doi: 10.1093/rheumatology/keg005
+  source: crossref
+- id: dave2024
+  type: article
+  authors:
+    - Dave, T.
+    - Habte, A.
+    - Vora, V.
+    - Sheikh, M. Q.
+    - Sanker, V.
+    - Gopal, S. V.
+  year: 2024
+  title: "Sushruta: The Father of Indian Surgical History"
+  container: Plastic and Reconstructive Surgery - Global Open
+  volume: "12"
+  issue: "4"
+  pages: e5715
+  doi: 10.1097/gox.0000000000005715
+  source: crossref
+- id: roby2016
+  type: chapter
+  authors:
+    - Roby, C.
+  year: 2016
+  title: "11 Galen on the Patient’s Role in Pain Diagnosis: Sensation, Consensus, and Metaphor"
+  container: Homo Patiens - Approaches to the Patient in the Ancient World
+  pages: 304-322
+  publisher: BRILL
+  doi: 10.1163/9789004305564_013
+  source: crossref
+- id: langbein1978
+  type: article
+  authors:
+    - Langbein, J. H.
+  year: 1978
+  title: Torture and Plea Bargaining
+  container: The University of Chicago Law Review
+  volume: "46"
+  issue: "1"
+  pages: "3"
+  doi: 10.2307/1599287
+  source: crossref
+- id: cohen1995
+  type: article
+  authors:
+    - Cohen, E.
+  year: 1995
+  title: "Towards a History of European Physical Sensibility: Pain in the Later Middle Ages"
+  container: Science in Context
+  volume: "8"
+  issue: "1"
+  pages: 47-74
+  doi: 10.1017/s0269889700001897
+  source: crossref
+- id: watters2013
+  type: article
+  authors:
+    - Watters, D. A. K.
+  year: 2013
+  title: "Guy de Chauliac: pre-eminent surgeon of the Middle Ages"
+  container: ANZ Journal of Surgery
+  volume: "83"
+  issue: "10"
+  pages: 730-734
+  doi: 10.1111/ans.12349
+  source: crossref
+- id: michaleas2021
+  type: article
+  authors:
+    - Michaleas, S. N.
+    - Laios, K.
+    - Tsoucalas, G.
+    - Androutsos, G.
+  year: 2021
+  title: "Theophrastus Bombastus Von Hohenheim (Paracelsus) (1493–1541): The eminent physician and pioneer of toxicology"
+  container: Toxicology Reports
+  volume: "8"
+  pages: 411-414
+  doi: 10.1016/j.toxrep.2021.02.012
+  source: crossref
+- id: splavski2020
+  type: article
+  authors:
+    - Splavski, B.
+    - Rotim, K.
+    - Boop, F. A.
+    - Gienapp, A. J.
+    - Arnautović, K. I.
+  year: 2020
+  title: "Ambroise Paré: His Contribution to the Future Advancement of Neurosurgery and the Hardships of His Times Affecting His Life and Brilliant Career"
+  container: World Neurosurgery
+  volume: "134"
+  pages: 233-239
+  doi: 10.1016/j.wneu.2019.10.187
+  source: crossref
+- id: finger2003
+  type: article
+  authors:
+    - Finger, S.
+    - Hustwit, M. P.
+  year: 2003
+  title: "Five Early Accounts of Phantom Limb in Context: Paré, Descartes, Lemos, Bell, and Mitchell"
+  container: Neurosurgery
+  volume: "52"
+  issue: "3"
+  pages: 675-686
+  doi: 10.1227/01.neu.0000048478.42020.97
+  source: crossref
+- id: aziz2000
+  type: article
+  authors:
+    - Aziz, E.
+    - Nathan, B.
+    - McKeever, J.
+  year: 2000
+  title: Anesthetic and Analgesic Practices in Avicenna's Canon of Medicine
+  container: The American Journal of Chinese Medicine
+  volume: "28"
+  issue: "01"
+  pages: 147-151
+  doi: 10.1142/s0192415x00000180
+  source: crossref
+- id: stone1763
+  type: article
+  authors:
+    - Stone, E.
+  year: 1763
+  title: XXXII. An account of the success of the bark of the willow in the cure of agues. In a letter to the Right Honourable George Earl of Macclesfield, President of R. S. from the Rev. Mr. Edward Stone, of Chipping-Norton in Oxfordshire
+  container: Philosophical Transactions of the Royal Society of London
+  issue: "53"
+  pages: 195-200
+  doi: 10.1098/rstl.1763.0033
+  source: crossref
+- id: wood2015
+  type: article
+  authors:
+    - Wood, J. N.
+  year: 2015
+  title: "From plant extract to molecular panacea: a commentary on Stone (1763) ‘An account of the success of the bark of the willow in the cure of the agues’"
+  container: "Philosophical Transactions of the Royal Society B: Biological Sciences"
+  volume: "370"
+  issue: "1666"
+  pages: "20140317"
+  doi: 10.1098/rstb.2014.0317
+  source: crossref
+- id: parker2026
+  type: article
+  authors:
+    - Parker, J. D.
+    - Reid, P. M.
+  year: 2026
+  title: James Moore and a quiet beginning of modern regional anaesthesia
+  container: Anaesthesia and Intensive Care
+  volume: "54"
+  issue: 3_suppl
+  pages: 36-43
+  doi: 10.1177/0310057x261486481
+  source: crossref
+- id: kritikos1967
+  type: article
+  authors:
+    - Kritikos, P. G.
+    - Papadaki, S. P.
+  year: 1967
+  title: The history of the poppy and of opium and their expansion in antiquity in the eastern Mediterranean area
+  container: Bulletin on Narcotics
+  volume: 19 (3)
+  pages: 17-38
+  source: manual
+  url: https://www.unodc.org/unodc/en/data-and-analysis/bulletin/bulletin_1967-01-01_3_page004.html
+- id: giuffra2013
+  type: article
+  authors:
+    - Giuffra, V.
+  year: 2013
+  title: Surgical pain management at the Medical School of Salerno (11th-13th centuries)
+  container: Vesalius
+  volume: 19 (1)
+  pages: 31-36
+  source: manual
+- id: conti2013
+  type: article
+  authors:
+    - Conti, A. A.
+  year: 2013
+  title: "Albrecht von Haller: an encyclopaedic cosmopolite in the history of Swiss medicine"
+  container: La Clinica Terapeutica
+  volume: 164 (5)
+  pages: e445-e448
+  source: manual
+- id: haller1755
+  type: book
+  authors:
+    - Haller, A. von
+  year: 1755
+  title: A dissertation on the sensible and irritable parts of animals
+  publisher: J. Nourse
+  source: manual
+  url: https://archive.org/details/b31885986
+- id: burke1757
+  type: book
+  authors:
+    - Burke, E.
+  year: 1757
+  title: A philosophical enquiry into the origin of our ideas of the sublime and beautiful
+  publisher: R. and J. Dodsley
+  source: manual
+  url: https://archive.org/details/bim_eighteenth-century_a-philosophical-enquiry-_burke-edmund_1757
+- id: beccaria1764
+  type: book
+  authors:
+    - Beccaria, C.
+  year: 1764
+  title: Dei delitti e delle pene
+  publisher: "[publisher not named]"
+  source: manual
+  url: https://archive.org/details/bub_gb_Qc2w2id9DXIC
+- id: moore1784
+  type: book
+  authors:
+    - Moore, J.
+  year: 1784
+  title: A method of preventing or diminishing pain in several operations of surgery
+  publisher: T. Cadell
+  source: manual
+  url: https://archive.org/details/b21442186
+- id: bentham1789
+  type: book
+  authors:
+    - Bentham, J.
+  year: 1789
+  title: An introduction to the principles of morals and legislation
+  publisher: T. Payne and Son
+  source: manual
+  url: https://archive.org/details/bim_eighteenth-century_an-introduction-to-the-p_bentham-jeremy_1789
+- id: naderi2003
+  type: article
+  authors:
+    - Naderi, S.
+    - Acar, F.
+    - Mertol, T.
+    - Arda, M. N.
+  year: 2003
+  title: Functional Anatomy of the Spine by Avicenna in His Eleventh Century Treatise Al-Qanun fi al-Tibb (The Canons of Medicine)
+  container: Neurosurgery
+  volume: "52"
+  issue: "6"
+  pages: 1449-1454
+  doi: 10.1227/01.neu.0000064811.30933.7f
+  source: crossref
+- id: wilson2013
+  type: article
+  authors:
+    - Wilson, N.
+  year: 2013
+  title: The Semantics of Pain in Greco-Roman Antiquity
+  container: Journal of the History of the Neurosciences
+  volume: "22"
+  issue: "2"
+  pages: 129-143
+  doi: 10.1080/0964704x.2012.684610
+  source: crossref
+- id: descartes1641
+  type: book
+  authors:
+    - Descartes, R.
+  year: 1641
+  title: Meditationes de prima philosophia
+  publisher: Paris
+  source: manual
+  url: https://en.wikisource.org/wiki/Meditations_on_First_Philosophy/Meditation_VI
+- id: jay2009
+  type: article
+  authors:
+    - Jay, M.
+  year: 2009
+  title: "The atmosphere of heaven: the 1799 nitrous oxide researches reconsidered"
+  container: Notes and Records of the Royal Society
+  volume: "63"
+  issue: "3"
+  pages: 297-309
+  doi: 10.1098/rsnr.2009.0006
+  source: crossref
+- id: west2014
+  type: article
+  authors:
+    - West, J. B.
+  year: 2014
+  title: Humphry Davy, nitrous oxide, the Pneumatic Institution, and the Royal Institution
+  container: American Journal of Physiology-Lung Cellular and Molecular Physiology
+  volume: "307"
+  issue: "9"
+  pages: L661-L667
+  doi: 10.1152/ajplung.00206.2014
+  source: crossref
+- id: davy1800
+  type: book
+  authors:
+    - Davy, H.
+  year: 1800
+  title: Researches, chemical and philosophical; chiefly concerning nitrous oxide, or dephlogisticated nitrous air, and its respiration
+  publisher: J. Johnson
+  source: manual
+  url: https://archive.org/details/researcheschemic00davy
+- id: izuo2004
+  type: article
+  authors:
+    - Izuo, M.
+  year: 2004
+  title: "Medical history: Seishu hanaoka and his success in breast cancer surgery under general anesthesia two hundred years ago"
+  container: Breast Cancer
+  volume: "11"
+  issue: "4"
+  pages: 319-324
+  doi: 10.1007/bf02968037
+  source: crossref
+- id: krishnamurti2016
+  type: article
+  authors:
+    - Krishnamurti, C.
+    - Rao, S.
+  year: 2016
+  title: The isolation of morphine by Serturner
+  container: Indian Journal of Anaesthesia
+  volume: "60"
+  issue: "11"
+  pages: "861"
+  doi: 10.4103/0019-5049.193696
+  source: crossref
+- id: fairbanks2023
+  type: article
+  authors:
+    - Fairbanks, C. A.
+    - Peterson, C. D.
+  year: 2023
+  title: "The opioid receptor: emergence through millennia of pharmaceutical sciences"
+  container: Frontiers in Pain Research
+  volume: "4"
+  pages: "960389"
+  doi: 10.3389/fpain.2023.960389
+  source: crossref
+- id: haridas2013
+  type: article
+  authors:
+    - Haridas, R. P.
+  year: 2013
+  title: Horace Wells’ Demonstration of Nitrous Oxide in Boston
+  container: Anesthesiology
+  volume: "119"
+  issue: "5"
+  pages: 1014-1022
+  doi: 10.1097/aln.0b013e3182a771ea
+  source: crossref
+- id: firth2022
+  type: article
+  authors:
+    - Firth, P. G.
+  year: 2022
+  title: Ether Day Revisited
+  container: Annals of Surgery Open
+  volume: "3"
+  issue: "2"
+  pages: e166
+  doi: 10.1097/as9.0000000000000166
+  source: crossref
+- id: bigelow1846
+  type: article
+  authors:
+    - Bigelow, H. J.
+  year: 1846
+  title: Insensibility during Surgical Operations Produced by Inhalation
+  container: The Boston Medical and Surgical Journal
+  volume: "35"
+  issue: "16"
+  pages: 309-317
+  doi: 10.1056/nejm184611180351601
+  source: crossref
+- id: mckenzie2025
+  type: article
+  authors:
+    - McKenzie, A. G.
+  year: 2025
+  title: Anaesthetic practice and mortality in Scotland compared to England from 1847 to 1914
+  container: Anaesthesia and Intensive Care
+  volume: "53"
+  issue: 4_suppl
+  pages: 6-16
+  doi: 10.1177/0310057x241304419
+  source: crossref
+- id: farr1983
+  type: article
+  authors:
+    - Farr, A. D.
+  year: 1983
+  title: "Religious opposition to obstetric anaesthesia: A Myth?"
+  container: Annals of Science
+  volume: "40"
+  issue: "2"
+  pages: 159-177
+  doi: 10.1080/00033798300200171
+  source: crossref
+- id: tee1984
+  type: article
+  authors:
+    - Tee, G. J.
+  year: 1984
+  title: "Religious opposition to obstetric anaesthesia: Hardly a myth"
+  container: Annals of Science
+  volume: "41"
+  issue: "2"
+  pages: 179-179
+  doi: 10.1080/00033798400200501
+  source: crossref
+- id: snowise2021
+  type: article
+  authors:
+    - Snowise, N. G.
+  year: 2021
+  title: Memorials to John Snow – Pioneer in anaesthesia and epidemiology
+  container: Journal of Medical Biography
+  volume: "31"
+  issue: "1"
+  pages: 47-50
+  doi: 10.1177/09677720211013807
+  source: crossref
+- id: caton2000
+  type: article
+  authors:
+    - Caton, D.
+  year: 2000
+  title: John Snow’s Practice of Obstetric Anesthesia
+  container: Anesthesiology
+  volume: "92"
+  issue: "1"
+  pages: 247-247
+  doi: 10.1097/00000542-200001000-00037
+  source: crossref
+- id: connor1996
+  type: article
+  authors:
+    - Connor, H.
+    - Connor, T.
+  year: 1996
+  title: Did the use of chloroform by Queen Victoria influence its acceptance in obstetric practice?
+  container: Anaesthesia
+  volume: "51"
+  issue: "10"
+  pages: 955-957
+  doi: 10.1111/j.1365-2044.1996.tb14964.x
+  source: crossref
+- id: cronin2020
+  type: article
+  authors:
+    - Cronin, M.
+  year: 2020
+  title: "Anarcha, Betsey, Lucy, and the women whose names were not recorded: The legacy of J Marion Sims"
+  container: Anaesthesia and Intensive Care
+  volume: "48"
+  issue: 3_suppl
+  pages: 6-13
+  doi: 10.1177/0310057x20966606
+  source: crossref
+- id: wall2006
+  type: article
+  authors:
+    - Wall, L. L.
+  year: 2006
+  title: "The medical ethics of Dr J Marion Sims: a fresh look at the historical record"
+  container: Journal of Medical Ethics
+  volume: "32"
+  issue: "6"
+  pages: 346-350
+  doi: 10.1136/jme.2005.012559
+  source: crossref
+- id: ojanuga1993
+  type: article
+  authors:
+    - Ojanuga, D.
+  year: 1993
+  title: The medical ethics of the 'father of gynaecology', Dr J Marion Sims.
+  container: Journal of Medical Ethics
+  volume: "19"
+  issue: "1"
+  pages: 28-31
+  doi: 10.1136/jme.19.1.28
+  source: crossref
+- id: bourke2014
+  type: article
+  authors:
+    - Bourke, J.
+  year: 2014
+  title: "Pain Sensitivity: An Unnatural History from 1800 to 1965"
+  container: Journal of Medical Humanities
+  volume: "35"
+  issue: "3"
+  pages: 301-319
+  doi: 10.1007/s10912-014-9283-7
+  source: crossref
+- id: richards1967
+  type: article
+  authors:
+    - Richards, R. L.
+  year: 1967
+  title: The Term ‘Causalgia’
+  container: Medical History
+  volume: "11"
+  issue: "1"
+  pages: 97-99
+  doi: 10.1017/s0025727300011789
+  source: crossref
+- id: holmes2020
+  type: article
+  authors:
+    - Holmes, T.
+    - Friese, C.
+  year: 2020
+  title: "Making the anaesthetised animal into a boundary object: an analysis of the 1875 Royal Commission on Vivisection"
+  container: History and Philosophy of the Life Sciences
+  volume: "42"
+  issue: "4"
+  pages: "50"
+  doi: 10.1007/s40656-020-00344-9
+  source: crossref
+- id: goerig2012
+  type: article
+  authors:
+    - Goerig, M.
+    - Bacon, D.
+    - van Zundert, A.
+  year: 2012
+  title: Carl Koller, Cocaine, and Local Anesthesia
+  container: Regional Anesthesia and Pain Medicine
+  volume: "37"
+  issue: "3"
+  pages: 318-324
+  doi: 10.1097/aap.0b013e31825051f3
+  source: crossref
+- id: sneader2000
+  type: article
+  authors:
+    - Sneader, W.
+  year: 2000
+  title: "The discovery of aspirin: a reappraisal"
+  container: BMJ
+  volume: "321"
+  issue: "7276"
+  pages: 1591-1594
+  doi: 10.1136/bmj.321.7276.1591
+  source: crossref
+- id: clutton2020
+  type: article
+  authors:
+    - Clutton, R. E.
+  year: 2020
+  title: An Anglocentric History of Anaesthetics and Analgesics in the Refinement of Animal Experiments
+  container: Animals
+  volume: "10"
+  issue: "10"
+  pages: "1933"
+  doi: 10.3390/ani10101933
+  source: crossref
+- id: wulf1998
+  type: article
+  authors:
+    - Wulf, H. F. W.
+  year: 1998
+  title: The Centennial of Spinal Anesthesia
+  container: Anesthesiology
+  volume: "89"
+  issue: "2"
+  pages: 500-506
+  doi: 10.1097/00000542-199808000-00028
+  source: crossref
+- id: head1905
+  type: article
+  authors:
+    - Head, H.
+    - Rivers, W. H. R.
+    - Sherren, J.
+  year: 1905
+  title: The afferent nervous system from a new aspect
+  container: Brain
+  volume: "28"
+  issue: "2"
+  pages: 99-115
+  doi: 10.1093/brain/28.2.99
+  source: crossref
+- id: compston2009
+  type: article
+  authors:
+    - Compston, A.
+  year: 2009
+  title: "A human experiment in nerve division by W. H .R. Rivers MD FRS, Fellow of St John's College, Cambridge and Henry Head MD FRS, Physician to the London Hospital, Brain 1908: 31; 323-450"
+  container: Brain
+  volume: "132"
+  issue: "11"
+  pages: 2903-2905
+  doi: 10.1093/brain/awp288
+  source: crossref
+- id: jones2018
+  type: article
+  authors:
+    - Jones, M. R.
+    - Viswanath, O.
+    - Peck, J.
+    - Kaye, A. D.
+    - Gill, J. S.
+    - Simopoulos, T. T.
+  year: 2018
+  title: A Brief History of the Opioid Epidemic and Strategies for Pain Medicine
+  container: Pain and Therapy
+  volume: "7"
+  issue: "1"
+  pages: 13-21
+  doi: 10.1007/s40122-018-0097-6
+  source: crossref
+- id: taylor2023
+  type: article
+  authors:
+    - Taylor, E.
+  year: 2023
+  title: Hanna Rion and The Weekly Dispatch’s twilight sleep crusade
+  container: Medical Humanities
+  volume: "49"
+  issue: "4"
+  pages: 659-667
+  doi: 10.1136/medhum-2022-012595
+  source: crossref
+- id: shin2025
+  type: article
+  authors:
+    - Shin, J. H.
+  year: 2025
+  title: "Twilight Sleep and Sunrise Slumber: “Painless Childbirth” in Early Twentieth-Century America"
+  container: Korean Journal of Medical History
+  volume: "34"
+  issue: "3"
+  pages: 713-750
+  doi: 10.13081/kjmh.2025.34.713
+  source: crossref
+- id: tan2015
+  type: article
+  authors:
+    - Tan, S.
+    - Kwok, E.
+  year: 2015
+  title: "René Leriche (1879–1955): Innovator of vascular surgery"
+  container: Singapore Medical Journal
+  volume: "56"
+  issue: "04"
+  pages: 184-185
+  doi: 10.11622/smedj.2015056
+  source: crossref
+- id: hardy1940
+  type: article
+  authors:
+    - Hardy, J. D.
+    - Wolff, H. G.
+    - Goodell, H.
+  year: 1940
+  title: "Studies on pain. a new method for measuring pain threshold: observations on spatial summation of pain"
+  container: Journal of Clinical Investigation
+  volume: "19"
+  issue: "4"
+  pages: 649-657
+  doi: 10.1172/jci101168
+  source: crossref
+- id: mogil2022
+  type: article
+  authors:
+    - Mogil, J. S.
+  year: 2022
+  title: The history of pain measurement in humans and animals
+  container: Frontiers in Pain Research
+  volume: "3"
+  pages: "1031058"
+  doi: 10.3389/fpain.2022.1031058
+  source: crossref
+- id: beecher1955
+  type: article
+  authors:
+    - Beecher, H. K.
+  year: 1955
+  title: The powerful placebo
+  container: Journal of the American Medical Association
+  volume: "159"
+  issue: "17"
+  pages: "1602"
+  doi: 10.1001/jama.1955.02960340022006
+  source: crossref
+- id: kienle1997
+  type: article
+  authors:
+    - Kienle, G. S.
+    - Kiene, H.
+  year: 1997
+  title: "The Powerful Placebo Effect: Fact or Fiction?"
+  container: Journal of Clinical Epidemiology
+  volume: "50"
+  issue: "12"
+  pages: 1311-1318
+  doi: 10.1016/s0895-4356(97)00203-5
+  source: crossref
+- id: karassava2024
+  type: article
+  authors:
+    - Karassava, H.
+    - Agorgianitis, L.
+    - Mavrommatis, E.
+  year: 2024
+  title: The Genesis of Multidisciplinary Health Professionals Teams for Pain Management. A History from the Hellenic Antiquity to Modern Palliative Medicine
+  container: Acta Medica Academica
+  doi: 10.5644/ama2006-124.439
+  source: crossref
+- id: paladini2023
+  type: article
+  authors:
+    - Paladini, A.
+    - Gharibo, C.
+    - Khalbous, S.
+    - Salti, A.
+    - Ergönenç, T.
+    - Pasqualucci, A.
+    - Varrassi, G.
+  year: 2023
+  title: Looking Back, Moving Forward in Pain Medicine
+  container: Cureus
+  doi: 10.7759/cureus.44716
+  source: crossref
+- id: clark1999
+  type: article
+  authors:
+    - Clark, D.
+  year: 1999
+  title: "`Total pain', disciplinary power and the body in the work of Cicely Saunders, 1958–1967"
+  container: Social Science & Medicine
+  volume: "49"
+  issue: "6"
+  pages: 727-736
+  doi: 10.1016/s0277-9536(99)00098-2
+  source: crossref
+- id: rattner2023
+  type: article
+  authors:
+    - Rattner, M.
+  year: 2023
+  title: "‘Total pain’: reverence and reconsideration"
+  container: Frontiers in Sociology
+  volume: "8"
+  pages: "1286208"
+  doi: 10.3389/fsoc.2023.1286208
+  source: crossref
+- id: best2010
+  type: article
+  authors:
+    - Best, M.
+    - Neuhauser, D.
+  year: 2010
+  title: "Henry K Beecher: pain, belief and truth at the bedside. The powerful placebo, ethical research and anaesthesia safety"
+  container: BMJ Quality & Safety
+  volume: "19"
+  issue: "5"
+  pages: 466-468
+  doi: 10.1136/qshc.2010.042200
+  source: crossref
+- id: leriche1937
+  type: book
+  authors:
+    - Leriche, R.
+  year: 1937
+  title: La chirurgie de la douleur
+  publisher: Masson
+  source: manual
+  url: https://openlibrary.org/search?q=leriche+chirurgie+douleur
+- id: bonica1953
+  type: book
+  authors:
+    - Bonica, J. J.
+  year: 1953
+  title: The management of pain
+  publisher: Lea & Febiger
+  source: manual
+- id: head1893
+  type: article
+  authors:
+    - Head, H.
+  year: 1893
+  title: On disturbances of sensation with especial reference to the pain of visceral disease
+  container: Brain
+  volume: "16"
+  issue: 1-2
+  pages: 1-133
+  doi: 10.1093/brain/16.1-2.1
+  source: crossref
+- id: pert1973
+  type: article
+  authors:
+    - Pert, C. B.
+    - Snyder, S. H.
+  year: 1973
+  title: "Opiate Receptor: Demonstration in Nervous Tissue"
+  container: Science
+  volume: "179"
+  issue: "4077"
+  pages: 1011-1014
+  doi: 10.1126/science.179.4077.1011
+  source: crossref
+- id: simon1973
+  type: article
+  authors:
+    - Simon, E. J.
+    - Hiller, J. M.
+    - Edelman, I.
+  year: 1973
+  title: Stereospecific Binding of the Potent Narcotic Analgesic [ 3 H]Etorphine to Rat-Brain Homogenate
+  container: Proceedings of the National Academy of Sciences
+  volume: "70"
+  issue: "7"
+  pages: 1947-1949
+  doi: 10.1073/pnas.70.7.1947
+  source: crossref
+- id: terenius1973
+  type: article
+  authors:
+    - Terenius, L.
+  year: 1973
+  title: Stereospecific Interaction Between Narcotic Analgesics and a Synaptic Plasma Membrane Fraction of Rat Cerebral Cortex
+  container: Acta Pharmacologica et Toxicologica
+  volume: "32"
+  issue: 3-4
+  pages: 317-320
+  doi: 10.1111/j.1600-0773.1973.tb01477.x
+  source: crossref
+- id: hughes1975
+  type: article
+  authors:
+    - Hughes, J.
+    - Smith, T. W.
+    - Kosterlitz, H. W.
+    - Fothergill, L. A.
+    - Morgan, B. A.
+    - Morris, H. R.
+  year: 1975
+  title: Identification of two related pentapeptides from the brain with potent opiate agonist activity
+  container: Nature
+  volume: "258"
+  issue: "5536"
+  pages: 577-579
+  doi: 10.1038/258577a0
+  source: crossref
+- id: shealy1967
+  type: article
+  authors:
+    - Shealy, C. N.
+    - Mortimer, J. T.
+    - Reswick, J. B.
+  year: 1967
+  title: Electrical Inhibition of Pain by Stimulation of the Dorsal Columns
+  container: Anesthesia & Analgesia
+  volume: "46"
+  issue: "4"
+  pages: 489???491
+  doi: 10.1213/00000539-196707000-00025
+  source: crossref
+- id: wall1975
+  type: article
+  authors:
+    - Wall, P. D.
+  year: 1975
+  title: Editorial
+  container: Pain
+  volume: "1"
+  issue: "1"
+  pages: 1-2
+  doi: 10.1016/0304-3959(75)90002-0
+  source: crossref
+- id: vanzee2009
+  type: article
+  authors:
+    - Van Zee, A.
+  year: 2009
+  title: "The Promotion and Marketing of OxyContin: Commercial Triumph, Public Health Tragedy"
+  container: American Journal of Public Health
+  volume: "99"
+  issue: "2"
+  pages: 221-227
+  doi: 10.2105/ajph.2007.131714
+  source: crossref
+- id: portenoy1986
+  type: article
+  authors:
+    - Portenoy, R. K.
+    - Foley, K. M.
+  year: 1986
+  title: "Chronic use of opioid analgesics in non-malignant pain: Report of 38 cases"
+  container: Pain
+  volume: "25"
+  issue: "2"
+  pages: 171-186
+  doi: 10.1016/0304-3959(86)90091-6
+  source: crossref
+- id: dowell2016
+  type: article
+  authors:
+    - Dowell, D.
+    - Haegerich, T. M.
+    - Chou, R.
+  year: 2016
+  title: CDC Guideline for Prescribing Opioids for Chronic Pain—United States, 2016
+  container: JAMA
+  volume: "315"
+  issue: "15"
+  pages: "1624"
+  doi: 10.1001/jama.2016.1464
+  source: crossref
+- id: coste2010
+  type: article
+  authors:
+    - Coste, B.
+    - Mathur, J.
+    - Schmidt, M.
+    - Earley, T. J.
+    - Ranade, S.
+    - Petrus, M. J.
+    - Dubin, A. E.
+    - Patapoutian, A.
+  year: 2010
+  title: Piezo1 and Piezo2 Are Essential Components of Distinct Mechanically Activated Cation Channels
+  container: Science
+  volume: "330"
+  issue: "6000"
+  pages: 55-60
+  doi: 10.1126/science.1193270
+  source: crossref
+- id: clark2007
+  type: article
+  authors:
+    - Clark, D.
+  year: 2007
+  title: "From margins to centre: a review of the history of palliative care in cancer"
+  container: The Lancet Oncology
+  volume: "8"
+  issue: "5"
+  pages: 430-438
+  doi: 10.1016/s1470-2045(07)70138-9
+  source: crossref
+- id: wood2021
+  type: article
+  authors:
+    - Wood, J.
+  year: 2021
+  title: Cicely Saunders, ‘Total Pain’ and emotional evidence at the end of life
+  container: Medical Humanities
+  volume: "48"
+  issue: "4"
+  pages: 411-420
+  doi: 10.1136/medhum-2020-012107
+  source: crossref
+- id: charlton2001
+  type: article
+  authors:
+    - Charlton, E.
+  year: 2001
+  title: Patrick David Wall FRS, DM, FRCP.Honorary Member AAGBI, 1925–2001
+  container: Anaesthesia
+  volume: "56"
+  issue: "12"
+  pages: 1202-1202
+  doi: 10.1111/j.1365-2044.2001.02445.x
+  source: crossref
+- id: lawson1988
+  type: article
+  authors:
+    - Lawson, J. R.
+  year: 1988
+  title: More on Newborn Surgery Without Anesthesia
+  container: Birth
+  volume: "15"
+  issue: "1"
+  pages: 36-36
+  doi: 10.1111/j.1523-536x.1988.tb01083.x
+  source: crossref
+- id: anand2020
+  type: article
+  authors:
+    - Anand, K. J. S.
+    - Roue, J.
+    - Rovnaghi, C. R.
+    - Marx, W.
+    - Bornmann, L.
+  year: 2020
+  title: "Historical roots of pain management in infants: A bibliometric analysis using reference publication year spectroscopy"
+  container: Paediatric and Neonatal Pain
+  volume: "2"
+  issue: "2"
+  pages: 22-32
+  doi: 10.1002/pne2.12035
+  source: crossref
+- id: carlson2016
+  type: article
+  authors:
+    - Carlson, C.
+  year: 2016
+  title: "Effectiveness of the World Health Organization Cancer Pain Relief Guidelines: an integrative review"
+  container: Journal of Pain Research
+  volume: Volume 9
+  pages: 515-534
+  doi: 10.2147/jpr.s97759
+  source: crossref
+- id: mularski2006
+  type: article
+  authors:
+    - Mularski, R. A.
+    - White-Chu, F.
+    - Overbay, D.
+    - Miller, L.
+    - Asch, S. M.
+    - Ganzini, L.
+  year: 2006
+  title: Measuring pain as the 5th vital sign does not improve quality of pain management
+  container: Journal of General Internal Medicine
+  volume: "21"
+  issue: "6"
+  pages: 607-612
+  doi: 10.1111/j.1525-1497.2006.00415.x
+  source: crossref
+- id: tompkins2017
+  type: article
+  authors:
+    - Tompkins, D. A.
+    - Hobelmann, J. G.
+    - Compton, P.
+  year: 2017
+  title: "Providing chronic pain management in the “Fifth Vital Sign” Era: Historical and treatment perspectives on a modern-day medical dilemma"
+  container: Drug and Alcohol Dependence
+  volume: "173"
+  pages: S11-S21
+  doi: 10.1016/j.drugalcdep.2016.12.002
+  source: crossref
+- id: jeans2020
+  type: article
+  authors:
+    - Jeans, M. E.
+    - Katz, J.
+    - Taenzer, P.
+  year: 2020
+  title: Remembering Ronald Melzack (1929–2019)
+  container: Canadian Journal of Pain
+  volume: "4"
+  issue: "1"
+  pages: 122-124
+  doi: 10.1080/24740527.2020.1757385
+  source: crossref
+- id: terman1999
+  type: article
+  authors:
+    - Terman, G. W.
+  year: 1999
+  title: "John C. Liebeskind (1935–1997): A tribute"
+  container: Proceedings of the National Academy of Sciences
+  volume: "96"
+  issue: "14"
+  pages: 7631-7634
+  doi: 10.1073/pnas.96.14.7631
+  source: crossref
+- id: loeser2010
+  type: article
+  authors:
+    - Loeser, J. D.
+  year: 2010
+  title: Wilbert E. Fordyce, Ph.D. 1923–2009
+  container: Pain
+  volume: "148"
+  issue: "1"
+  pages: 1-2
+  doi: 10.1016/j.pain.2009.10.028
+  source: crossref
+- id: brady2013
+  type: article
+  authors:
+    - Brady, L. S.
+    - Herkenham, M.
+  year: 2013
+  title: Candace B Pert
+  container: Neuropsychopharmacology
+  volume: "38"
+  issue: "13"
+  pages: 2730-2730
+  doi: 10.1038/npp.2013.269
+  source: crossref
+- id: jones1991
+  type: article
+  authors:
+    - Jones, A. K.
+    - Brown, W. D.
+    - Friston, K. J.
+    - Qi, L. Y.
+    - Frackowiak, R. S.
+  year: 1991
+  title: Cortical and subcortical localization of response to pain in man using positron emission tomography
+  container: "Proceedings of the Royal Society of London. Series B: Biological Sciences"
+  volume: "244"
+  pages: 39-44
+  source: manual
+- id: richmond2005
+  type: article
+  authors:
+    - Richmond, C.
+  year: 2005
+  title: Dame Cicely Saunders
+  container: BMJ
+  volume: "331"
+  pages: "238"
+  source: manual
+- id: iasp1986
+  type: article
+  authors:
+    - International Association for the Study of Pain, Subcommittee on Taxonomy
+  year: 1986
+  title: Classification of chronic pain. Descriptions of chronic pain syndromes and definitions of pain terms
+  container: Pain Supplement
+  volume: "3"
+  pages: S1-226
+  source: manual
+- id: iasp2023
+  type: other
+  authors:
+    - International Association for the Study of Pain
+  year: 2023
+  title: 1973 - 1979 (IASP 50th anniversary history)
+  publisher: IASP
+  source: manual
+  url: https://www.iasp-pain.org/50th-anniversary/1973-1979
+- id: who2019
+  type: other
+  authors:
+    - World Health Organization
+  year: 2019
+  title: World Health Assembly Update, 25 May 2019
+  publisher: World Health Organization
+  source: manual
+  url: https://www.who.int/news/item/25-05-2019-world-health-assembly-update
+- id: nobel2021
+  type: other
+  authors:
+    - Nobel Assembly at Karolinska Institutet
+  year: 2021
+  title: "Press release: The Nobel Prize in Physiology or Medicine 2021"
+  publisher: NobelPrize.org
+  source: manual
+  url: https://www.nobelprize.org/prizes/medicine/2021/press-release/
+- id: who1986
+  type: book
+  authors:
+    - World Health Organization
+  year: 1986
+  title: Cancer pain relief
+  publisher: World Health Organization
+  source: manual

@@ -1,0 +1,17 @@
+name: John Liebeskind
+born: 1935
+died: 1997
+roles: [neuroscientist]
+summary: >-
+  UCLA pain researcher who studied stimulation-produced analgesia and the effects of pain on immune function, helped build the pain research community in North America, and started a collection on the history of pain.
+contributions:
+  - text: With David Mayer, following Reynolds's report of analgesia from midbrain stimulation, studied stimulation-produced analgesia in the rat (1971).
+    refs: [terman1999, reynolds1969]
+  - text: Reported in 1991 that pain inhibits immune function, the basis of his argument that "pain can kill".
+    refs: [terman1999]
+  - text: Attended the 1973 Issaquah meeting at which IASP was formed, served on the IASP council, helped form the American Pain Society and was its president.
+    refs: [terman1999]
+  - text: His papers form the John C. Liebeskind History of Pain Collection at UCLA's Louise M. Darling Biomedical Library.
+    refs: [terman1999]
+theories: [endogenous-modulation-model]
+review: draft

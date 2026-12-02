@@ -1,0 +1,10 @@
+year: 2010
+title: Piezo mechanosensitive channels identified
+lane: biology
+summary: >-
+  Bertrand Coste, Ardem Patapoutian and colleagues identified Piezo1 and Piezo2 as components of mechanically activated cation channels. Knocking down Piezo2 in dorsal root ganglion neurons reduced rapidly adapting mechanically activated currents, linking the channels to touch and, potentially, pain.
+refs: [coste2010]
+pages:
+  - label: Nociceptors and transducers
+    path: biology/periphery/
+review: draft

@@ -1,0 +1,11 @@
+year: 2003
+title: IMMPACT recommends core outcome domains for chronic pain trials
+lane: measurement
+summary: >-
+  Under the Initiative on Methods, Measurement, and Pain Assessment in Clinical Trials (IMMPACT), 27 specialists from academia, government agencies and industry agreed that chronic pain trials should consider six core domains: pain, physical functioning, emotional functioning, participant ratings of improvement and satisfaction, symptoms and adverse events, and participant disposition. Recommended measures for each domain followed in 2005.
+refs: [turk2003, dworkin2005]
+instruments: [numeric-rating-scale, brief-pain-inventory, patient-global-impression-of-change]
+pages:
+  - label: Core outcomes
+    path: assessment/core-outcomes/
+review: draft

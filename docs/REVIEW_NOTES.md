@@ -236,3 +236,33 @@ Replies to objections (batch r, 2026-12-01):
 - The PNAS letters (lieberman2016, wager2016) were read via the PMC web pages, not the PDF.
 - wells2012 concerns clinical prescribing; the reply says so.
 - Removed the is-pain-bad / evaluative item that only summarised the Cutter & Tye and Bain replies, which now sit under Jacobson's objection.
+
+## Pain History (2026-12-02)
+
+1965 to today (batch c):
+- Joint Commission pain standards dated 2001 (Tompkins: "by 2001"); Mularski's reference list gives 2002. Baker 2017 (JAMA) not read.
+- APS "fifth vital sign" dates (1995, 1996, VHA 1999) read via a summarising tool from Mularski 2006.
+- iasp2023 (IASP history page): no publication date visible; 2023 assumed (50th anniversary).
+- Title-only bases: Hoffmann & Tarzian 2001, Shealy 1967. Anand 2020 is a history co-authored by Anand; its claims are attributed, not stated as fact.
+- Pert 1973 "first demonstration" attributed to her obituarists; Simon 1973 and Terenius 1973 cited alongside.
+- WHO ladder steps not listed (the source read does not name them). "Total pain" dated 1958 to 1967 after Clark.
+- Left out for lack of a readable source: the Jeffrey Lawson case details (candidates: J. R. Lawson 1986 letter in Birth, AAP 1987 "Neonatal anesthesia"), Purdue 2020 plea, IOM 2011 report, Huskisson 1974 VAS, Zimmermann 1983 guidelines.
+- Images: CC BY-SA and CC BY images (Saunders, St Christopher's, Wall, Melzack, Nobel diagram) keep their licences, credited and linked on each page; the site's CC BY licence covers text only.
+
+Antiquity to 1799 (batch a):
+- Approximate years where sources give only a century or period: Aristotle (-350), Herophilus and Erasistratus (-300), Roman remedies (50), Galen (150), Avicenna's pain types (1020), late-medieval devotion (1300), House of Wisdom (800), Salerno (1000 to 1299), judicial torture (1250 to 1750).
+- Contested, attributed in the text: opium in Sumerian and Ebers papyrus readings; Paracelsus "is thought to have invented" laudanum; Sushruta's date (about 600 BCE) from one surgical-history review; check against Indology sources.
+- Sources disagree on Galen's death (about 200 vs 216; 216 used, approx) and Paré's birth (1509 vs 1510; 1509 used, approx).
+- vincenot2025 contains errors (e.g. Galen's pain types, a Descartes quotation in the wrong work); used only where other sources agree. Wood 2015's "around 1656" for Stone's willow bark not used.
+- Left out: Sydenham and laudanum, Louis XIV's fistula (1686), dwale, Paré's phantom-limb date, Bentham as a person (no readable sources).
+- Haller has no portrait (Commons rate-limited the download).
+
+1800 to 1964 (batch b):
+- Beecher 1946 has no separate event (it founds the meaning-context-account theory, which the timeline shows automatically); it appears in Beecher's person entry and the era essay.
+- Wells's Boston demonstration: Haridas 2013 (end of January 1845) followed; Firth 2022 says January 1846.
+- J. Marion Sims: historians disagree; both views attributed (Ojanuga, Cronin critical; Wall 2006 says the charges are largely without merit).
+- Religious opposition to anaesthesia (1847) marked as contested; Tee 1984 read by title only.
+- Leriche's 1917 periarterial sympathectomy date from a short "Medicine in Stamps" note (Tan & Kwok 2015) only.
+- Bonica's 1960 multidisciplinary clinic dated from weaker sources (Paladini 2023, Karassava 2024).
+- Aspirin from the Sneader 2000 abstract only (the event notes his reappraisal without naming Eichengrün).
+- Left out: Keele's 1948 pain chart, Rovenstine's 1936 nerve-block clinic, Esdaile and mesmerism, the Brown Dog affair, a primary citation for the Harrison Act.

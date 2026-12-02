@@ -1,0 +1,16 @@
+year: 1973
+title: Opiate receptors demonstrated in the brain
+lane: biology
+summary: >-
+  Three laboratories published binding studies in 1973 showing stereospecific, saturable binding sites for opiate drugs in nervous tissue: Candace Pert and Solomon Snyder with tritiated naloxone, Eric Simon and colleagues with tritiated etorphine, and Lars Terenius with synaptic membranes from rat cortex. Binding paralleled the drugs' pharmacological potency, which supported the existence of specific opiate receptors.
+refs: [pert1973, simon1973, terenius1973]
+people: [candace-pert]
+treatments: [opioids]
+image:
+  file: history/opiate-receptors-1973.jpg
+  alt: Space-filling model of the mu-opioid receptor seen from the top and the side, with a ligand shown in purple entering its binding pocket.
+  caption: Structural model of the mu-opioid receptor, drawn from later structural coordinates; the 1973 studies identified the receptors by drug binding, not by structure.
+  credit: Bensaccount at English Wikipedia
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Mu-opioid_receptor_(GPCR).png
+review: draft

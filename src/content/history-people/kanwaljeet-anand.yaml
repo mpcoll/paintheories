@@ -1,0 +1,13 @@
+name: Kanwaljeet Anand
+roles: [physician, pain researcher]
+summary: >-
+  Showed in the 1980s that newborns mount large stress responses to surgery and that anaesthesia reduces them, and reviewed the evidence that newborns feel pain (1987).
+contributions:
+  - text: Led a randomised trial (1987) in which adding fentanyl to anaesthesia reduced the stress response of preterm babies to surgery; a 2020 bibliometric history that he co-authored calls it the first randomised placebo-controlled trial of neonatal anaesthesia.
+    refs: [anand1987b, anand2020]
+  - text: With Paul Hickey, reviewed the evidence for pain and its effects in the human neonate and fetus (1987).
+    refs: [anand1987]
+  - text: Co-authored a bibliometric history of infant pain management, which finds rapid progress between 1982 and 1992.
+    refs: [anand2020]
+debates: [who-can-feel-pain]
+review: draft

@@ -1,0 +1,10 @@
+year: 1791
+title: Galvani describes electricity in nerve and muscle
+lane: biology
+summary: >-
+  In his Commentary on the Effect of Electricity on Muscular Motion (1791), Luigi Galvani described the bioelectric properties of nerves and muscles in frogs. The work does not concern pain directly, but the electrophysiology that grew from it became one of the main methods for studying the nociceptive system.
+refs: [vincenot2025]
+pages:
+  - label: EEG and pain
+    path: assessment/eeg/
+review: draft

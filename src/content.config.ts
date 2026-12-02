@@ -5,6 +5,7 @@ import { KINDS, DOMAINS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS, EVI
 import { FAMILIES, REGIONS, DESCRIPTORS, DESCRIPTOR_ROLES } from './data/conditions-taxonomy';
 import { MODALITIES, TARGETS, GROUPS, EFFECT_SIZES, CERTAINTY, RECOMMENDATIONS, GUIDELINES } from './data/treatments-taxonomy';
 import { PHIL_AREAS, CASE_KINDS, FITS } from './data/philosophy-taxonomy';
+import { LANES, ERAS, ESSAY_KINDS } from './data/history-taxonomy';
 import { CATEGORIES, CONSTRUCTS, POPULATIONS, SETTINGS, IMMPACT_DOMAINS, PROPERTY_KINDS, AVAILABILITY, MODEL_MODALITIES, MODEL_TISSUES, MODEL_USES, PARADIGM_FAMILIES } from './data/assessment-taxonomy';
 
 /**
@@ -513,4 +514,70 @@ const glossary = defineCollection({
   }),
 });
 
-export const collections = { references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments, painModels, painParadigms, debates, philCases, glossary };
+const historyImage = z.object({
+  file: z.string(), // path under public/, e.g. history/ether-1846.jpg
+  alt: z.string(),
+  caption: z.string(),
+  credit: z.string(), // author or institution as stated by the source
+  licence: z.string(), // e.g. Public domain, CC0, CC BY 4.0, exactly as stated by the source
+  source: z.url(), // page where the licence is stated
+});
+const siteLinks = {
+  theories: z.array(reference('theories')).default([]),
+  treatments: z.array(reference('treatments')).default([]),
+  instruments: z.array(reference('instruments')).default([]),
+  conditions: z.array(reference('conditions')).default([]),
+  debates: z.array(reference('debates')).default([]),
+  pages: z.array(z.object({ label: z.string(), path: z.string() })).default([]),
+};
+const historyEvents = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/history-events' }),
+  schema: z.object({
+    year: z.number().int(), // negative = BCE
+    endYear: z.number().int().optional(),
+    approx: z.boolean().default(false), // the source gives an approximate date
+    title: z.string(),
+    lane: z.enum(keys(LANES)),
+    summary: z.string().max(500),
+    refs: z.array(reference('references')).min(1),
+    people: z.array(reference('historyPeople')).default([]),
+    image: historyImage.optional(),
+    ...siteLinks,
+    review: z.enum(['stub', 'draft', 'reviewed']).default('draft'),
+  }),
+});
+const historyPeople = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/history-people' }),
+  schema: z.object({
+    name: z.string(),
+    born: z.number().int().optional(),
+    died: z.number().int().optional(),
+    approx: z.boolean().default(false),
+    roles: z.array(z.string()).min(1), // e.g. physician, philosopher, anaesthetist
+    summary: z.string().max(400),
+    contributions: z.array(z.object({ text: z.string(), refs: z.array(reference('references')).min(1) })).min(1),
+    image: historyImage.optional(),
+    ...siteLinks,
+    review: z.enum(['stub', 'draft', 'reviewed']).default('draft'),
+  }),
+});
+const historyEssays = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/history-essays' }),
+  schema: z.object({
+    title: z.string(),
+    kind: z.enum(keys(ESSAY_KINDS)),
+    era: z.enum(keys(ERAS)),
+    order: z.number().int(),
+    year: z.number().int().optional(), // for turning points
+    summary: z.string().max(500),
+    events: z.array(reference('historyEvents')).default([]),
+    people: z.array(reference('historyPeople')).default([]),
+    image: historyImage.optional(),
+    ...siteLinks,
+    references: z.array(reference('references')).default([]),
+    review: z.enum(['stub', 'draft', 'reviewed']).default('draft'),
+    updated: z.coerce.date(),
+  }),
+});
+
+export const collections = { references, mechanisms, theories, gaps, circuitStations, circuitPathways, fibreTypes, transducers, inflammatoryMediators, conditions, imagingMethods, imagingFindings, painSignatures, treatments, instruments, painModels, painParadigms, debates, philCases, glossary, historyEvents, historyPeople, historyEssays };

@@ -141,3 +141,9 @@ without a DOI are marked `source: manual`.
 - Questions: what is pain?, is pain necessarily bad?, where is pain?, is social pain really pain?, can pain be known from outside?, who can feel pain?, what do we owe people in pain?, whose pain is believed?, how have traditions understood pain and suffering?
 - Added 2026-12-01: argument maps on each debate page, glossary, reading paths, more cases.
 - Added 2026-12-01: sourced replies to objections (argument trees) and /philosophy/map/ linking questions, theories and cases.
+
+## Pain History module (started 2026-12-02)
+
+- Decisions: equal weight to science and medicine and to social and cultural history; non-Western traditions as brief notes; unethical episodes included; openly licensed images; keep the Theories timeline and pull theory years into the history timeline.
+- `/history/`: six-lane timeline, era cards, turning points, people, all events by era. `/history/<essay>/`: six era essays and three turning points (ether 1846, gate control 1965, neonatal pain 1987). `/history/people/`.
+- Next: more turning points (WHO ladder, opioid crisis), primary-source excerpts, deeper non-Western history, Jeffrey Lawson case once sources are read.

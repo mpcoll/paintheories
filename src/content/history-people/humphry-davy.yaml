@@ -1,0 +1,19 @@
+name: Humphry Davy
+roles: [chemist]
+summary: >-
+  Chemist at the Medical Pneumatic Institution in Bristol whose 1800 book on nitrous oxide suggested that the gas might be used to prevent pain in surgery.
+image:
+  file: history/humphry-davy.jpg
+  alt: Engraved portrait of Humphry Davy seated at a desk with a quill, papers and a safety lamp, with his coat of arms and signature.
+  caption: Humphry Davy, stipple engraving by W. T. Fry, 1825, after a portrait by Thomas Phillips.
+  credit: Wellcome Collection
+  licence: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Sir_Humphry_Davy._Stipple_engraving_by_W._T._Fry,_1825,_afte_Wellcome_V0001498.jpg
+contributions:
+  - text: >-
+      Described the chemistry of nitrous oxide and the effects of breathing it, including on himself, in Researches, Chemical and Philosophical (1800).
+    refs: [davy1800]
+  - text: >-
+      Wrote that nitrous oxide "appears capable of destroying physical pain" and "may probably be used with advantage during surgical operations in which no great effusion of blood takes place".
+    refs: [davy1800]
+review: draft

@@ -1,0 +1,15 @@
+year: 1846
+title: Ether anaesthesia demonstrated at Massachusetts General Hospital
+lane: treatment
+summary: >-
+  On 16 October 1846 the Boston dentist William Morton gave sulphuric ether to Edward Gilbert Abbott while the surgeon John Collins Warren operated on his neck. The hospital record shows the effect was incomplete: Abbott moved and cried out, but later said he had felt no pain. Further operations followed, and Henry Bigelow's report of four cases, published on 18 November 1846, carried the news to Europe within weeks.
+refs: [firth2022, bigelow1846]
+people: [william-morton]
+image:
+  file: history/ether-anaesthesia-1846.jpg
+  alt: Painting of a crowded operating theatre in which surgeons in dark coats stand around a seated patient while a man holds an inhaler near his face.
+  caption: Robert C. Hinckley's painting of the operation of 16 October 1846, made decades later (between 1882 and 1893).
+  credit: Robert C. Hinckley
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Ether_Day,_or_The_First_Operation_with_Ether_by_Robert_C._Hinckley.jpg
+review: draft

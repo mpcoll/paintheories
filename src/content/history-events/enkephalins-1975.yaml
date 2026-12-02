@@ -1,0 +1,16 @@
+year: 1975
+title: Enkephalins identified as natural ligands of opiate receptors
+lane: biology
+summary: >-
+  John Hughes, Hans Kosterlitz and colleagues identified enkephalin, a natural ligand for opiate receptors, as two related pentapeptides, Met-enkephalin and Leu-enkephalin, by sequencing the natural peptide and comparing it with synthetic versions. The body was thus shown to make its own opiate-like substances.
+refs: [hughes1975]
+theories: [endogenous-modulation-model]
+treatments: [opioids]
+image:
+  file: history/enkephalins-1975.jpg
+  alt: Chemical structure diagram of the pentapeptide Met-enkephalin.
+  caption: Chemical structure of Met-enkephalin (Tyr-Gly-Gly-Phe-Met), one of the two pentapeptides identified in 1975.
+  credit: Vortioxetine
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Met-enkephalin_Structure.svg
+review: draft

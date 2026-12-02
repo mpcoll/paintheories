@@ -1,0 +1,16 @@
+name: Carl Koller
+roles: [ophthalmologist]
+summary: >-
+  Viennese ophthalmologist who introduced cocaine as a local anaesthetic for eye surgery in 1884.
+image:
+  file: history/carl-koller.jpg
+  alt: Photograph of Carl Koller, a man with a moustache wearing a suit and tie.
+  caption: Carl Koller, photographed in 1909.
+  credit: Wellcome Collection
+  licence: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Carl_Koller._Photograph,_1909._Wellcome_V0026652.jpg
+contributions:
+  - text: >-
+      Placed a cocaine solution on the cornea and produced insensibility (1884), the start of modern local anaesthesia; a priority dispute followed.
+    refs: [goerig2012]
+review: draft

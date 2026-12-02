@@ -1,0 +1,10 @@
+year: 1955
+title: Beecher's "The Powerful Placebo"
+lane: measurement
+summary: >-
+  Henry Beecher pooled 15 trials of different conditions and claimed that 35% of 1082 patients were satisfactorily relieved by placebo alone, arguing that placebo controls were essential to separate drug effects from suggestion. The paper became the most cited placebo reference. A reanalysis by Kienle and Kiene in 1997 found no evidence of a placebo effect in the cited studies, attributing the improvements to spontaneous recovery, regression to the mean and other factors.
+refs: [beecher1955, kienle1997]
+people: [henry-beecher]
+theories: [expectancy-placebo-analgesia]
+treatments: [open-label-placebo]
+review: draft

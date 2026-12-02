@@ -1,0 +1,85 @@
+---
+import { getEntries, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import { url, formatReference, resolveRefs } from '../../lib/data';
+import { getEssays, essayUrl, personUrl, fmtYear, type HEssay } from '../../lib/history';
+import { ERAS, ESSAY_KINDS, LANES, LANE_COLOUR } from '../../data/history-taxonomy';
+
+export async function getStaticPaths() {
+  const all = await getEssays();
+  return all.map((e) => ({ params: { id: e.id }, props: { essay: e, all } }));
+}
+const { essay, all } = Astro.props as { essay: HEssay; all: HEssay[] };
+const d = essay.data;
+const { Content } = await render(essay);
+const events = (d.events.length ? ((await getEntries(d.events)) as any[]) : []).sort((a, b) => a.data.year - b.data.year);
+const people = d.people.length ? ((await getEntries(d.people)) as any[]) : [];
+const theories = d.theories.length ? ((await getEntries(d.theories)) as any[]) : [];
+const treatments = d.treatments.length ? ((await getEntries(d.treatments)) as any[]) : [];
+const refs = await resolveRefs([...new Set([...d.references, ...events.flatMap((e) => e.data.refs)].map((r) => r.id))].map((id) => ({ id, collection: 'references' })));
+const sortedRefs = [...refs].sort((a, b) => a.data.authors[0].localeCompare(b.data.authors[0]) || a.data.year - b.data.year);
+const sameKind = all.filter((e) => e.data.kind === d.kind);
+const idx = sameKind.findIndex((e) => e.id === essay.id);
+const prev = sameKind[idx - 1], next = sameKind[idx + 1];
+const reviewLabel = { stub: 'Stub: only the basic facts are filled in.', draft: 'Draft: not yet reviewed by a domain expert.', reviewed: '' }[d.review];
+---
+
+<Base title={d.title} description={d.summary}>
+  <p class="crumbs"><a href={url('history/')}>Pain History</a> / {ESSAY_KINDS[d.kind].label}</p>
+  <header class="h-head">
+    <p class="eyebrow">{ESSAY_KINDS[d.kind].label} · {ERAS[d.era].label}{d.year && <> · {d.year}</>}</p>
+    <h1>{d.title}</h1>
+    <p class="lede">{d.summary}</p>
+  </header>
+  {reviewLabel && <div data-pagefind-ignore><Notice>{reviewLabel} Spotted an error? <a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>Report it on GitHub</a>.</Notice></div>}
+
+  {d.image && (
+    <figure class="hero">
+      <img src={url(d.image.file)} alt={d.image.alt} />
+      <figcaption>{d.image.caption} <a href={d.image.source}>{d.image.credit}, {d.image.licence}</a></figcaption>
+    </figure>
+  )}
+
+  <div class="theory-layout">
+    <article class="prose article">
+      <Content />
+      {events.length > 0 && <>
+        <h2 id="events">Events</h2>
+        <ol class="mini">
+          {events.map((e) => <li style={`--c:${LANE_COLOUR[e.data.lane]}`}><span class="my">{fmtYear(e.data.year, e.data.approx)}</span> <a href={url(`history/#e-${e.id}`)}>{e.data.title}</a> <span class="ml">{LANES[e.data.lane as keyof typeof LANES].label}</span></li>)}
+        </ol>
+      </>}
+      <h2 id="references">References</h2>
+      <ul class="refs">
+        {sortedRefs.map((r) => { const f = formatReference(r.data); return <li>{f.text} {f.doiUrl ? <a class="doi" href={f.doiUrl}>DOI ↗</a> : r.data.url && <a class="doi" href={r.data.url}>Link ↗</a>}</li>; })}
+      </ul>
+      <p class="muted" style="font-size:.85rem">Last updated {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/history-essays/${essay.id}.md`}>View source</a></p>
+      <nav class="pn-nav" aria-label={`Other ${ESSAY_KINDS[d.kind].label.toLowerCase()}s`}>
+        {prev ? <a href={essayUrl(prev.id)}>← {prev.data.title}</a> : <span></span>}
+        {next && <a href={essayUrl(next.id)}>{next.data.title} →</a>}
+      </nav>
+    </article>
+    <aside class="side" data-pagefind-ignore>
+      {people.length > 0 && <section class="card"><h2>People</h2><ul>{people.map((p) => <li><a href={personUrl(p.id)}>{p.data.name}</a></li>)}</ul></section>}
+      {theories.length > 0 && <section class="card"><h2>Theories</h2><ul>{theories.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></li>)}</ul></section>}
+      {treatments.length > 0 && <section class="card"><h2>Treatments today</h2><ul>{treatments.map((t) => <li><a href={url(`treatments/${t.id}/`)}>{t.data.title}</a></li>)}</ul></section>}
+      {d.pages.length > 0 && <section class="card"><h2>Elsewhere on the site</h2><ul>{d.pages.map((p) => <li><a href={url(p.path)}>{p.label}</a></li>)}</ul></section>}
+      <section class="card"><h2>{ESSAY_KINDS[d.kind].label}s</h2><ul>{sameKind.map((e) => <li>{e.id === essay.id ? <strong>{e.data.title}</strong> : <a href={essayUrl(e.id)}>{e.data.title}</a>}</li>)}</ul></section>
+    </aside>
+  </div>
+
+  <style>
+    .h-head { max-width: 52rem; }
+    .hero { margin: 0 0 1.6rem; max-width: 52rem; }
+    .hero img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 10px; display: block; }
+    .hero figcaption { font-size: .78rem; color: var(--ink-3); margin-top: .3rem; }
+    .hero a, .mini a, .pn-nav a { text-decoration: none; }
+    .article { min-width: 0; }
+    .mini { list-style: none; padding: 0; display: grid; gap: .3rem; }
+    .mini li { border-left: 3px solid var(--c); padding-left: .6rem; }
+    .my { font: 600 .86rem var(--mono); color: var(--ink-2); margin-right: .3rem; }
+    .ml { font-size: .74rem; color: var(--ink-3); }
+    .pn-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; font-size: .9rem; }
+  </style>
+</Base>

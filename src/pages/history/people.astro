@@ -1,0 +1,61 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, cite, resolveRefs } from '../../lib/data';
+import { getPeople, fmtYear } from '../../lib/history';
+
+const people = await getPeople();
+const events = await getCollection('historyEvents');
+const refs = await resolveRefs([...new Set(people.flatMap((p) => p.data.contributions.flatMap((c) => c.refs.map((r) => r.id))))].map((id) => ({ id, collection: 'references' })));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : x.data.url ?? url(`references/#${x.id}`), title: x.data.title }]));
+const thIds = [...new Set(people.flatMap((p) => p.data.theories.map((t) => t.id)))];
+const thName = new Map(thIds.length ? ((await getEntries(thIds.map((id) => ({ collection: 'theories' as const, id })))) as any[]).map((t) => [t.id, t.data.shortTitle ?? t.data.title]) : []);
+const evFor = (pid: string) => events.filter((e) => e.data.people.some((p) => p.id === pid)).sort((a, b) => a.data.year - b.data.year);
+---
+
+<Base title="People in the history of pain" description="Physicians, scientists, philosophers and others whose work shaped how pain was understood and treated, with sourced contributions.">
+  <header class="page-head">
+    <p class="eyebrow">Pain History · people</p>
+    <h1>People</h1>
+    <p class="lede">{people.length} people whose work shaped how pain was explained, treated, measured or cared for, in order of birth. Each contribution is sourced.</p>
+  </header>
+
+  <div class="pp">
+    {people.map((p) => { const d = p.data; return (
+      <article class="card pc" id={`p-${p.id}`}>
+        {d.image && <figure><img src={url(d.image.file)} alt={d.image.alt} loading="lazy" /><figcaption><a href={d.image.source}>{d.image.credit}, {d.image.licence}</a></figcaption></figure>}
+        <div class="pc-b">
+          <h2>{d.name}</h2>
+          <p class="pc-y">{d.born !== undefined ? fmtYear(d.born, d.approx) : '?'}{d.died !== undefined ? `–${d.died < 0 ? fmtYear(d.died) : d.died}` : ''} · {d.roles.join(', ')}</p>
+          <p class="pc-s">{d.summary}</p>
+          <ul class="pc-c">{d.contributions.map((c) => <li>{c.text} <span class="refl">{c.refs.map((r, k) => { const x = rl.get(r.id)!; return <>{k > 0 && '; '}<a href={x.href} title={x.title}>{x.label}</a></>; })}</span></li>)}</ul>
+          {(evFor(p.id).length > 0 || d.theories.length > 0 || d.pages.length > 0) && (
+            <p class="pc-x">
+              {evFor(p.id).map((e) => <a href={url(`history/#e-${e.id}`)}>{fmtYear(e.data.year, e.data.approx)}: {e.data.title}</a>)}
+              {d.theories.map((t) => <a href={url(`theories/${t.id}/`)}>{thName.get(t.id) ?? t.id}</a>)}
+              {d.pages.map((g) => <a href={url(g.path)}>{g.label}</a>)}
+            </p>
+          )}
+        </div>
+      </article>
+    ); })}
+  </div>
+
+  <style>
+    .pp { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 1rem; }
+    .pc { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; padding: 1rem 1.1rem; scroll-margin-top: 5rem; }
+    .pc:not(:has(figure)) { grid-template-columns: minmax(0, 1fr); }
+    .pc:target { outline: 2px solid var(--accent); }
+    .pc figure { margin: 0; width: 110px; }
+    @media (max-width: 480px) { .pc { grid-template-columns: minmax(0, 1fr); } .pc figure { width: 140px; } }
+    .pc figure img { width: 100%; height: auto; border-radius: 6px; display: block; }
+    .pc figcaption { font-size: .66rem; color: var(--ink-3); margin-top: .2rem; }
+    .pc figcaption a, .pc-c a, .pc-x a { text-decoration: none; }
+    .pc h2 { margin: 0; font-size: 1.15rem; }
+    .pc-y { margin: .1rem 0 .4rem; font-size: .82rem; color: var(--ink-3); }
+    .pc-s { margin: 0 0 .4rem; font-size: .92rem; }
+    .pc-c { margin: 0; padding-left: 1rem; display: grid; gap: .3rem; font-size: .86rem; color: var(--ink-2); }
+    .refl { font-size: .76rem; color: var(--ink-3); }
+    .pc-x { display: flex; flex-wrap: wrap; gap: .2rem .8rem; margin: .5rem 0 0; font-size: .8rem; }
+  </style>
+</Base>
