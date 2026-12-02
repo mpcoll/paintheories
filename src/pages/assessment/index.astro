@@ -4,6 +4,16 @@ import { url } from '../../lib/data';
 import { getCollection } from 'astro:content';
 import { getInstruments, instrumentUrl, CATEGORY_ORDER, CONSTRUCT_ORDER, POPULATION_ORDER } from '../../lib/assessment';
 import { CATEGORIES, CONSTRUCTS, POPULATIONS, SETTINGS, AVAILABILITY } from '../../data/assessment-taxonomy';
+import { getLang, tr, t, vocab } from '../../i18n';
+import { CATEGORIES_FR, CONSTRUCTS_FR, POPULATIONS_FR, SETTINGS_FR, AVAILABILITY_FR } from '../../i18n/vocab/assessment';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const CAT = vocab(lang, CATEGORIES, CATEGORIES_FR);
+const CON = vocab(lang, CONSTRUCTS, CONSTRUCTS_FR);
+const POP = vocab(lang, POPULATIONS, POPULATIONS_FR);
+const SET = vocab(lang, SETTINGS, SETTINGS_FR);
+const AV = vocab(lang, AVAILABILITY, AVAILABILITY_FR);
 
 const instruments = await getInstruments();
 const cats = CATEGORY_ORDER.filter((c) => instruments.some((i) => i.data.category === c));
@@ -17,65 +27,65 @@ const nParadigms = (await getCollection('painParadigms')).length;
 const nSet = (k: string) => instruments.filter((i) => (i.data.settings as string[]).includes(k)).length;
 ---
 
-<Base title="Pain assessment" description="How pain is measured in the clinic and in the laboratory: rating scales, questionnaires, observational scales, experimental pain models, psychophysics, reflex, autonomic and brain responses.">
+<Base title={T('Pain assessment', 'Évaluation de la douleur')} description={T('How pain is measured in the clinic and in the laboratory: rating scales, questionnaires, observational scales, experimental pain models, psychophysics, reflex, autonomic and brain responses.', 'Comment la douleur est mesurée en clinique et en laboratoire : échelles d’évaluation, questionnaires, échelles d’observation, modèles expérimentaux de douleur, psychophysique, réponses réflexes, autonomes et cérébrales.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Assessment</p>
-    <h1>Measuring pain</h1>
-    <p class="lede">Pain is private, so every measure is indirect: a rating, a questionnaire, an observer's judgement, a response to a controlled stimulus, a reflex or a recording of the brain. Clinicians measure the pain a person brings; experimenters create pain under control and measure the response. {instruments.length} measures, with what each captures, in whom it was tested, its measurement properties as the sources report them, and its terms of use.</p>
+    <p class="eyebrow">{t(lang, 'mod.assessment')}</p>
+    <h1>{T('Measuring pain', 'Mesurer la douleur')}</h1>
+    <p class="lede">{T(`Pain is private, so every measure is indirect: a rating, a questionnaire, an observer's judgement, a response to a controlled stimulus, a reflex or a recording of the brain. Clinicians measure the pain a person brings; experimenters create pain under control and measure the response. ${instruments.length} measures, with what each captures, in whom it was tested, its measurement properties as the sources report them, and its terms of use.`, `La douleur est privée : toute mesure est donc indirecte, qu’il s’agisse d’une évaluation, d’un questionnaire, du jugement d’une personne qui observe, d’une réponse à un stimulus contrôlé, d’un réflexe ou d’un enregistrement du cerveau. En clinique, on mesure la douleur qu’une personne apporte; en recherche expérimentale, on crée une douleur contrôlée et on mesure la réponse. ${instruments.length} mesures, avec ce que chacune saisit, chez qui elle a été testée, ses propriétés de mesure telles que les sources les rapportent et ses conditions d’utilisation.`)}</p>
   </header>
 
   <div class="sides">
     <section class="side-c card">
-      <p class="side-h">Clinical assessment <span>{nSet('clinical')} measures</span></p>
-      <p class="side-d">Questionnaires, rating scales and observation for people with pain, in care and in clinical trials.</p>
-      <nav class="jump" aria-label="Clinical assessment">
-        <a class="jc" href={url('assessment/core-outcomes/')}><strong>Core outcomes</strong><span>The IMMPACT domains chronic pain trials should measure.</span></a>
-        <a class="jc" href={url('assessment/meaningful-change/')}><strong>Meaningful change</strong><span>How much a pain score has to fall to matter.</span></a>
-        <a class="jc" href={url('assessment/?setting=clinical')}><strong>Clinical measures</strong><span>The map below, filtered to the clinic.</span></a>
+      <p class="side-h">{T('Clinical assessment', 'Évaluation clinique')} <span>{T(`${nSet('clinical')} measures`, `${nSet('clinical')} mesures`)}</span></p>
+      <p class="side-d">{T('Questionnaires, rating scales and observation for people with pain, in care and in clinical trials.', 'Questionnaires, échelles d’évaluation et observation pour les personnes qui ont de la douleur, en soins et dans les essais cliniques.')}</p>
+      <nav class="jump" aria-label={T('Clinical assessment', 'Évaluation clinique')}>
+        <a class="jc" href={url('assessment/core-outcomes/')}><strong>{t(lang, 'sub.coreOutcomes')}</strong><span>{T('The IMMPACT domains chronic pain trials should measure.', 'Les domaines IMMPACT que les essais sur la douleur chronique devraient mesurer.')}</span></a>
+        <a class="jc" href={url('assessment/meaningful-change/')}><strong>{t(lang, 'sub.meaningfulChange')}</strong><span>{T('How much a pain score has to fall to matter.', 'De combien un score de douleur doit baisser pour que cela compte.')}</span></a>
+        <a class="jc" href={url('assessment/?setting=clinical')}><strong>{T('Clinical measures', 'Mesures cliniques')}</strong><span>{T('The map below, filtered to the clinic.', 'Le tableau ci-dessous, filtré pour la clinique.')}</span></a>
       </nav>
     </section>
     <section class="side-c card">
-      <p class="side-h">Experimental assessment <span>{nSet('experimental')} measures · {nModels} pain models · {nParadigms} paradigms</span></p>
-      <p class="side-d">Controlled painful stimuli in the laboratory and the responses they evoke: ratings, thresholds, reflexes, autonomic and brain responses.</p>
-      <nav class="jump" aria-label="Experimental assessment">
-        <a class="jc" href={url('assessment/experimental/')}><strong>Experimental pain models</strong><span>Heat, cold, pressure, ischaemia, capsaicin, saline and more: what each models.</span></a>
-        <a class="jc" href={url('assessment/paradigms/')}><strong>Experimental paradigms</strong><span>Placebo, nocebo, cues, conditioning, relief learning, emotion, social support, distraction: designs that change pain.</span></a>
-        <a class="jc" href={url('assessment/psychophysics/')}><strong>Psychophysics</strong><span>Thresholds, ratings, sensory profiles, summation and modulation.</span></a>
-        <a class="jc" href={url('assessment/eeg/')}><strong>EEG</strong><span>Evoked potentials and oscillations to brief and sustained pain; resting markers.</span></a>
-        <a class="jc" href={url('assessment/?setting=experimental')}><strong>Experimental measures</strong><span>The map below, filtered to the laboratory.</span></a>
+      <p class="side-h">{T('Experimental assessment', 'Évaluation expérimentale')} <span>{T(`${nSet('experimental')} measures · ${nModels} pain models · ${nParadigms} paradigms`, `${nSet('experimental')} mesures · ${nModels} modèles de douleur · ${nParadigms} paradigmes`)}</span></p>
+      <p class="side-d">{T('Controlled painful stimuli in the laboratory and the responses they evoke: ratings, thresholds, reflexes, autonomic and brain responses.', 'Des stimulus douloureux contrôlés en laboratoire et les réponses qu’ils évoquent : évaluations, seuils, réflexes, réponses autonomes et cérébrales.')}</p>
+      <nav class="jump" aria-label={T('Experimental assessment', 'Évaluation expérimentale')}>
+        <a class="jc" href={url('assessment/experimental/')}><strong>{T('Experimental pain models', 'Modèles expérimentaux de douleur')}</strong><span>{T('Heat, cold, pressure, ischaemia, capsaicin, saline and more: what each models.', 'Chaleur, froid, pression, ischémie, capsaïcine, solution saline et plus : ce que chacun modélise.')}</span></a>
+        <a class="jc" href={url('assessment/paradigms/')}><strong>{T('Experimental paradigms', 'Paradigmes expérimentaux')}</strong><span>{T('Placebo, nocebo, cues, conditioning, relief learning, emotion, social support, distraction: designs that change pain.', 'Placebo, nocebo, indices, conditionnement, apprentissage par le soulagement, émotion, soutien social, distraction : des devis qui modifient la douleur.')}</span></a>
+        <a class="jc" href={url('assessment/psychophysics/')}><strong>{t(lang, 'sub.psychophysics')}</strong><span>{T('Thresholds, ratings, sensory profiles, summation and modulation.', 'Seuils, évaluations, profils sensoriels, sommation et modulation.')}</span></a>
+        <a class="jc" href={url('assessment/eeg/')}><strong>{t(lang, 'sub.eeg')}</strong><span>{T('Evoked potentials and oscillations to brief and sustained pain; resting markers.', 'Potentiels évoqués et oscillations lors de douleurs brèves et soutenues; marqueurs au repos.')}</span></a>
+        <a class="jc" href={url('assessment/?setting=experimental')}><strong>{T('Experimental measures', 'Mesures expérimentales')}</strong><span>{T('The map below, filtered to the laboratory.', 'Le tableau ci-dessous, filtré pour le laboratoire.')}</span></a>
       </nav>
     </section>
   </div>
 
   <section id="am" data-pop="">
     <div class="am-bar" data-pagefind-ignore>
-      <h2>What can be measured</h2>
+      <h2>{T('What can be measured', 'Ce qui peut être mesuré')}</h2>
       <div class="am-filters">
-      <div class="pop seg" role="group" aria-label="Setting">
-        <span class="pop-l">Setting</span>
-        <button type="button" data-s="" aria-pressed="true">All</button>
-        {Object.entries(SETTINGS).map(([k, v]) => <button type="button" data-s={k} aria-pressed="false" title={v.description}>{v.label}</button>)}
+      <div class="pop seg" role="group" aria-label={T('Setting', 'Contexte')}>
+        <span class="pop-l">{T('Setting', 'Contexte')}</span>
+        <button type="button" data-s="" aria-pressed="true">{T('All', 'Tous')}</button>
+        {(Object.keys(SETTINGS) as (keyof typeof SETTINGS)[]).map((k) => <button type="button" data-s={k} aria-pressed="false" title={SET(k).description}>{SET(k).label}</button>)}
       </div>
-      <div class="pop popf" role="group" aria-label="Population">
-        <span class="pop-l">Population</span>
-        <button type="button" data-p="" aria-pressed="true">All</button>
-        {pops.map((p) => <button type="button" data-p={p} aria-pressed="false" title={POPULATIONS[p].description}>{POPULATIONS[p].label}</button>)}
+      <div class="pop popf" role="group" aria-label={T('Population', 'Population')}>
+        <span class="pop-l">{T('Population', 'Population')}</span>
+        <button type="button" data-p="" aria-pressed="true">{T('All', 'Toutes')}</button>
+        {pops.map((p) => <button type="button" data-p={p} aria-pressed="false" title={POP(p).description}>{POP(p).label}</button>)}
       </div>
       </div>
     </div>
-    <p class="am-note">Rows are what is measured, columns how. A measure appears in every row it covers. Choosing a setting hides measures not used in it; choosing a population fades measures not tested in it.</p>
+    <p class="am-note">{T('Rows are what is measured, columns how. A measure appears in every row it covers. Choosing a setting hides measures not used in it; choosing a population fades measures not tested in it.', 'Les lignes indiquent ce qui est mesuré, les colonnes comment. Une mesure figure dans chaque ligne qu’elle couvre. Choisir un contexte masque les mesures qui n’y sont pas utilisées; choisir une population estompe les mesures qui n’y ont pas été testées.')}</p>
     <div class="am-wrap">
       <table class="am">
-        <thead><tr><th scope="col"><span class="vh">Construct</span></th>{cats.map((c) => <th scope="col" title={CATEGORIES[c].description}>{CATEGORIES[c].label}</th>)}</tr></thead>
+        <thead><tr><th scope="col"><span class="vh">{T('Construct', 'Construit')}</span></th>{cats.map((c) => <th scope="col" title={CAT(c).description}>{CAT(c).label}</th>)}</tr></thead>
         <tbody>
           {constructs.map((k) => (
             <tr>
-              <th scope="row" title={CONSTRUCTS[k].description}>{CONSTRUCTS[k].label}</th>
+              <th scope="row" title={CON(k).description}>{CON(k).label}</th>
               {cats.map((c) => {
                 const here = instruments.filter((i) => i.data.category === c && i.data.constructs.includes(k));
                 return (
-                  <td data-cat={CATEGORIES[c].label}>
-                    {here.length ? here.map((i) => <a class="chip" href={instrumentUrl(i.id)} title={i.data.title} data-pops={popAttr(i)} data-sets={setAttr(i)}>{i.data.short}</a>) : <span class="none" aria-label="none">·</span>}
+                  <td data-cat={CAT(c).label}>
+                    {here.length ? here.map((i) => <a class="chip" href={instrumentUrl(i.id)} title={i.data.title} data-pops={popAttr(i)} data-sets={setAttr(i)}>{i.data.short}</a>) : <span class="none" aria-label={T('none', 'aucune')}>·</span>}
                   </td>
                 );
               })}
@@ -85,17 +95,17 @@ const nSet = (k: string) => instruments.filter((i) => (i.data.settings as string
       </table>
     </div>
 
-    <h2 class="all-h">All measures</h2>
+    <h2 class="all-h">{T('All measures', 'Toutes les mesures')}</h2>
     {byCat.map((g) => (
       <div class="grp">
-        <h3>{CATEGORIES[g.key].label} <span class="grp-d">{CATEGORIES[g.key].description}</span></h3>
+        <h3>{CAT(g.key).label} <span class="grp-d">{CAT(g.key).description}</span></h3>
         <ul class="rows">
           {g.items.map((i) => (
             <li><a class="row" href={instrumentUrl(i.id)} data-pops={popAttr(i)} data-sets={setAttr(i)}>
               <span class="r-t">{i.data.title} <span class="r-s">{i.data.short}</span></span>
-              <span class="r-c">{i.data.constructs.map((k) => CONSTRUCTS[k].label).join(' · ')}</span>
-              <span class="r-p">{i.data.populations.map((p) => POPULATIONS[p].label).join(', ')}</span>
-              <span class={`av av-${i.data.availability.status}`}>{AVAILABILITY[i.data.availability.status].label}</span>
+              <span class="r-c">{i.data.constructs.map((k) => CON(k).label).join(' · ')}</span>
+              <span class="r-p">{i.data.populations.map((p) => POP(p).label).join(', ')}</span>
+              <span class={`av av-${i.data.availability.status}`}>{AV(i.data.availability.status).label}</span>
             </a></li>
           ))}
         </ul>
@@ -103,7 +113,7 @@ const nSet = (k: string) => instruments.filter((i) => (i.data.settings as string
     ))}
   </section>
 
-  <p class="muted fine">Terms of use are summarised from the developer's or licence holder's page on the date shown on each instrument page; they change, so check before use. This site describes instruments and does not reproduce their items. Data: <a href={url('data/instruments.json')}>instruments.json</a>.</p>
+  <p class="muted fine">{T("Terms of use are summarised from the developer's or licence holder's page on the date shown on each instrument page; they change, so check before use. This site describes instruments and does not reproduce their items. Data:", 'Les conditions d’utilisation sont résumées à partir de la page de l’équipe qui a conçu l’instrument ou du titulaire de la licence, à la date indiquée sur la page de chaque instrument; elles changent, alors vérifiez-les avant usage. Ce site décrit les instruments et n’en reproduit pas les items. Données :')} <a href={url('data/instruments.json')}>instruments.json</a>.</p>
 
   <style>
     .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 2.4rem; }

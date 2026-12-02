@@ -5,6 +5,12 @@ import { url, cite, resolveRefs } from '../../lib/data';
 import { getInstruments, instrumentUrl } from '../../lib/assessment';
 import ExpectedChart from '../../components/ExpectedChart.astro';
 import { PARADIGM_FAMILIES } from '../../data/assessment-taxonomy';
+import { getLang, tr, t, vocab } from '../../i18n';
+import { PARADIGM_FAMILIES_FR } from '../../i18n/vocab/assessment';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const FAM = vocab(lang, PARADIGM_FAMILIES, PARADIGM_FAMILIES_FR);
 
 const FAM_ORDER = Object.keys(PARADIGM_FAMILIES) as (keyof typeof PARADIGM_FAMILIES)[];
 const ORDER = ['placebo-suggestion', 'nocebo', 'predictive-cues', 'hypnotic-suggestion', 'placebo-conditioning', 'pain-fear-conditioning', 'relief-learning', 'operant-pain-conditioning', 'emotional-pictures', 'music', 'odours-attention-emotion', 'fear-versus-anxiety', 'observational-placebo', 'romantic-partner', 'attentional-distraction'];
@@ -27,18 +33,18 @@ const famSlot = (f: string) => `--c: ${FAM_COLOUR[f] ?? 'var(--accent)'}`;
 const byTheory = thIds.map((t) => ({ id: t, name: theories.get(t) ?? t, items: paradigms.filter((p) => p.data.theories.some((x) => x.id === t)) })).sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name));
 ---
 
-<Base title="Experimental pain paradigms" description="Laboratory paradigms that change pain: placebo and nocebo, predictive cues, conditioning, relief learning, emotional modulation (pictures, music, odours, fear and anxiety), social support, hypnosis and distraction, with designs, expected results, findings and the theories they test.">
+<Base title={T('Experimental pain paradigms', 'Paradigmes expérimentaux de la douleur')} description={T('Laboratory paradigms that change pain: placebo and nocebo, predictive cues, conditioning, relief learning, emotional modulation (pictures, music, odours, fear and anxiety), social support, hypnosis and distraction, with designs, expected results, findings and the theories they test.', 'Paradigmes de laboratoire qui modifient la douleur : placebo et nocebo, indices prédictifs, conditionnement, apprentissage par le soulagement, modulation émotionnelle (images, musique, odeurs, peur et anxiété), soutien social, hypnose et distraction, avec leurs devis, les résultats attendus, les observations et les théories qu’ils mettent à l’épreuve.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Assessment · experimental</p>
-    <h1>Experimental paradigms</h1>
-    <p class="lede">Pain models create pain; paradigms change it. Holding the stimulus constant while changing what people expect, what they have learned, how they feel, what they attend to or who is with them shows how much of pain is built by the brain from more than the input. Each paradigm comes with a schematic of the pattern of results it is designed to reveal. These designs are the main tests of learning, expectation and modulation theories.</p>
+    <p class="eyebrow">{t(lang, 'mod.assessment')} · {T('experimental', 'expérimental')}</p>
+    <h1>{T('Experimental paradigms', 'Paradigmes expérimentaux')}</h1>
+    <p class="lede">{T('Pain models create pain; paradigms change it. Holding the stimulus constant while changing what people expect, what they have learned, how they feel, what they attend to or who is with them shows how much of pain is built by the brain from more than the input. Each paradigm comes with a schematic of the pattern of results it is designed to reveal. These designs are the main tests of learning, expectation and modulation theories.', 'Les modèles de douleur créent la douleur; les paradigmes la modifient. Maintenir le stimulus constant tout en changeant ce que les personnes anticipent, ce qu’elles ont appris, ce qu’elles ressentent, ce à quoi elles prêtent attention ou qui les accompagne montre à quel point la douleur est construite par le cerveau à partir de plus que l’entrée sensorielle. Chaque paradigme est accompagné d’un schéma du profil de résultats qu’il vise à révéler. Ces devis sont les principaux tests des théories de l’apprentissage, des attentes et de la modulation.')}</p>
   </header>
 
-  <nav class="fams" aria-label="Paradigm families" data-pagefind-ignore>
+  <nav class="fams" aria-label={T('Paradigm families', 'Familles de paradigmes')} data-pagefind-ignore>
     {fams.map((f) => (
       <div class="fam" style={famSlot(f)}>
-        <p class="fam-h"><i></i>{PARADIGM_FAMILIES[f].label}</p>
-        <p class="fam-d">{PARADIGM_FAMILIES[f].description}</p>
+        <p class="fam-h"><i></i>{FAM(f).label}</p>
+        <p class="fam-d">{FAM(f).description}</p>
         <ul>{paradigms.filter((p) => p.data.family === f).map((p) => <li><a href={`#p-${p.id}`}>{p.data.name}</a></li>)}</ul>
       </div>
     ))}
@@ -49,53 +55,53 @@ const byTheory = thIds.map((t) => ({ id: t, name: theories.get(t) ?? t, items: p
       const d = p.data;
       return (
         <article class="card pc" id={`p-${p.id}`} style={famSlot(d.family)}>
-          <p class="pc-eb"><i></i>{PARADIGM_FAMILIES[d.family].label}</p>
+          <p class="pc-eb"><i></i>{FAM(d.family).label}</p>
           <h2>{d.name}</h2>
           <p class="sum">{d.summary}</p>
-          <ol class="phases" aria-label="Design">
+          <ol class="phases" aria-label={T('Design', 'Devis')}>
             {d.phases.map((ph) => <li><strong>{ph.label}</strong><span>{ph.detail}</span></li>)}
           </ol>
           <div class="pc-grid">
             <div class="exp">
-              <h3>Expected results</h3>
-              {d.expected ? <ExpectedChart e={d.expected} id={`ec-${p.id}`} /> : <p class="muted">No graph yet.</p>}
+              <h3>{T('Expected results', 'Résultats attendus')}</h3>
+              {d.expected ? <ExpectedChart e={d.expected} id={`ec-${p.id}`} /> : <p class="muted">{T('No graph yet.', 'Pas encore de graphique.')}</p>}
             </div>
             <div>
-              <h3>Key findings</h3>
+              <h3>{T('Key findings', 'Principaux résultats')}</h3>
               <ul class="finds">
                 {d.findings.map((f) => <li>{f.text} <span class="refl">{f.refs.map((r, i) => <>{i > 0 && '; '}<a href={R(r.id).href} title={R(r.id).title}>{R(r.id).label}</a></>)}</span></li>)}
               </ul>
-              <h3>Watch out for</h3>
+              <h3>{T('Watch out for', 'Points de vigilance')}</h3>
               <p class="caut">{d.cautions}{d.cautionRefs.length > 0 && <> <span class="refl">{d.cautionRefs.map((r, i) => <>{i > 0 && '; '}<a href={R(r.id).href} title={R(r.id).title}>{R(r.id).label}</a></>)}</span></>}</p>
             </div>
           </div>
           <dl class="meta">
-            <div><dt>Manipulated</dt><dd>{d.manipulation}</dd></div>
-            <div><dt>Measured</dt><dd>{d.readouts}{d.measures.length > 0 && <> See {d.measures.map((x, i) => <>{i > 0 && ', '}<a href={instrumentUrl(x.id)}>{instName.get(x.id) ?? x.id}</a></>)}.</>}</dd></div>
-            {d.models.length > 0 && <div><dt>Pain models</dt><dd>{d.models.map((x, i) => <>{i > 0 && ', '}<a href={url(`assessment/experimental/#m-${x.id}`)}>{modelName.get(x.id) ?? x.id}</a></>)}</dd></div>}
+            <div><dt>{T('Manipulated', 'Manipulé')}</dt><dd>{d.manipulation}</dd></div>
+            <div><dt>{T('Measured', 'Mesuré')}</dt><dd>{d.readouts}{d.measures.length > 0 && <> {T('See', 'Voir')} {d.measures.map((x, i) => <>{i > 0 && ', '}<a href={instrumentUrl(x.id)}>{instName.get(x.id) ?? x.id}</a></>)}.</>}</dd></div>
+            {d.models.length > 0 && <div><dt>{t(lang, 'sub.painModels')}</dt><dd>{d.models.map((x, i) => <>{i > 0 && ', '}<a href={url(`assessment/experimental/#m-${x.id}`)}>{modelName.get(x.id) ?? x.id}</a></>)}</dd></div>}
           </dl>
           <p class="links">
-            {d.theories.length > 0 && <span><span class="lk">Tests</span> {d.theories.map((t, i) => <>{i > 0 && ', '}<a href={url(`theories/${t.id}/`)}>{theories.get(t.id) ?? t.id}</a></>)}</span>}
-            {d.mechanisms.length > 0 && <span><span class="lk">Mechanisms</span> {d.mechanisms.map((m, i) => <>{i > 0 && ', '}<a href={url(`mechanisms/${m.id}/`)}>{mechs.get(m.id) ?? m.id}</a></>)}</span>}
+            {d.theories.length > 0 && <span><span class="lk">{T('Tests', 'Met à l’épreuve')}</span> {d.theories.map((t, i) => <>{i > 0 && ', '}<a href={url(`theories/${t.id}/`)}>{theories.get(t.id) ?? t.id}</a></>)}</span>}
+            {d.mechanisms.length > 0 && <span><span class="lk">{t(lang, 'sub.mechanisms')}</span> {d.mechanisms.map((m, i) => <>{i > 0 && ', '}<a href={url(`mechanisms/${m.id}/`)}>{mechs.get(m.id) ?? m.id}</a></>)}</span>}
           </p>
-          {d.review !== 'reviewed' && <p class="draft">Draft</p>}
+          {d.review !== 'reviewed' && <p class="draft">{T('Draft', 'Préliminaire')}</p>}
         </article>
       );
     })}
   </section>
 
   <section class="prose design">
-    <h2>Reading paradigm studies</h2>
+    <h2>{T('Reading paradigm studies', 'Lire les études de paradigmes')}</h2>
     <ul>
-      <li><strong>Compare with no treatment.</strong> A placebo or nocebo effect is the difference from a no-treatment control rather than from baseline, because ratings can change over a session for other reasons. A meta-analysis of nocebo effects in pain included only studies with such a control <a href={R('petersen2014').href} title={R('petersen2014').title}>[{R('petersen2014').label}]</a>.</li>
-      <li><strong>Measure expectations.</strong> In a conditioning paradigm, placebo effects were strongly associated with expected pain relief, not with desire for relief <a href={R('price1999').href} title={R('price1999').title}>[{R('price1999').label}]</a>; asking about expectations shows whether a manipulation worked and how.</li>
-      <li><strong>Report and experience.</strong> A change in ratings may reflect compliance with the experimenter rather than a change in pain; brain and physiological measures were brought in partly to address this <a href={R('wager2004').href} title={R('wager2004').title}>[{R('wager2004').label}]</a>.</li>
-      <li><strong>Deception and debriefing.</strong> Covert stimulus changes and simulated demonstrators <a href={R('colloca2009').href} title={R('colloca2009').title}>[{R('colloca2009').label}]</a> need ethical justification and a debriefing.</li>
+      <li><strong>{T('Compare with no treatment.', 'Comparer à l’absence de traitement.')}</strong> {T('A placebo or nocebo effect is the difference from a no-treatment control rather than from baseline, because ratings can change over a session for other reasons. A meta-analysis of nocebo effects in pain included only studies with such a control', 'Un effet placebo ou nocebo est la différence par rapport à une condition témoin sans traitement plutôt que par rapport au niveau de départ, car les évaluations peuvent changer au cours d’une séance pour d’autres raisons. Une méta-analyse des effets nocebo dans la douleur n’a inclus que des études comportant une telle condition témoin')} <a href={R('petersen2014').href} title={R('petersen2014').title}>[{R('petersen2014').label}]</a>.</li>
+      <li><strong>{T('Measure expectations.', 'Mesurer les attentes.')}</strong> {T('In a conditioning paradigm, placebo effects were strongly associated with expected pain relief, not with desire for relief', 'Dans un paradigme de conditionnement, les effets placebo étaient fortement associés au soulagement attendu de la douleur, et non au désir de soulagement')} <a href={R('price1999').href} title={R('price1999').title}>[{R('price1999').label}]</a>{T('; asking about expectations shows whether a manipulation worked and how.', '; interroger les personnes sur leurs attentes montre si une manipulation a fonctionné et comment.')}</li>
+      <li><strong>{T('Report and experience.', 'Déclaration et expérience.')}</strong> {T('A change in ratings may reflect compliance with the experimenter rather than a change in pain; brain and physiological measures were brought in partly to address this', 'Un changement des évaluations peut refléter une complaisance envers la personne qui mène l’expérience plutôt qu’un changement de la douleur; des mesures cérébrales et physiologiques ont été introduites en partie pour répondre à ce problème')} <a href={R('wager2004').href} title={R('wager2004').title}>[{R('wager2004').label}]</a>.</li>
+      <li><strong>{T('Deception and debriefing.', 'Tromperie et compte rendu.')}</strong> {T('Covert stimulus changes and simulated demonstrators', 'Les changements de stimulus à l’insu des personnes et les démonstrateurs simulés')} <a href={R('colloca2009').href} title={R('colloca2009').title}>[{R('colloca2009').label}]</a> {T('need ethical justification and a debriefing.', 'exigent une justification éthique et un compte rendu après l’expérience.')}</li>
     </ul>
   </section>
 
   <section class="th">
-    <h2>Theories these paradigms test</h2>
+    <h2>{T('Theories these paradigms test', 'Théories que ces paradigmes mettent à l’épreuve')}</h2>
     <ul class="thl">
       {byTheory.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.name}</a><span>{t.items.map((p, i) => <>{i > 0 && ' · '}<a href={`#p-${p.id}`}>{p.data.name}</a></>)}</span></li>)}
     </ul>
@@ -112,6 +118,7 @@ const byTheory = thIds.map((t) => ({ id: t, name: theories.get(t) ?? t, items: p
     .plist { display: grid; gap: 1.2rem; margin-bottom: 2.4rem; }
     .pc { padding: 1.1rem 1.2rem; position: relative; scroll-margin-top: 5rem; border-left: 4px solid var(--c); }
     .pc:target { outline: 2px solid var(--accent); }
+    :global(html[lang='fr']) .pc-eb { padding-right: 7rem; }
     .pc-eb { padding-right: 4.5rem; font: 600 .7rem var(--font); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: 0; display: flex; align-items: center; gap: .35rem; }
     .pc h2 { margin: .25rem 0 .3rem; font-size: 1.3rem; }
     .sum { margin: 0 0 .8rem; max-width: 52rem; }
