@@ -236,3 +236,15 @@ Replies to objections (batch r, 2026-12-01):
 - The PNAS letters (lieberman2016, wager2016) were read via the PMC web pages, not the PDF.
 - wells2012 concerns clinical prescribing; the reply says so.
 - Removed the is-pain-bad / evaluative item that only summarised the Cutter & Tye and Bain replies, which now sit under Jacobson's objection.
+
+## Pain History (2026-12-02)
+
+1965 to today (batch c):
+- Joint Commission pain standards dated 2001 (Tompkins: "by 2001"); Mularski's reference list gives 2002. Baker 2017 (JAMA) not read.
+- APS "fifth vital sign" dates (1995, 1996, VHA 1999) read via a summarising tool from Mularski 2006.
+- iasp2023 (IASP history page): no publication date visible; 2023 assumed (50th anniversary).
+- Title-only bases: Hoffmann & Tarzian 2001, Shealy 1967. Anand 2020 is a history co-authored by Anand; its claims are attributed, not stated as fact.
+- Pert 1973 "first demonstration" attributed to her obituarists; Simon 1973 and Terenius 1973 cited alongside.
+- WHO ladder steps not listed (the source read does not name them). "Total pain" dated 1958 to 1967 after Clark.
+- Left out for lack of a readable source: the Jeffrey Lawson case details (candidates: J. R. Lawson 1986 letter in Birth, AAP 1987 "Neonatal anesthesia"), Purdue 2020 plea, IOM 2011 report, Huskisson 1974 VAS, Zimmermann 1983 guidelines.
+- Images: CC BY-SA and CC BY images (Saunders, St Christopher's, Wall, Melzack, Nobel diagram) keep their licences, credited and linked on each page; the site's CC BY licence covers text only.

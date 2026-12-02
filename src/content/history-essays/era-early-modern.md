@@ -25,7 +25,7 @@ conditions: [phantom-limb-pain]
 debates: [who-can-feel-pain, what-we-owe, where-is-pain]
 image:
   file: history/descartes-reflex.jpg
-  alt: Woodcut of a kneeling boy with his foot near a fire; a line runs from the foot up the leg and body to a cavity in the head.
+  alt: Woodcut of a kneeling boy beside a fire marked A, his foot marked B; a line runs from the foot up the leg and back to the head.
   caption: Descartes' figure from the Traité de l'homme (1664). In his account, the effect of the fire passes along a nerve fibre from the foot to the brain, like pulling one end of a cord to ring a bell at the other.
   credit: René Descartes, Traité de l'homme (1664)
   licence: Public domain
