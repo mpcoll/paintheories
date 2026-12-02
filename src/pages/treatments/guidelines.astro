@@ -4,6 +4,15 @@ import Base from '../../layouts/Base.astro';
 import { cite, url, type Reference } from '../../lib/data';
 import { getTreatments, treatmentUrl, REC_ORDER, GUIDELINE_ORDER } from '../../lib/treatments';
 import { GUIDELINES, RECOMMENDATIONS } from '../../data/treatments-taxonomy';
+import { getLang, tr, t as ui, vocab } from '../../i18n';
+import { GUIDELINES_FR, RECOMMENDATIONS_FR } from '../../i18n/vocab/treatments';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const GL = vocab(lang, GUIDELINES, GUIDELINES_FR);
+const R = vocab(lang, RECOMMENDATIONS, RECOMMENDATIONS_FR);
+// Populations and guideline quotations stay in English (entry content / official wording).
+const en = lang === 'fr' ? 'en' : undefined;
 
 const treatments = await getTreatments();
 const used = GUIDELINE_ORDER.filter((g) => treatments.some((t) => t.data.guidelines.some((x) => x.guideline === g)));
@@ -13,23 +22,23 @@ const entries = (g: string) => treatments.flatMap((t) => t.data.guidelines.filte
 const matrixRows = treatments.filter((t) => t.data.guidelines.length);
 ---
 
-<Base title="Guidelines: pain treatments" description="What major pain guidelines (NICE, IASP NeuPSIG, CDC, EULAR, ACP) recommend for and against, treatment by treatment, quoted from the guidelines.">
+<Base title={T('Guidelines: pain treatments', 'Lignes directrices : traitements de la douleur')} description={T('What major pain guidelines (NICE, IASP NeuPSIG, CDC, EULAR, ACP) recommend for and against, treatment by treatment, quoted from the guidelines.', 'Ce que les principales lignes directrices sur la douleur (NICE, IASP NeuPSIG, CDC, EULAR, ACP) recommandent ou déconseillent, traitement par traitement, cité d’après les lignes directrices.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Treatments · guidelines</p>
-    <h1>What guidelines recommend</h1>
-    <p class="lede">Guidelines weigh benefits, harms, costs and values, so they can differ for the same treatment, and they apply to specific populations. Each recommendation below gives the guideline's own direction in its own terms.</p>
+    <p class="eyebrow">{ui(lang, 'mod.treatments')} · {T('guidelines', 'lignes directrices')}</p>
+    <h1>{T('What guidelines recommend', 'Ce que recommandent les lignes directrices')}</h1>
+    <p class="lede">{T("Guidelines weigh benefits, harms, costs and values, so they can differ for the same treatment, and they apply to specific populations. Each recommendation below gives the guideline's own direction in its own terms.", 'Les lignes directrices pèsent les bienfaits, les préjudices, les coûts et les valeurs; elles peuvent donc diverger pour un même traitement, et elles s’appliquent à des populations précises. Chaque recommandation ci-dessous donne l’orientation propre à la ligne directrice, dans ses propres termes (citations en anglais, non traduites).')}</p>
   </header>
 
   <div class="gm-wrap">
     <table class="gm">
-      <thead><tr><th scope="col">Treatment</th>{used.map((g) => <th scope="col"><a href={`#g-${g}`}>{GUIDELINES[g].label}</a></th>)}</tr></thead>
+      <thead><tr><th scope="col">{T('Treatment', 'Traitement')}</th>{used.map((g) => <th scope="col"><a href={`#g-${g}`}>{GL(g).label}</a></th>)}</tr></thead>
       <tbody>
         {matrixRows.map((t) => (
           <tr>
             <th scope="row"><a href={treatmentUrl(t.id)}>{t.data.title}</a></th>
             {used.map((g) => {
               const xs = t.data.guidelines.filter((x) => x.guideline === g);
-              return <td>{xs.map((x) => <span class={`rec r-${x.recommendation}`} title={`${x.population}: ${x.note}`}>{RECOMMENDATIONS[x.recommendation].label}</span>)}</td>;
+              return <td>{xs.map((x) => <span class={`rec r-${x.recommendation}`} title={`${x.population}: ${x.note}`}>{R(x.recommendation).label}</span>)}</td>;
             })}
           </tr>
         ))}
@@ -40,16 +49,16 @@ const matrixRows = treatments.filter((t) => t.data.guidelines.length);
   {used.map((g) => (
     <section class="card gcard" id={`g-${g}`}>
       <header>
-        <h2>{GUIDELINES[g].label}</h2>
-        <p class="scope">{GUIDELINES[g].scope} <a href={link(g).href} title={link(g).title}>{link(g).label} ↗</a></p>
+        <h2>{GL(g).label}</h2>
+        <p class="scope">{GL(g).scope as string} <a href={link(g).href} title={link(g).title}>{link(g).label} ↗</a></p>
       </header>
       {REC_ORDER.map((r) => {
         const xs = entries(g).filter((x) => x.recommendation === r);
         return xs.length > 0 && (
           <div class="rgroup">
-            <h3><span class={`rec r-${r}`}>{RECOMMENDATIONS[r].label}</span></h3>
+            <h3><span class={`rec r-${r}`}>{R(r).label}</span></h3>
             <ul>
-              {xs.map((x) => <li><a href={treatmentUrl(x.t.id)}>{x.t.data.title}</a> <span class="pop">({x.population})</span><span class="note">{x.note}</span></li>)}
+              {xs.map((x) => <li><a href={treatmentUrl(x.t.id)}>{x.t.data.title}</a> <span class="pop" lang={en}>({x.population})</span><span class="note" lang={en}>{x.note}</span></li>)}
             </ul>
           </div>
         );
