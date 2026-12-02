@@ -147,3 +147,18 @@ without a DOI are marked `source: manual`.
 - Decisions: equal weight to science and medicine and to social and cultural history; non-Western traditions as brief notes; unethical episodes included; openly licensed images; keep the Theories timeline and pull theory years into the history timeline.
 - `/history/`: six-lane timeline, era cards, turning points, people, all events by era. `/history/<essay>/`: six era essays and three turning points (ether 1846, gate control 1965, neonatal pain 1987). `/history/people/`.
 - Next: more turning points (WHO ladder, opioid crisis), primary-source excerpts, deeper non-Western history, Jeffrey Lawson case once sources are read.
+
+## French version (started 2026-12-02)
+
+Bilingual site with an EN/FR toggle on every page; French at `/fr/` (Quebec French, OQLF). Decisions:
+official texts only in their official French versions (WHO CIM-11, IASP 2020), otherwise original wording
+plus a marked unofficial translation; every translation is a draft until the owner reviews it.
+
+- [x] Infrastructure: i18n routing with fallback, toggle, interface strings, link rewriting, typography.
+- [x] Interface of all modules and portal pages; vocabulary labels.
+- [x] Entry content, wave 1: theories, mechanisms, open questions.
+- [ ] Theory diagram labels.
+- [ ] Wave 2: conditions, treatments, instruments, philosophy (debates, cases, glossary) — wire into pages.
+- [ ] Wave 3: history (events, people, essays), biology data (stations, pathways, fibres, transducers,
+      mediators, imaging), experimental models and paradigms.
+- [ ] Owner review of translations (set `review: reviewed`).
