@@ -4,7 +4,15 @@ import Base from '../../layouts/Base.astro';
 import IcdHierarchy from '../../components/IcdHierarchy.astro';
 import { cite, url, type Reference } from '../../lib/data';
 import { getConditions, conditionUrl, CATEGORY_ORDER } from '../../lib/conditions';
-import { ICD_CATEGORIES, ICD_MG30, ICD_EXTENSIONS, ICD_RELEASE, icdBrowser } from '../../data/conditions-taxonomy';
+import { ICD_CATEGORIES, ICD_MG30, ICD_EXTENSIONS, ICD_RELEASE } from '../../data/conditions-taxonomy';
+import { getLang, tr, t, vocab } from '../../i18n';
+import { ICD_CATEGORIES_FR, ICD_EXTENSIONS_FR, icdTitle, icdBrowserL } from '../../i18n/vocab/conditions';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const C = vocab(lang, ICD_CATEGORIES, ICD_CATEGORIES_FR);
+const icdBrowser = (code: string) => icdBrowserL(lang, code);
+const ti = (code: string, en: string) => icdTitle(lang, code, en);
 
 const conditions = await getConditions();
 const refIds = ['who2026', 'treede2015', 'treede2019', 'nicholas2019', 'bennett2019', 'schug2019', 'perrot2019', 'aziz2019', 'scholz2019', 'benoliel2019', 'merskey1994'];
@@ -39,70 +47,104 @@ const SUB: Record<string, string> = {
   'MG30.66': 'Headache or facial pain caused by a non-vascular intracranial disorder.',
   'MG30.67': 'Headache caused by use of, exposure to or withdrawal from a substance.',
 };
+const SUB_FR: Record<string, string> = {
+  'MG30.00': 'Douleur au thorax, à l’abdomen ou au bassin selon un schéma typique d’une douleur projetée à partir d’un organe, avec détresse ou incapacité, que n’explique pas mieux une douleur viscérale secondaire.',
+  'MG30.01': 'Douleur diffuse dans au moins 4 des 5 régions du corps, avec détresse ou incapacité, qui n’est pas directement attribuable à un processus nociceptif; ses caractéristiques concordent avec une douleur nociplastique.',
+  'MG30.02': 'Douleur dans les muscles, les os, les articulations ou les tendons, avec détresse ou incapacité, que n’explique pas mieux un autre diagnostic.',
+  'MG30.03': 'Céphalée ou douleur orofaciale présente au moins la moitié des jours pendant au moins 3 mois, au moins 2 heures par jour, avec détresse ou incapacité.',
+  'MG30.04': 'Douleur régionale dans un membre, habituellement après un traumatisme, disproportionnée par rapport à la blessure, avec des signes autonomes et neuro-inflammatoires.',
+  'MG30.10': 'Douleur causée par le cancer primitif ou par des métastases.',
+  'MG30.11': 'Douleur causée par le traitement du cancer, le plus souvent une polyneuropathie induite par la chimiothérapie ou une atteinte nerveuse tardive après une radiothérapie.',
+  'MG30.20': 'Douleur après une lésion tissulaire accidentelle (y compris les brûlures), qui persiste au-delà de la guérison.',
+  'MG30.21': 'Douleur après une intervention chirurgicale, qui persiste au-delà de la guérison; souvent neuropathique selon l’opération.',
+  'MG30.30': 'Douleur due à une inflammation des articulations, des os, des tendons, des muscles ou de la colonne vertébrale.',
+  'MG30.31': 'Douleur attribuable à des changements structurels des articulations, des os ou des tendons, observés à l’examen ou à l’imagerie.',
+  'MG30.32': 'Douleur musculosquelettique causée par l’altération du mouvement ou de la sensibilité qu’entraîne une maladie neurologique.',
+  'MG30.40': 'Douleur viscérale due à une obstruction (par exemple des calculs), à une sténose, ou à la traction ou à la compression d’organes.',
+  'MG30.41': 'Douleur viscérale due à des changements des vaisseaux sanguins qui irriguent les organes.',
+  'MG30.42': 'Douleur viscérale due à une inflammation prolongée des organes internes.',
+  'MG30.50': 'Douleur neuropathique due à une lésion ou à une maladie du cerveau ou de la moelle épinière.',
+  'MG30.51': 'Douleur neuropathique due à une lésion ou à une maladie des nerfs périphériques, des racines ou des ganglions.',
+  'MG30.61': 'Douleur due à un trouble des dents ou de leurs tissus de soutien.',
+  'MG30.62': 'Douleur orofaciale due à une lésion ou à une maladie d’un nerf crânien périphérique.',
+  'MG30.63': 'Douleur de l’articulation ou des muscles de la mâchoire due à une inflammation, à un changement structurel, à une blessure ou à une maladie neurologique.',
+  'MG30.64': 'Céphalée ou douleur faciale causée par un trouble de l’homéostasie ou par son traitement non médicamenteux.',
+  'MG30.65': 'Céphalée ou douleur faciale causée par un trouble vasculaire crânien ou cervical.',
+  'MG30.66': 'Céphalée ou douleur faciale causée par un trouble intracrânien non vasculaire.',
+  'MG30.67': 'Céphalée causée par la consommation d’une substance, l’exposition à celle-ci ou son sevrage.',
+};
+const sub = (code: string) => (lang === 'fr' ? T('', SUB_FR[code]) : SUB[code]);
 const subcodes = (cat: string) => ICD_MG30.filter((c) => c.code.startsWith(cat) && c.code.length === cat.length + 1);
 const at = (code: string) => conditions.filter((c) => c.data.icd.pain.some((p) => p.code === code));
 const atCategoryOnly = (cat: string) => conditions.filter((c) => c.data.icd.pain.some((p) => p.code === cat));
 const atOther = (cat: string) => conditions.filter((c) => c.data.icd.pain.some((p) => p.code === `${cat}Y`));
-const toc = [['chapter', 'The chronic pain chapter'], ['tree', 'The ICD-11 tree'], ['coding', 'Coding a patient'], ['history', 'Before ICD-11']];
+const toc = [['chapter', T('The chronic pain chapter', 'Le chapitre de la douleur chronique')], ['tree', T('The ICD-11 tree', 'L’arborescence de la CIM-11')], ['coding', T('Coding a patient', 'Coder le cas d’une personne')], ['history', T('Before ICD-11', 'Avant la CIM-11')]];
+const ext = (scale: string) => (lang === 'fr' ? ICD_EXTENSIONS_FR[scale] : undefined);
 ---
 
-<Base title="How ICD-11 classifies chronic pain" description="The ICD-11 chronic pain chapter (MG30): chronic primary and secondary pain, its seven categories and subcodes, extension codes for severity and psychosocial factors, and where common conditions fit.">
+<Base title={T('How ICD-11 classifies chronic pain', 'Comment la CIM-11 classe la douleur chronique')} description={T('The ICD-11 chronic pain chapter (MG30): chronic primary and secondary pain, its seven categories and subcodes, extension codes for severity and psychosocial factors, and where common conditions fit.', 'Le chapitre de la douleur chronique de la CIM-11 (MG30) : douleur chronique primaire et secondaire, ses sept catégories et leurs sous-codes, les codes d’extension pour la sévérité et les facteurs psychosociaux, et la place des affections courantes.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Conditions · classification</p>
-    <h1>How ICD-11 classifies chronic pain</h1>
-    <p class="lede">Since ICD-11, chronic pain has its own place in the World Health Organization's classification of diseases. The key distinction is whether pain is a condition in its own right or a symptom of another disease.</p>
-    <nav class="toc" aria-label="On this page">{toc.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
+    <p class="eyebrow">{t(lang, 'mod.conditions')} · {T('classification', 'classification')}</p>
+    <h1>{T('How ICD-11 classifies chronic pain', 'Comment la CIM-11 classe la douleur chronique')}</h1>
+    <p class="lede">{T('Since ICD-11, chronic pain has its own place in the World Health Organization\'s classification of diseases. The key distinction is whether pain is a condition in its own right or a symptom of another disease.', 'Depuis la CIM-11, la douleur chronique a sa propre place dans la classification des maladies de l’Organisation mondiale de la santé. La distinction clé consiste à savoir si la douleur est une affection à part entière ou le symptôme d’une autre maladie.')}</p>
+    <nav class="toc" aria-label={T('On this page', 'Sur cette page')}>{toc.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
   </header>
 
   <section id="chapter" class="prose">
-    <h2>The chronic pain chapter</h2>
-    <p>ICD-11 defines chronic pain as pain that persists or recurs for longer than 3 months. An IASP task force, working with WHO, organised it into one group of <strong>chronic primary pain</strong> and six groups of <strong>chronic secondary pain</strong> (<a href={L('treede2019').href}>{L('treede2019').label}</a>; <a href={L('who2026').href}>{L('who2026').label}</a>).</p>
+    <h2>{T('The chronic pain chapter', 'Le chapitre de la douleur chronique')}</h2>
+    {lang === 'fr'
+      ? <p>La CIM-11 définit la douleur chronique comme une douleur qui persiste ou récidive pendant plus de 3 mois. Un groupe de travail de l’IASP, en collaboration avec l’OMS, l’a organisée en un groupe de <strong>douleur chronique primaire</strong> et six groupes de <strong>douleur chronique secondaire</strong> (<a href={L('treede2019').href}>{L('treede2019').label}</a>; <a href={L('who2026').href}>{L('who2026').label}</a>).</p>
+      : <p>ICD-11 defines chronic pain as pain that persists or recurs for longer than 3 months. An IASP task force, working with WHO, organised it into one group of <strong>chronic primary pain</strong> and six groups of <strong>chronic secondary pain</strong> (<a href={L('treede2019').href}>{L('treede2019').label}</a>; <a href={L('who2026').href}>{L('who2026').label}</a>).</p>}
     <div class="twoup">
       <div class="card kindc primary">
-        <h3>Chronic primary pain</h3>
-        <p>Pain is the condition. It is diagnosed when chronic pain comes with significant emotional distress or functional disability and is not better accounted for by another diagnosis, whatever biological or psychological contributors are identified. Examples: fibromyalgia, non-specific low back pain, irritable bowel syndrome.</p>
+        <h3>{T('Chronic primary pain', 'Douleur chronique primaire')}</h3>
+        <p>{T('Pain is the condition. It is diagnosed when chronic pain comes with significant emotional distress or functional disability and is not better accounted for by another diagnosis, whatever biological or psychological contributors are identified. Examples: fibromyalgia, non-specific low back pain, irritable bowel syndrome.', 'La douleur est l’affection. Elle est diagnostiquée lorsque la douleur chronique s’accompagne d’une détresse émotionnelle ou d’une incapacité fonctionnelle importantes et que n’explique pas mieux un autre diagnostic, quels que soient les facteurs biologiques ou psychologiques en cause. Exemples : fibromyalgie, lombalgie non spécifique, syndrome de l’intestin irritable.')}</p>
         <p class="src"><a href={L('nicholas2019').href}>{L('nicholas2019').label}</a></p>
       </div>
       <div class="card kindc secondary">
-        <h3>Chronic secondary pain</h3>
-        <p>Pain is, at least initially, a symptom of an underlying disease: cancer, surgery or injury, musculoskeletal disease, visceral disease, a lesion of the nervous system, or a cause of headache or orofacial pain. Coders are asked to code the causing condition as well.</p>
+        <h3>{T('Chronic secondary pain', 'Douleur chronique secondaire')}</h3>
+        <p>{T('Pain is, at least initially, a symptom of an underlying disease: cancer, surgery or injury, musculoskeletal disease, visceral disease, a lesion of the nervous system, or a cause of headache or orofacial pain. Coders are asked to code the causing condition as well.', 'La douleur est, du moins au départ, le symptôme d’une maladie sous-jacente : cancer, chirurgie ou blessure, maladie musculosquelettique, maladie viscérale, lésion du système nerveux, ou cause de céphalée ou de douleur orofaciale. Les personnes qui codent doivent aussi coder l’affection en cause.')}</p>
         <p class="src"><a href={L('treede2019').href}>{L('treede2019').label}</a></p>
       </div>
     </div>
-    <p class="callout">Chronic primary pain is <strong>not</strong> a mechanistic label. It does not mean "nociplastic", and secondary pain can have nociplastic features too. ICD-11 classifies by clinical situation; the IASP descriptors classify by mechanism. <a href={url('conditions/descriptors/')}>See the mechanistic descriptors →</a></p>
+    {lang === 'fr'
+      ? <p class="callout">La douleur chronique primaire <strong>n’est pas</strong> une étiquette mécanistique. Elle ne signifie pas « nociplastique », et une douleur secondaire peut aussi présenter des caractéristiques nociplastiques. La CIM-11 classe selon la situation clinique; les descripteurs de l’IASP classent selon le mécanisme. <a href={url('conditions/descriptors/')}>Voir les descripteurs mécanistiques →</a></p>
+      : <p class="callout">Chronic primary pain is <strong>not</strong> a mechanistic label. It does not mean "nociplastic", and secondary pain can have nociplastic features too. ICD-11 classifies by clinical situation; the IASP descriptors classify by mechanism. <a href={url('conditions/descriptors/')}>See the mechanistic descriptors →</a></p>}
   </section>
 
   <section id="tree">
-    <h2>The ICD-11 tree</h2>
-    <p class="muted intro">Codes and titles from ICD-11 MMS {ICD_RELEASE}; descriptions are our paraphrases. Select a box in the diagram, or open a branch below, to see each code's definition and the conditions coded under it. Residual "other specified" codes appear only where a condition uses them.</p>
+    <h2>{T('The ICD-11 tree', 'L’arborescence de la CIM-11')}</h2>
+    {lang === 'fr'
+      ? <p class="muted intro">Codes et titres français officiels de la CIM-11 pour les statistiques de mortalité et de morbidité (MSM), version {ICD_RELEASE} de l’OMS; les descriptions sont nos paraphrases. Choisissez une case du diagramme, ou ouvrez une branche ci-dessous, pour voir la définition de chaque code et les affections codées sous celui-ci. Les codes résiduels « autres » n’apparaissent que lorsqu’une affection les utilise.</p>
+      : <p class="muted intro">Codes and titles from ICD-11 MMS {ICD_RELEASE}; descriptions are our paraphrases. Select a box in the diagram, or open a branch below, to see each code's definition and the conditions coded under it. Residual "other specified" codes appear only where a condition uses them.</p>}
     <IcdHierarchy conditions={conditions} prefix="cat-" id="cls-icdh" />
     <div class="tree">
-      <div class="root" id="cat-MG30"><a class="code" href={icdBrowser('MG30')}>MG30</a> Chronic pain <span class="muted">persists or recurs for longer than 3 months</span></div>
+      <div class="root" id="cat-MG30"><a class="code" href={icdBrowser('MG30')}>MG30</a> {ti('MG30', 'Chronic pain')} <span class="muted">{T('persists or recurs for longer than 3 months', 'persiste ou récidive pendant plus de 3 mois')}</span></div>
       <ul>
         {CATEGORY_ORDER.map((cat) => {
-          const c = ICD_CATEGORIES[cat];
+          const c = C(cat);
           const direct = atCategoryOnly(cat);
           return (
             <li class={`cat ${c.kind}`} id={`cat-${cat}`}>
               <details open={cat === 'MG30.0'}>
-                <summary><a class="code" href={icdBrowser(cat)}>{cat}</a> <span class="t">{c.label}</span> <span class={`kind kind-${c.kind}`}>{c.kind}</span></summary>
+                <summary><a class="code" href={icdBrowser(cat)}>{cat}</a> <span class="t">{c.label}</span> <span class={`kind kind-${c.kind}`}>{c.kind === 'primary' ? T('primary', 'primaire') : T('secondary', 'secondaire')}</span></summary>
                 <p class="cat-d">{c.description} <a href={L(CAT_REF[cat]).href} title={L(CAT_REF[cat]).title}>{L(CAT_REF[cat]).label}</a></p>
-                {direct.length > 0 && <p class="conds">Coded at this level: {direct.map((x, i) => <>{i > 0 && ', '}<a href={conditionUrl(x.id)}>{x.data.title}</a></>)}</p>}
+                {direct.length > 0 && <p class="conds">{T('Coded at this level:', 'Codées à ce niveau :')} {direct.map((x, i) => <>{i > 0 && ', '}<a href={conditionUrl(x.id)}>{x.data.title}</a></>)}</p>}
                 <ul>
                   {subcodes(cat).map((s) => {
                     const cs = at(s.code);
                     return (
                       <li id={`cat-${s.code}`}>
-                        <p class="sub"><a class="code" href={icdBrowser(s.code)}>{s.code}</a> <span class="t">{s.title}</span></p>
-                        <p class="sub-d">{SUB[s.code]}</p>
+                        <p class="sub"><a class="code" href={icdBrowser(s.code)}>{s.code}</a> <span class="t">{ti(s.code, s.title)}</span></p>
+                        <p class="sub-d">{sub(s.code)}</p>
                         {cs.length > 0 && <p class="conds">{cs.map((x, i) => <>{i > 0 && ', '}<a href={conditionUrl(x.id)}>{x.data.title}</a></>)}</p>}
                       </li>
                     );
                   })}
                   {atOther(cat).length > 0 && (
                     <li id={`cat-${cat}Y`}>
-                      <p class="sub"><a class="code" href={icdBrowser(`${cat}Y`)}>{cat}Y</a> <span class="t">Other specified</span></p>
-                      <p class="sub-d">Residual code for conditions that fit the category but none of its subcodes.</p>
+                      <p class="sub"><a class="code" href={icdBrowser(`${cat}Y`)}>{cat}Y</a> <span class="t">{ti(`${cat}Y`, 'Other specified')}</span></p>
+                      <p class="sub-d">{T('Residual code for conditions that fit the category but none of its subcodes.', 'Code résiduel pour les affections qui relèvent de la catégorie mais d’aucun de ses sous-codes.')}</p>
                       <p class="conds">{atOther(cat).map((x, i) => <>{i > 0 && ', '}<a href={conditionUrl(x.id)}>{x.data.title}</a></>)}</p>
                     </li>
                   )}
@@ -113,35 +155,39 @@ const toc = [['chapter', 'The chronic pain chapter'], ['tree', 'The ICD-11 tree'
         })}
       </ul>
     </div>
-    <p class="muted foot">"Coded elsewhere": many familiar diagnoses keep their own code in another chapter and are only cross-listed under chronic pain. Irritable bowel syndrome (DD91.0), chronic migraine (8A80.2) and postherpetic neuralgia (1E91.5) are examples; their condition pages show both codes.</p>
+    <p class="muted foot">{T('"Coded elsewhere": many familiar diagnoses keep their own code in another chapter and are only cross-listed under chronic pain. Irritable bowel syndrome (DD91.0), chronic migraine (8A80.2) and postherpetic neuralgia (1E91.5) are examples; their condition pages show both codes.', '« Codé ailleurs » : de nombreux diagnostics familiers conservent leur propre code dans un autre chapitre et ne sont que mentionnés en renvoi sous la douleur chronique. Le syndrome de l’intestin irritable (DD91.0), la migraine chronique (8A80.2) et la névralgie postzostérienne (1E91.5) en sont des exemples; leurs pages présentent les deux codes.')}</p>
   </section>
 
   <section id="coding">
-    <h2>Coding a patient</h2>
-    <p class="muted intro">A full chronic pain diagnosis combines a pain code, the underlying condition for secondary pain, and optional extension codes that describe severity and the role of psychosocial factors (<a href={L('treede2019').href}>{L('treede2019').label}</a>; <a href={L('who2026').href}>{L('who2026').label}</a>).</p>
+    <h2>{T('Coding a patient', 'Coder le cas d’une personne')}</h2>
+    {lang === 'fr'
+      ? <p class="muted intro">Un diagnostic complet de douleur chronique combine un code de douleur, l’affection sous-jacente dans le cas d’une douleur secondaire, et des codes d’extension facultatifs qui décrivent la sévérité et le rôle des facteurs psychosociaux (<a href={L('treede2019').href}>{L('treede2019').label}</a>; <a href={L('who2026').href}>{L('who2026').label}</a>).</p>
+      : <p class="muted intro">A full chronic pain diagnosis combines a pain code, the underlying condition for secondary pain, and optional extension codes that describe severity and the role of psychosocial factors (<a href={L('treede2019').href}>{L('treede2019').label}</a>; <a href={L('who2026').href}>{L('who2026').label}</a>).</p>}
     <div class="ext">
       {ICD_EXTENSIONS.map((e) => (
         <div class="card extc">
-          <h3>{e.scale}</h3>
-          <p>{e.description}</p>
-          <ul>{e.codes.map((c) => <li><span class="code">{c.code}</span> {c.title}</li>)}</ul>
+          <h3>{ext(e.scale)?.scale ?? e.scale}</h3>
+          <p>{ext(e.scale) ? T('', ext(e.scale)!.description) : e.description}</p>
+          <ul>{e.codes.map((c) => <li><span class="code">{c.code}</span> {ti(c.code, c.title)}</li>)}</ul>
         </div>
       ))}
     </div>
     <div class="card example">
-      <p class="ex-h">Worked example</p>
-      <p>Persistent pain three years after a mastectomy, in the territory of the intercostobrachial nerve, rated as severe, with moderate interference in daily life and clear psychosocial contributors:</p>
+      <p class="ex-h">{T('Worked example', 'Exemple commenté')}</p>
+      <p>{T('Persistent pain three years after a mastectomy, in the territory of the intercostobrachial nerve, rated as severe, with moderate interference in daily life and clear psychosocial contributors:', 'Douleur persistante trois ans après une mastectomie, dans le territoire du nerf intercostobrachial, jugée intense, avec une interférence modérée dans la vie quotidienne et une contribution manifeste de facteurs psychosociaux :')}</p>
       <ul>
-        <li><span class="code">MG30.21</span> Chronic postsurgical pain: the pain diagnosis</li>
-        <li><span class="code">XS2E</span> Severe pain · <span class="code">XS2L</span> Moderate pain-related interference · <span class="code">XS7G</span> Psychosocial factors present: extension codes</li>
+        <li><span class="code">MG30.21</span> {ti('MG30.21', 'Chronic postsurgical pain')}{T(': the pain diagnosis', ' : le diagnostic de douleur')}</li>
+        <li><span class="code">XS2E</span> {ti('XS2E', 'Severe pain')} · <span class="code">XS2L</span> {ti('XS2L', 'Moderate pain-related interference')} · <span class="code">XS7G</span> {ti('XS7G', 'Psychosocial factors present')}{T(': extension codes', ' : codes d’extension')}</li>
       </ul>
-      <p class="muted">The extension codes attach to the stem code (in ICD-11 notation, joined with "&amp;"). The descriptors on this site's condition pages (nociceptive, neuropathic, nociplastic) are not part of the code: here, a neuropathic mechanism would be recorded separately.</p>
+      <p class="muted">{T('The extension codes attach to the stem code (in ICD-11 notation, joined with "&"). The descriptors on this site\'s condition pages (nociceptive, neuropathic, nociplastic) are not part of the code: here, a neuropathic mechanism would be recorded separately.', 'Les codes d’extension se rattachent au code souche (dans la notation de la CIM-11, ils y sont joints par « & »). Les descripteurs présentés sur les pages des affections de ce site (nociceptive, neuropathique, nociplastique) ne font pas partie du code : ici, un mécanisme neuropathique serait consigné séparément.')}</p>
     </div>
   </section>
 
   <section id="history" class="prose">
-    <h2>Before ICD-11</h2>
-    <p>The previous revision, ICD-10, organised pain mainly by anatomical site and disease and did not represent chronic pain systematically, which made it hard to count, study or fund its care (<a href={L('treede2019').href}>{L('treede2019').label}</a>; <a href={L('perrot2019').href}>{L('perrot2019').label}</a>). IASP had its own taxonomy, which described chronic pain syndromes along several axes, including body region, system, temporal pattern, intensity and cause (<a href={L('merskey1994').href}>{L('merskey1994').label}</a>), but it was not part of the WHO classification. The IASP task force first proposed the new structure in 2015 (<a href={L('treede2015').href}>{L('treede2015').label}</a>) and published the detailed categories in 2019.</p>
+    <h2>{T('Before ICD-11', 'Avant la CIM-11')}</h2>
+    {lang === 'fr'
+      ? <p>La révision précédente, la CIM-10, organisait la douleur principalement selon le siège anatomique et la maladie et ne représentait pas la douleur chronique de façon systématique, ce qui rendait difficiles son dénombrement, son étude et le financement de ses soins (<a href={L('treede2019').href}>{L('treede2019').label}</a>; <a href={L('perrot2019').href}>{L('perrot2019').label}</a>). L’IASP avait sa propre taxonomie, qui décrivait les syndromes de douleur chronique selon plusieurs axes, dont la région du corps, le système, le profil temporel, l’intensité et la cause (<a href={L('merskey1994').href}>{L('merskey1994').label}</a>), mais celle-ci ne faisait pas partie de la classification de l’OMS. Le groupe de travail de l’IASP a d’abord proposé la nouvelle structure en 2015 (<a href={L('treede2015').href}>{L('treede2015').label}</a>), puis en a publié les catégories détaillées en 2019.</p>
+      : <p>The previous revision, ICD-10, organised pain mainly by anatomical site and disease and did not represent chronic pain systematically, which made it hard to count, study or fund its care (<a href={L('treede2019').href}>{L('treede2019').label}</a>; <a href={L('perrot2019').href}>{L('perrot2019').label}</a>). IASP had its own taxonomy, which described chronic pain syndromes along several axes, including body region, system, temporal pattern, intensity and cause (<a href={L('merskey1994').href}>{L('merskey1994').label}</a>), but it was not part of the WHO classification. The IASP task force first proposed the new structure in 2015 (<a href={L('treede2015').href}>{L('treede2015').label}</a>) and published the detailed categories in 2019.</p>}
   </section>
 
   <script>

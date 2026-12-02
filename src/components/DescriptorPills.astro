@@ -5,24 +5,32 @@
  * half = common, outline + dots = in a subset, faint = does not apply.
  * The label text always names the descriptor, so colour is not the only channel.
  */
-import { DESCRIPTOR_ROLES } from '../data/conditions-taxonomy';
+import { DESCRIPTOR_ROLES, DESCRIPTORS } from '../data/conditions-taxonomy';
+import { getLang, tr, vocab } from '../i18n';
+import { DESCRIPTORS_FR, DESCRIPTOR_ROLES_FR } from '../i18n/vocab/conditions';
 import { DESC_ORDER, descriptorProfile, type Condition } from '../lib/conditions';
 
 interface Props { condition: Condition; compact?: boolean; mini?: boolean }
 const { condition, compact = false, mini = false } = Astro.props;
 const prof = descriptorProfile(condition);
-const LABEL = { nociceptive: 'Nociceptive', neuropathic: 'Neuropathic', nociplastic: 'Nociplastic' } as const;
+const lang = getLang(Astro);
+const T = tr(lang);
+const D = vocab(lang, DESCRIPTORS, DESCRIPTORS_FR);
+const RO = vocab(lang, DESCRIPTOR_ROLES, DESCRIPTOR_ROLES_FR);
+const LABEL = { nociceptive: D('nociceptive').label, neuropathic: D('neuropathic').label, nociplastic: D('nociplastic').label } as const;
+// Abbreviations work in both languages.
 const SHORT = { nociceptive: 'Nocicep.', neuropathic: 'Neuropath.', nociplastic: 'Nocipl.' } as const;
+const none = T('not typical', 'non typique');
 ---
-<ul class:list={['dp', { compact, mini }]} aria-label="IASP mechanistic descriptors">
+<ul class:list={['dp', { compact, mini }]} aria-label={T('IASP mechanistic descriptors', 'Descripteurs mécanistiques de l’IASP')}>
   {DESC_ORDER.map((t) => {
     const role = prof[t];
     return (
-      <li class={`dp-i desc-${t} role-${role ?? 'none'}`} title={role ? `${LABEL[t]}: ${DESCRIPTOR_ROLES[role].label.toLowerCase()}. ${DESCRIPTOR_ROLES[role].description}` : `${LABEL[t]}: not typical`}>
+      <li class={`dp-i desc-${t} role-${role ?? 'none'}`} title={role ? T(`${LABEL[t]}: ${RO(role).label.toLowerCase()}. ${RO(role).description}`, `${LABEL[t]} : ${RO(role).label.toLowerCase()}. ${RO(role).description}`) : T(`${LABEL[t]}: ${none}`, `${LABEL[t]} : ${none}`)}>
         <span class="dp-sw" aria-hidden="true"></span>
-        {mini ? <span class="sr-only">{LABEL[t]}: </span> : <span class="dp-l">{compact ? SHORT[t] : LABEL[t]}</span>}
-        {!compact && !mini && <span class="dp-r">{role ? DESCRIPTOR_ROLES[role].label : 'not typical'}</span>}
-        {(compact || mini) && <span class="sr-only">{role ? DESCRIPTOR_ROLES[role].label : 'not typical'}</span>}
+        {mini ? <span class="sr-only">{T(`${LABEL[t]}: `, `${LABEL[t]} : `)}</span> : <span class="dp-l">{compact ? SHORT[t] : LABEL[t]}</span>}
+        {!compact && !mini && <span class="dp-r">{role ? RO(role).label : none}</span>}
+        {(compact || mini) && <span class="sr-only">{role ? RO(role).label : none}</span>}
       </li>
     );
   })}

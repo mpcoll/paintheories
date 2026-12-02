@@ -10,16 +10,22 @@
 import { getEntries } from 'astro:content';
 import { cite, url, type Reference } from '../lib/data';
 import { conditionUrl, type Condition } from '../lib/conditions';
+import { getLang, tr } from '../i18n';
 
 interface Props { conditions: Condition[] }
 const { conditions } = Astro.props;
+const lang = getLang(Astro);
+const T = tr(lang);
 
 const charted = conditions.filter((c) => c.data.prevalence?.chart);
 const refIds = [...new Set(charted.flatMap((c) => c.data.prevalence!.refs.map((r) => r.id)))];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
 const src = (c: Condition) => c.data.prevalence!.refs.map((r) => refs.get(r.id)!).map((r) => ({ label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${r.id}`) }));
 
-const fmt = (v: number) => (v >= 10 ? v.toFixed(0) : v >= 1 ? (+v.toFixed(1)).toString() : v >= 0.1 ? (+v.toFixed(2)).toString() : (+v.toFixed(3)).toString());
+const fmt0 = (v: number) => (v >= 10 ? v.toFixed(0) : v >= 1 ? (+v.toFixed(1)).toString() : v >= 0.1 ? (+v.toFixed(2)).toString() : (+v.toFixed(3)).toString());
+// French: decimal comma, non-breaking space before %
+const fmt = (v: number) => (lang === 'fr' ? fmt0(v).replace('.', ',') : fmt0(v));
+const PCT = lang === 'fr' ? '\u00a0%' : '%';
 type Row = { c: Condition; pct?: number; low?: number; high?: number; derived: boolean; group?: string; note?: string; key: number; label: string };
 const rows = (basis: 'population' | 'group', mid: (lo: number, hi: number) => number) =>
   charted
@@ -27,7 +33,7 @@ const rows = (basis: 'population' | 'group', mid: (lo: number, hi: number) => nu
     .map((c) => {
       const ch = c.data.prevalence!.chart!;
       const key = ch.pct ?? mid(ch.low!, ch.high!);
-      const label = ch.pct != null ? `${fmt(ch.pct)}%` + (ch.low != null && ch.high != null && (ch.low !== ch.pct || ch.high !== ch.pct) ? ` (${fmt(ch.low)}–${fmt(ch.high)})` : '') : `${fmt(ch.low!)}–${fmt(ch.high!)}%`;
+      const label = ch.pct != null ? `${fmt(ch.pct)}${PCT}` + (ch.low != null && ch.high != null && (ch.low !== ch.pct || ch.high !== ch.pct) ? ` (${fmt(ch.low)}–${fmt(ch.high)})` : '') : `${fmt(ch.low!)}–${fmt(ch.high!)}${PCT}`;
       return { c, pct: ch.pct, low: ch.low, high: ch.high, derived: ch.derived, group: ch.group, note: ch.note, key, label } as Row;
     })
     .sort((a, b) => b.key - a.key);
@@ -38,22 +44,28 @@ const grp = rows('group', (lo, hi) => (lo + hi) / 2);
 const LMIN = Math.log10(0.01), LMAX = Math.log10(50);
 const xLog = (v: number) => ((Math.log10(v) - LMIN) / (LMAX - LMIN)) * 100;
 const xLin = (v: number) => v;
-const logTicks = [{ v: 0.01, l: '0.01%', s: '1 in 10 000' }, { v: 0.1, l: '0.1%', s: '1 in 1000' }, { v: 1, l: '1%', s: '1 in 100' }, { v: 10, l: '10%', s: '1 in 10' }];
-const linTicks = [0, 25, 50, 75, 100].map((v) => ({ v, l: `${v}%`, s: '' }));
+const logTicks = [{ v: 0.01, l: `${fmt(0.01)}${PCT}`, s: T('1 in 10 000', '1 sur 10\u00a0000') }, { v: 0.1, l: `${fmt(0.1)}${PCT}`, s: T('1 in 1000', '1 sur 1000') }, { v: 1, l: `1${PCT}`, s: T('1 in 100', '1 sur 100') }, { v: 10, l: `10${PCT}`, s: T('1 in 10', '1 sur 10') }];
+const linTicks = [0, 25, 50, 75, 100].map((v) => ({ v, l: `${v}${PCT}`, s: '' }));
 const panels = [
-  { id: 'pop', title: 'In the general population', sub: 'Share of people who have the condition. Log scale: each step is ten times more common.', rows: pop, x: xLog, ticks: logTicks },
-  { id: 'grp', title: 'Among people with an underlying condition', sub: 'Share of people with a given disease, injury or treatment who develop the pain.', rows: grp, x: xLin, ticks: linTicks },
+  { id: 'pop', title: T('In the general population', 'Dans la population générale'), sub: T('Share of people who have the condition. Log scale: each step is ten times more common.', 'Proportion des personnes qui ont l’affection. Échelle logarithmique : chaque palier correspond à une fréquence dix fois plus élevée.'), rows: pop, x: xLog, ticks: logTicks },
+  { id: 'grp', title: T('Among people with an underlying condition', 'Chez les personnes atteintes d’une affection sous-jacente'), sub: T('Share of people with a given disease, injury or treatment who develop the pain.', 'Proportion des personnes ayant une maladie, une blessure ou un traitement donnés qui développent la douleur.'), rows: grp, x: xLin, ticks: linTicks },
 ];
 const notCharted = conditions.filter((c) => c.data.prevalence && !c.data.prevalence.chart);
-const tip = (r: Row) => `${r.c.data.title}: ${r.label}${r.group ? ` of ${r.group}` : ''}${r.note ? `. ${r.note}` : ''}${r.derived ? '. Derived: global count divided by world population' : ''}. Source: ${src(r.c).map((s) => s.label).join(', ')}`;
+const tip = (r: Row) => {
+  const srcs = src(r.c).map((s) => s.label).join(', ');
+  return T(
+    `${r.c.data.title}: ${r.label}${r.group ? ` of ${r.group}` : ''}${r.note ? `. ${r.note}` : ''}${r.derived ? '. Derived: global count divided by world population' : ''}. Source: ${srcs}`,
+    `${r.c.data.title} : ${r.label}${r.group ? ` (${r.group})` : ''}${r.note ? `. ${r.note}` : ''}${r.derived ? '. Valeur dérivée : nombre mondial divisé par la population mondiale' : ''}. Source : ${srcs}`,
+  );
+};
 ---
 <section class="pv card" aria-labelledby="pv-h">
   <div class="pv-head">
-    <h2 id="pv-h" class="sr-only">Prevalence chart</h2>
+    <h2 id="pv-h" class="sr-only">{T('Prevalence chart', 'Graphique de prévalence')}</h2>
     <p class="pv-key" aria-hidden="true">
-      <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" class="k-dot" /></svg>reported estimate</span>
-      <span><svg width="14" height="14"><circle cx="7" cy="7" r="4.2" class="k-hollow" /></svg>derived from a global count</span>
-      <span><svg width="26" height="14"><line x1="2" y1="7" x2="24" y2="7" class="k-bar" /></svg>range or 95% CI</span>
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" class="k-dot" /></svg>{T('reported estimate', 'estimation publiée')}</span>
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="4.2" class="k-hollow" /></svg>{T('derived from a global count', 'dérivée d’un nombre mondial')}</span>
+      <span><svg width="26" height="14"><line x1="2" y1="7" x2="24" y2="7" class="k-bar" /></svg>{T('range or 95% CI', 'étendue ou IC à 95 %')}</span>
     </p>
   </div>
   <div class="pv-panels">
@@ -85,21 +97,21 @@ const tip = (r: Row) => `${r.c.data.title}: ${r.label}${r.group ? ` of ${r.group
     ))}
   </div>
   <p class="pv-foot">
-    Estimates come from different studies, populations and case definitions, so read the order as approximate. Hover a row for its source and caveats.
-    Hollow dots divide a Global Burden of Disease count by world population (about 7.5 billion in 2016, 7.8 billion in 2020); they are not age-standardised.
-    {notCharted.length > 0 && <> Not shown because the figure is not a prevalence: {notCharted.map((c, i) => <>{i > 0 && '; '}<a href={conditionUrl(c.id)}>{c.data.title}</a> ({c.data.prevalence!.value.charAt(0).toLowerCase() + c.data.prevalence!.value.slice(1)})</>)}.</>}
+    {T('Estimates come from different studies, populations and case definitions, so read the order as approximate. Hover a row for its source and caveats.', 'Les estimations proviennent d’études, de populations et de définitions de cas différentes : l’ordre n’est donc qu’approximatif. Survolez une ligne pour voir sa source et ses réserves.')}{' '}
+    {T('Hollow dots divide a Global Burden of Disease count by world population (about 7.5 billion in 2016, 7.8 billion in 2020); they are not age-standardised.', 'Les points creux divisent un nombre tiré de l’étude Global Burden of Disease par la population mondiale (environ 7,5 milliards en 2016 et 7,8 milliards en 2020); ils ne sont pas standardisés selon l’âge.')}
+    {notCharted.length > 0 && <> {T('Not shown because the figure is not a prevalence:', 'Non présentées parce que la donnée n’est pas une prévalence :')} {notCharted.map((c, i) => <>{i > 0 && '; '}<a href={conditionUrl(c.id)}>{c.data.title}</a> ({c.data.prevalence!.value.charAt(0).toLowerCase() + c.data.prevalence!.value.slice(1)})</>)}.</>}
   </p>
   <details class="pv-table">
-    <summary>Show as a table</summary>
+    <summary>{T('Show as a table', 'Afficher sous forme de tableau')}</summary>
     <div class="tw">
       <table>
-        <thead><tr><th>Condition</th><th>Estimate</th><th>Denominator</th><th>Notes</th><th>Source</th></tr></thead>
+        <thead><tr><th>{T('Condition', 'Affection')}</th><th>{T('Estimate', 'Estimation')}</th><th>{T('Denominator', 'Dénominateur')}</th><th>{T('Notes', 'Notes')}</th><th>{T('Source', 'Source')}</th></tr></thead>
         <tbody>
           {[...pop, ...grp].map((r) => (
             <tr>
               <th scope="row"><a href={conditionUrl(r.c.id)}>{r.c.data.title}</a></th>
-              <td>{r.label}{r.derived && ' (derived)'}</td>
-              <td>{r.c.data.prevalence!.chart!.basis === 'population' ? (r.group ? `General population: ${r.group}` : 'General population') : r.group}</td>
+              <td>{r.label}{r.derived && T(' (derived)', ' (dérivée)')}</td>
+              <td>{r.c.data.prevalence!.chart!.basis === 'population' ? (r.group ? T(`General population: ${r.group}`, `Population générale : ${r.group}`) : T('General population', 'Population générale')) : r.group}</td>
               <td>{r.note}</td>
               <td>{src(r.c).map((s, i) => <>{i > 0 && ', '}<a href={s.href}>{s.label}</a></>)}</td>
             </tr>

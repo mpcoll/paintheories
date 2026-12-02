@@ -7,6 +7,8 @@
  */
 import { ICD_CATEGORIES, ICD_MG30, ICD_SHORT } from '../data/conditions-taxonomy';
 import { CATEGORY_ORDER, type Condition } from '../lib/conditions';
+import { getLang, tr, vocab } from '../i18n';
+import { ICD_CATEGORIES_FR, icdTitle, icdShort } from '../i18n/vocab/conditions';
 
 interface Props { conditions: Condition[]; prefix?: string; id?: string }
 const { conditions, prefix = 'icd-', id = 'icdh' } = Astro.props;
@@ -15,38 +17,41 @@ const subcodes = (cat: string) => ICD_MG30.filter((c) => c.code.startsWith(cat) 
 const count = (prefixCode: string) => new Set(conditions.filter((c) => c.data.icd.pain.some((p) => p.code.startsWith(prefixCode))).map((c) => c.id)).size;
 const secondary = CATEGORY_ORDER.filter((c) => ICD_CATEGORIES[c].kind === 'secondary');
 const Node = (code: string) => ({ code, n: count(code) });
+const lang = getLang(Astro);
+const T = tr(lang);
+const C = vocab(lang, ICD_CATEGORIES, ICD_CATEGORIES_FR);
 ---
-<nav class="icdh" id={id} aria-label="ICD-11 chronic pain hierarchy">
+<nav class="icdh" id={id} aria-label={T('ICD-11 chronic pain hierarchy', 'Hiérarchie de la douleur chronique dans la CIM-11')}>
   <a class="ih-root" href={`#${prefix}MG30`}>
-    <span class="ih-code">MG30</span> <strong>Chronic pain</strong>
-    <span class="ih-sub">persists or recurs for more than 3 months</span>
+    <span class="ih-code">MG30</span> <strong>{icdTitle(lang, 'MG30', 'Chronic pain')}</strong>
+    <span class="ih-sub">{T('persists or recurs for more than 3 months', 'persiste ou récidive pendant plus de 3 mois')}</span>
     <span class="ih-n" data-code="MG30">{count('MG30')}</span>
   </a>
   <div class="ih-split">
     <div class="ih-branch primary">
-      <p class="ih-kind">Pain as the disease</p>
+      <p class="ih-kind">{T('Pain as the disease', 'La douleur comme maladie')}</p>
       <div class="ih-cat">
         <a class="ih-cat-h" href={`#${prefix}MG30.0`}>
-          <span class="ih-code">MG30.0</span> Chronic primary pain <span class="ih-n" data-code="MG30.0">{count('MG30.0')}</span>
+          <span class="ih-code">MG30.0</span> {C('MG30.0').label} <span class="ih-n" data-code="MG30.0">{count('MG30.0')}</span>
         </a>
         <ul>
           {subcodes('MG30.0').map((s) => { const { n } = Node(s.code); return (
-            <li class:list={{ empty: n === 0 }}><a href={`#${prefix}${s.code}`} title={s.title}><span class="ih-code">{s.code}</span> <span class="ih-l">{ICD_SHORT[s.code]}</span> <span class="ih-n" data-code={s.code}>{n}</span></a></li>
+            <li class:list={{ empty: n === 0 }}><a href={`#${prefix}${s.code}`} title={icdTitle(lang, s.code, s.title)}><span class="ih-code">{s.code}</span> <span class="ih-l">{icdShort(lang, s.code, ICD_SHORT[s.code])}</span> <span class="ih-n" data-code={s.code}>{n}</span></a></li>
           ); })}
         </ul>
       </div>
     </div>
     <div class="ih-branch secondary">
-      <p class="ih-kind">Pain as a symptom of an underlying disease <span class="ih-kind-sub">chronic secondary pain</span></p>
+      <p class="ih-kind">{T('Pain as a symptom of an underlying disease', 'La douleur comme symptôme d’une maladie sous-jacente')} <span class="ih-kind-sub">{T('chronic secondary pain', 'douleur chronique secondaire')}</span></p>
       <div class="ih-cats">
         {secondary.map((cat) => (
           <div class="ih-cat">
-            <a class="ih-cat-h" href={`#${prefix}${cat}`} title={ICD_CATEGORIES[cat].label}>
-              <span class="ih-code">{cat}</span> {ICD_CATEGORIES[cat].short} <span class="ih-n" data-code={cat}>{count(cat)}</span>
+            <a class="ih-cat-h" href={`#${prefix}${cat}`} title={C(cat).label}>
+              <span class="ih-code">{cat}</span> {C(cat).short} <span class="ih-n" data-code={cat}>{count(cat)}</span>
             </a>
             <ul>
               {subcodes(cat).map((s) => { const { n } = Node(s.code); return (
-                <li class:list={{ empty: n === 0 }}><a href={`#${prefix}${s.code}`} title={s.title}><span class="ih-code">{s.code}</span> <span class="ih-l">{ICD_SHORT[s.code]}</span> <span class="ih-n" data-code={s.code}>{n}</span></a></li>
+                <li class:list={{ empty: n === 0 }}><a href={`#${prefix}${s.code}`} title={icdTitle(lang, s.code, s.title)}><span class="ih-code">{s.code}</span> <span class="ih-l">{icdShort(lang, s.code, ICD_SHORT[s.code])}</span> <span class="ih-n" data-code={s.code}>{n}</span></a></li>
               ); })}
             </ul>
           </div>
@@ -54,7 +59,7 @@ const Node = (code: string) => ({ code, n: count(code) });
       </div>
     </div>
   </div>
-  <p class="ih-key"><span class="ih-n">n</span> conditions on this site at that level · select a node to jump to it</p>
+  <p class="ih-key"><span class="ih-n">n</span> {T('conditions on this site at that level · select a node to jump to it', 'affections du site à ce niveau · choisissez un nœud pour y accéder')}</p>
 </nav>
 
 <style>

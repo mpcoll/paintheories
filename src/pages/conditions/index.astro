@@ -6,6 +6,15 @@ import IcdHierarchy from '../../components/IcdHierarchy.astro';
 import { url } from '../../lib/data';
 import { getConditions, descriptorProfile, conditionUrl, DESC_ORDER, ROLE_ORDER, CATEGORY_ORDER, FAMILY_ORDER, REGION_ORDER, type Condition } from '../../lib/conditions';
 import { FAMILIES, ICD_CATEGORIES, ICD_MG30, DESCRIPTORS, DESCRIPTOR_ROLES } from '../../data/conditions-taxonomy';
+import { getLang, tr, t, vocab, frTypo } from '../../i18n';
+import { FAMILIES_FR, ICD_CATEGORIES_FR, DESCRIPTORS_FR, DESCRIPTOR_ROLES_FR, FREE_TRANSLATION, icdTitle } from '../../i18n/vocab/conditions';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const F = vocab(lang, FAMILIES, FAMILIES_FR);
+const C = vocab(lang, ICD_CATEGORIES, ICD_CATEGORIES_FR);
+const D = vocab(lang, DESCRIPTORS, DESCRIPTORS_FR);
+const RO = vocab(lang, DESCRIPTOR_ROLES, DESCRIPTOR_ROLES_FR);
 
 const conditions = await getConditions();
 const counts = Object.fromEntries(REGION_ORDER.map((r) => [r, conditions.filter((c) => c.data.regions.includes(r)).length]));
@@ -22,9 +31,10 @@ const byFamily = FAMILY_ORDER.map((f) => ({ key: f, items: conditions.filter((c)
 // ICD lens: category -> rows (subcodes, then category-level / residual codes)
 const icd = CATEGORY_ORDER.map((cat) => {
   const subs = ICD_MG30.filter((s) => s.code.startsWith(cat) && s.code.length === cat.length + 1);
-  const rows = subs.map((s) => ({ code: s.code, title: s.title, items: conditions.flatMap((c) => c.data.icd.pain.filter((p) => p.code === s.code).map((p) => ({ c, when: p.when }))) }));
+  const rows = subs.map((s) => ({ code: s.code, title: icdTitle(lang, s.code, s.title), items: conditions.flatMap((c) => c.data.icd.pain.filter((p) => p.code === s.code).map((p) => ({ c, when: p.when }))) }));
   const other = conditions.flatMap((c) => c.data.icd.pain.filter((p) => p.code === cat || p.code === `${cat}Y`).map((p) => ({ c, when: p.when })));
-  if (other.length) rows.push({ code: `${cat}Y`, title: 'Other specified', items: other });
+  // French: the WHO French title of the residual code (no official French for our short "Other specified")
+  if (other.length) rows.push({ code: `${cat}Y`, title: icdTitle(lang, `${cat}Y`, 'Other specified'), items: other });
   return { cat, rows };
 });
 
@@ -34,27 +44,29 @@ const byDescriptor = DESC_ORDER.map((t) => ({
 }));
 ---
 
-<Base title="Pain conditions" description="Chronic pain conditions seen through three lenses: traditional clinical families, the ICD-11 chronic pain classification and the IASP mechanistic descriptors (nociceptive, neuropathic, nociplastic).">
+<Base title={T('Pain conditions', 'Affections douloureuses')} description={T('Chronic pain conditions seen through three lenses: traditional clinical families, the ICD-11 chronic pain classification and the IASP mechanistic descriptors (nociceptive, neuropathic, nociplastic).', 'Les affections douloureuses chroniques sous trois angles : les familles cliniques traditionnelles, la classification de la douleur chronique de la CIM-11 et les descripteurs mécanistiques de l’IASP (nociceptive, neuropathique, nociplastique).')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Conditions</p>
-    <h1>Chronic pain conditions</h1>
-    <p class="lede">{conditions.length} chronic pain conditions, each classified three ways. Pick a lens to regroup them, or filter by body region and mechanism. To compare how common they are, see <a href={url('conditions/prevalence/')}>Prevalence</a>.</p>
+    <p class="eyebrow">{t(lang, 'mod.conditions')}</p>
+    <h1>{T('Chronic pain conditions', 'Affections douloureuses chroniques')}</h1>
+    {lang === 'fr'
+      ? <p class="lede">{conditions.length} affections douloureuses chroniques, chacune classée de trois façons. Choisissez un angle pour les regrouper, ou filtrez-les par région du corps et par mécanisme. Pour comparer leur fréquence, consultez la page <a href={url('conditions/prevalence/')}>Prévalence</a>.</p>
+      : <p class="lede">{conditions.length} chronic pain conditions, each classified three ways. Pick a lens to regroup them, or filter by body region and mechanism. To compare how common they are, see <a href={url('conditions/prevalence/')}>Prevalence</a>.</p>}
   </header>
 
   <div class="cx" id="cx" data-lens="family">
     <aside class="cx-side" data-pagefind-ignore>
       <details class="cx-filters" open>
-      <summary>Filter by region or mechanism <span class="fsum"></span></summary>
+      <summary>{T('Filter by region or mechanism', 'Filtrer par région ou par mécanisme')} <span class="fsum"></span></summary>
       <div class="cx-fbody">
       <section class="card">
-        <h2 class="side-h">Where it hurts</h2>
+        <h2 class="side-h">{T('Where it hurts', 'Où se situe la douleur')}</h2>
         <BodyMap mode="filter" counts={counts} id="cx-body" />
       </section>
       <section class="card">
-        <h2 class="side-h">Mechanism</h2>
-        <div class="cx-desc" role="group" aria-label="Filter by mechanistic descriptor">
-          <button type="button" class="chip" data-desc="" aria-pressed="true">Any</button>
-          {DESC_ORDER.map((t) => <button type="button" class={`chip desc-${t}`} data-desc={t} aria-pressed="false"><span class="dsw" aria-hidden="true"></span>{DESCRIPTORS[t].label}</button>)}
+        <h2 class="side-h">{T('Mechanism', 'Mécanisme')}</h2>
+        <div class="cx-desc" role="group" aria-label={T('Filter by mechanistic descriptor', 'Filtrer par descripteur mécanistique')}>
+          <button type="button" class="chip" data-desc="" aria-pressed="true">{T('Any', 'Tous')}</button>
+          {DESC_ORDER.map((t) => <button type="button" class={`chip desc-${t}`} data-desc={t} data-label={D(t).label} aria-pressed="false"><span class="dsw" aria-hidden="true"></span>{D(t).label}</button>)}
         </div>
       </section>
       </div>
@@ -63,33 +75,33 @@ const byDescriptor = DESC_ORDER.map((t) => ({
 
     <div class="cx-main">
       <div class="cx-bar" data-pagefind-ignore>
-        <div class="lens" role="tablist" aria-label="Classification lens">
-          <button type="button" role="tab" data-lens="family" aria-selected="true"><span class="lt">Traditional</span><span class="ls">body region, specialty</span></button>
-          <button type="button" role="tab" data-lens="icd" aria-selected="false"><span class="lt">ICD-11</span><span class="ls">WHO chronic pain codes</span></button>
-          <button type="button" role="tab" data-lens="desc" aria-selected="false"><span class="lt">Mechanism</span><span class="ls">IASP descriptors</span></button>
+        <div class="lens" role="tablist" aria-label={T('Classification lens', 'Angle de classification')}>
+          <button type="button" role="tab" data-lens="family" aria-selected="true"><span class="lt">{T('Traditional', 'Traditionnel')}</span><span class="ls">{T('body region, specialty', 'région du corps, spécialité')}</span></button>
+          <button type="button" role="tab" data-lens="icd" aria-selected="false"><span class="lt">{T('ICD-11', 'CIM-11')}</span><span class="ls">{T('WHO chronic pain codes', 'codes de douleur chronique de l’OMS')}</span></button>
+          <button type="button" role="tab" data-lens="desc" aria-selected="false"><span class="lt">{T('Mechanism', 'Mécanisme')}</span><span class="ls">{T('IASP descriptors', 'descripteurs de l’IASP')}</span></button>
         </div>
         <div class="cx-right">
-          <label class="sw-toggle"><input type="checkbox" id="cx-sum" /> Summaries</label>
+          <label class="sw-toggle"><input type="checkbox" id="cx-sum" /> {T('Summaries', 'Résumés')}</label>
           <p class="cx-count" aria-live="polite"><span class="n">{conditions.length}</span>/{conditions.length}</p>
         </div>
       </div>
 
       <p class="legend" data-pagefind-ignore aria-hidden="true">
-        <span class="lg-h">Mechanism squares</span>
-        {DESC_ORDER.map((t) => <span class={`lg desc-${t}`}><span class="sq role-defining"></span>{DESCRIPTORS[t].label}</span>)}
+        <span class="lg-h">{T('Mechanism squares', 'Carrés des mécanismes')}</span>
+        {DESC_ORDER.map((t) => <span class={`lg desc-${t}`}><span class="sq role-defining"></span>{D(t).label}</span>)}
         <span class="lg-sep">·</span>
-        {ROLE_ORDER.map((r) => <span class="lg"><span class={`sq grey role-${r}`}></span>{DESCRIPTOR_ROLES[r].label.toLowerCase()}</span>)}
-        <span class="lg"><span class="sq grey role-none"></span>not typical</span>
+        {ROLE_ORDER.map((r) => <span class="lg"><span class={`sq grey role-${r}`}></span>{RO(r).label.toLowerCase()}</span>)}
+        <span class="lg"><span class="sq grey role-none"></span>{T('not typical', 'non typique')}</span>
       </p>
 
       <!-- Traditional -->
       <section class="view" data-view="family">
-        <nav class="jump" aria-label="Families">
-          {byFamily.map((g) => <a href={`#fam-${g.key}`} data-jump={`fam-${g.key}`}>{FAMILIES[g.key].label} <span class="jn">{g.items.length}</span></a>)}
+        <nav class="jump" aria-label={T('Families', 'Familles')}>
+          {byFamily.map((g) => <a href={`#fam-${g.key}`} data-jump={`fam-${g.key}`}>{F(g.key).label} <span class="jn">{g.items.length}</span></a>)}
         </nav>
         {byFamily.map((g) => (
           <div class="grp" id={`fam-${g.key}`}>
-            <h2>{FAMILIES[g.key].label}</h2>
+            <h2>{F(g.key).label}</h2>
             <ul class="clist">
               {g.items.map((c) => (
                 <li><a class="cc crow" href={conditionUrl(c.id)} {...attrs(c)}>
@@ -110,8 +122,8 @@ const byDescriptor = DESC_ORDER.map((t) => ({
         <IcdHierarchy conditions={conditions} prefix="icd-" id="cx-icdh" />
         {icd.map(({ cat, rows }) => (
           <div class={`grp icat ${ICD_CATEGORIES[cat].kind}`} id={`icd-${cat}`}>
-            <h2><span class="code">{cat}</span> {ICD_CATEGORIES[cat].label} <span class="kind">{ICD_CATEGORIES[cat].kind === 'primary' ? 'primary' : 'secondary'}</span></h2>
-            <p class="grp-d">{ICD_CATEGORIES[cat].description}</p>
+            <h2><span class="code">{cat}</span> {C(cat).label} <span class="kind">{ICD_CATEGORIES[cat].kind === 'primary' ? T('primary', 'primaire') : T('secondary', 'secondaire')}</span></h2>
+            <p class="grp-d">{C(cat).description}</p>
             <div class="rows">
               {rows.map((r) => (
                 <div class:list={['row', { empty: !r.items.length }]} id={`icd-${r.code}`} data-code={r.code}>
@@ -126,13 +138,13 @@ const byDescriptor = DESC_ORDER.map((t) => ({
                         </a></li>
                       ))}
                     </ul>
-                  ) : <span class="none">No condition on this site yet</span>}
+                  ) : <span class="none">{T('No condition on this site yet', 'Aucune affection sur le site pour l’instant')}</span>}
                 </div>
               ))}
             </div>
           </div>
         ))}
-        <p class="more"><a href={url('conditions/classification/')}>How ICD-11 classifies chronic pain →</a></p>
+        <p class="more"><a href={url('conditions/classification/')}>{T('How ICD-11 classifies chronic pain →', 'Comment la CIM-11 classe la douleur chronique →')}</a></p>
       </section>
 
       <!-- Mechanism -->
@@ -140,11 +152,13 @@ const byDescriptor = DESC_ORDER.map((t) => ({
         <div class="dcols">
           {byDescriptor.map((g) => (
             <div class={`dcol desc-${g.key}`} id={`desc-${g.key}`}>
-              <h2><span class="dsw" aria-hidden="true"></span>{DESCRIPTORS[g.key].label}</h2>
-              <p class="grp-d">{DESCRIPTORS[g.key].description}</p>
+              <h2><span class="dsw" aria-hidden="true"></span>{D(g.key).label}</h2>
+              {lang === 'fr'
+                ? <p class="grp-d"><span lang="en">{DESCRIPTORS[g.key].description}</span> <span class="free-tr">{frTypo(`${FREE_TRANSLATION} : ${D(g.key).description}`)}</span></p>
+                : <p class="grp-d">{DESCRIPTORS[g.key].description}</p>}
               {g.roles.map((r) => (
                 <div class="rgrp">
-                  <h3 class={`role-${r.role}`}><span class="rbox" aria-hidden="true"></span>{DESCRIPTOR_ROLES[r.role].label}</h3>
+                  <h3 class={`role-${r.role}`}><span class="rbox" aria-hidden="true"></span>{RO(r.role).label}</h3>
                   <ul>
                     {r.items.map((c) => (
                       <li><a class="cc ditem" href={conditionUrl(c.id)} {...attrs(c)}>
@@ -158,9 +172,9 @@ const byDescriptor = DESC_ORDER.map((t) => ({
             </div>
           ))}
         </div>
-        <p class="more"><a href={url('conditions/descriptors/')}>Nociceptive, neuropathic, nociplastic →</a> · <a href={url('conditions/crosswalk/')}>All three lenses side by side →</a></p>
+        <p class="more"><a href={url('conditions/descriptors/')}>{T('Nociceptive, neuropathic, nociplastic →', 'Nociceptive, neuropathique, nociplastique →')}</a> · <a href={url('conditions/crosswalk/')}>{T('All three lenses side by side →', 'Les trois angles côte à côte →')}</a></p>
       </section>
-      <p class="cx-empty" hidden>No condition matches these filters.</p>
+      <p class="cx-empty" hidden>{T('No condition matches these filters.', 'Aucune affection ne correspond à ces filtres.')}</p>
     </div>
   </div>
 
@@ -276,6 +290,7 @@ const byDescriptor = DESC_ORDER.map((t) => ({
     .more a { text-decoration: none; }
     [hidden] { display: none !important; }
     .cx-empty { color: var(--ink-3); }
+    .free-tr { display: block; margin-top: .3rem; }
   </style>
 
   <script>
@@ -330,7 +345,7 @@ const byDescriptor = DESC_ORDER.map((t) => ({
           n.textContent = String(new Set(vis.filter((c) => c.dataset.code!.startsWith(code)).map((c) => c.dataset.id)).size);
         });
       }
-      const lab = [region && document.querySelector(`#cx-body [data-region="${region}"]`)?.getAttribute('aria-label')?.replace(/ \(.*$|: filter$/, ''), desc && desc[0].toUpperCase() + desc.slice(1)].filter(Boolean).join(' · ');
+      const lab = [region && document.querySelector(`#cx-body [data-region="${region}"]`)?.getAttribute('data-label'), desc && root.querySelector(`.cx-desc [data-desc="${desc}"]`)?.getAttribute('data-label')].filter(Boolean).join(' · ');
       root.querySelector('.fsum')!.textContent = lab ? `(${lab})` : '';
       root.querySelector('.cx-count .n')!.textContent = String(shown.size);
       (root.querySelector('.cx-empty') as HTMLElement).hidden = shown.size > 0;
