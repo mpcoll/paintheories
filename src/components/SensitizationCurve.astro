@@ -4,6 +4,10 @@
  * a leftward shift (allodynia: pain from previously non-painful stimuli) and an
  * upward shift (hyperalgesia: more pain from painful stimuli). Illustrative values.
  */
+import { getLang, tr } from '../i18n';
+
+const lang = getLang(Astro);
+const Tr = tr(lang);
 const W = 620, H = 330, L = 56, T = 24, R = 20, B = 50;
 const iw = W - L - R, ih = H - T - B;
 const sx = (x: number) => L + x * iw;
@@ -33,29 +37,29 @@ const region = (x0: number, x1: number) => {
 };
 ---
 <div class="sc card" id="sens-curve" data-view="both">
-  <div class="sc-buttons" role="group" aria-label="Show">
-    <button type="button" class="chip" data-v="normal" aria-pressed="false">Normal skin</button>
-    <button type="button" class="chip" data-v="sens" aria-pressed="false">After injury</button>
-    <button type="button" class="chip" data-v="both" aria-pressed="true">Compare</button>
+  <div class="sc-buttons" role="group" aria-label={Tr('Show', 'Afficher')}>
+    <button type="button" class="chip" data-v="normal" aria-pressed="false">{Tr('Normal skin', 'Peau normale')}</button>
+    <button type="button" class="chip" data-v="sens" aria-pressed="false">{Tr('After injury', 'Après une lésion')}</button>
+    <button type="button" class="chip" data-v="both" aria-pressed="true">{Tr('Compare', 'Comparer')}</button>
   </div>
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="sc-title">
-    <title id="sc-title">Pain rating against stimulus intensity. In normal skin pain starts at the pain threshold. After injury the curve shifts left, so stimuli below the normal threshold become painful (allodynia), and up, so painful stimuli hurt more (hyperalgesia).</title>
+    <title id="sc-title">{Tr('Pain rating against stimulus intensity. In normal skin pain starts at the pain threshold. After injury the curve shifts left, so stimuli below the normal threshold become painful (allodynia), and up, so painful stimuli hurt more (hyperalgesia).', 'Évaluation de la douleur en fonction de l’intensité du stimulus. Dans une peau normale, la douleur commence au seuil de douleur. Après une lésion, la courbe se déplace vers la gauche, de sorte que des stimuli sous le seuil normal deviennent douloureux (allodynie), et vers le haut, de sorte que les stimuli douloureux font plus mal (hyperalgésie).')}</title>
     <path class="reg allo" d={region(S_THR, N_THR)} />
     <path class="reg hyper" d={region(N_THR, 0.93)} />
     <line class="axis" x1={L} y1={T + ih} x2={L + iw} y2={T + ih} />
     <line class="axis" x1={L} y1={T} x2={L} y2={T + ih} />
     <line class="thr" x1={sx(N_THR)} x2={sx(N_THR)} y1={T} y2={T + ih} />
-    <text class="t-xs" x={sx(N_THR) + 5} y={T + 12}>normal pain threshold</text>
-    <text class="t-xs" x={sx(0.25)} y={T + ih + 18} text-anchor="middle">innocuous (touch, warmth)</text>
-    <text class="t-xs" x={sx(0.75)} y={T + ih + 18} text-anchor="middle">noxious (pinprick, heat)</text>
-    <text class="ax" x={L + iw / 2} y={H - 6} text-anchor="middle">stimulus intensity</text>
-    <text class="ax" x="16" y={T + ih / 2} text-anchor="middle" transform={`rotate(-90 16 ${T + ih / 2})`}>pain rating</text>
+    <text class="t-xs" x={sx(N_THR) + 5} y={T + 12}>{Tr('normal pain threshold', 'seuil de douleur normal')}</text>
+    <text class="t-xs" x={sx(0.25)} y={T + ih + 18} text-anchor="middle">{Tr('innocuous (touch, warmth)', 'anodin (toucher, tiédeur)')}</text>
+    <text class="t-xs" x={sx(0.75)} y={T + ih + 18} text-anchor="middle">{Tr('noxious (pinprick, heat)', 'nocif (piqûre, chaleur)')}</text>
+    <text class="ax" x={L + iw / 2} y={H - 6} text-anchor="middle">{Tr('stimulus intensity', 'intensité du stimulus')}</text>
+    <text class="ax" x="16" y={T + ih / 2} text-anchor="middle" transform={`rotate(-90 16 ${T + ih / 2})`}>{Tr('pain rating', 'évaluation de la douleur')}</text>
     <path class="cv normal" d={normal} />
     <path class="cv sens" d={sens} />
-    <text class="lbl normal-l" x={sx(0.86)} y={sy(3.7)}>normal</text>
-    <text class="lbl sens-l" x={sx(0.5)} y={sy(5.6)} text-anchor="end">after injury</text>
-    <text class="ann ann-t" x={sx(0.42)} y={sy(0.55)} text-anchor="middle">Allodynia</text>
-    <text class="ann ann-t" x={sx(0.74)} y={sy(5.25)} text-anchor="middle">Hyperalgesia</text>
+    <text class="lbl normal-l" x={sx(0.86)} y={sy(3.7)}>{Tr('normal', 'normale')}</text>
+    <text class="lbl sens-l" x={sx(0.5)} y={sy(5.6)} text-anchor="end">{Tr('after injury', 'après une lésion')}</text>
+    <text class="ann ann-t" x={sx(0.42)} y={sy(0.55)} text-anchor="middle">{Tr('Allodynia', 'Allodynie')}</text>
+    <text class="ann ann-t" x={sx(0.74)} y={sy(5.25)} text-anchor="middle">{Tr('Hyperalgesia', 'Hyperalgésie')}</text>
   </svg>
 </div>
 

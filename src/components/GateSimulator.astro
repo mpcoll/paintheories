@@ -6,6 +6,12 @@
  */
 import { getEntries } from 'astro:content';
 import { cite, url, type Reference } from '../lib/data';
+import { getLang, tr, vocab } from '../i18n';
+import { GATE_SCENARIOS_FR } from '../i18n/vocab/biology';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const fr = lang === 'fr';
 
 type Scenario = {
   id: string; label: string; outcome: string; output: number;
@@ -34,10 +40,11 @@ const scenarios: Scenario[] = [
     text: 'Without the inhibitory interneurons that normally limit it, the same noxious input produces a stronger output (hyperalgesia).',
     refs: ['foster2015', 'braz2014'] },
 ];
+const SC = vocab(lang, Object.fromEntries(scenarios.map((s) => [s.id, s])), GATE_SCENARIOS_FR);
 const refIds = [...new Set(scenarios.flatMap((s) => s.refs))];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
 const payload = scenarios.map((s) => ({
-  ...s,
+  ...SC(s.id),
   refs: s.refs.map((id) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; }),
 }));
 
@@ -58,56 +65,68 @@ const EDGES: Record<string, { d: string; kind: 'exc' | 'inh' }> = {
 ---
 
 <div class="gs card" id="gate-sim">
-  <div class="gs-buttons" role="group" aria-label="Scenario">
+  <div class="gs-buttons" role="group" aria-label={T('Scenario', 'Scénario')}>
     {scenarios.map((s, i) => (
-      <button type="button" class="chip" data-s={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.label}</button>
+      <button type="button" class="chip" data-s={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{SC(s.id).label}</button>
     ))}
   </div>
   <div class="gs-grid">
     <svg viewBox="0 0 720 380" class="gs-svg" role="img" aria-labelledby="gs-title">
-      <title id="gs-title">Simplified dorsal horn circuit. Aβ fibres excite an inhibitory interneuron and an excitatory interneuron; the inhibitory interneuron inhibits the excitatory interneuron and the projection neuron; C fibres excite the projection neuron, which sends the output to the brain.</title>
+      <title id="gs-title">{T('Simplified dorsal horn circuit. Aβ fibres excite an inhibitory interneuron and an excitatory interneuron; the inhibitory interneuron inhibits the excitatory interneuron and the projection neuron; C fibres excite the projection neuron, which sends the output to the brain.', 'Circuit simplifié de la corne dorsale. Les fibres Aβ excitent un interneurone inhibiteur et un interneurone excitateur; l’interneurone inhibiteur inhibe l’interneurone excitateur et le neurone de projection; les fibres C excitent le neurone de projection, qui envoie la sortie vers le cerveau.')}</title>
       <defs>
         <marker id="gs-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gs-mk" /></marker>
         <marker id="gs-bar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><line x1="5" y1="0" x2="5" y2="10" class="gs-mkbar" /></marker>
       </defs>
       <rect class="gs-dh" x="190" y="40" width="430" height="300" rx="16" />
-      <text class="gs-xs" x="204" y="330">Dorsal horn (simplified)</text>
+      <text class="gs-xs" x="204" y="330">{T('Dorsal horn (simplified)', 'Corne dorsale (simplifiée)')}</text>
       <rect class="gs-desc" x="482" y="6" width="156" height="26" rx="8" />
-      <text class="gs-xs" x="560" y="24" text-anchor="middle">descending control</text>
+      <text class="gs-xs" x="560" y="24" text-anchor="middle">{T('descending control', 'contrôle descendant')}</text>
       <path class="gs-edge gs-desc-line" d="M560,32 L560,160" marker-end="url(#gs-arr)" />
 
       {Object.entries(EDGES).map(([id, e]) => (
         <path class={`gs-edge ${e.kind}`} data-e={id} d={e.d} marker-end={e.kind === 'inh' ? 'url(#gs-bar)' : 'url(#gs-arr)'} />
       ))}
 
-      <text class="gs-in-label" x="30" y="84">Aβ fibre</text>
-      <text class="gs-xs" x="30" y="118">touch, vibration</text>
-      <text class="gs-in-label" x="30" y="288">C / Aδ fibre</text>
-      <text class="gs-xs" x="30" y="322">nociceptor</text>
+      <text class="gs-in-label" x="30" y="84">{T('Aβ fibre', 'Fibre Aβ')}</text>
+      <text class="gs-xs" x="30" y="118">{T('touch, vibration', 'toucher, vibration')}</text>
+      <text class="gs-in-label" x="30" y="288">{T('C / Aδ fibre', 'Fibre C / Aδ')}</text>
+      <text class="gs-xs" x="30" y="322">{T('nociceptor', 'nocicepteur')}</text>
 
       <g class="gs-node inh" data-n="in">
         <circle cx={N.in.x} cy={N.in.y} r={N.in.r} />
         <text x={N.in.x} y={N.in.y + 6} text-anchor="middle" class="gs-sign">−</text>
-        <text x={N.in.x} y={N.in.y + 52} text-anchor="middle" class="gs-node-label">Inhibitory</text>
-        <text x={N.in.x} y={N.in.y + 68} text-anchor="middle" class="gs-xs">interneuron</text>
+        <text x={N.in.x} y={N.in.y + 52} text-anchor="middle" class="gs-node-label">{T('Inhibitory', 'Interneurone')}</text>
+        <text x={N.in.x} y={N.in.y + 68} text-anchor="middle" class="gs-xs">{T('interneuron', 'inhibiteur')}</text>
         <path class="gs-cross" d={`M${N.in.x - 24},${N.in.y - 24} L${N.in.x + 24},${N.in.y + 24} M${N.in.x + 24},${N.in.y - 24} L${N.in.x - 24},${N.in.y + 24}`} />
       </g>
       <g class="gs-node" data-n="ex">
         <circle cx={N.ex.x} cy={N.ex.y} r={N.ex.r} />
         <text x={N.ex.x} y={N.ex.y + 6} text-anchor="middle" class="gs-sign">+</text>
-        <text x={N.ex.x} y={N.ex.y - 40} text-anchor="middle" class="gs-node-label">Excitatory interneuron</text>
+        <text x={N.ex.x} y={N.ex.y - 40} text-anchor="middle" class="gs-node-label">{T('Excitatory interneuron', 'Interneurone excitateur')}</text>
       </g>
       <g class="gs-node pn" data-n="pn">
         <rect x={N.pn.x - 46} y={N.pn.y - 34} width="92" height="68" rx="12" />
-        <text x={N.pn.x} y={N.pn.y - 4} text-anchor="middle" class="gs-node-label">Projection</text>
-        <text x={N.pn.x} y={N.pn.y + 14} text-anchor="middle" class="gs-node-label">neuron (I)</text>
+        {fr ? (
+          <>
+            <text x={N.pn.x} y={N.pn.y - 13} text-anchor="middle" class="gs-node-label gs-fr">Neurone</text>
+            <text x={N.pn.x} y={N.pn.y + 3} text-anchor="middle" class="gs-node-label gs-fr">de projection</text>
+            <text x={N.pn.x} y={N.pn.y + 19} text-anchor="middle" class="gs-node-label gs-fr">(lame I)</text>
+          </>
+        ) : (
+          <>
+            <text x={N.pn.x} y={N.pn.y - 4} text-anchor="middle" class="gs-node-label">Projection</text>
+            <text x={N.pn.x} y={N.pn.y + 14} text-anchor="middle" class="gs-node-label">neuron (I)</text>
+          </>
+        )}
       </g>
       <path class="gs-out" d={`M${N.pn.x + 46},${N.pn.y} H660`} marker-end="url(#gs-arr)" />
-      <text class="gs-xs" x="652" y={N.pn.y - 12} text-anchor="end">to brain</text>
+      {fr
+        ? <text class="gs-xs" x="652" y={N.pn.y - 26} text-anchor="end"><tspan x="652">vers le</tspan><tspan x="652" dy="14">cerveau</tspan></text>
+        : <text class="gs-xs" x="652" y={N.pn.y - 12} text-anchor="end">to brain</text>}
 
       <rect class="gs-meter-bg" x="676" y="60" width="24" height="270" rx="8" />
       <rect class="gs-meter" x="676" y="330" width="24" height="0" rx="8" />
-      <text class="gs-xs" x="688" y="50" text-anchor="middle">output</text>
+      <text class="gs-xs" x="688" y="50" text-anchor="middle">{T('output', 'sortie')}</text>
     </svg>
 
     <div class="gs-text" aria-live="polite">
@@ -116,10 +135,10 @@ const EDGES: Record<string, { d: string; kind: 'exc' | 'inh' }> = {
       <p class="gs-refs"></p>
     </div>
   </div>
-  <p class="gs-foot">Simplified, qualitative model for teaching. In Melzack and Wall's original diagram the inhibitory cells were in the substantia gelatinosa and small fibres also inhibited them. Modern work has identified specific populations (e.g. dynorphin-lineage and glycinergic interneurons) and polysynaptic routes that gate low-threshold input. See <a href={url('theories/gate-control-theory/')}>gate control theory</a> and <a href={url('theories/central-sensitization/')}>central sensitization</a>.</p>
+  <p class="gs-foot">{T('Simplified, qualitative model for teaching. In Melzack and Wall\'s original diagram the inhibitory cells were in the substantia gelatinosa and small fibres also inhibited them. Modern work has identified specific populations (e.g. dynorphin-lineage and glycinergic interneurons) and polysynaptic routes that gate low-threshold input. See', 'Modèle simplifié et qualitatif, à visée pédagogique. Dans le schéma original de Melzack et Wall, les cellules inhibitrices se trouvaient dans la substance gélatineuse, et les fibres de petit calibre les inhibaient aussi. Les travaux modernes ont identifié des populations précises (p. ex. des interneurones de la lignée dynorphine et des interneurones glycinergiques) ainsi que des voies polysynaptiques qui contrôlent l’entrée des afférences à bas seuil. Voir la')} <a href={url('theories/gate-control-theory/')}>{T('gate control theory', 'théorie du portillon')}</a> {T('and', 'et la')} <a href={url('theories/central-sensitization/')}>{T('central sensitization', 'sensibilisation centrale')}</a>.</p>
 </div>
 
-<script type="application/json" id="gs-data" set:html={JSON.stringify(payload)} />
+<script type="application/json" id="gs-data" set:html={JSON.stringify(payload)} data-sources={T('Sources: ', 'Sources : ')} />
 
 <style>
   .gs { padding: 1rem 1.1rem; }
@@ -136,6 +155,7 @@ const EDGES: Record<string, { d: string; kind: 'exc' | 'inh' }> = {
   .gs-xs { fill: var(--ink-3); font: 12px var(--font); }
   .gs-in-label { fill: var(--ink); font: 650 15px var(--font); }
   .gs-node-label { fill: var(--ink); font: 600 13px var(--font); }
+  .gs-node-label.gs-fr { font-size: 12px; }
   .gs-sign { fill: var(--ink-2); font: 700 22px var(--font); }
   .gs-edge { fill: none; stroke: var(--line-strong); stroke-width: 3; stroke-linecap: round; transition: stroke .25s, opacity .25s; }
   .gs-mk { fill: var(--ink-3); }
@@ -161,7 +181,9 @@ const EDGES: Record<string, { d: string; kind: 'exc' | 'inh' }> = {
 
 <script>
   const root = document.getElementById('gate-sim')!;
-  const S = JSON.parse(document.getElementById('gs-data')!.textContent!);
+  const dataEl = document.getElementById('gs-data')!;
+  const S = JSON.parse(dataEl.textContent!);
+  const SOURCES = dataEl.dataset.sources!;
   const esc = (s: string) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const meter = root.querySelector<SVGRectElement>('.gs-meter')!;
   function show(id: string) {
@@ -179,7 +201,7 @@ const EDGES: Record<string, { d: string; kind: 'exc' | 'inh' }> = {
     meter.setAttribute('y', String(330 - h)); meter.setAttribute('height', String(h));
     root.querySelector('.gs-outcome')!.textContent = s.outcome;
     root.querySelector('.gs-desc-text')!.textContent = s.text;
-    root.querySelector('.gs-refs')!.innerHTML = 'Sources: ' + s.refs.map((r: any) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
+    root.querySelector('.gs-refs')!.innerHTML = SOURCES + s.refs.map((r: any) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
   }
   root.querySelectorAll<HTMLButtonElement>('.gs-buttons .chip').forEach((b) => b.addEventListener('click', () => show(b.dataset.s!)));
   show('touch');

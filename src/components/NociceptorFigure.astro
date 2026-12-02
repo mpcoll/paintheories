@@ -5,6 +5,11 @@
  */
 import { getCollection, getEntries } from 'astro:content';
 import { cite, url, type Reference } from '../lib/data';
+import { getLang, tr, fmtNum } from '../i18n';
+import { LAMINAE_FR } from '../i18n/vocab/biology';
+
+const lang = getLang(Astro);
+const T = tr(lang);
 
 const fibres = await getCollection('fibreTypes');
 const order = ['abeta', 'adelta', 'c-peptidergic', 'c-nonpeptidergic', 'c-silent'];
@@ -24,6 +29,7 @@ const LAMINAE: { id: string; label: string; y0: number; y1: number }[] = [
   { id: 'IV', label: 'IV', y0: 218, y1: 260 },
   { id: 'V', label: 'V', y0: 260, y1: 302 },
 ];
+if (lang === 'fr') for (const l of LAMINAE) l.label = LAMINAE_FR[l.id]?.label ?? l.label;
 const lamY = (id: string) => { const l = LAMINAE.find((x) => x.id === id)!; return (l.y0 + l.y1) / 2; };
 const FY: Record<string, number> = { abeta: 92, adelta: 152, 'c-peptidergic': 212, 'c-nonpeptidergic': 272, 'c-silent': 332 };
 const STROKE: Record<string, number> = { abeta: 6, adelta: 4, 'c-peptidergic': 2.2, 'c-nonpeptidergic': 2.2, 'c-silent': 2.2 };
@@ -43,31 +49,37 @@ const payload = Object.fromEntries(fibres.map((f) => [f.id, {
   travelMs: Math.round(1000 / f.data.velocityMid),
 }]));
 const maxMs = Math.max(...fibres.map((f) => 1000 / f.data.velocityMid));
+// Strings for the client script.
+const I18N = {
+  facts: [T('Signals', 'Signale'), T('Diameter', 'Diamètre'), T('Conduction', 'Conduction'), T('Ends in lamina', 'Se termine dans la lame'), T('Markers', 'Marqueurs')],
+  sources: T('Sources: ', 'Sources : '),
+  theories: T('Theories: ', 'Théories : '),
+};
 ---
 
 <div class="nf" id="nociceptors">
   <div class="nf-grid">
     <figure class="card nf-figure">
       <svg viewBox={`0 0 ${W} ${H}`} class="nf-svg" role="img" aria-labelledby="nf-title">
-        <title id="nf-title">Primary afferent fibres run from the skin through the dorsal root ganglion to the dorsal horn, each class ending in its own laminae: Aβ in III–V, Aδ in I and V, peptidergic C in I and outer II, non-peptidergic C in inner II. Select a fibre for details.</title>
+        <title id="nf-title">{T('Primary afferent fibres run from the skin through the dorsal root ganglion to the dorsal horn, each class ending in its own laminae: Aβ in III–V, Aδ in I and V, peptidergic C in I and outer II, non-peptidergic C in inner II. Select a fibre for details.', 'Les fibres afférentes primaires vont de la peau à la corne dorsale en passant par le ganglion de la racine dorsale, chaque classe se terminant dans ses propres lames : Aβ dans les lames III à V, Aδ dans les lames I et V, C peptidergiques dans les lames I et II externe, C non peptidergiques dans la lame II interne. Sélectionnez une fibre pour en voir les détails.')}</title>
         <rect class="skin" x="16" y="40" width={SKIN_X - 16} height="320" rx="12" />
         <rect class="epi" x="16" y="40" width="34" height="320" rx="12" />
-        <text class="lab" x={(16 + SKIN_X) / 2} y="30" text-anchor="middle">Skin</text>
+        <text class="lab" x={(16 + SKIN_X) / 2} y="30" text-anchor="middle">{T('Skin', 'Peau')}</text>
         <ellipse class="drg" cx={DRG_X} cy="212" rx="38" ry="160" />
-        <text class="lab" x={DRG_X} y="30" text-anchor="middle">Dorsal root ganglion</text>
+        <text class="lab" x={DRG_X} y="30" text-anchor="middle">{T('Dorsal root ganglion', 'Ganglion de la racine dorsale')}</text>
         <rect class="dh" x={DH_X0} y="50" width={DH_X1 - DH_X0} height="252" rx="10" />
-        <text class="lab" x={(DH_X0 + DH_X1) / 2} y="30" text-anchor="middle">Dorsal horn</text>
+        <text class="lab" x={(DH_X0 + DH_X1) / 2} y="30" text-anchor="middle">{T('Dorsal horn', 'Corne dorsale')}</text>
         {LAMINAE.map((l, i) => (
           <g>
             <rect class={`lam ${i % 2 ? 'odd' : ''}`} x={DH_X0} y={l.y0} width={DH_X1 - DH_X0} height={l.y1 - l.y0} />
             <text class="lam-label" x={DH_X1 - 8} y={l.y0 + 15} text-anchor="end">{l.label}</text>
           </g>
         ))}
-        <text class="note" x={(DH_X0 + DH_X1) / 2} y="324" text-anchor="middle">superficial (top) to deep laminae</text>
+        <text class="note" x={(DH_X0 + DH_X1) / 2} y="324" text-anchor="middle">{T('superficial (top) to deep laminae', 'lames superficielles (haut) à profondes')}</text>
         {fibres.map((f) => {
           const y = FY[f.id];
           return (
-            <g class="fibre" data-id={f.id} tabindex="0" role="button" aria-label={`${f.data.name}: show details`} style={`--fc: var(--d${SLOT[f.id]})`}>
+            <g class="fibre" data-id={f.id} tabindex="0" role="button" aria-label={T(`${f.data.name}: show details`, `${f.data.name} : afficher les détails`)} style={`--fc: var(--d${SLOT[f.id]})`}>
               <path class="hit" d={`M40,${y} H${DRG_X}`} />
               {f.data.laminae.map((lam, i) => <path class="hit" d={central(f.id, lam, i, f.data.laminae.length)} />)}
               <path class="end" d={`M40,${y - 10} L62,${y} L40,${y + 10} M62,${y} L48,${y - 18} M62,${y} L48,${y + 18}`} />
@@ -86,7 +98,7 @@ const maxMs = Math.max(...fibres.map((f) => 1000 / f.data.velocityMid));
           );
         })}
       </svg>
-      <figcaption>Schematic, not to scale. Line thickness and cell-body size reflect fibre diameter; the light sheath marks myelin. Select a fibre for details.</figcaption>
+      <figcaption>{T('Schematic, not to scale. Line thickness and cell-body size reflect fibre diameter; the light sheath marks myelin. Select a fibre for details.', 'Schéma, non à l’échelle. L’épaisseur des traits et la taille des corps cellulaires reflètent le diamètre des fibres; la gaine pâle représente la myéline. Sélectionnez une fibre pour en voir les détails.')}</figcaption>
     </figure>
 
     <aside class="card nf-panel" aria-live="polite">
@@ -95,13 +107,13 @@ const maxMs = Math.max(...fibres.map((f) => 1000 / f.data.velocityMid));
       <dl class="facts nf-facts"></dl>
       <p class="nf-role"></p>
       <div class="nf-travel">
-        <p class="nf-travel-title">Time to travel 1 m (e.g. foot to spinal cord), at a typical speed</p>
+        <p class="nf-travel-title">{T('Time to travel 1 m (e.g. foot to spinal cord), at a typical speed', 'Temps pour parcourir 1 m (p. ex. du pied à la moelle épinière) à une vitesse typique')}</p>
         <ul>
           {fibres.filter((f, i, a) => a.findIndex((x) => x.data.velocityMid === f.data.velocityMid) === i).map((f) => (
             <li data-id={f.id}>
               <span class="tl">{f.data.short.replace(' (peptidergic)', '')}</span>
               <span class="bar"><span style={`width:${(1000 / f.data.velocityMid / maxMs) * 100}%; --fc: var(--d${SLOT[f.id]})`}></span></span>
-              <span class="tv">≈ {1000 / f.data.velocityMid >= 1000 ? `${(1 / f.data.velocityMid).toFixed(0)} s` : `${Math.round(1000 / f.data.velocityMid)} ms`}</span>
+              <span class="tv">≈ {1000 / f.data.velocityMid >= 1000 ? `${(1 / f.data.velocityMid).toFixed(0)} s` : `${lang === 'fr' ? fmtNum(lang, Math.round(1000 / f.data.velocityMid)) : Math.round(1000 / f.data.velocityMid)} ms`}</span>
             </li>
           ))}
         </ul>
@@ -112,7 +124,7 @@ const maxMs = Math.max(...fibres.map((f) => 1000 / f.data.velocityMid));
   </div>
 </div>
 
-<script type="application/json" id="nf-data" set:html={JSON.stringify(payload)} />
+<script type="application/json" id="nf-data" set:html={JSON.stringify({ fibres: payload, i18n: I18N })} />
 
 <style>
   .nf-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
@@ -163,7 +175,7 @@ const maxMs = Math.max(...fibres.map((f) => 1000 / f.data.velocityMid));
 
 <script>
   const root = document.getElementById('nociceptors')!;
-  const data = JSON.parse(document.getElementById('nf-data')!.textContent!);
+  const { fibres: data, i18n: I } = JSON.parse(document.getElementById('nf-data')!.textContent!);
   const panel = root.querySelector('.nf-panel')!;
   const esc = (s: string) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   function select(id: string) {
@@ -173,11 +185,11 @@ const maxMs = Math.max(...fibres.map((f) => 1000 / f.data.velocityMid));
     panel.querySelector('.nf-myelin')!.textContent = `${f.myelin} · ${f.threshold}`;
     panel.querySelector('.nf-name')!.textContent = f.name;
     panel.querySelector('.nf-facts')!.innerHTML = [
-      ['Signals', f.signals], ['Diameter', f.diameter], ['Conduction', f.velocity], ['Ends in lamina', f.laminaeLabel], ['Markers', f.markers],
+      [I.facts[0], f.signals], [I.facts[1], f.diameter], [I.facts[2], f.velocity], [I.facts[3], f.laminaeLabel], [I.facts[4], f.markers],
     ].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
     panel.querySelector('.nf-role')!.textContent = f.role;
-    panel.querySelector('.nf-refs')!.innerHTML = 'Sources: ' + f.refs.map((r: any) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
-    panel.querySelector('.nf-theories')!.innerHTML = f.theories.length ? 'Theories: ' + f.theories.map((t: any) => `<a href="${t.href}">${esc(t.name)}</a>`).join(' · ') : '';
+    panel.querySelector('.nf-refs')!.innerHTML = I.sources + f.refs.map((r: any) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
+    panel.querySelector('.nf-theories')!.innerHTML = f.theories.length ? I.theories + f.theories.map((t: any) => `<a href="${t.href}">${esc(t.name)}</a>`).join(' · ') : '';
   }
   root.querySelectorAll<SVGGElement>('.fibre').forEach((g) => {
     g.addEventListener('click', () => select(g.dataset.id!));

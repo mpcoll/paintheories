@@ -5,6 +5,11 @@
  * inside Planum's own viewer.
  */
 import { planumFunctionLink } from '../lib/planum';
+import { getLang, tr, vocab, fmtNum } from '../i18n';
+import { PAIN_MAPS_FR, MAP_VIEWS_FR } from '../i18n/vocab/biology';
+
+const lang = getLang(Astro);
+const T = tr(lang);
 
 type MapDef = { id: string; fn: string; label: string; studies?: number; note: string };
 const MAPS: MapDef[] = [
@@ -23,26 +28,28 @@ const VIEWS = [
   { id: 'top', label: 'From above', view: 'superior' },
 ];
 const links = Object.fromEntries(MAPS.flatMap((m) => VIEWS.map((v) => [`${m.id}|${v.id}`, { embed: planumFunctionLink(m.fn, { view: v.view, hemi: v.hemi, embed: true }), open: planumFunctionLink(m.fn, { view: v.view, hemi: v.hemi }) }])));
-const notes = Object.fromEntries(MAPS.map((m) => [m.id, `${m.note}${m.studies ? ` Based on ${m.studies} studies.` : ''}`]));
+const MAP = vocab(lang, Object.fromEntries(MAPS.map((m) => [m.id, m])), PAIN_MAPS_FR);
+const VIEW = vocab(lang, Object.fromEntries(VIEWS.map((v) => [v.id, v])), MAP_VIEWS_FR);
+const notes = Object.fromEntries(MAPS.map((m) => [m.id, `${MAP(m.id).note}${m.studies ? T(` Based on ${m.studies} studies.`, ` D’après ${fmtNum(lang, m.studies)} études.`) : ''}`]));
 ---
 <div class="pme card" id="pme">
   <div class="pme-bar">
-    <div class="pme-group" role="group" aria-label="Map">
-      <span class="pme-l">Map</span>
-      {MAPS.map((m, i) => <button type="button" class="chip" data-map={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{m.label}</button>)}
+    <div class="pme-group" role="group" aria-label={T('Map', 'Carte')}>
+      <span class="pme-l">{T('Map', 'Carte')}</span>
+      {MAPS.map((m, i) => <button type="button" class="chip" data-map={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{MAP(m.id).label}</button>)}
     </div>
-    <div class="pme-group" role="group" aria-label="View">
-      <span class="pme-l">View</span>
-      {VIEWS.map((v, i) => <button type="button" class="chip" data-view={v.id} aria-pressed={i === 0 ? 'true' : 'false'}>{v.label}</button>)}
+    <div class="pme-group" role="group" aria-label={T('View', 'Vue')}>
+      <span class="pme-l">{T('View', 'Vue')}</span>
+      {VIEWS.map((v, i) => <button type="button" class="chip" data-view={v.id} aria-pressed={i === 0 ? 'true' : 'false'}>{VIEW(v.id).label}</button>)}
     </div>
   </div>
   <p class="pme-note" aria-live="polite"></p>
   <div class="pme-frame">
-    <iframe title="Meta-analytic brain map in the Planum atlas" loading="lazy" allow="fullscreen" src="about:blank"></iframe>
+    <iframe title={T('Meta-analytic brain map in the Planum atlas', 'Carte cérébrale méta-analytique dans l’atlas Planum')} loading="lazy" allow="fullscreen" src="about:blank"></iframe>
   </div>
   <p class="pme-foot">
-    Neurosynth version 7 uniformity (consistency) maps, averaged over HCP-MMP areas and drawn on one individual's brain by <a class="pme-open" href="#" target="_blank" rel="noopener">Planum ↗</a>.
-    Select "Load the 3D brain" in the frame to draw it (about 20 MB). Data: Neurosynth, Open Database License.
+    {T('Neurosynth version 7 uniformity (consistency) maps, averaged over HCP-MMP areas and drawn on one individual\'s brain by', 'Cartes d’uniformité (constance) de Neurosynth version 7, moyennées sur les aires HCP-MMP et tracées sur le cerveau d’une seule personne par')} <a class="pme-open" href="#" target="_blank" rel="noopener">Planum ↗</a>.{' '}
+    {T('Select "Load the 3D brain" in the frame to draw it (about 20 MB). Data: Neurosynth, Open Database License.', 'Sélectionnez « Load the 3D brain » dans le cadre pour l’afficher (environ 20 Mo). Données : Neurosynth, Open Database License.')}
   </p>
 </div>
 <script type="application/json" id="pme-data" set:html={JSON.stringify({ links, notes })} />
