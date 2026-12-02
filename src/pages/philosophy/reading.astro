@@ -2,87 +2,91 @@
 import Base from '../../layouts/Base.astro';
 import { url, cite, formatReference, resolveRefs } from '../../lib/data';
 import { debateUrl, getDebates } from '../../lib/philosophy';
+import { getLang, tr } from '../../i18n';
+
+const lang = getLang(Astro);
+const T = tr(lang);
 
 /** Curated reading paths. Notes describe each work only by what its title and its use on this site establish. */
 const PATHS = [
   {
-    id: 'start', title: 'Start here', intro: 'Three entry points: the standard encyclopedia overview, the reasoning behind the current definition, and a book built around one clinical puzzle.',
+    id: 'start', title: T('Start here', 'Point de départ'), intro: T('Three entry points: the standard encyclopedia overview, the reasoning behind the current definition, and a book built around one clinical puzzle.', 'Trois points d’entrée : le survol encyclopédique de référence, le raisonnement derrière la définition actuelle et un livre construit autour d’une énigme clinique.'),
     items: [
-      { k: 'aydede2019b', note: 'Encyclopedia overview of philosophical theories of pain.' },
-      { k: 'raja2020', note: 'The IASP task force explains the 2020 definition and the choices behind each word.', link: { label: 'Defining pain', path: 'philosophy/definition/' } },
-      { k: 'aydede2019', note: 'A philosopher asks whether the IASP definition needed updating.' },
-      { k: 'grahek2007', note: 'A book-length study of pain asymbolia and what it shows about the sensory and affective sides of pain.' },
+      { k: 'aydede2019b', note: T('Encyclopedia overview of philosophical theories of pain.', 'Survol encyclopédique des théories philosophiques de la douleur.') },
+      { k: 'raja2020', note: T('The IASP task force explains the 2020 definition and the choices behind each word.', 'Le groupe de travail de l’IASP explique la définition de 2020 et les choix derrière chaque mot.'), link: { label: T('Defining pain', 'Définir la douleur'), path: 'philosophy/definition/' } },
+      { k: 'aydede2019', note: T('A philosopher asks whether the IASP definition needed updating.', 'Un philosophe se demande si la définition de l’IASP devait être mise à jour.') },
+      { k: 'grahek2007', note: T('A book-length study of pain asymbolia and what it shows about the sensory and affective sides of pain.', 'Un livre consacré à l’asymbolie à la douleur et à ce qu’elle révèle des dimensions sensorielle et affective de la douleur.') },
     ],
   },
   {
-    id: 'nature', title: 'What pain is, and why it is bad', intro: 'Representational theories and the problem of unpleasantness.', debates: ['what-is-pain', 'is-pain-bad'],
+    id: 'nature', title: T('What pain is, and why it is bad', 'Ce qu’est la douleur, et pourquoi elle est mauvaise'), intro: T('Representational theories and the problem of unpleasantness.', 'Les théories représentationnelles et le problème du caractère désagréable.'), debates: ['what-is-pain', 'is-pain-bad'],
     items: [
-      { k: 'tye1995', note: 'A representationalist account of consciousness that treats pain as a test case.' },
-      { k: 'aydede2013', note: 'Why affect is a problem for representationalism.' },
-      { k: 'cutter2011', note: 'Representing damage as bad as the source of painfulness.' },
-      { k: 'bain2013', note: 'The evaluativist reading of pain asymbolia.' },
-      { k: 'klein2015', note: 'Pain as a command: the imperativist book.' },
-      { k: 'corns2014', note: 'Unpleasantness and motivation come apart.' },
-      { k: 'kahane2009', note: 'Is pain bad because we dislike it?' },
-      { k: 'massin2017', note: 'The case that pain is bad by nature.' },
-      { k: 'cassel1982', note: 'Suffering, not pain alone, as the concern of medicine.' },
+      { k: 'tye1995', note: T('A representationalist account of consciousness that treats pain as a test case.', 'Une théorie représentationnaliste de la conscience qui fait de la douleur un cas test.') },
+      { k: 'aydede2013', note: T('Why affect is a problem for representationalism.', 'Pourquoi l’affect pose problème au représentationnalisme.') },
+      { k: 'cutter2011', note: T('Representing damage as bad as the source of painfulness.', 'La représentation de la lésion comme mauvaise, source du caractère douloureux.') },
+      { k: 'bain2013', note: T('The evaluativist reading of pain asymbolia.', 'La lecture évaluativiste de l’asymbolie à la douleur.') },
+      { k: 'klein2015', note: T('Pain as a command: the imperativist book.', 'La douleur comme commandement : le livre impérativiste.') },
+      { k: 'corns2014', note: T('Unpleasantness and motivation come apart.', 'Le caractère désagréable et la motivation peuvent être dissociés.') },
+      { k: 'kahane2009', note: T('Is pain bad because we dislike it?', 'La douleur est-elle mauvaise parce qu’elle nous déplaît?') },
+      { k: 'massin2017', note: T('The case that pain is bad by nature.', 'L’argument selon lequel la douleur est mauvaise par nature.') },
+      { k: 'cassel1982', note: T('Suffering, not pain alone, as the concern of medicine.', 'La souffrance, et non la douleur seule, comme objet de la médecine.') },
     ],
   },
   {
-    id: 'body', title: 'Pain and the body', intro: 'Where pains are, and what ordinary talk of pain locations means.', debates: ['where-is-pain'],
+    id: 'body', title: T('Pain and the body', 'La douleur et le corps'), intro: T('Where pains are, and what ordinary talk of pain locations means.', 'Où se trouvent les douleurs, et ce que veut dire le langage courant lorsqu’il situe une douleur.'), debates: ['where-is-pain'],
     items: [
-      { k: 'hyman2003', note: 'Pains are where we say they are.' },
-      { k: 'reuter2018', note: 'Experimental philosophy on where people place pain.' },
-      { k: 'borg2019', note: 'Is the ordinary concept of pain ambiguous between feeling and bodily condition?' },
+      { k: 'hyman2003', note: T('Pains are where we say they are.', 'Les douleurs sont là où nous disons qu’elles sont.') },
+      { k: 'reuter2018', note: T('Experimental philosophy on where people place pain.', 'La philosophie expérimentale sur l’endroit où les gens situent la douleur.') },
+      { k: 'borg2019', note: T('Is the ordinary concept of pain ambiguous between feeling and bodily condition?', 'Le concept ordinaire de douleur est-il ambigu entre sensation et état corporel?') },
     ],
   },
   {
-    id: 'knowing', title: 'Knowing and measuring pain', intro: 'From the problem of other minds to brain-based pain markers.', debates: ['knowing-pain', 'is-social-pain-pain'],
+    id: 'knowing', title: T('Knowing and measuring pain', 'Connaître et mesurer la douleur'), intro: T('From the problem of other minds to brain-based pain markers.', 'Du problème des autres esprits aux marqueurs cérébraux de la douleur.'), debates: ['knowing-pain', 'is-social-pain-pain'],
     items: [
-      { k: 'avramides2023', note: 'Encyclopedia entry on the problem of other minds.' },
-      { k: 'candlish2019', note: "Encyclopedia entry on Wittgenstein's private language argument." },
-      { k: 'poldrack2006', note: 'The limits of reverse inference from brain activity to mental states.' },
-      { k: 'wager2013', note: 'An fMRI signature of physical pain.', link: { label: 'Neuroimaging', path: 'biology/imaging/' } },
-      { k: 'mouraux2009', note: 'Laser-evoked potentials are not specific to nociception.', link: { label: 'EEG', path: 'assessment/eeg/' } },
-      { k: 'hu2019', note: 'A neural indicator of pain sensitivity across individuals and species.' },
-      { k: 'davis2017', note: 'An IASP task force on brain imaging tests for chronic pain: medical, legal and ethical issues.' },
-      { k: 'eisenberger2003', note: 'An fMRI study of social exclusion, the starting point of the social pain overlap view.' },
-      { k: 'woo2014', note: 'Separate brain representations for physical pain and social rejection.' },
+      { k: 'avramides2023', note: T('Encyclopedia entry on the problem of other minds.', 'Article d’encyclopédie sur le problème des autres esprits.') },
+      { k: 'candlish2019', note: T("Encyclopedia entry on Wittgenstein's private language argument.", 'Article d’encyclopédie sur l’argument du langage privé de Wittgenstein.') },
+      { k: 'poldrack2006', note: T('The limits of reverse inference from brain activity to mental states.', 'Les limites de l’inférence inverse, de l’activité cérébrale aux états mentaux.') },
+      { k: 'wager2013', note: T('An fMRI signature of physical pain.', 'Une signature IRMf de la douleur physique.'), link: { label: T('Neuroimaging', 'Neuroimagerie'), path: 'biology/imaging/' } },
+      { k: 'mouraux2009', note: T('Laser-evoked potentials are not specific to nociception.', 'Les potentiels évoqués par laser ne sont pas spécifiques à la nociception.'), link: { label: 'EEG', path: 'assessment/eeg/' } },
+      { k: 'hu2019', note: T('A neural indicator of pain sensitivity across individuals and species.', 'Un indicateur neuronal de la sensibilité à la douleur, d’un individu à l’autre et d’une espèce à l’autre.') },
+      { k: 'davis2017', note: T('An IASP task force on brain imaging tests for chronic pain: medical, legal and ethical issues.', 'Un groupe de travail de l’IASP sur les tests d’imagerie cérébrale de la douleur chronique : enjeux médicaux, juridiques et éthiques.') },
+      { k: 'eisenberger2003', note: T('An fMRI study of social exclusion, the starting point of the social pain overlap view.', 'Une étude d’IRMf sur l’exclusion sociale, point de départ de la thèse du chevauchement entre douleur sociale et douleur physique (social pain overlap).') },
+      { k: 'woo2014', note: T('Separate brain representations for physical pain and social rejection.', 'Des représentations cérébrales distinctes pour la douleur physique et le rejet social.') },
     ],
   },
   {
-    id: 'moral', title: 'Who can feel pain?', intro: 'Sentience, precaution, and the hardest cases. Read the paired papers together.', debates: ['who-can-feel-pain'],
+    id: 'moral', title: T('Who can feel pain?', 'Qui peut ressentir la douleur?'), intro: T('Sentience, precaution, and the hardest cases. Read the paired papers together.', 'La sentience, la précaution et les cas les plus difficiles. Lisez ensemble les articles présentés en paire.'), debates: ['who-can-feel-pain'],
     items: [
-      { k: 'birch2017', note: 'A precautionary framework for animal sentience.' },
-      { k: 'birch2021', note: 'The evidence review on cephalopods and decapods; both groups are covered by the UK Animal Welfare (Sentience) Act 2022.' },
-      { k: 'key2016', note: 'The argument that fish do not feel pain.' },
-      { k: 'sneddon2016', note: 'A reply, read alongside Key.' },
-      { k: 'anand1987', note: 'A review of the evidence on pain in the neonate and fetus.' },
-      { k: 'derbyshire2020', note: 'A reconsideration of fetal pain.' },
-      { k: 'rcog2022', note: "The Royal College's 2022 evidence review on fetal awareness." },
-      { k: 'birch2024', note: 'A book on sentience in uncertain cases, including AI systems.' },
+      { k: 'birch2017', note: T('A precautionary framework for animal sentience.', 'Un cadre de précaution pour la sentience animale.') },
+      { k: 'birch2021', note: T('The evidence review on cephalopods and decapods; both groups are covered by the UK Animal Welfare (Sentience) Act 2022.', 'La revue des données sur les céphalopodes et les décapodes; les deux groupes sont visés par l’Animal Welfare (Sentience) Act 2022 du Royaume-Uni.') },
+      { k: 'key2016', note: T('The argument that fish do not feel pain.', 'L’argument selon lequel les poissons ne ressentent pas la douleur.') },
+      { k: 'sneddon2016', note: T('A reply, read alongside Key.', 'Une réponse, à lire avec Key.') },
+      { k: 'anand1987', note: T('A review of the evidence on pain in the neonate and fetus.', 'Une revue des données sur la douleur chez le nouveau-né et le fœtus.') },
+      { k: 'derbyshire2020', note: T('A reconsideration of fetal pain.', 'Un réexamen de la douleur fœtale.') },
+      { k: 'rcog2022', note: T("The Royal College's 2022 evidence review on fetal awareness.", 'La revue des données de 2022 du Royal College sur la conscience fœtale.') },
+      { k: 'birch2024', note: T('A book on sentience in uncertain cases, including AI systems.', 'Un livre sur la sentience dans les cas incertains, y compris les systèmes d’IA.') },
     ],
   },
   {
-    id: 'ethics', title: 'Ethics of pain', intro: 'Rights, trust and bias.', debates: ['what-we-owe', 'whose-pain-is-believed'],
+    id: 'ethics', title: T('Ethics of pain', 'Éthique de la douleur'), intro: T('Rights, trust and bias.', 'Droits, confiance et biais.'), debates: ['what-we-owe', 'whose-pain-is-believed'],
     items: [
-      { k: 'brennan2007', note: 'Pain management as a human right.' },
-      { k: 'sullivan2023', note: 'A critique of the right to pain relief and its role in the opioid epidemic.' },
-      { k: 'fricker2007', note: 'The book that named epistemic injustice.' },
-      { k: 'buchman2016', note: 'Epistemic injustice applied to chronic pain.' },
-      { k: 'hoffman2016', note: 'False beliefs about biological differences and racial bias in pain assessment.' },
-      { k: 'miller2005', note: 'Deception in placebo research.' },
+      { k: 'brennan2007', note: T('Pain management as a human right.', 'Le traitement de la douleur comme droit humain.') },
+      { k: 'sullivan2023', note: T('A critique of the right to pain relief and its role in the opioid epidemic.', 'Une critique du droit au soulagement de la douleur et de son rôle dans l’épidémie d’opioïdes.') },
+      { k: 'fricker2007', note: T('The book that named epistemic injustice.', 'Le livre qui a nommé l’injustice épistémique.') },
+      { k: 'buchman2016', note: T('Epistemic injustice applied to chronic pain.', 'L’injustice épistémique appliquée à la douleur chronique.') },
+      { k: 'hoffman2016', note: T('False beliefs about biological differences and racial bias in pain assessment.', 'Les fausses croyances sur les différences biologiques et les biais raciaux dans l’évaluation de la douleur.') },
+      { k: 'miller2005', note: T('Deception in placebo research.', 'La tromperie dans la recherche sur le placebo.') },
     ],
   },
   {
-    id: 'traditions', title: 'Traditions and culture', intro: 'How philosophical, religious and cultural traditions have understood pain.', debates: ['traditions'],
+    id: 'traditions', title: T('Traditions and culture', 'Traditions et culture'), intro: T('How philosophical, religious and cultural traditions have understood pain.', 'Comment les traditions philosophiques, religieuses et culturelles ont compris la douleur.'), debates: ['traditions'],
     items: [
-      { k: 'siderits2023', note: 'Encyclopedia entry on the Buddha and early Buddhist thought.' },
-      { k: 'durand2023', note: 'Encyclopedia entry on Stoicism.' },
-      { k: 'leder1990', note: 'A phenomenology of the body, including how pain makes it reappear.' },
-      { k: 'scarry1985', note: 'Pain and the limits of language.' },
-      { k: 'morris1991', note: 'A cultural history of pain.' },
-      { k: 'bourke2013', note: 'A historian asks what pain is.' },
+      { k: 'siderits2023', note: T('Encyclopedia entry on the Buddha and early Buddhist thought.', 'Article d’encyclopédie sur le Bouddha et la pensée bouddhique ancienne.') },
+      { k: 'durand2023', note: T('Encyclopedia entry on Stoicism.', 'Article d’encyclopédie sur le stoïcisme.') },
+      { k: 'leder1990', note: T('A phenomenology of the body, including how pain makes it reappear.', 'Une phénoménologie du corps, qui montre notamment comment la douleur le fait réapparaître.') },
+      { k: 'scarry1985', note: T('Pain and the limits of language.', 'La douleur et les limites du langage.') },
+      { k: 'morris1991', note: T('A cultural history of pain.', 'Une histoire culturelle de la douleur.') },
+      { k: 'bourke2013', note: T('A historian asks what pain is.', 'Une historienne se demande ce qu’est la douleur.') },
     ],
   },
 ];
@@ -91,27 +95,27 @@ const byId = new Map(refs.map((r) => [r.id, r]));
 const dTitle = new Map((await getDebates()).map((d) => [d.id, d.data.title]));
 ---
 
-<Base title="Reading paths in pain philosophy" description="Guided reading lists for pain scientists and students: what pain is, pain and the body, knowing and measuring pain, who can feel pain, ethics, and traditions.">
+<Base title={T('Reading paths in pain philosophy', 'Parcours de lecture en philosophie de la douleur')} description={T('Guided reading lists for pain scientists and students: what pain is, pain and the body, knowing and measuring pain, who can feel pain, ethics, and traditions.', 'Des listes de lecture guidées pour les scientifiques et la communauté étudiante du domaine de la douleur : ce qu’est la douleur, la douleur et le corps, connaître et mesurer la douleur, qui peut ressentir la douleur, l’éthique et les traditions.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Philosophy · reading</p>
-    <h1>Reading paths</h1>
-    <p class="lede">Short, ordered reading lists through the sources cited in this module, for pain scientists and students. Start with the first path, then follow the questions that matter for your work.</p>
+    <p class="eyebrow">{T('Pain Philosophy · reading', 'Philosophie de la douleur · lecture')}</p>
+    <h1>{T('Reading paths', 'Parcours de lecture')}</h1>
+    <p class="lede">{T('Short, ordered reading lists through the sources cited in this module, for pain scientists and students. Start with the first path, then follow the questions that matter for your work.', 'De courtes listes de lecture ordonnées parmi les sources citées dans ce module, pour les scientifiques et la communauté étudiante du domaine de la douleur. Commencez par le premier parcours, puis suivez les questions qui comptent pour votre travail. Les titres des ouvrages restent dans leur langue d’origine.')}</p>
   </header>
 
-  <nav class="rp-jump" aria-label="Paths" data-pagefind-ignore>
+  <nav class="rp-jump" aria-label={T('Paths', 'Parcours')} data-pagefind-ignore>
     {PATHS.map((p, i) => <a href={`#r-${p.id}`}><span>{i + 1}</span>{p.title}</a>)}
   </nav>
 
   {PATHS.map((p, i) => (
     <section class="card rp" id={`r-${p.id}`}>
-      <p class="rp-n">Path {i + 1}</p>
+      <p class="rp-n">{T('Path', 'Parcours')} {i + 1}</p>
       <h2>{p.title}</h2>
-      <p class="rp-i">{p.intro}{p.debates && <> Related: {p.debates.map((d, k) => <>{k > 0 && ', '}<a href={debateUrl(d)}>{dTitle.get(d) ?? d}</a></>)}.</>}</p>
+      <p class="rp-i">{p.intro}{p.debates && <> {T('Related:', 'Questions liées :')} {p.debates.map((d, k) => <>{k > 0 && ', '}<a href={debateUrl(d)}>{dTitle.get(d) ?? d}</a></>)}.</>}</p>
       <ol class="rl">
         {p.items.map((it) => { const r = byId.get(it.k)!; const f = formatReference(r.data); return (
           <li>
             <p class="rl-n">{it.note}{it.link && <> <a class="rl-l" href={url(it.link.path)}>{it.link.label} →</a></>}</p>
-            <p class="rl-r">{f.text} {f.doiUrl ? <a href={f.doiUrl}>DOI ↗</a> : r.data.url && <a href={r.data.url}>Link ↗</a>}</p>
+            <p class="rl-r">{f.text} {f.doiUrl ? <a href={f.doiUrl}>DOI ↗</a> : r.data.url && <a href={r.data.url}>{T('Link ↗', 'Lien ↗')}</a>}</p>
           </li>
         ); })}
       </ol>

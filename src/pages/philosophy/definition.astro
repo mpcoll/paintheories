@@ -3,37 +3,65 @@ import Base from '../../layouts/Base.astro';
 import { url, cite, resolveRefs } from '../../lib/data';
 import { DEFINITIONS, NOTES_2020, ETYMOLOGY, FOOTNOTE, CHANGES } from '../../data/pain-definitions';
 import { debateUrl } from '../../lib/philosophy';
+import { getLang, tr, frTypo } from '../../i18n';
+import { IASP2020_FR, DEFINITIONS_FR_FREE, DEFINITION_LABELS_FR, DEFINITION_NOTES_FR, NOTES_2020_FR_FREE, ETYMOLOGY_FR_FREE, FOOTNOTE_FR_FREE, CHANGES_FR } from '../../i18n/vocab/philosophy';
 
 const refs = await resolveRefs([...new Set(DEFINITIONS.flatMap((d) => d.refs))].map((id) => ({ id, collection: 'references' })));
 const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
 const R = (id: string) => rl.get(id)!;
+const lang = getLang(Astro);
+const T = tr(lang);
+const fr = lang === 'fr';
+const dLabel = (d: (typeof DEFINITIONS)[number]) => (fr ? DEFINITION_LABELS_FR[d.id] ?? d.label : d.label);
+const dNote = (d: (typeof DEFINITIONS)[number]) => (fr ? DEFINITION_NOTES_FR[d.id] ?? d.note : d.note);
+const freeTag = T('Free translation, unofficial', 'Traduction libre, non officielle');
+const changes = fr ? CHANGES_FR.map((c) => ({ phrase: frTypo(c.phrase), why: frTypo(c.why) })) : CHANGES;
 ---
 
-<Base title="Defining pain" description="The IASP definitions of pain of 1979 and 2020, the 2019 proposal and rival definitions, compared word by word, with the six 2020 notes and the reasons for each change.">
+<Base title={T('Defining pain', 'Définir la douleur')} description={T('The IASP definitions of pain of 1979 and 2020, the 2019 proposal and rival definitions, compared word by word, with the six 2020 notes and the reasons for each change.', 'Les définitions de la douleur de l’IASP de 1979 et de 2020, la proposition de 2019 et des définitions concurrentes, comparées mot à mot, avec les six notes de 2020 et les raisons de chaque changement.')} translated={fr}>
   <header class="page-head">
-    <p class="eyebrow">Pain Philosophy · definition</p>
-    <h1>Defining pain</h1>
-    <p class="lede">In 2020 the International Association for the Study of Pain replaced the definition it had used since 1979. The revision took two years, a public consultation and advice from philosophers and ethicists <a href={R('raja2020').href} title={R('raja2020').title}>[{R('raja2020').label}]</a>. Small changes of wording carry large commitments: who can count as being in pain, how it can be known, and how pain relates to tissue damage.</p>
+    <p class="eyebrow">{T('Pain Philosophy · definition', 'Philosophie de la douleur · définition')}</p>
+    <h1>{T('Defining pain', 'Définir la douleur')}</h1>
+    {fr ? (
+      <p class="lede">En 2020, l’Association internationale pour l’étude de la douleur (IASP) a remplacé la définition qu’elle employait depuis 1979. La révision a demandé deux ans, une consultation publique et les conseils de spécialistes de la philosophie et de l’éthique <a href={R('raja2020').href} title={R('raja2020').title}>[{R('raja2020').label}]</a>. De petits changements de formulation entraînent de grands engagements : qui peut être considéré comme ayant de la douleur, comment on peut la connaître et quel lien unit la douleur à la lésion tissulaire.</p>
+    ) : (
+      <p class="lede">In 2020 the International Association for the Study of Pain replaced the definition it had used since 1979. The revision took two years, a public consultation and advice from philosophers and ethicists <a href={R('raja2020').href} title={R('raja2020').title}>[{R('raja2020').label}]</a>. Small changes of wording carry large commitments: who can count as being in pain, how it can be known, and how pain relates to tissue damage.</p>
+    )}
+    {fr && <p class="fr-src">{frTypo('Les définitions sont citées dans leur version anglaise originale. La définition de 2020 est accompagnée de la traduction française officielle publiée par l’IASP; les autres textes sont suivis d’une traduction libre, non officielle, que nous avons faite.')}</p>}
   </header>
 
   <section class="card cmp" id="cmp" data-pagefind-ignore>
-    <h2>Compare two definitions</h2>
+    <h2>{T('Compare two definitions', 'Comparer deux définitions')}</h2>
     <div class="sel">
-      <label>From <select id="d-a">{DEFINITIONS.map((d) => <option value={d.id} selected={d.id === 'iasp1979'}>{d.label}</option>)}</select></label>
-      <label>To <select id="d-b">{DEFINITIONS.map((d) => <option value={d.id} selected={d.id === 'iasp2020'}>{d.label}</option>)}</select></label>
+      <label>{T('From', 'De')} <select id="d-a">{DEFINITIONS.map((d) => <option value={d.id} selected={d.id === 'iasp1979'}>{dLabel(d)}</option>)}</select></label>
+      <label>{T('To', 'À')} <select id="d-b">{DEFINITIONS.map((d) => <option value={d.id} selected={d.id === 'iasp2020'}>{dLabel(d)}</option>)}</select></label>
     </div>
     <p class="diff" id="d-out" aria-live="polite"></p>
-    <p class="key"><del>removed</del> <ins>added</ins> unchanged</p>
+    <p class="key"><del>{T('removed', 'retiré')}</del> <ins>{T('added', 'ajouté')}</ins> {T('unchanged', 'inchangé')}</p>
+    {fr && <p class="key">La comparaison porte sur le texte anglais original.</p>}
   </section>
 
   <section class="vers">
-    <h2>The definitions</h2>
+    <h2>{T('The definitions', 'Les définitions')}</h2>
     <ol class="vl">
       {DEFINITIONS.map((d) => (
         <li class={d.official ? 'card v off' : 'card v'}>
-          <p class="v-h">{d.label}{d.official && <span class="badge">Official IASP</span>}</p>
-          <blockquote>“{d.text}”</blockquote>
-          <p class="v-s">{d.note && <>{d.note} </>}{d.refs.map((k, i) => <>{i > 0 && '; '}<a href={R(k).href} title={R(k).title}>{R(k).label}</a></>)}</p>
+          <p class="v-h">{dLabel(d)}{d.official && <span class="badge">{T('Official IASP', 'Officielle IASP')}</span>}</p>
+          <blockquote lang={fr ? 'en' : undefined}>“{d.text}”</blockquote>
+          {fr && d.id === 'iasp2020' && (
+            <div class="fr-v">
+              <p class="fr-tag">Version française officielle de l’IASP</p>
+              <blockquote lang="fr">{frTypo(`« ${IASP2020_FR.text} »`)}</blockquote>
+              <p class="v-s">{frTypo('Source : IASP, ')}<a href={IASP2020_FR.source}>{IASP2020_FR.heading}</a>{frTypo(' (feuillet « IASP Revises Its Definition of Pain for the First Time Since 1979 »). Selon l’IASP, ces traductions ont été réalisées par une firme de traduction professionnelle et pourraient être modifiées au fil du temps.')}</p>
+            </div>
+          )}
+          {fr && DEFINITIONS_FR_FREE[d.id] && (
+            <div class="fr-v free">
+              <p class="fr-tag">{freeTag}</p>
+              <p class="fr-t" lang="fr">{frTypo(`« ${DEFINITIONS_FR_FREE[d.id]} »`)}</p>
+            </div>
+          )}
+          <p class="v-s">{dNote(d) && <>{dNote(d)} </>}{d.refs.map((k, i) => <>{i > 0 && '; '}<a href={R(k).href} title={R(k).title}>{R(k).label}</a></>)}</p>
         </li>
       ))}
     </ol>
@@ -41,26 +69,35 @@ const R = (id: string) => rl.get(id)!;
 
   <section class="two">
     <div class="card notes">
-      <h2>The 2020 notes</h2>
-      <ul>{NOTES_2020.map((n) => <li>{n}</li>)}</ul>
-      <p class="ety"><strong>Etymology:</strong> {ETYMOLOGY}</p>
-      <p class="fn">{FOOTNOTE}</p>
-      <p class="fn">Quoted from <a href={R('raja2020').href} title={R('raja2020').title}>{R('raja2020').label}</a>.</p>
+      <h2>{T('The 2020 notes', 'Les notes de 2020')}</h2>
+      {fr && <p class="fn">{frTypo('Le feuillet de l’IASP qui présente les traductions officielles ne traduit que la définition. Chaque note est citée en anglais et suivie d’une traduction libre, non officielle.')}</p>}
+      <ul>{NOTES_2020.map((n, i) => <li>{fr ? <><span lang="en">{n}</span><span class="fr-free" lang="fr"><span class="fr-tag">{freeTag}</span> {frTypo(NOTES_2020_FR_FREE[i])}</span></> : n}</li>)}</ul>
+      <p class="ety"><strong>{T('Etymology:', 'Étymologie :')}</strong> {fr ? <><span lang="en">{ETYMOLOGY}</span><span class="fr-free" lang="fr"><span class="fr-tag">{freeTag}</span> {frTypo(ETYMOLOGY_FR_FREE)}</span></> : ETYMOLOGY}</p>
+      <p class="fn">{fr ? <><span lang="en">{FOOTNOTE}</span><span class="fr-free" lang="fr"><span class="fr-tag">{freeTag}</span> {frTypo(FOOTNOTE_FR_FREE)}</span></> : FOOTNOTE}</p>
+      <p class="fn">{T('Quoted from', 'Cité de')} <a href={R('raja2020').href} title={R('raja2020').title}>{R('raja2020').label}</a>.</p>
     </div>
     <div class="changes">
-      <h2>What changed, and why</h2>
-      <ul class="chl">{CHANGES.map((c) => <li><strong>{c.phrase}</strong><span>{c.why}</span></li>)}</ul>
-      <p class="fn">Reasons as given by the task force <a href={R('raja2020').href} title={R('raja2020').title}>[{R('raja2020').label}]</a>.</p>
+      <h2>{T('What changed, and why', 'Ce qui a changé, et pourquoi')}</h2>
+      <ul class="chl">{changes.map((c) => <li><strong>{c.phrase}</strong><span>{c.why}</span></li>)}</ul>
+      <p class="fn">{T('Reasons as given by the task force', 'Raisons telles que les a données le groupe de travail')} <a href={R('raja2020').href} title={R('raja2020').title}>[{R('raja2020').label}]</a>{fr && ' (traduction libre)'}.</p>
     </div>
   </section>
 
   <section class="prose more">
-    <h2>Questions the definition raises</h2>
-    <ul>
-      <li>"A sensory and emotional experience": how do the two sides relate? See <a href={debateUrl('what-is-pain')}>What is pain?</a></li>
-      <li>"A person's report of an experience as pain should be respected": what, then, can measures of brain activity add? See <a href={debateUrl('knowing-pain')}>Can pain be known from outside?</a></li>
-      <li>"A human or a non-human animal": what evidence would show that an animal, a newborn or a person who cannot communicate is in pain? See <a href={debateUrl('who-can-feel-pain')}>Who can feel pain?</a></li>
-    </ul>
+    <h2>{T('Questions the definition raises', 'Les questions que soulève la définition')}</h2>
+    {fr ? (
+      <ul>
+        <li>{frTypo('« Une expérience sensorielle et émotionnelle » (version française officielle) : comment ces deux dimensions sont-elles liées? Voir ')}<a href={debateUrl('what-is-pain')}>What is pain?</a></li>
+        <li>{frTypo('« A person’s report of an experience as pain should be respected » (« lorsqu’une personne rapporte une expérience comme étant de la douleur, ce rapport devrait être respecté », traduction libre) : que peuvent alors ajouter les mesures de l’activité cérébrale? Voir ')}<a href={debateUrl('knowing-pain')}>Can pain be known from outside?</a></li>
+        <li>{frTypo('« A human or a non-human animal » (« un être humain ou un animal non humain », traduction libre) : quelles données montreraient qu’un animal, un nouveau-né ou une personne incapable de communiquer a de la douleur? Voir ')}<a href={debateUrl('who-can-feel-pain')}>Who can feel pain?</a></li>
+      </ul>
+    ) : (
+      <ul>
+        <li>"A sensory and emotional experience": how do the two sides relate? See <a href={debateUrl('what-is-pain')}>What is pain?</a></li>
+        <li>"A person's report of an experience as pain should be respected": what, then, can measures of brain activity add? See <a href={debateUrl('knowing-pain')}>Can pain be known from outside?</a></li>
+        <li>"A human or a non-human animal": what evidence would show that an animal, a newborn or a person who cannot communicate is in pain? See <a href={debateUrl('who-can-feel-pain')}>Who can feel pain?</a></li>
+      </ul>
+    )}
   </section>
 
   <script type="application/json" id="d-data" set:html={JSON.stringify(Object.fromEntries(DEFINITIONS.map((d) => [d.id, d.text])))} />
@@ -69,7 +106,8 @@ const R = (id: string) => rl.get(id)!;
     .cmp { padding: 1.1rem 1.2rem; margin-bottom: 2rem; }
     .cmp h2 { margin: 0 0 .6rem; font-size: 1.1rem; }
     .sel { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; font-size: .9rem; }
-    .sel select { font: inherit; margin-left: .4rem; padding: .25rem .4rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); max-width: 100%; }
+    .sel label { min-width: 0; max-width: 100%; }
+    .sel select { font: inherit; margin-left: .4rem; padding: .25rem .4rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); max-width: calc(100% - 2.5rem); }
     .diff { font: 500 1.25rem/1.6 var(--serif); margin: 1rem 0 .4rem; }
     .diff del, .key del { color: var(--ev-contra); text-decoration: line-through; background: color-mix(in srgb, var(--ev-contra) 10%, transparent); border-radius: 3px; padding: 0 .1em; }
     .diff ins, .key ins { color: var(--ev-support); text-decoration: none; background: color-mix(in srgb, var(--ev-support) 14%, transparent); border-bottom: 2px solid var(--ev-support); border-radius: 3px; padding: 0 .1em; }
@@ -96,6 +134,13 @@ const R = (id: string) => rl.get(id)!;
     .chl strong { font-size: .92rem; }
     .chl span { font-size: .88rem; color: var(--ink-2); }
     .more { max-width: 50rem; }
+    .fr-src { font-size: .9rem; color: var(--ink-2); max-width: 52rem; }
+    .fr-v { margin: .2rem 0 .5rem; padding: .4rem 0 0; border-top: 1px dashed var(--line-strong); }
+    .fr-v blockquote { margin-bottom: .3rem; }
+    .fr-tag { font: 600 .64rem var(--font); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin: 0 0 .15rem; }
+    .fr-t { margin: 0; font: 400 .95rem/1.5 var(--serif); color: var(--ink-2); }
+    .fr-free { display: block; margin-top: .2rem; font-size: .88rem; color: var(--ink-2); }
+    .fr-free .fr-tag { display: inline; margin-right: .3rem; }
   </style>
 
   <script>

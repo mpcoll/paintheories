@@ -3,45 +3,51 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/data';
 import { getDebates, getPhilCases, debateUrl } from '../../lib/philosophy';
 import { PHIL_AREAS } from '../../data/philosophy-taxonomy';
+import { getLang, tr, vocab } from '../../i18n';
+import { PHIL_AREAS_FR } from '../../i18n/vocab/philosophy';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const AR = vocab(lang, PHIL_AREAS, PHIL_AREAS_FR);
 
 const debates = await getDebates();
 const cases = await getPhilCases();
 ---
 
-<Base title="Pain philosophy" description="Philosophical questions about pain for pain scientists and students: what pain is, whether it is bad, where it is, whether it can be known from outside, who can feel it, what we owe people in pain, and how traditions have understood it.">
+<Base title={T('Pain philosophy', 'Philosophie de la douleur')} description={T('Philosophical questions about pain for pain scientists and students: what pain is, whether it is bad, where it is, whether it can be known from outside, who can feel it, what we owe people in pain, and how traditions have understood it.', 'Les questions philosophiques sur la douleur, pour les scientifiques et la communauté étudiante du domaine de la douleur : ce qu’est la douleur, si elle est mauvaise, où elle se trouve, si on peut la connaître de l’extérieur, qui peut la ressentir, ce que nous devons aux personnes qui ont mal et comment les traditions l’ont comprise.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Philosophy</p>
-    <h1>Questions about pain</h1>
-    <p class="lede">Every pain study rests on assumptions about what pain is, how it can be known and why it matters. This module sets out the main philosophical questions for pain scientists and students. Each question lists the positions defended in the literature, the best arguments for and against them, the cases that test them, and where the science on this site bears on the answer. The site presents positions; it does not adjudicate them.</p>
+    <p class="eyebrow">{T('Pain Philosophy', 'Philosophie de la douleur')}</p>
+    <h1>{T('Questions about pain', 'Questions sur la douleur')}</h1>
+    <p class="lede">{T('Every pain study rests on assumptions about what pain is, how it can be known and why it matters. This module sets out the main philosophical questions for pain scientists and students. Each question lists the positions defended in the literature, the best arguments for and against them, the cases that test them, and where the science on this site bears on the answer. The site presents positions; it does not adjudicate them.', 'Toute étude sur la douleur repose sur des présupposés : ce qu’est la douleur, comment on peut la connaître et pourquoi elle importe. Ce module expose les principales questions philosophiques à l’intention des scientifiques et des personnes qui étudient la douleur. Chaque question présente les positions défendues dans la littérature, les meilleurs arguments pour et contre, les cas qui les mettent à l’épreuve et les points où la science présentée sur ce site éclaire la réponse. Le site présente les positions; il ne tranche pas entre elles.')}</p>
   </header>
 
   <div class="tools">
     <a class="card tool" href={url('philosophy/map/')}>
-      <strong>Map of the questions</strong>
-      <span>How the questions connect to theories of pain and to the cases that test them.</span>
+      <strong>{T('Map of the questions', 'Carte des questions')}</strong>
+      <span>{T('How the questions connect to theories of pain and to the cases that test them.', 'Comment les questions se rattachent aux théories de la douleur et aux cas qui les mettent à l’épreuve.')}</span>
     </a>
     <a class="card tool" href={url('philosophy/definition/')}>
-      <strong>Defining pain</strong>
-      <span>The IASP definitions of 1979 and 2020, the 2019 proposal and rival definitions, compared word by word, with the reasons for each change.</span>
+      <strong>{T('Defining pain', 'Définir la douleur')}</strong>
+      <span>{T('The IASP definitions of 1979 and 2020, the 2019 proposal and rival definitions, compared word by word, with the reasons for each change.', 'Les définitions de l’IASP de 1979 et de 2020, la proposition de 2019 et des définitions concurrentes, comparées mot à mot, avec les raisons de chaque changement.')}</span>
     </a>
     <a class="card tool" href={url('philosophy/reading/')}>
-      <strong>Reading paths</strong>
-      <span>Ordered reading lists through the sources, from a first overview to sentience, ethics and traditions.</span>
+      <strong>{T('Reading paths', 'Parcours de lecture')}</strong>
+      <span>{T('Ordered reading lists through the sources, from a first overview to sentience, ethics and traditions.', 'Des listes de lecture ordonnées parmi les sources, d’un premier survol jusqu’à la sentience, à l’éthique et aux traditions.')}</span>
     </a>
     <a class="card tool" href={url('philosophy/glossary/')}>
-      <strong>Glossary</strong>
-      <span>Plain definitions of the philosophical terms used here, each with its source.</span>
+      <strong>{T('Glossary', 'Glossaire')}</strong>
+      <span>{T('Plain definitions of the philosophical terms used here, each with its source.', 'Des définitions simples des termes philosophiques employés ici, chacune avec sa source.')}</span>
     </a>
     <a class="card tool" href={url('philosophy/cases/')}>
-      <strong>Cases and positions</strong>
-      <span>{cases.length} clinical cases, experiments and thought experiments, and how each position handles them.</span>
+      <strong>{T('Cases and positions', 'Cas et positions')}</strong>
+      <span>{T(`${cases.length} clinical cases, experiments and thought experiments, and how each position handles them.`, `${cases.length} cas cliniques, expériences et expériences de pensée, et la façon dont chaque position en rend compte.`)}</span>
     </a>
   </div>
 
-  <section class="qs" aria-label="Questions">
+  <section class="qs" aria-label={T('Questions', 'Questions')}>
     {debates.map((d) => (
       <a class="card q" href={debateUrl(d.id)}>
-        <span class="qa">{PHIL_AREAS[d.data.area].label}</span>
+        <span class="qa">{AR(d.data.area).label}</span>
         <span class="qt">{d.data.title}</span>
         <span class="qs-s">{d.data.summary}</span>
         <span class="qp">{d.data.positions.map((p) => <span>{p.name}</span>)}</span>
@@ -49,7 +55,7 @@ const cases = await getPhilCases();
     ))}
   </section>
 
-  <p class="muted fine">All entries are drafts for expert review. Every position is attributed to the authors who defend it, and every argument to the source that makes it.</p>
+  <p class="muted fine">{T('All entries are drafts for expert review. Every position is attributed to the authors who defend it, and every argument to the source that makes it.', 'Toutes les fiches sont des versions préliminaires en attente de révision par des spécialistes. Chaque position est attribuée aux personnes qui la défendent, et chaque argument à la source qui l’avance.')}</p>
 
   <style>
     .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem; }

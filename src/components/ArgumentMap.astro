@@ -7,11 +7,16 @@
  * - dashed green edges when a supporting argument for A cites a work that defends B.
  * Clicking an edge or a critic shows the argument and its source.
  */
+import { getLang, tr } from '../i18n';
+
 interface Arg { text: string; refs: { id: string }[] }
 interface Obj extends Arg { replies?: Arg[] }
 interface Pos { id: string; name: string; proponents: { id: string }[]; for: Arg[]; against: Obj[] }
 interface Props { positions: Pos[]; labels: Record<string, string>; id: string }
 const { positions, labels, id } = Astro.props;
+const T = tr(getLang(Astro));
+// Strings used by the client script (never hard-coded in the script).
+const strings = { objects: T('objects to', 's’oppose à'), supports: T('supports', 'appuie'), reply: T('Reply', 'Réponse') };
 
 const W = 780, H = 640, cx = W / 2, cy = H / 2, R1 = 165, R2 = 280;
 const n = positions.length;
@@ -75,20 +80,20 @@ const edgeData = E.map((e, i) => ({ ...e, i, ...seg(e.from, `p:${e.to}`, e.from.
 const panel = edgeData.map((e) => ({ i: e.i, kind: e.kind, from: e.from.startsWith('p:') ? posName[e.from.slice(2)] : labels[e.from.slice(2)] ?? e.from.slice(2), to: posName[e.to], text: e.text, refs: e.refs.map((r) => labels[r] ?? r), replies: e.replies.map((y) => ({ text: y.text, refs: y.refs.map((r) => labels[r] ?? r) })) }));
 ---
 {E.length > 0 && (
-<section class="am card" id={id} data-pagefind-ignore>
+<section class="am card" id={id} data-pagefind-ignore data-strings={JSON.stringify(strings)}>
   <div class="am-head">
-    <h2>Argument map</h2>
-    <p class="am-key"><span class="k obj"></span>objects to <span class="k sup"></span>supports <span class="k crit"></span>critic not defending a position here <span class="k rp">↩</span>objection has a published reply</p>
+    <h2>{T('Argument map', 'Carte des arguments')}</h2>
+    <p class="am-key"><span class="k obj"></span>{strings.objects} <span class="k sup"></span>{strings.supports} <span class="k crit"></span>{T('critic not defending a position here', 'source critique qui ne défend aucune des positions présentées ici')} <span class="k rp">↩</span>{T('objection has a published reply', 'l’objection a reçu une réponse publiée')}</p>
   </div>
   <div class="am-grid">
     <div class="am-svgwrap">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of which sources object to or support which positions in this debate">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={T('Map of which sources object to or support which positions in this debate', 'Carte des sources qui s’opposent aux positions de ce débat ou qui les appuient')}>
         <defs>
           <marker id={`${id}-ao`} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-o" /></marker>
           <marker id={`${id}-as`} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-s" /></marker>
         </defs>
         {edgeData.map((e) => (
-          <g class={`ed ${e.kind}`} data-e={e.i} tabindex="0" role="button" aria-label={`${panel[e.i].from} ${e.kind === 'objects' ? 'objects to' : 'supports'} ${panel[e.i].to}`}>
+          <g class={`ed ${e.kind}`} data-e={e.i} tabindex="0" role="button" aria-label={`${panel[e.i].from} ${e.kind === 'objects' ? strings.objects : strings.supports} ${panel[e.i].to}`}>
             <path d={e.d} class="hit" />
             <path d={e.d} class="ln" marker-end={`url(#${id}-${e.kind === 'objects' ? 'ao' : 'as'})`} />
             {e.replies.length > 0 && <g class="rep"><circle cx={e.mid.x} cy={e.mid.y} r="7" /><text x={e.mid.x} y={e.mid.y + 3.5} text-anchor="middle">↩</text></g>}
@@ -97,7 +102,7 @@ const panel = edgeData.map((e) => ({ i: e.i, kind: e.kind, from: e.from.startsWi
         {CX.map((c) => {
           const lab = labels[c.id] ?? c.id; const lines = wrap(lab, 14);
           return (
-            <g class="cr" data-c={c.id} tabindex="0" role="button" aria-label={`Critic: ${lab}`}>
+            <g class="cr" data-c={c.id} data-from={lab} tabindex="0" role="button" aria-label={`${T('Critic:', 'Source critique :')} ${lab}`}>
               <circle cx={c.x} cy={c.y} r="8" />
               {lines.map((l, k) => <text x={c.x + (Math.cos(c.a) >= 0 ? 12 : -12)} y={c.y + 4 + (k - (lines.length - 1) / 2) * 12} text-anchor={Math.cos(c.a) >= 0 ? 'start' : 'end'}>{l}</text>)}
             </g>
@@ -112,7 +117,7 @@ const panel = edgeData.map((e) => ({ i: e.i, kind: e.kind, from: e.from.startsWi
       </svg>
     </div>
     <div class="am-panel" aria-live="polite">
-      <p class="am-hint">Select an arrow or a critic to read the argument. Arrows come only from sources cited on this page.</p>
+      <p class="am-hint">{T('Select an arrow or a critic to read the argument. Arrows come only from sources cited on this page.', 'Sélectionnez une flèche ou une source critique pour lire l’argument. Les flèches proviennent uniquement des sources citées sur cette page.')}</p>
       <div class="am-out"></div>
     </div>
   </div>
@@ -165,9 +170,10 @@ const panel = edgeData.map((e) => ({ i: e.i, kind: e.kind, from: e.from.startsWi
   document.querySelectorAll<HTMLElement>('.am').forEach((root) => {
     const data: { i: number; kind: string; from: string; to: string; text: string; refs: string[]; replies?: { text: string; refs: string[] }[] }[] = JSON.parse(root.querySelector('.am-data')!.textContent!);
     const out = root.querySelector<HTMLElement>('.am-out')!;
+    const S: Record<string, string> = JSON.parse(root.dataset.strings!);
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
     const show = (items: typeof data) => {
-      out.innerHTML = items.map((d) => `<div class="ai ${d.kind}"><p class="ai-h">${esc(d.from)} ${d.kind === 'objects' ? 'objects to' : 'supports'} ${esc(d.to)}</p><p>${esc(d.text)}</p><p class="ai-r">${esc(d.refs.join('; '))}</p>${(d.replies ?? []).map((y) => `<div class="ar"><p><span class="ar-t">Reply</span> ${esc(y.text)}</p><p class="ai-r">${esc(y.refs.join('; '))}</p></div>`).join('')}</div>`).join('');
+      out.innerHTML = items.map((d) => `<div class="ai ${d.kind}"><p class="ai-h">${esc(d.from)} ${esc(d.kind === 'objects' ? S.objects : S.supports)} ${esc(d.to)}</p><p>${esc(d.text)}</p><p class="ai-r">${esc(d.refs.join('; '))}</p>${(d.replies ?? []).map((y) => `<div class="ar"><p><span class="ar-t">${esc(S.reply)}</span> ${esc(y.text)}</p><p class="ai-r">${esc(y.refs.join('; '))}</p></div>`).join('')}</div>`).join('');
     };
     const clear = () => root.querySelectorAll('.on').forEach((x) => x.classList.remove('on'));
     root.querySelectorAll<SVGGElement>('.ed').forEach((g) => {
@@ -177,7 +183,7 @@ const panel = edgeData.map((e) => ({ i: e.i, kind: e.kind, from: e.from.startsWi
     root.querySelectorAll<SVGGElement>('.cr').forEach((g) => {
       const act = () => {
         clear(); g.classList.add('on');
-        const from = g.getAttribute('aria-label')!.replace('Critic: ', '');
+        const from = g.dataset.from!;
         const items = data.filter((d) => d.from === from);
         root.querySelectorAll<SVGGElement>('.ed').forEach((e) => { if (data[+e.dataset.e!].from === from) e.classList.add('on'); });
         show(items);

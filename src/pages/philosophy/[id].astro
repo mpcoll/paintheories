@@ -7,6 +7,8 @@ import { url, cite, formatReference, resolveRefs } from '../../lib/data';
 import { getDebates, getPhilCases, debateUrl, casesFor, type Debate } from '../../lib/philosophy';
 import { instrumentUrl } from '../../lib/assessment';
 import { PHIL_AREAS, CASE_KINDS, FITS } from '../../data/philosophy-taxonomy';
+import { getLang, tr, t, vocab } from '../../i18n';
+import { PHIL_AREAS_FR, CASE_KINDS_FR, FITS_FR } from '../../i18n/vocab/philosophy';
 
 export async function getStaticPaths() {
   const all = await getDebates();
@@ -36,20 +38,26 @@ const paradigms = await get('painParadigms', d.paradigms);
 const conditions = await get('conditions', d.conditions);
 const idx = all.findIndex((x) => x.id === debate.id);
 const prev = all[idx - 1], next = all[idx + 1];
-const reviewLabel = { stub: 'Stub: only the basic facts are filled in.', draft: 'Draft: not yet reviewed by a domain expert.', reviewed: '' }[d.review];
+const lang = getLang(Astro);
+const T = tr(lang);
+const AR = vocab(lang, PHIL_AREAS, PHIL_AREAS_FR);
+const CK = vocab(lang, CASE_KINDS, CASE_KINDS_FR);
+const FT = vocab(lang, FITS, FITS_FR);
+const colon = T(':', ' :');
+const reviewLabel = d.review === 'reviewed' ? '' : t(lang, d.review === 'stub' ? 'review.stub' : 'review.draft');
 const verdict = (c: (typeof cases)[number], pid: string) => c.data.verdicts.find((v) => v.debate.id === debate.id && v.position === pid);
 ---
 
 <Base title={d.title} description={d.summary}>
-  <p class="crumbs"><a href={url('philosophy/')}>Pain Philosophy</a> / {PHIL_AREAS[d.area].label}</p>
+  <p class="crumbs"><a href={url('philosophy/')}>{t(lang, 'mod.philosophy')}</a> / {AR(d.area).label}</p>
   <header class="q-head">
-    <p class="eyebrow">{PHIL_AREAS[d.area].label} · {d.positions.length} positions</p>
+    <p class="eyebrow">{AR(d.area).label} · {d.positions.length} positions</p>
     <h1>{d.title}</h1>
     <p class="lede">{d.summary}</p>
   </header>
-  {reviewLabel && <div data-pagefind-ignore><Notice>{reviewLabel} Positions are presented as their defenders argue them; the site does not take sides. Spotted an error? <a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>Report it on GitHub</a>.</Notice></div>}
+  {reviewLabel && <div data-pagefind-ignore><Notice>{`${reviewLabel} ${T('Positions are presented as their defenders argue them; the site does not take sides.', 'Les positions sont présentées telles que les défendent les personnes qui les soutiennent; le site ne prend pas parti.')} ${t(lang, 'review.report')} `}<a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>{t(lang, 'review.reportLink')}</a>.</Notice></div>}
 
-  <nav class="pjump" aria-label="Positions" data-pagefind-ignore>
+  <nav class="pjump" aria-label={T('Positions', 'Positions')} data-pagefind-ignore>
     {d.positions.map((p, i) => <a href={`#pos-${p.id}`}><span class="pn">{i + 1}</span>{p.name}</a>)}
   </nav>
 
@@ -59,15 +67,15 @@ const verdict = (c: (typeof cases)[number], pid: string) => c.data.verdicts.find
         <p class="pos-n">Position {i + 1}</p>
         <h2>{p.name}</h2>
         <p class="claim">{p.claim}</p>
-        <p class="who"><span class="lk">Defended by</span> {L(p.proponents).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}{p.theory && <> · <a href={url(`theories/${p.theory.id}/`)}>Theory page: {posTheories.get(p.theory.id) ?? p.theory.id}</a></>}</p>
+        <p class="who"><span class="lk">{T('Defended by', 'Défendue par')}</span> {L(p.proponents).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}{p.theory && <> · <a href={url(`theories/${p.theory.id}/`)}>{T('Theory page:', 'Page de la théorie :')} {posTheories.get(p.theory.id) ?? p.theory.id}</a></>}</p>
         <div class="fa">
           <div>
-            <h3 class="h-for">For</h3>
-            {p.for.length ? <ul>{p.for.map((x) => <li>{x.text} <span class="refl">{L(x.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>)}</ul> : <p class="muted">No arguments recorded yet.</p>}
+            <h3 class="h-for">{T('For', 'Pour')}</h3>
+            {p.for.length ? <ul>{p.for.map((x) => <li>{x.text} <span class="refl">{L(x.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>)}</ul> : <p class="muted">{T('No arguments recorded yet.', 'Aucun argument consigné pour l’instant.')}</p>}
           </div>
           <div>
-            <h3 class="h-against">Against</h3>
-            {p.against.length ? <ul>{p.against.map((x) => <li>{x.text} <span class="refl">{L(x.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span>{x.replies.length > 0 && <ul class="replies">{x.replies.map((y) => <li><span class="rl-tag">Reply</span> {y.text} <span class="refl">{L(y.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>)}</ul>}</li>)}</ul> : <p class="muted">No objections recorded yet.</p>}
+            <h3 class="h-against">{T('Against', 'Contre')}</h3>
+            {p.against.length ? <ul>{p.against.map((x) => <li>{x.text} <span class="refl">{L(x.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span>{x.replies.length > 0 && <ul class="replies">{x.replies.map((y) => <li><span class="rl-tag">{T('Reply', 'Réponse')}</span> {y.text} <span class="refl">{L(y.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>)}</ul>}</li>)}</ul> : <p class="muted">{T('No objections recorded yet.', 'Aucune objection consignée pour l’instant.')}</p>}
           </div>
         </div>
       </article>
@@ -78,16 +86,16 @@ const verdict = (c: (typeof cases)[number], pid: string) => c.data.verdicts.find
 
   {cases.length > 0 && (
     <section class="cases">
-      <h2>Cases that test the positions</h2>
+      <h2>{T('Cases that test the positions', 'Les cas qui mettent les positions à l’épreuve')}</h2>
       <div class="cm-wrap">
         <table class="cm">
-          <thead><tr><th scope="col">Case</th>{d.positions.map((p, i) => <th scope="col" title={p.name}><span class="pn">{i + 1}</span><span class="pnm">{p.name}</span></th>)}</tr></thead>
+          <thead><tr><th scope="col">{T('Case', 'Cas')}</th>{d.positions.map((p, i) => <th scope="col" title={p.name}><span class="pn">{i + 1}</span><span class="pnm">{p.name}</span></th>)}</tr></thead>
           <tbody>
             {cases.map((c) => (
               <tr>
-                <th scope="row"><a href={url(`philosophy/cases/#c-${c.id}`)}>{c.data.name}</a><span class="ck">{CASE_KINDS[c.data.kind].label}</span></th>
+                <th scope="row"><a href={url(`philosophy/cases/#c-${c.id}`)}>{c.data.name}</a><span class="ck">{CK(c.data.kind).label}</span></th>
                 {d.positions.map((p) => { const v = verdict(c, p.id); return (
-                  <td>{v ? <span class={`fit f-${v.fit}`} title={`${FITS[v.fit].label}: ${v.note}`}><i aria-hidden="true"></i><span class="ft">{FITS[v.fit].label}</span></span> : <span class="none" aria-label="no verdict">·</span>}</td>
+                  <td>{v ? <span class={`fit f-${v.fit}`} title={`${FT(v.fit).label}${colon} ${v.note}`}><i aria-hidden="true"></i><span class="ft">{FT(v.fit).label}</span></span> : <span class="none" aria-label={T('no verdict', 'aucun verdict')}>·</span>}</td>
                 ); })}
               </tr>
             ))}
@@ -97,7 +105,7 @@ const verdict = (c: (typeof cases)[number], pid: string) => c.data.verdicts.find
       <ul class="vlist">
         {cases.flatMap((c) => c.data.verdicts.filter((v) => v.debate.id === debate.id).map((v) => {
           const p = d.positions.find((x) => x.id === v.position);
-          return <li><span class={`fit f-${v.fit}`}><i aria-hidden="true"></i></span> <strong>{c.data.name}</strong> and <em>{p?.name ?? v.position}</em>: {FITS[v.fit].label.toLowerCase()}. {v.note} <span class="refl">{L(v.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>;
+          return <li><span class={`fit f-${v.fit}`}><i aria-hidden="true"></i></span> <strong>{c.data.name}</strong> {T('and', 'et')} <em>{p?.name ?? v.position}</em>{colon} {FT(v.fit).label.toLowerCase()}. {v.note} <span class="refl">{L(v.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>;
         }))}
       </ul>
     </section>
@@ -107,34 +115,34 @@ const verdict = (c: (typeof cases)[number], pid: string) => c.data.verdicts.find
     <article class="prose article">
       <Content />
       {d.tests.length > 0 && <>
-        <h2 id="tests">What could settle it?</h2>
+        <h2 id="tests">{T('What could settle it?', 'Qu’est-ce qui pourrait trancher?')}</h2>
         <ul>{d.tests.map((t) => <li>{t.text} {t.refs.length > 0 && <span class="refl">{L(t.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span>}</li>)}</ul>
       </>}
-      <h2 id="references">References</h2>
+      <h2 id="references">{T('References', 'Références')}</h2>
       <ul class="refs">
         {sortedRefs.map((r) => { const f = formatReference(r.data); return <li>{f.text} {f.doiUrl ? <a class="doi" href={f.doiUrl}>DOI ↗</a> : r.data.url && <a class="doi" href={r.data.url}>Link ↗</a>}</li>; })}
       </ul>
-      <p class="muted" style="font-size:.85rem">Last updated {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/debates/${debate.id}.md`}>View source</a></p>
-      <nav class="pn-nav" aria-label="Other questions">
+      <p class="muted" style="font-size:.85rem">{T('Last updated', 'Dernière mise à jour :')} {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/debates/${debate.id}.md`}>{T('View source', 'Voir la source')}</a></p>
+      <nav class="pn-nav" aria-label={T('Other questions', 'Autres questions')}>
         {prev ? <a href={debateUrl(prev.id)}>← {prev.data.title}</a> : <span></span>}
         {next && <a href={debateUrl(next.id)}>{next.data.title} →</a>}
       </nav>
     </article>
     <aside class="side" data-pagefind-ignore>
-      {theories.length > 0 && <section class="card"><h2>Theories</h2><ul>{theories.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></li>)}</ul></section>}
+      {theories.length > 0 && <section class="card"><h2>{T('Theories', 'Théories')}</h2><ul>{theories.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></li>)}</ul></section>}
       {(mechanisms.length > 0 || paradigms.length > 0 || instruments.length > 0 || conditions.length > 0 || d.pages.length > 0) && (
         <section class="card">
-          <h2>In the science</h2>
+          <h2>{T('In the science', 'Dans la science')}</h2>
           <ul>
-            {mechanisms.map((m) => <li><a href={url(`mechanisms/${m.id}/`)}>{m.data.title}</a> <span class="muted">mechanism</span></li>)}
-            {paradigms.map((p) => <li><a href={url(`assessment/paradigms/#p-${p.id}`)}>{p.data.name}</a> <span class="muted">paradigm</span></li>)}
-            {instruments.map((i) => <li><a href={instrumentUrl(i.id)}>{i.data.title}</a> <span class="muted">measure</span></li>)}
-            {conditions.map((c) => <li><a href={url(`conditions/${c.id}/`)}>{c.data.title}</a> <span class="muted">condition</span></li>)}
+            {mechanisms.map((m) => <li><a href={url(`mechanisms/${m.id}/`)}>{m.data.title}</a> <span class="muted">{T('mechanism', 'mécanisme')}</span></li>)}
+            {paradigms.map((p) => <li><a href={url(`assessment/paradigms/#p-${p.id}`)}>{p.data.name}</a> <span class="muted">{T('paradigm', 'paradigme')}</span></li>)}
+            {instruments.map((i) => <li><a href={instrumentUrl(i.id)}>{i.data.title}</a> <span class="muted">{T('measure', 'mesure')}</span></li>)}
+            {conditions.map((c) => <li><a href={url(`conditions/${c.id}/`)}>{c.data.title}</a> <span class="muted">{T('condition', 'affection')}</span></li>)}
             {d.pages.map((p) => <li><a href={url(p.path)}>{p.label}</a></li>)}
           </ul>
         </section>
       )}
-      <section class="card"><h2>Other questions</h2><ul>{all.filter((x) => x.id !== debate.id).map((x) => <li><a href={debateUrl(x.id)}>{x.data.title}</a></li>)}</ul></section>
+      <section class="card"><h2>{T('Other questions', 'Autres questions')}</h2><ul>{all.filter((x) => x.id !== debate.id).map((x) => <li><a href={debateUrl(x.id)}>{x.data.title}</a></li>)}</ul></section>
     </aside>
   </div>
 

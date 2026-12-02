@@ -5,6 +5,8 @@ import Notice from '../../components/Notice.astro';
 import { url, formatReference, resolveRefs } from '../../lib/data';
 import { getEssays, essayUrl, personUrl, fmtYear, type HEssay } from '../../lib/history';
 import { ERAS, ESSAY_KINDS, LANES, LANE_COLOUR } from '../../data/history-taxonomy';
+import { getLang, tr, t, vocab } from '../../i18n';
+import { LANES_FR, ERAS_FR, ESSAY_KINDS_FR } from '../../i18n/vocab/history';
 
 export async function getStaticPaths() {
   const all = await getEssays();
@@ -22,17 +24,23 @@ const sortedRefs = [...refs].sort((a, b) => a.data.authors[0].localeCompare(b.da
 const sameKind = all.filter((e) => e.data.kind === d.kind);
 const idx = sameKind.findIndex((e) => e.id === essay.id);
 const prev = sameKind[idx - 1], next = sameKind[idx + 1];
-const reviewLabel = { stub: 'Stub: only the basic facts are filled in.', draft: 'Draft: not yet reviewed by a domain expert.', reviewed: '' }[d.review];
+const lang = getLang(Astro);
+const T = tr(lang);
+const LN = vocab(lang, LANES, LANES_FR);
+const ER = vocab(lang, ERAS, ERAS_FR);
+const EK = vocab(lang, ESSAY_KINDS, ESSAY_KINDS_FR);
+const kindLabel = EK(d.kind).label;
+const reviewLabel = d.review === 'reviewed' ? '' : t(lang, d.review === 'stub' ? 'review.stub' : 'review.draft');
 ---
 
 <Base title={d.title} description={d.summary}>
-  <p class="crumbs"><a href={url('history/')}>Pain History</a> / {ESSAY_KINDS[d.kind].label}</p>
+  <p class="crumbs"><a href={url('history/')}>{t(lang, 'mod.history')}</a> / {kindLabel}</p>
   <header class="h-head">
-    <p class="eyebrow">{ESSAY_KINDS[d.kind].label} · {ERAS[d.era].label}{d.year && <> · {d.year}</>}</p>
+    <p class="eyebrow">{kindLabel} · {ER(d.era).label}{d.year && <> · {d.year}</>}</p>
     <h1>{d.title}</h1>
     <p class="lede">{d.summary}</p>
   </header>
-  {reviewLabel && <div data-pagefind-ignore><Notice>{reviewLabel} Spotted an error? <a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>Report it on GitHub</a>.</Notice></div>}
+  {reviewLabel && <div data-pagefind-ignore><Notice>{`${reviewLabel} ${t(lang, 'review.report')} `}<a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>{t(lang, 'review.reportLink')}</a>.</Notice></div>}
 
   {d.image && (
     <figure class="hero">
@@ -45,27 +53,27 @@ const reviewLabel = { stub: 'Stub: only the basic facts are filled in.', draft: 
     <article class="prose article">
       <Content />
       {events.length > 0 && <>
-        <h2 id="events">Events</h2>
+        <h2 id="events">{T('Events', 'Événements')}</h2>
         <ol class="mini">
-          {events.map((e) => <li style={`--c:${LANE_COLOUR[e.data.lane]}`}><span class="my">{fmtYear(e.data.year, e.data.approx)}</span> <a href={url(`history/#e-${e.id}`)}>{e.data.title}</a> <span class="ml">{LANES[e.data.lane as keyof typeof LANES].label}</span></li>)}
+          {events.map((e) => <li style={`--c:${LANE_COLOUR[e.data.lane]}`}><span class="my">{fmtYear(e.data.year, e.data.approx, lang)}</span> <a href={url(`history/#e-${e.id}`)}>{e.data.title}</a> <span class="ml">{LN(e.data.lane as keyof typeof LANES).label}</span></li>)}
         </ol>
       </>}
-      <h2 id="references">References</h2>
+      <h2 id="references">{T('References', 'Références')}</h2>
       <ul class="refs">
         {sortedRefs.map((r) => { const f = formatReference(r.data); return <li>{f.text} {f.doiUrl ? <a class="doi" href={f.doiUrl}>DOI ↗</a> : r.data.url && <a class="doi" href={r.data.url}>Link ↗</a>}</li>; })}
       </ul>
-      <p class="muted" style="font-size:.85rem">Last updated {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/history-essays/${essay.id}.md`}>View source</a></p>
-      <nav class="pn-nav" aria-label={`Other ${ESSAY_KINDS[d.kind].label.toLowerCase()}s`}>
+      <p class="muted" style="font-size:.85rem">{T('Last updated', 'Dernière mise à jour :')} {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/history-essays/${essay.id}.md`}>{T('View source', 'Voir la source')}</a></p>
+      <nav class="pn-nav" aria-label={T(`Other ${kindLabel.toLowerCase()}s`, `Autres ${kindLabel.toLowerCase()}s`)}>
         {prev ? <a href={essayUrl(prev.id)}>← {prev.data.title}</a> : <span></span>}
         {next && <a href={essayUrl(next.id)}>{next.data.title} →</a>}
       </nav>
     </article>
     <aside class="side" data-pagefind-ignore>
-      {people.length > 0 && <section class="card"><h2>People</h2><ul>{people.map((p) => <li><a href={personUrl(p.id)}>{p.data.name}</a></li>)}</ul></section>}
-      {theories.length > 0 && <section class="card"><h2>Theories</h2><ul>{theories.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></li>)}</ul></section>}
-      {treatments.length > 0 && <section class="card"><h2>Treatments today</h2><ul>{treatments.map((t) => <li><a href={url(`treatments/${t.id}/`)}>{t.data.title}</a></li>)}</ul></section>}
-      {d.pages.length > 0 && <section class="card"><h2>Elsewhere on the site</h2><ul>{d.pages.map((p) => <li><a href={url(p.path)}>{p.label}</a></li>)}</ul></section>}
-      <section class="card"><h2>{ESSAY_KINDS[d.kind].label}s</h2><ul>{sameKind.map((e) => <li>{e.id === essay.id ? <strong>{e.data.title}</strong> : <a href={essayUrl(e.id)}>{e.data.title}</a>}</li>)}</ul></section>
+      {people.length > 0 && <section class="card"><h2>{T('People', 'Personnes')}</h2><ul>{people.map((p) => <li><a href={personUrl(p.id)}>{p.data.name}</a></li>)}</ul></section>}
+      {theories.length > 0 && <section class="card"><h2>{T('Theories', 'Théories')}</h2><ul>{theories.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></li>)}</ul></section>}
+      {treatments.length > 0 && <section class="card"><h2>{T('Treatments today', 'Traitements actuels')}</h2><ul>{treatments.map((t) => <li><a href={url(`treatments/${t.id}/`)}>{t.data.title}</a></li>)}</ul></section>}
+      {d.pages.length > 0 && <section class="card"><h2>{T('Elsewhere on the site', 'Ailleurs sur le site')}</h2><ul>{d.pages.map((p) => <li><a href={url(p.path)}>{p.label}</a></li>)}</ul></section>}
+      <section class="card"><h2>{kindLabel}s</h2><ul>{sameKind.map((e) => <li>{e.id === essay.id ? <strong>{e.data.title}</strong> : <a href={essayUrl(e.id)}>{e.data.title}</a>}</li>)}</ul></section>
     </aside>
   </div>
 

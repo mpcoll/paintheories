@@ -3,6 +3,11 @@ import { getCollection, getEntries } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { url, cite, resolveRefs } from '../../lib/data';
 import { getPeople, fmtYear } from '../../lib/history';
+import { getLang, tr } from '../../i18n';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const fy = (y: number, approx = false) => fmtYear(y, approx, lang);
 
 const people = await getPeople();
 const events = await getCollection('historyEvents');
@@ -13,11 +18,11 @@ const thName = new Map(thIds.length ? ((await getEntries(thIds.map((id) => ({ co
 const evFor = (pid: string) => events.filter((e) => e.data.people.some((p) => p.id === pid)).sort((a, b) => a.data.year - b.data.year);
 ---
 
-<Base title="People in the history of pain" description="Physicians, scientists, philosophers and others whose work shaped how pain was understood and treated, with sourced contributions.">
+<Base title={T('People in the history of pain', 'Personnes dans l’histoire de la douleur')} description={T('Physicians, scientists, philosophers and others whose work shaped how pain was understood and treated, with sourced contributions.', 'Médecins, scientifiques, philosophes et autres personnes dont le travail a façonné la compréhension et le traitement de la douleur, avec leurs contributions sourcées.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain History · people</p>
-    <h1>People</h1>
-    <p class="lede">{people.length} people whose work shaped how pain was explained, treated, measured or cared for, in order of birth. Each contribution is sourced.</p>
+    <p class="eyebrow">{T('Pain History · people', 'Histoire de la douleur · personnes')}</p>
+    <h1>{T('People', 'Personnes')}</h1>
+    <p class="lede">{T(`${people.length} people whose work shaped how pain was explained, treated, measured or cared for, in order of birth. Each contribution is sourced.`, `${people.length} personnes dont le travail a façonné la façon d’expliquer, de traiter, de mesurer ou de soigner la douleur, par ordre de naissance. Chaque contribution est sourcée.`)}</p>
   </header>
 
   <div class="pp">
@@ -26,12 +31,12 @@ const evFor = (pid: string) => events.filter((e) => e.data.people.some((p) => p.
         {d.image && <figure><img src={url(d.image.file)} alt={d.image.alt} loading="lazy" /><figcaption><a href={d.image.source}>{d.image.credit}, {d.image.licence}</a></figcaption></figure>}
         <div class="pc-b">
           <h2>{d.name}</h2>
-          <p class="pc-y">{d.born !== undefined ? fmtYear(d.born, d.approx) : '?'}{d.died !== undefined ? `–${d.died < 0 ? fmtYear(d.died) : d.died}` : ''} · {d.roles.join(', ')}</p>
+          <p class="pc-y">{d.born !== undefined ? fy(d.born, d.approx) : '?'}{d.died !== undefined ? `–${d.died < 0 ? fy(d.died) : d.died}` : ''} · {d.roles.join(', ')}</p>
           <p class="pc-s">{d.summary}</p>
           <ul class="pc-c">{d.contributions.map((c) => <li>{c.text} <span class="refl">{c.refs.map((r, k) => { const x = rl.get(r.id)!; return <>{k > 0 && '; '}<a href={x.href} title={x.title}>{x.label}</a></>; })}</span></li>)}</ul>
           {(evFor(p.id).length > 0 || d.theories.length > 0 || d.pages.length > 0) && (
             <p class="pc-x">
-              {evFor(p.id).map((e) => <a href={url(`history/#e-${e.id}`)}>{fmtYear(e.data.year, e.data.approx)}: {e.data.title}</a>)}
+              {evFor(p.id).map((e) => <a href={url(`history/#e-${e.id}`)}>{fy(e.data.year, e.data.approx)}{T(':', ' :')} {e.data.title}</a>)}
               {d.theories.map((t) => <a href={url(`theories/${t.id}/`)}>{thName.get(t.id) ?? t.id}</a>)}
               {d.pages.map((g) => <a href={url(g.path)}>{g.label}</a>)}
             </p>
