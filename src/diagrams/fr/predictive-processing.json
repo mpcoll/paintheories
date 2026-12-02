@@ -1,0 +1,10 @@
+{
+  "Expectation": "Attente",
+  "(prior, precise)": "(a priori, précise)",
+  "Nociceptive input": "Influx nociceptif",
+  "(likelihood, noisy)": "(vraisemblance, bruitée)",
+  "Perceived pain": "Douleur perçue",
+  "(posterior)": "(a posteriori)",
+  "prediction error": "erreur de prédiction",
+  "pain intensity →": "intensité de la douleur →"
+}
