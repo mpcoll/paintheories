@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntries, render } from 'astro:content';
+import { getCollection, getEntries, render, localize } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
 import { url, cite, formatReference, resolveRefs, type Mechanism, type Theory } from '../../lib/data';
@@ -13,7 +13,9 @@ export async function getStaticPaths() {
   const all = await getInstruments();
   return all.map((i) => ({ params: { id: i.id }, props: { instrument: i, all } }));
 }
-const { instrument, all } = Astro.props as { instrument: Instrument; all: Instrument[] };
+const props = Astro.props as { instrument: Instrument; all: Instrument[] };
+const instrument = await localize(props.instrument);
+const all = await Promise.all(props.all.map((x) => localize(x))) as Instrument[];
 const lang = getLang(Astro);
 const T = tr(lang);
 const CAT = vocab(lang, CATEGORIES, CATEGORIES_FR);
@@ -42,7 +44,7 @@ const reviewText = `${reviewLabel} ${t(lang, 'review.report')} `;
 const psych = d.category === 'psychophysical';
 ---
 
-<Base title={`${d.title} (${d.short})`} description={d.summary}>
+<Base title={`${d.title} (${d.short})`} description={d.summary} translated={instrument.translated} translationReview={instrument.tr?.data.review} translationStale={instrument.stale}>
   <p class="crumbs"><a href={url('assessment/')}>{t(lang, 'mod.assessment')}</a> / {CAT(d.category).label}</p>
   <header class="i-head">
     <p class="eyebrow">{CAT(d.category).label} · {d.constructs.map((k) => CON(k).label).join(' · ')}</p>

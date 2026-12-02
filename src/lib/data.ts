@@ -1,6 +1,7 @@
 import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 import { citationLabel } from '../scripts/remark-citations.mjs';
 import { localizer } from './translate';
+import { contentLang } from './content';
 import type { Lang } from '../i18n';
 
 export type Theory = CollectionEntry<'theories'>;
@@ -13,7 +14,7 @@ const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 export const url = (path = '') => BASE + path.replace(/^\//, '');
 
 /** Theories in chronological order; with lang 'fr', text fields come from the French translations. */
-export async function getTheories(lang: Lang = 'en') {
+export async function getTheories(lang: Lang = contentLang()) {
   const all = await getCollection('theories');
   const loc = await localizer(lang);
   return all
@@ -22,7 +23,7 @@ export async function getTheories(lang: Lang = 'en') {
 }
 
 /** Mechanisms, localised like getTheories. */
-export async function getMechanisms(lang: Lang = 'en') {
+export async function getMechanisms(lang: Lang = contentLang()) {
   const loc = await localizer(lang);
   return (await getCollection('mechanisms')).map((m) => loc(m) as Mechanism);
 }

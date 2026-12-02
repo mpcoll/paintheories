@@ -1,5 +1,5 @@
 ---
-import { getEntries, render } from 'astro:content';
+import { getEntries, render, localize } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
 import ArgumentMap from '../../components/ArgumentMap.astro';
@@ -14,7 +14,9 @@ export async function getStaticPaths() {
   const all = await getDebates();
   return all.map((d) => ({ params: { id: d.id }, props: { debate: d, all } }));
 }
-const { debate, all } = Astro.props as { debate: Debate; all: Debate[] };
+const props = Astro.props as { debate: Debate; all: Debate[] };
+const debate = await localize(props.debate);
+const all = await Promise.all(props.all.map((x) => localize(x))) as Debate[];
 const d = debate.data;
 const { Content } = await render(debate);
 const cases = casesFor(await getPhilCases(), debate.id);
@@ -48,7 +50,7 @@ const reviewLabel = d.review === 'reviewed' ? '' : t(lang, d.review === 'stub' ?
 const verdict = (c: (typeof cases)[number], pid: string) => c.data.verdicts.find((v) => v.debate.id === debate.id && v.position === pid);
 ---
 
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} translated={debate.translated} translationReview={debate.tr?.data.review} translationStale={debate.stale}>
   <p class="crumbs"><a href={url('philosophy/')}>{t(lang, 'mod.philosophy')}</a> / {AR(d.area).label}</p>
   <header class="q-head">
     <p class="eyebrow">{AR(d.area).label} · {d.positions.length} positions</p>

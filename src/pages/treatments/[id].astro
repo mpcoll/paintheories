@@ -1,5 +1,5 @@
 ---
-import { getEntries, render } from 'astro:content';
+import { getEntries, render, localize } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
 import { url, cite, formatReference, resolveRefs, type Mechanism, type Theory } from '../../lib/data';
@@ -12,7 +12,9 @@ export async function getStaticPaths() {
   const all = await getTreatments();
   return all.map((t) => ({ params: { id: t.id }, props: { treatment: t, all } }));
 }
-const { treatment, all } = Astro.props as { treatment: Treatment; all: Treatment[] };
+const props = Astro.props as { treatment: Treatment; all: Treatment[] };
+const treatment = await localize(props.treatment);
+const all = await Promise.all(props.all.map((x) => localize(x))) as Treatment[];
 const d = treatment.data;
 const { Content } = await render(treatment);
 const refIds = [...new Set([...d.mechanism.refs, ...d.evidence.flatMap((e) => e.refs), ...(d.harms?.refs ?? []), ...d.references, ...d.guidelines.map((g) => ({ id: GUIDELINES[g.guideline].ref }))].map((r) => r.id))];
@@ -45,7 +47,7 @@ const evCount = T(
 );
 ---
 
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} translated={treatment.translated} translationReview={treatment.tr?.data.review} translationStale={treatment.stale}>
   <p class="crumbs"><a href={url('treatments/')}>{ui(lang, 'mod.treatments')}</a> / {M(d.modality).label}</p>
   <header class="t-head">
     <p class="eyebrow">{M(d.modality).label} · {d.class}</p>

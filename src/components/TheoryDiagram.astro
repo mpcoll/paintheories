@@ -1,7 +1,7 @@
 ---
 /** Shows the theory's schematic (src/diagrams/<id>.svg) with its caption, if both exist. */
 import '../styles/diagram.css';
-import { getEntries } from 'astro:content';
+import { getEntries } from '../lib/content';
 import type { Theory, Reference } from '../lib/data';
 import { cite } from '../lib/data';
 import { getLang, tr } from '../i18n';

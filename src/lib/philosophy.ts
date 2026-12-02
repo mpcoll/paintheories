@@ -1,4 +1,5 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { type CollectionEntry } from 'astro:content';
+import { getCollection } from './content';
 import { PHIL_AREAS } from '../data/philosophy-taxonomy';
 import { url } from './data';
 

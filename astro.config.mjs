@@ -14,6 +14,8 @@ export default defineConfig({
   // French URL (fallback rewrite) and pick their interface language from Astro.currentLocale.
   i18n: { locales: ['en', 'fr'], defaultLocale: 'en', routing: { prefixDefaultLocale: false, fallbackType: 'rewrite' }, fallback: { fr: 'en' } },
   integrations: [localizeLinks({ locale: 'fr' })],
+  // Pages must render one at a time: src/middleware.ts sets the content language per page (src/lib/content.ts).
+  build: { concurrency: 1 },
   markdown: {
     remarkPlugins: [[remarkCitations, { base }]],
   },

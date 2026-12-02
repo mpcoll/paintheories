@@ -1,5 +1,5 @@
 ---
-import { getEntries, render } from 'astro:content';
+import { getEntries, render, localize } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
 import BodyMap from '../../components/BodyMap.astro';
@@ -16,7 +16,9 @@ export async function getStaticPaths() {
   const all = await getConditions();
   return all.map((c) => ({ params: { id: c.id }, props: { condition: c, all } }));
 }
-const { condition, all } = Astro.props as { condition: Condition; all: Condition[] };
+const props = Astro.props as { condition: Condition; all: Condition[] };
+const condition = await localize(props.condition);
+const all = await Promise.all(props.all.map((x) => localize(x))) as Condition[];
 const d = condition.data;
 const { Content } = await render(condition);
 
@@ -44,7 +46,7 @@ const icdBrowser = (code: string) => icdBrowserL(lang, code);
 const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.draft'), reviewed: '' }[d.review];
 ---
 
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} translated={condition.translated} translationReview={condition.tr?.data.review} translationStale={condition.stale}>
   <p class="crumbs"><a href={url('conditions/')}>{ui(lang, 'mod.conditions')}</a> / {F(d.family).label}</p>
   <header class="cond-head">
     <p class="eyebrow">{T('Chronic pain condition', 'Affection douloureuse chronique')} · {F(d.family).label}</p>

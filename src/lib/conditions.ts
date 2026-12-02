@@ -1,4 +1,5 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { type CollectionEntry } from 'astro:content';
+import { getCollection } from './content';
 import { ICD_CATEGORIES, icdCategoryOf, DESCRIPTORS, DESCRIPTOR_ROLES, FAMILIES, REGIONS, type IcdCategory } from '../data/conditions-taxonomy';
 import { url } from './data';
 

@@ -141,7 +141,9 @@ const cell = (cat: string, t: string) => conditions.filter((c) => descriptorsUnd
   <style>
     .cw { padding: 1rem 1.1rem .8rem; }
     .cw-tools { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; justify-content: space-between; margin-bottom: .6rem; font-size: .88rem; }
-    .cw-tools select { font: inherit; margin-left: .4rem; padding: .25rem .4rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+    .cw-tools select { font: inherit; margin-left: .4rem; padding: .25rem .4rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); max-width: 100%; min-width: 0; }
+    .cw-tools label { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; min-width: 0; max-width: 100%; }
+    .cw-tools label select { margin-left: 0; flex: 1 1 12rem; }
     .cw-key { display: inline-flex; gap: 1rem; color: var(--ink-3); font-size: .8rem; }
     .cw-key .k { display: inline-flex; align-items: center; gap: .35rem; }
     .cw-key line { stroke: var(--ink-2); stroke-width: 2.4; }

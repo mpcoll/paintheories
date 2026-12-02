@@ -1,4 +1,5 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { type CollectionEntry } from 'astro:content';
+import { getCollection } from './content';
 import { ERAS, eraOf } from '../data/history-taxonomy';
 import { url } from './data';
 import type { Lang } from '../i18n';

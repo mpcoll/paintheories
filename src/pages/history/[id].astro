@@ -1,5 +1,5 @@
 ---
-import { getEntries, render } from 'astro:content';
+import { getEntries, render, localize } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
 import { url, formatReference, resolveRefs } from '../../lib/data';
@@ -12,7 +12,9 @@ export async function getStaticPaths() {
   const all = await getEssays();
   return all.map((e) => ({ params: { id: e.id }, props: { essay: e, all } }));
 }
-const { essay, all } = Astro.props as { essay: HEssay; all: HEssay[] };
+const props = Astro.props as { essay: HEssay; all: HEssay[] };
+const essay = await localize(props.essay);
+const all = await Promise.all(props.all.map((x) => localize(x))) as HEssay[];
 const d = essay.data;
 const { Content } = await render(essay);
 const events = (d.events.length ? ((await getEntries(d.events)) as any[]) : []).sort((a, b) => a.data.year - b.data.year);
@@ -33,7 +35,7 @@ const kindLabel = EK(d.kind).label;
 const reviewLabel = d.review === 'reviewed' ? '' : t(lang, d.review === 'stub' ? 'review.stub' : 'review.draft');
 ---
 
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} translated={essay.translated} translationReview={essay.tr?.data.review} translationStale={essay.stale}>
   <p class="crumbs"><a href={url('history/')}>{t(lang, 'mod.history')}</a> / {kindLabel}</p>
   <header class="h-head">
     <p class="eyebrow">{kindLabel} · {ER(d.era).label}{d.year && <> · {d.year}</>}</p>
