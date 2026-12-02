@@ -3,6 +3,10 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { url, cite, resolveRefs } from '../../lib/data';
 import { getDebates, debateUrl } from '../../lib/philosophy';
+import { getLang, tr } from '../../i18n';
+
+const lang = getLang(Astro);
+const T = tr(lang);
 
 const terms = (await getCollection('glossary')).sort((a, b) => a.data.term.localeCompare(b.data.term));
 const debates = new Map((await getDebates()).map((d) => [d.id, d.data.title]));
@@ -12,16 +16,16 @@ const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `
 const letters = [...new Set(terms.map((t) => t.data.term[0].toUpperCase()))];
 ---
 
-<Base title="Glossary of pain philosophy" description="Plain definitions of the philosophical terms used on Pain Knowledge, from qualia and representationalism to sentience and epistemic injustice, each with its source.">
+<Base title={T('Glossary of pain philosophy', 'Glossaire de la philosophie de la douleur')} description={T('Plain definitions of the philosophical terms used on Pain Knowledge, from qualia and representationalism to sentience and epistemic injustice, each with its source.', 'Des définitions simples des termes philosophiques employés sur Pain Knowledge, des qualia et du représentationnalisme à la sentience et à l’injustice épistémique, chacune avec sa source.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Philosophy · glossary</p>
-    <h1>Glossary</h1>
-    <p class="lede">{terms.length} terms that pain scientists meet in the philosophy of pain, each defined in plain words with the source the definition rests on and the questions where it matters.</p>
+    <p class="eyebrow">{T('Pain Philosophy · glossary', 'Philosophie de la douleur · glossaire')}</p>
+    <h1>{T('Glossary', 'Glossaire')}</h1>
+    <p class="lede">{T(`${terms.length} terms that pain scientists meet in the philosophy of pain, each defined in plain words with the source the definition rests on and the questions where it matters.`, `${terms.length} termes que les scientifiques de la douleur rencontrent en philosophie de la douleur, chacun défini en termes simples, avec la source sur laquelle repose la définition et les questions où il joue un rôle.`)}</p>
   </header>
 
   <div class="gl-bar" data-pagefind-ignore>
-    <label class="gl-s"><span class="vh">Filter terms</span><input id="gl-q" type="search" placeholder="Filter terms" autocomplete="off" /></label>
-    <nav class="gl-l" aria-label="Letters">{letters.map((l) => <a href={`#l-${l}`}>{l}</a>)}</nav>
+    <label class="gl-s"><span class="vh">{T('Filter terms', 'Filtrer les termes')}</span><input id="gl-q" type="search" placeholder={T('Filter terms', 'Filtrer les termes')} autocomplete="off" /></label>
+    <nav class="gl-l" aria-label={T('Letters', 'Lettres')}>{letters.map((l) => <a href={`#l-${l}`}>{l}</a>)}</nav>
   </div>
 
   <dl class="gl" id="gl">
@@ -36,8 +40,8 @@ const letters = [...new Set(terms.map((t) => t.data.term[0].toUpperCase()))];
             <p>{t.data.definition} <span class="refl">{t.data.refs.map((r, k) => { const c = rl.get(r.id)!; return <>{k > 0 && '; '}<a href={c.href} title={c.title}>{c.label}</a></>; })}</span></p>
             {(t.data.debates.length > 0 || t.data.seeAlso.length > 0) && (
               <p class="gx">
-                {t.data.debates.length > 0 && <span>In: {t.data.debates.map((d, k) => <>{k > 0 && ' · '}<a href={debateUrl(d.id)}>{debates.get(d.id) ?? d.id}</a></>)}</span>}
-                {t.data.seeAlso.filter((s) => termName.has(s)).length > 0 && <span>See also: {t.data.seeAlso.filter((s) => termName.has(s)).map((s, k) => <>{k > 0 && ', '}<a href={`#g-${s}`}>{termName.get(s)}</a></>)}</span>}
+                {t.data.debates.length > 0 && <span>{T('In:', 'Dans :')} {t.data.debates.map((d, k) => <>{k > 0 && ' · '}<a href={debateUrl(d.id)}>{debates.get(d.id) ?? d.id}</a></>)}</span>}
+                {t.data.seeAlso.filter((s) => termName.has(s)).length > 0 && <span>{T('See also:', 'Voir aussi :')} {t.data.seeAlso.filter((s) => termName.has(s)).map((s, k) => <>{k > 0 && ', '}<a href={`#g-${s}`}>{termName.get(s)}</a></>)}</span>}
               </p>
             )}
           </dd>
@@ -45,7 +49,7 @@ const letters = [...new Set(terms.map((t) => t.data.term[0].toUpperCase()))];
       );
     })}
   </dl>
-  <p class="muted none" id="gl-none" hidden>No term matches.</p>
+  <p class="muted none" id="gl-none" hidden>{T('No term matches.', 'Aucun terme ne correspond.')}</p>
 
   <style>
     .gl-bar { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-bottom: 1.2rem; }

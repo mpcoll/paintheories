@@ -4,6 +4,14 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/data';
 import { getDebates, getPhilCases, debateUrl } from '../../lib/philosophy';
 import { FITS } from '../../data/philosophy-taxonomy';
+import { getLang, tr, vocab } from '../../i18n';
+import { FITS_FR } from '../../i18n/vocab/philosophy';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const FT = vocab(lang, FITS, FITS_FR);
+// Strings used by the client script (never hard-coded in the script).
+const strings = { theories: T('Theories', 'Théories'), cases: T('Cases', 'Cas'), questions: T('Questions', 'Questions'), verdicts: T('Verdicts', 'Verdicts'), none: T('None yet.', 'Aucun pour l’instant.') };
 
 const debates = await getDebates();
 const cases = await getPhilCases();
@@ -34,45 +42,45 @@ const wrap = (s: string, max = 26) => { const out: string[] = []; let line = '';
 const info = {
   q: Object.fromEntries(debates.map((d) => [d.id, { name: d.data.title, href: debateUrl(d.id), theories: qt.find((x) => x.d.id === d.id)!.ts.map((t) => ({ name: thName.get(t) ?? t, href: url(`theories/${t}/`) })), cases: qc.filter((x) => x.qs.includes(d.id)).map((x) => ({ name: x.c.data.name, href: url(`philosophy/cases/#c-${x.c.id}`) })) }])),
   t: Object.fromEntries(theories.map((t) => [t.id, { name: t.name, href: url(`theories/${t.id}/`), qs: t.qs.map((q) => ({ name: debates.find((d) => d.id === q)!.data.title, href: debateUrl(q) })) }])),
-  c: Object.fromEntries(caseNodes.map((c) => [c.id, { name: c.name, href: url(`philosophy/cases/#c-${c.id}`), qs: c.qs.map((q) => ({ name: debates.find((d) => d.id === q)!.data.title, href: debateUrl(q) })), verdicts: qc.find((x) => x.c.id === c.id)!.c.data.verdicts.map((v) => ({ q: v.debate.id, pos: debates.find((d) => d.id === v.debate.id)?.data.positions.find((p) => p.id === v.position)?.name ?? v.position, fit: FITS[v.fit].label })) }])),
+  c: Object.fromEntries(caseNodes.map((c) => [c.id, { name: c.name, href: url(`philosophy/cases/#c-${c.id}`), qs: c.qs.map((q) => ({ name: debates.find((d) => d.id === q)!.data.title, href: debateUrl(q) })), verdicts: qc.find((x) => x.c.id === c.id)!.c.data.verdicts.map((v) => ({ q: v.debate.id, pos: debates.find((d) => d.id === v.debate.id)?.data.positions.find((p) => p.id === v.position)?.name ?? v.position, fit: FT(v.fit).label })) }])),
 };
 ---
 
-<Base title="Map of pain philosophy" description="How the philosophical questions about pain connect to theories of pain and to the cases that test them.">
+<Base title={T('Map of pain philosophy', 'Carte de la philosophie de la douleur')} description={T('How the philosophical questions about pain connect to theories of pain and to the cases that test them.', 'Comment les questions philosophiques sur la douleur se rattachent aux théories de la douleur et aux cas qui les mettent à l’épreuve.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Philosophy · map</p>
-    <h1>Map of the questions</h1>
-    <p class="lede">The nine questions in the centre, the theories of pain they bear on to the left, and the cases used to test their positions to the right. Shared theories and cases show where questions meet. Select any item to see its connections.</p>
+    <p class="eyebrow">{T('Pain Philosophy · map', 'Philosophie de la douleur · carte')}</p>
+    <h1>{T('Map of the questions', 'Carte des questions')}</h1>
+    <p class="lede">{T('The nine questions in the centre, the theories of pain they bear on to the left, and the cases used to test their positions to the right. Shared theories and cases show where questions meet. Select any item to see its connections.', 'Les neuf questions au centre, les théories de la douleur qu’elles concernent à gauche et les cas qui servent à mettre leurs positions à l’épreuve à droite. Les théories et les cas partagés montrent où les questions se rejoignent. Sélectionnez un élément pour voir ses liens.')}</p>
   </header>
 
-  <section class="card pm" id="pm" data-pagefind-ignore>
+  <section class="card pm" id="pm" data-pagefind-ignore data-strings={JSON.stringify(strings)}>
     <div class="pm-grid">
       <div class="pm-svg">
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Network of philosophical questions, theories and cases">
-          <text x={xT} y="12" class="ch" text-anchor="end">Theories</text>
-          <text x={xQ} y="12" class="ch" text-anchor="middle">Questions</text>
-          <text x={xC} y="12" class="ch">Cases</text>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={T('Network of philosophical questions, theories and cases', 'Réseau des questions philosophiques, des théories et des cas')}>
+          <text x={xT} y="12" class="ch" text-anchor="end">{strings.theories}</text>
+          <text x={xQ} y="12" class="ch" text-anchor="middle">{strings.questions}</text>
+          <text x={xC} y="12" class="ch">{strings.cases}</text>
           {theories.map((t, i) => t.qs.map((q) => <path class="lk" data-a={`t:${t.id}`} data-b={`q:${q}`} d={curve(xT + 6, yT(i), xQ - QW / 2, qY.get(q)!)} />))}
           {caseNodes.map((c, i) => c.qs.map((q) => <path class="lk" data-a={`c:${c.id}`} data-b={`q:${q}`} d={curve(xQ + QW / 2, qY.get(q)!, xC - 6, yC(i))} />))}
           {theories.map((t, i) => (
-            <g class="nd t" data-n={`t:${t.id}`} tabindex="0" role="button" aria-label={`Theory: ${t.name}`}>
+            <g class="nd t" data-n={`t:${t.id}`} tabindex="0" role="button" aria-label={`${T('Theory:', 'Théorie :')} ${t.name}`}>
               <title>{t.name}</title><circle cx={xT} cy={yT(i)} r="5" /><text x={xT - 10} y={yT(i) + 4} text-anchor="end">{short(t.name, 32)}</text>
             </g>
           ))}
           {debates.map((d, i) => { const lines = wrap(d.data.title); const h = lines.length * 14 + 14; return (
-            <g class="nd q" data-n={`q:${d.id}`} tabindex="0" role="button" aria-label={`Question: ${d.data.title}`}>
+            <g class="nd q" data-n={`q:${d.id}`} tabindex="0" role="button" aria-label={`${T('Question:', 'Question :')} ${d.data.title}`}>
               <rect x={xQ - QW / 2} y={yQ(i) - h / 2} width={QW} height={h} rx="8" />
               {lines.map((l, k) => <text x={xQ} y={yQ(i) - h / 2 + 18 + k * 14} text-anchor="middle">{l}</text>)}
             </g>
           ); })}
           {caseNodes.map((c, i) => (
-            <g class="nd c" data-n={`c:${c.id}`} tabindex="0" role="button" aria-label={`Case: ${c.name}`}>
+            <g class="nd c" data-n={`c:${c.id}`} tabindex="0" role="button" aria-label={`${T('Case:', 'Cas :')} ${c.name}`}>
               <title>{c.name}</title><rect x={xC - 5} y={yC(i) - 5} width="10" height="10" rx="2" /><text x={xC + 10} y={yC(i) + 4}>{short(c.name)}</text>
             </g>
           ))}
         </svg>
       </div>
-      <div class="pm-panel" aria-live="polite"><p class="hint">Select a question, theory or case.</p><div class="pm-out"></div></div>
+      <div class="pm-panel" aria-live="polite"><p class="hint">{T('Select a question, theory or case.', 'Sélectionnez une question, une théorie ou un cas.')}</p><div class="pm-out"></div></div>
     </div>
   </section>
   <script type="application/json" id="pm-info" set:html={JSON.stringify(info)} />
@@ -108,11 +116,12 @@ const info = {
   <script>
     const info = JSON.parse(document.getElementById('pm-info')!.textContent!);
     const root = document.getElementById('pm')!;
+    const S: Record<string, string> = JSON.parse(root.dataset.strings!);
     const svg = root.querySelector('svg')!;
     const out = root.querySelector<HTMLElement>('.pm-out')!;
     const hint = root.querySelector<HTMLElement>('.hint')!;
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-    const list = (xs: { name: string; href: string }[]) => xs.length ? `<ul>${xs.map((x) => `<li><a href="${x.href}">${esc(x.name)}</a></li>`).join('')}</ul>` : '<p class="fit">None yet.</p>';
+    const list = (xs: { name: string; href: string }[]) => xs.length ? `<ul>${xs.map((x) => `<li><a href="${x.href}">${esc(x.name)}</a></li>`).join('')}</ul>` : `<p class="fit">${esc(S.none)}</p>`;
     function select(key: string) {
       const [kind, id] = key.split(':');
       const linked = new Set([key]);
@@ -124,9 +133,9 @@ const info = {
       svg.querySelectorAll<SVGGElement>('.nd').forEach((n) => n.classList.toggle('on', linked.has(n.dataset.n!)));
       svg.classList.add('dim');
       hint.hidden = true;
-      if (kind === 'q') { const q = info.q[id]; out.innerHTML = `<h2><a href="${q.href}">${esc(q.name)}</a></h2><h3>Theories</h3>${list(q.theories)}<h3>Cases</h3>${list(q.cases)}`; }
-      else if (kind === 't') { const t = info.t[id]; out.innerHTML = `<h2><a href="${t.href}">${esc(t.name)}</a></h2><h3>Questions</h3>${list(t.qs)}`; }
-      else { const c = info.c[id]; out.innerHTML = `<h2><a href="${c.href}">${esc(c.name)}</a></h2><h3>Questions</h3>${list(c.qs)}<h3>Verdicts</h3><ul>${c.verdicts.map((v: any) => `<li>${esc(v.pos)} <span class="fit">${esc(v.fit.toLowerCase())}</span></li>`).join('')}</ul>`; }
+      if (kind === 'q') { const q = info.q[id]; out.innerHTML = `<h2><a href="${q.href}">${esc(q.name)}</a></h2><h3>${esc(S.theories)}</h3>${list(q.theories)}<h3>${esc(S.cases)}</h3>${list(q.cases)}`; }
+      else if (kind === 't') { const t = info.t[id]; out.innerHTML = `<h2><a href="${t.href}">${esc(t.name)}</a></h2><h3>${esc(S.questions)}</h3>${list(t.qs)}`; }
+      else { const c = info.c[id]; out.innerHTML = `<h2><a href="${c.href}">${esc(c.name)}</a></h2><h3>${esc(S.questions)}</h3>${list(c.qs)}<h3>${esc(S.verdicts)}</h3><ul>${c.verdicts.map((v: any) => `<li>${esc(v.pos)} <span class="fit">${esc(v.fit.toLowerCase())}</span></li>`).join('')}</ul>`; }
     }
     svg.querySelectorAll<SVGGElement>('.nd').forEach((n) => {
       n.addEventListener('click', () => select(n.dataset.n!));

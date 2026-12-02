@@ -3,6 +3,15 @@ import Base from '../../layouts/Base.astro';
 import { url, cite, resolveRefs } from '../../lib/data';
 import { getDebates, getPhilCases, debateUrl, casesFor } from '../../lib/philosophy';
 import { CASE_KINDS, FITS } from '../../data/philosophy-taxonomy';
+import { getLang, tr, vocab } from '../../i18n';
+import { CASE_KINDS_FR, FITS_FR } from '../../i18n/vocab/philosophy';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const CK = vocab(lang, CASE_KINDS, CASE_KINDS_FR);
+const FT = vocab(lang, FITS, FITS_FR);
+const colon = T(':', ' :');
+const selectHint = T('Select a symbol to read the argument.', 'Sélectionnez un symbole pour lire l’argument.');
 
 const debates = await getDebates();
 const cases = await getPhilCases();
@@ -15,18 +24,18 @@ const pName = (did: string, pid: string) => debates.find((d) => d.id === did)?.d
 const FIT_ORDER = Object.keys(FITS) as (keyof typeof FITS)[];
 ---
 
-<Base title="Cases and positions" description="Clinical cases, experiments and thought experiments used to test philosophical positions about pain, and how each position handles them.">
+<Base title={T('Cases and positions', 'Cas et positions')} description={T('Clinical cases, experiments and thought experiments used to test philosophical positions about pain, and how each position handles them.', 'Cas cliniques, expériences et expériences de pensée qui servent à mettre à l’épreuve les positions philosophiques sur la douleur, et la façon dont chaque position en rend compte.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Philosophy · cases</p>
-    <h1>Cases and positions</h1>
-    <p class="lede">Philosophical views about pain are tested against hard cases: people who feel pain but do not mind it, pain in a limb that is not there, unpleasantness changed by suggestion. Choose a question to see how each position handles each case, as argued in the literature.</p>
+    <p class="eyebrow">{T('Pain Philosophy · cases', 'Philosophie de la douleur · cas')}</p>
+    <h1>{T('Cases and positions', 'Cas et positions')}</h1>
+    <p class="lede">{T('Philosophical views about pain are tested against hard cases: people who feel pain but do not mind it, pain in a limb that is not there, unpleasantness changed by suggestion. Choose a question to see how each position handles each case, as argued in the literature.', 'Les conceptions philosophiques de la douleur sont mises à l’épreuve par des cas difficiles : des personnes qui ressentent la douleur sans en être incommodées, une douleur dans un membre absent, un caractère désagréable modifié par la suggestion. Choisissez une question pour voir comment chaque position rend compte de chaque cas, selon les arguments avancés dans la littérature.')}</p>
   </header>
 
   {withCases.length > 0 && (
     <section class="card mx" id="mx" data-pagefind-ignore>
       <div class="mx-bar">
-        <label>Question <select id="mx-d">{withCases.map((d, i) => <option value={d.id} selected={i === 0}>{d.data.title}</option>)}</select></label>
-        <p class="key">{FIT_ORDER.map((f) => <span><span class={`fit f-${f}`}><i aria-hidden="true"></i></span>{FITS[f].label}</span>)}</p>
+        <label>{T('Question', 'Question')} <select id="mx-d">{withCases.map((d, i) => <option value={d.id} selected={i === 0}>{d.data.title}</option>)}</select></label>
+        <p class="key">{FIT_ORDER.map((f) => <span><span class={`fit f-${f}`}><i aria-hidden="true"></i></span>{FT(f).label}</span>)}</p>
       </div>
       {withCases.map((d, i) => {
         const cs = casesFor(cases, d.id);
@@ -34,13 +43,13 @@ const FIT_ORDER = Object.keys(FITS) as (keyof typeof FITS)[];
           <div class="mxt" data-d={d.id} hidden={i !== 0}>
             <div class="tw">
               <table>
-                <thead><tr><th scope="col">Case</th>{d.data.positions.map((p) => <th scope="col"><a href={`${debateUrl(d.id)}#pos-${p.id}`}>{p.name}</a></th>)}</tr></thead>
+                <thead><tr><th scope="col">{T('Case', 'Cas')}</th>{d.data.positions.map((p) => <th scope="col"><a href={`${debateUrl(d.id)}#pos-${p.id}`}>{p.name}</a></th>)}</tr></thead>
                 <tbody>
                   {cs.map((c) => (
                     <tr>
                       <th scope="row"><a href={`#c-${c.id}`}>{c.data.name}</a></th>
                       {d.data.positions.map((p) => { const v = c.data.verdicts.find((x) => x.debate.id === d.id && x.position === p.id); return (
-                        <td>{v ? <button type="button" class={`fit f-${v.fit}`} data-note={`${c.data.name} / ${p.name}: ${FITS[v.fit].label}. ${v.note}`}><i aria-hidden="true"></i><span class="vh">{FITS[v.fit].label}</span></button> : <span class="none" aria-label="no verdict">·</span>}</td>
+                        <td>{v ? <button type="button" class={`fit f-${v.fit}`} data-note={`${c.data.name} / ${p.name}${colon} ${FT(v.fit).label}. ${v.note}`}><i aria-hidden="true"></i><span class="vh">{FT(v.fit).label}</span></button> : <span class="none" aria-label={T('no verdict', 'aucun verdict')}>·</span>}</td>
                       ); })}
                     </tr>
                   ))}
@@ -50,21 +59,21 @@ const FIT_ORDER = Object.keys(FITS) as (keyof typeof FITS)[];
           </div>
         );
       })}
-      <p class="mx-note" id="mx-note" aria-live="polite">Select a symbol to read the argument.</p>
+      <p class="mx-note" id="mx-note" aria-live="polite" data-hint={selectHint}>{selectHint}</p>
     </section>
   )}
 
   <section class="cl">
-    <h2>All cases</h2>
+    <h2>{T('All cases', 'Tous les cas')}</h2>
     {cases.map((c) => (
       <article class="card cc" id={`c-${c.id}`}>
-        <p class="cc-k">{CASE_KINDS[c.data.kind].label}</p>
+        <p class="cc-k">{CK(c.data.kind).label}</p>
         <h3>{c.data.name}</h3>
         <p class="cc-s">{c.data.summary}</p>
         <p class="cc-d">{c.data.description} <span class="refl">{L(c.data.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></p>
         {c.data.verdicts.length > 0 && (
           <ul class="cv">
-            {c.data.verdicts.map((v) => <li><span class={`fit f-${v.fit}`}><i aria-hidden="true"></i></span> <a href={`${debateUrl(v.debate.id)}#pos-${v.position}`}>{pName(v.debate.id, v.position)}</a> <span class="muted">({dTitle.get(v.debate.id)})</span>: {v.note} <span class="refl">{L(v.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>)}
+            {c.data.verdicts.map((v) => <li><span class={`fit f-${v.fit}`}><i aria-hidden="true"></i></span> <a href={`${debateUrl(v.debate.id)}#pos-${v.position}`}>{pName(v.debate.id, v.position)}</a> <span class="muted">({dTitle.get(v.debate.id)})</span>{colon} {v.note} <span class="refl">{L(v.refs).map((l, k) => <>{k > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></li>)}
           </ul>
         )}
       </article>
@@ -115,7 +124,7 @@ const FIT_ORDER = Object.keys(FITS) as (keyof typeof FITS)[];
       const sel = root.querySelector<HTMLSelectElement>('#mx-d')!;
       const note = root.querySelector<HTMLElement>('#mx-note')!;
       const show = (id: string) => root.querySelectorAll<HTMLElement>('.mxt').forEach((t) => (t.hidden = t.dataset.d !== id));
-      sel.addEventListener('change', () => { show(sel.value); note.textContent = 'Select a symbol to read the argument.'; });
+      sel.addEventListener('change', () => { show(sel.value); note.textContent = note.dataset.hint!; });
       root.querySelectorAll<HTMLButtonElement>('button.fit').forEach((b) => b.addEventListener('click', () => {
         root.querySelectorAll('button.fit').forEach((x) => x.classList.toggle('on', x === b));
         note.textContent = b.dataset.note!;

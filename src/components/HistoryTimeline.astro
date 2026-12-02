@@ -6,9 +6,23 @@
  */
 import { LANES, LANE_COLOUR, ERAS } from '../data/history-taxonomy';
 import { fmtYear, type TimelineItem } from '../lib/history';
+import { getLang, tr, vocab } from '../i18n';
+import { LANES_FR, ERAS_FR } from '../i18n/vocab/history';
 
 interface Props { items: (TimelineItem & { refLabels: { label: string; href: string; title: string }[]; anchor: string })[] }
 const { items } = Astro.props;
+const lang = getLang(Astro);
+const TT = tr(lang);
+const LN = vocab(lang, LANES, LANES_FR);
+const ER = vocab(lang, ERAS, ERAS_FR);
+const fy = (y: number, approx = false) => fmtYear(y, approx, lang);
+// Axis ticks: French axes write years before the common era with a minus sign (−3000) to fit the compressed scale.
+// Strings used by the client script (never hard-coded in the script).
+const strings = {
+  theoryPage: TT('Theory page →', 'Page de la théorie →'),
+  readMore: TT('Read more below →', 'En savoir plus ci-dessous →'),
+  fromTheories: TT('from Theories', 'tiré du module Théories'),
+};
 const LANE_ORDER = Object.keys(LANES) as (keyof typeof LANES)[];
 
 const W = 1560, L = 14, R = 20, T = 46;
@@ -32,34 +46,34 @@ const lanes = LANE_ORDER.map((ln) => {
 let yAcc = T;
 const laneY = lanes.map((l) => { const y0 = yAcc; const h = l.rows * SUB + 16; yAcc += h; return { ...l, y0, h }; });
 const H = yAcc + 34;
-const eraBands = Object.entries(ERAS).map(([k, e]) => ({ k, label: e.label, x0: x(Math.max(e.from, -3000)), x1: x(Math.min(e.to + 1, 2030)) }));
+const eraBands = Object.entries(ERAS).map(([k, e]) => ({ k, label: ER(k as keyof typeof ERAS).label, x0: x(Math.max(e.from, -3000)), x1: x(Math.min(e.to + 1, 2030)) }));
 const ticks = [-3000, -1000, 0, 500, 1000, 1500, 1600, 1700, 1800, 1850, 1900, 1925, 1950, 1965, 1980, 1990, 2000, 2010, 2020];
-const panelData = Object.fromEntries(items.map((i) => [i.id, { title: i.title, year: fmtYear(i.year, i.approx) + (i.endYear ? `–${i.endYear}` : ''), lane: LANES[i.lane as keyof typeof LANES].label, summary: i.summary, kind: i.kind, href: i.href, anchor: i.anchor, refs: i.refLabels, image: i.image ? { file: i.image.file, alt: i.image.alt, credit: i.image.credit, licence: i.image.licence } : null }]));
+const panelData = Object.fromEntries(items.map((i) => [i.id, { title: i.title, year: fy(i.year, i.approx) + (i.endYear ? `–${i.endYear}` : ''), lane: LN(i.lane as keyof typeof LANES).label, summary: i.summary, kind: i.kind, href: i.href, anchor: i.anchor, refs: i.refLabels, image: i.image ? { file: i.image.file, alt: i.image.alt, credit: i.image.credit, licence: i.image.licence } : null }]));
 ---
-<section class="ht card" id="ht" data-pagefind-ignore>
+<section class="ht card" id="ht" data-pagefind-ignore data-strings={JSON.stringify(strings)}>
   <div class="ht-bar">
-    <div class="ht-lanes" role="group" aria-label="Lanes">
-      {LANE_ORDER.map((ln) => <button type="button" data-l={ln} aria-pressed="true" style={`--c:${LANE_COLOUR[ln]}`}><i></i>{LANES[ln].label}</button>)}
-      <button type="button" data-th aria-pressed="true" class="th-b"><i class="tri"></i>Theories</button>
+    <div class="ht-lanes" role="group" aria-label={TT('Lanes', 'Thèmes')}>
+      {LANE_ORDER.map((ln) => <button type="button" data-l={ln} aria-pressed="true" style={`--c:${LANE_COLOUR[ln]}`}><i></i>{LN(ln).label}</button>)}
+      <button type="button" data-th aria-pressed="true" class="th-b"><i class="tri"></i>{TT('Theories', 'Théories')}</button>
     </div>
-    <div class="ht-eras" role="group" aria-label="Jump to era">
+    <div class="ht-eras" role="group" aria-label={TT('Jump to era', 'Aller à une époque')}>
       {eraBands.map((e) => <button type="button" data-x={e.x0}>{e.label}</button>)}
     </div>
   </div>
   <div class="ht-frame">
   <div class="ht-labels" aria-hidden="true" style={`height:${H}px`}>
-    {laneY.map((l) => <span style={`top:${l.y0}px;height:${l.h}px;--c:${LANE_COLOUR[l.lane]}`}><i></i>{LANES[l.lane].label}</span>)}
+    {laneY.map((l) => <span style={`top:${l.y0}px;height:${l.h}px;--c:${LANE_COLOUR[l.lane]}`}><i></i>{LN(l.lane).label}</span>)}
   </div>
   <div class="ht-scroll">
-    <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label="Timeline of the history of pain in six lanes">
+    <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={TT('Timeline of the history of pain in six lanes', 'Chronologie de l’histoire de la douleur en six thèmes')}>
       {eraBands.map((e, i) => <><rect x={e.x0} y={T - 26} width={e.x1 - e.x0} height={H - T - 8} class={i % 2 ? 'eb alt' : 'eb'} /><text x={e.x0 + 6} y={T - 12} class="el">{e.label}</text></>)}
       {laneY.map((l) => <line x1={0} x2={W} y1={l.y0 + l.h} y2={l.y0 + l.h} class="lsep" />)}
-      {ticks.map((t) => <><line x1={x(t)} x2={x(t)} y1={H - 30} y2={H - 25} class="tk" /><text x={x(t)} y={H - 12} class="tkl" text-anchor="middle">{t < 0 ? `${-t} BCE` : t}</text></>)}
+      {ticks.map((t) => <><line x1={x(t)} x2={x(t)} y1={H - 30} y2={H - 25} class="tk" /><text x={x(t)} y={H - 12} class="tkl" text-anchor="middle">{lang === 'fr' && t < 0 ? `−${-t}` : fy(t)}</text></>)}
       {laneY.map((l) => l.placed.map((i) => {
         const cy = l.y0 + 8 + i.row * SUB + SUB / 2;
         return (
-          <g class={`mk ${i.kind}`} data-id={i.id} data-l={l.lane} tabindex="0" role="button" aria-label={`${fmtYear(i.year, i.approx)}: ${i.title}`} style={`--c:${LANE_COLOUR[l.lane]}`}>
-            <title>{`${fmtYear(i.year, i.approx)}: ${i.title}`}</title>
+          <g class={`mk ${i.kind}`} data-id={i.id} data-l={l.lane} tabindex="0" role="button" aria-label={`${fy(i.year, i.approx)}${TT(':', ' :')} ${i.title}`} style={`--c:${LANE_COLOUR[l.lane]}`}>
+            <title>{`${fy(i.year, i.approx)}${TT(':', ' :')} ${i.title}`}</title>
             {i.kind === 'theory' ? <path d={`M${i.cx},${cy - 6} L${i.cx + 6},${cy + 5} L${i.cx - 6},${cy + 5} Z`} /> : <circle cx={i.cx} cy={cy} r={i.image ? 6.5 : 5.5} class={i.image ? 'img' : ''} />}
           </g>
         );
@@ -67,7 +81,7 @@ const panelData = Object.fromEntries(items.map((i) => [i.id, { title: i.title, y
     </svg>
   </div>
   </div>
-  <div class="ht-panel" aria-live="polite"><p class="hint">Select a marker. Circles are history events (a ring means it has an image); triangles are theories from the Theories module. The time axis is compressed before 1800.</p><div class="ht-out"></div></div>
+  <div class="ht-panel" aria-live="polite"><p class="hint">{TT('Select a marker. Circles are history events (a ring means it has an image); triangles are theories from the Theories module. The time axis is compressed before 1800.', 'Sélectionnez un repère. Les cercles sont des événements historiques (un anneau indique qu’une image l’accompagne); les triangles sont des théories tirées du module Théories. L’axe du temps est comprimé avant 1800.')}</p><div class="ht-out"></div></div>
   <script type="application/json" class="ht-data" set:html={JSON.stringify(panelData)} />
 </section>
 
@@ -119,6 +133,7 @@ const panelData = Object.fromEntries(items.map((i) => [i.id, { title: i.title, y
 <script>
   document.querySelectorAll<HTMLElement>('.ht').forEach((root) => {
     const data = JSON.parse(root.querySelector('.ht-data')!.textContent!);
+    const S: Record<string, string> = JSON.parse(root.dataset.strings!);
     const out = root.querySelector<HTMLElement>('.ht-out')!;
     const hint = root.querySelector<HTMLElement>('.hint')!;
     const scroll = root.querySelector<HTMLElement>('.ht-scroll')!;
@@ -129,9 +144,9 @@ const panelData = Object.fromEntries(items.map((i) => [i.id, { title: i.title, y
       root.querySelectorAll('.mk').forEach((m) => m.classList.toggle('on', (m as SVGGElement).dataset.id === id));
       hint.hidden = true;
       const refs = d.refs.map((r: any) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join('; ');
-      const more = d.kind === 'theory' ? `<a href="${d.href}">Theory page →</a>` : `<a href="#${d.anchor}">Read more below →</a>`;
+      const more = d.kind === 'theory' ? `<a href="${d.href}">${esc(S.theoryPage)}</a>` : `<a href="#${d.anchor}">${esc(S.readMore)}</a>`;
       const img = d.image ? `<figure><img src="${base}${d.image.file}" alt="${esc(d.image.alt)}" loading="lazy" /><figcaption>${esc(d.image.credit)} · ${esc(d.image.licence)}</figcaption></figure>` : '';
-      out.innerHTML = `<div class="hp"><div><p class="hp-y">${esc(d.year)} · ${esc(d.lane)}${d.kind === 'theory' ? ' · from Theories' : ''}</p><p class="hp-t">${esc(d.title)}</p><p class="hp-s">${esc(d.summary)}</p><p class="hp-r">${refs}</p><p class="hp-m">${more}</p></div>${img}</div>`;
+      out.innerHTML = `<div class="hp"><div><p class="hp-y">${esc(d.year)} · ${esc(d.lane)}${d.kind === 'theory' ? ` · ${esc(S.fromTheories)}` : ''}</p><p class="hp-t">${esc(d.title)}</p><p class="hp-s">${esc(d.summary)}</p><p class="hp-r">${refs}</p><p class="hp-m">${more}</p></div>${img}</div>`;
     };
     root.querySelectorAll<SVGGElement>('.mk').forEach((m) => {
       m.addEventListener('click', () => show(m.dataset.id!));
