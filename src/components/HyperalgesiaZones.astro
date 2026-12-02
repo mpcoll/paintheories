@@ -6,6 +6,11 @@
  */
 import { getEntries } from 'astro:content';
 import { cite, url, type Reference } from '../lib/data';
+import { getLang, tr, vocab } from '../i18n';
+import { HZ_PROBES_FR } from '../i18n/vocab/biology';
+
+const lang = getLang(Astro);
+const T = tr(lang);
 
 const CX = 250, CY = 190, K = 20; // px per √cm²
 const rP = Math.sqrt(55) * K, rA = Math.sqrt(38) * K, rH = Math.sqrt(2) * K;
@@ -20,40 +25,41 @@ const probes = [
     text: 'Heat hurts more only at and right around the injury (primary hyperalgesia), where nociceptors themselves are sensitised to heat. Secondary hyperalgesia in the surrounding skin does not extend to heat.',
     refs: ['treede1992', 'lamotte1991'] },
 ] as const;
+const PR = vocab(lang, Object.fromEntries(probes.map((p) => [p.id, p])), HZ_PROBES_FR);
 const refIds = [...new Set(probes.flatMap((p) => p.refs))];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const payload = probes.map((p) => ({ ...p, refs: p.refs.map((id) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; }) }));
+const payload = probes.map((p) => ({ ...p, text: PR(p.id).text, refs: p.refs.map((id) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; }) }));
 ---
 <div class="hz card" id="hz">
-  <div class="hz-buttons" role="group" aria-label="Test stimulus">
-    <span class="hz-label">Test with</span>
-    {probes.map((p, i) => <button type="button" class="chip" data-p={p.id} aria-pressed={i === 0 ? 'true' : 'false'}>{p.label}</button>)}
+  <div class="hz-buttons" role="group" aria-label={T('Test stimulus', 'Stimulus de test')}>
+    <span class="hz-label">{T('Test with', 'Tester avec')}</span>
+    {probes.map((p, i) => <button type="button" class="chip" data-p={p.id} aria-pressed={i === 0 ? 'true' : 'false'}>{PR(p.id).label}</button>)}
   </div>
   <div class="hz-grid">
     <svg viewBox="0 0 560 380" role="img" aria-labelledby="hz-title">
-      <title id="hz-title">Skin around an injury with three nested zones: a large zone of pinprick hyperalgesia, inside it a zone where light brushing is painful (allodynia), and at the centre a small zone of heat hyperalgesia. The colours show how each zone responds to the chosen test stimulus.</title>
+      <title id="hz-title">{T('Skin around an injury with three nested zones: a large zone of pinprick hyperalgesia, inside it a zone where light brushing is painful (allodynia), and at the centre a small zone of heat hyperalgesia. The colours show how each zone responds to the chosen test stimulus.', 'Peau autour d’une lésion, avec trois zones emboîtées : une grande zone d’hyperalgésie à la piqûre, à l’intérieur une zone où l’effleurement au pinceau est douloureux (allodynie) et, au centre, une petite zone d’hyperalgésie à la chaleur. Les couleurs montrent comment chaque zone répond au stimulus de test choisi.')}</title>
       <rect class="skin" x="10" y="10" width="480" height="360" rx="40" />
       <circle class="zone" data-z="punct" cx={CX} cy={CY} r={rP} />
       <circle class="zone" data-z="allo" cx={CX} cy={CY} r={rA} />
       <circle class="zone" data-z="heat" cx={CX} cy={CY} r={rH} />
       <circle class="site" cx={CX} cy={CY} r="5" />
-      <text class="t-xs" x={CX} y={CY + 20} text-anchor="middle">injury</text>
-      <line class="lead" x1={CX + rH * .7} y1={CY - rH * .7} x2="402" y2="92" /><text class="zl" x="404" y="90">primary zone</text><text class="t-xs" x="404" y="105">heat + mechanical</text>
-      <line class="lead" x1={CX + rA * .72} y1={CY + rA * .69} x2="430" y2="300" /><text class="zl" x="404" y="318">secondary zone</text><text class="t-xs" x="404" y="333">mechanical only</text>
+      <text class="t-xs" x={CX} y={CY + 20} text-anchor="middle">{T('injury', 'lésion')}</text>
+      <line class="lead" x1={CX + rH * .7} y1={CY - rH * .7} x2="402" y2="92" /><text class="zl" x="404" y="90">{T('primary zone', 'zone primaire')}</text><text class="t-xs" x="404" y="105">{T('heat + mechanical', 'chaleur + mécanique')}</text>
+      <line class="lead" x1={CX + rA * .72} y1={CY + rA * .69} x2="430" y2="300" /><text class="zl" x="404" y="318">{T('secondary zone', 'zone secondaire')}</text><text class="t-xs" x="404" y="333">{T('mechanical only', 'mécanique seulement')}</text>
     </svg>
     <div class="hz-side">
       <ul class="hz-legend">
-        <li><span class="sw allo"></span>Painful, normally painless (allodynia)</li>
-        <li><span class="sw hyper"></span>More painful than normal (hyperalgesia)</li>
-        <li><span class="sw normal"></span>Normal sensation</li>
+        <li><span class="sw allo"></span>{T('Painful, normally painless (allodynia)', 'Douloureux, normalement indolore (allodynie)')}</li>
+        <li><span class="sw hyper"></span>{T('More painful than normal (hyperalgesia)', 'Plus douloureux que la normale (hyperalgésie)')}</li>
+        <li><span class="sw normal"></span>{T('Normal sensation', 'Sensation normale')}</li>
       </ul>
       <p class="hz-text" aria-live="polite"></p>
       <p class="hz-refs"></p>
     </div>
   </div>
-  <p class="hz-foot">Zone areas after a capsaicin injection in human forearm skin (LaMotte et al. 1991): pinprick hyperalgesia ≈ 55 cm², allodynia to stroking ≈ 38 cm², heat hyperalgesia ≈ 2 cm². Drawn to scale relative to each other.</p>
+  <p class="hz-foot">{T('Zone areas after a capsaicin injection in human forearm skin (LaMotte et al. 1991): pinprick hyperalgesia ≈ 55 cm², allodynia to stroking ≈ 38 cm², heat hyperalgesia ≈ 2 cm². Drawn to scale relative to each other.', 'Aires des zones après une injection de capsaïcine dans la peau de l’avant-bras humain (LaMotte et al. 1991) : hyperalgésie à la piqûre ≈ 55 cm², allodynie à l’effleurement ≈ 38 cm², hyperalgésie à la chaleur ≈ 2 cm². Tracées à l’échelle les unes par rapport aux autres.')}</p>
 </div>
-<script type="application/json" id="hz-data" set:html={JSON.stringify(payload)} />
+<script type="application/json" id="hz-data" set:html={JSON.stringify(payload)} data-sources={T('Sources: ', 'Sources : ')} />
 
 <style>
   .hz { padding: 1rem 1.1rem .7rem; }
@@ -87,14 +93,15 @@ const payload = probes.map((p) => ({ ...p, refs: p.refs.map((id) => { const r = 
 
 <script>
   const root = document.getElementById('hz')!;
-  const P = JSON.parse(document.getElementById('hz-data')!.textContent!);
+  const dataEl = document.getElementById('hz-data')!;
+  const P = JSON.parse(dataEl.textContent!);
   const esc = (s: string) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   function show(id: string) {
     const p = P.find((x: any) => x.id === id);
     root.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String((c as HTMLElement).dataset.p === id)));
     root.querySelectorAll<SVGCircleElement>('.zone').forEach((z) => { z.setAttribute('class', `zone ${p.zones[z.dataset.z!]}`); });
     root.querySelector('.hz-text')!.textContent = p.text;
-    root.querySelector('.hz-refs')!.innerHTML = 'Sources: ' + p.refs.map((r: any) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
+    root.querySelector('.hz-refs')!.innerHTML = dataEl.dataset.sources! + p.refs.map((r: any) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
   }
   root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.addEventListener('click', () => show(b.dataset.p!)));
   show('brush');

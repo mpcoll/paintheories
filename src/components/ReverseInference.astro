@@ -4,38 +4,49 @@
  * P(active | pain), P(active | no pain) and the base rate of pain.
  * Numbers are user-set and illustrative, not estimates for any real region.
  */
+import { getLang, tr } from '../i18n';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const pct = (n: number) => (lang === 'fr' ? `${n}\u00a0%` : `${n}%`);
+// Strings for the client script ({a}, {b}, {n}, {k} are filled in there).
+const I18N = {
+  pctSep: lang === 'fr' ? '\u00a0' : '',
+  change: T('Seeing the activation moves the probability from {a} to {b}.', 'Observer l’activation fait passer la probabilité de {a} à {b}.'),
+  sr: T('Out of 200 situations, {n} show activation; {k} of them involve pain.', 'Sur 200 situations, {n} montrent une activation; {k} d’entre elles impliquent de la douleur.'),
+};
 ---
-<div class="ri card" id="ri">
+<div class="ri card" id="ri" data-i18n={JSON.stringify(I18N)}>
   <div class="ri-grid">
     <div class="ri-controls">
       <label>
-        <span class="ri-q">How often is the region active <strong>when there is pain</strong>?</span>
-        <span class="ri-row"><input type="range" min="0" max="100" step="1" value="90" data-k="sens" /><output data-o="sens">90%</output></span>
+        <span class="ri-q">{T('How often is the region active ', 'À quelle fréquence la région est-elle active ')}<strong>{T('when there is pain', 'en présence de douleur')}</strong>?</span>
+        <span class="ri-row"><input type="range" min="0" max="100" step="1" value="90" data-k="sens" /><output data-o="sens">{pct(90)}</output></span>
       </label>
       <label>
-        <span class="ri-q">How often is it active <strong>in situations without pain</strong> (attention, surprise, other tasks)?</span>
-        <span class="ri-row"><input type="range" min="0" max="100" step="1" value="40" data-k="fa" /><output data-o="fa">40%</output></span>
+        <span class="ri-q">{T('How often is it active ', 'À quelle fréquence est-elle active ')}<strong>{T('in situations without pain', 'dans des situations sans douleur')}</strong>{T(' (attention, surprise, other tasks)', ' (attention, surprise, autres tâches)')}?</span>
+        <span class="ri-row"><input type="range" min="0" max="100" step="1" value="40" data-k="fa" /><output data-o="fa">{pct(40)}</output></span>
       </label>
       <label>
-        <span class="ri-q">Before looking at the brain, how likely is it that <strong>pain is involved</strong>?</span>
-        <span class="ri-row"><input type="range" min="1" max="99" step="1" value="20" data-k="prior" /><output data-o="prior">20%</output></span>
+        <span class="ri-q">{T('Before looking at the brain, how likely is it that ', 'Avant d’examiner le cerveau, quelle est la probabilité que ')}<strong>{T('pain is involved', 'la douleur soit en cause')}</strong>?</span>
+        <span class="ri-row"><input type="range" min="1" max="99" step="1" value="20" data-k="prior" /><output data-o="prior">{pct(20)}</output></span>
       </label>
-      <div class="ri-presets" role="group" aria-label="Examples">
-        <span>Try:</span>
-        <button type="button" data-p="90,5,20">a selective region</button>
-        <button type="button" data-p="90,40,20">a region active in many tasks</button>
-        <button type="button" data-p="90,40,60">a pain experiment</button>
+      <div class="ri-presets" role="group" aria-label={T('Examples', 'Exemples')}>
+        <span>{T('Try:', 'Essayez :')}</span>
+        <button type="button" data-p="90,5,20">{T('a selective region', 'une région sélective')}</button>
+        <button type="button" data-p="90,40,20">{T('a region active in many tasks', 'une région active dans de nombreuses tâches')}</button>
+        <button type="button" data-p="90,40,60">{T('a pain experiment', 'une expérience sur la douleur')}</button>
       </div>
     </div>
     <div class="ri-out">
-      <p class="ri-big"><span class="ri-post">0%</span><span class="ri-cap">chance that pain is involved, given that the region is active</span></p>
+      <p class="ri-big"><span class="ri-post">{pct(0)}</span><span class="ri-cap">{T('chance that pain is involved, given that the region is active', 'probabilité que la douleur soit en cause, sachant que la région est active')}</span></p>
       <p class="ri-change"></p>
       <div class="ri-dots" aria-hidden="true"></div>
       <p class="ri-key" aria-hidden="true">
-        <span><i class="d pain act"></i>pain, region active</span>
-        <span><i class="d other act"></i>no pain, region active</span>
-        <span><i class="d pain"></i>pain, not active</span>
-        <span><i class="d other"></i>no pain, not active</span>
+        <span><i class="d pain act"></i>{T('pain, region active', 'douleur, région active')}</span>
+        <span><i class="d other act"></i>{T('no pain, region active', 'pas de douleur, région active')}</span>
+        <span><i class="d pain"></i>{T('pain, not active', 'douleur, région inactive')}</span>
+        <span><i class="d other"></i>{T('no pain, not active', 'pas de douleur, région inactive')}</span>
       </p>
       <p class="ri-sr" aria-live="polite"></p>
     </div>
@@ -72,16 +83,18 @@
 
 <script>
   const root = document.getElementById('ri')!;
+  const I = JSON.parse(root.dataset.i18n!);
+  const pct = (n: number | string) => `${n}${I.pctSep}%`;
   const inputs = Object.fromEntries([...root.querySelectorAll<HTMLInputElement>('input[data-k]')].map((i) => [i.dataset.k!, i]));
   const dots = root.querySelector<HTMLElement>('.ri-dots')!;
   dots.innerHTML = Array.from({ length: 200 }, () => '<i class="d"></i>').join('');
   const cells = [...dots.children] as HTMLElement[];
   function update() {
     const sens = +inputs.sens.value / 100, fa = +inputs.fa.value / 100, prior = +inputs.prior.value / 100;
-    root.querySelectorAll<HTMLOutputElement>('output[data-o]').forEach((o) => (o.textContent = `${inputs[o.dataset.o!].value}%`));
+    root.querySelectorAll<HTMLOutputElement>('output[data-o]').forEach((o) => (o.textContent = pct(inputs[o.dataset.o!].value)));
     const post = (sens * prior) / (sens * prior + fa * (1 - prior) || 1);
-    root.querySelector('.ri-post')!.textContent = `${Math.round(post * 100)}%`;
-    root.querySelector('.ri-change')!.textContent = `Seeing the activation moves the probability from ${Math.round(prior * 100)}% to ${Math.round(post * 100)}%.`;
+    root.querySelector('.ri-post')!.textContent = pct(Math.round(post * 100));
+    root.querySelector('.ri-change')!.textContent = I.change.replace('{a}', pct(Math.round(prior * 100))).replace('{b}', pct(Math.round(post * 100)));
     // 200 situations: pain first, then no pain; active ones filled
     const nPain = Math.round(200 * prior), aPain = Math.round(nPain * sens), aOther = Math.round((200 - nPain) * fa);
     cells.forEach((c, i) => {
@@ -89,7 +102,7 @@
       const act = isPain ? i < aPain : i - nPain < aOther;
       c.className = `d ${isPain ? 'pain' : 'other'}${act ? ' act' : ''}`;
     });
-    root.querySelector('.ri-sr')!.textContent = `Out of 200 situations, ${aPain + aOther} show activation; ${aPain} of them involve pain.`;
+    root.querySelector('.ri-sr')!.textContent = I.sr.replace('{n}', String(aPain + aOther)).replace('{k}', String(aPain));
   }
   Object.values(inputs).forEach((i) => i.addEventListener('input', update));
   root.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) => b.addEventListener('click', () => {

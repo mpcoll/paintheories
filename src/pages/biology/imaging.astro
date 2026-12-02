@@ -7,6 +7,11 @@ import ReverseInference from '../../components/ReverseInference.astro';
 import KeyStudies from '../../components/KeyStudies.astro';
 import LepFigure from '../../components/LepFigure.astro';
 import { cite, url, type Reference } from '../../lib/data';
+import { getLang, tr, vocab } from '../../i18n';
+import { FINDING_EVIDENCE_FR, FINDING_KINDS_FR, SIGNATURE_AVAILABILITY_FR } from '../../i18n/vocab/biology';
+
+const lang = getLang(Astro);
+const T = tr(lang);
 
 const findings = (await getCollection('imagingFindings')).sort((a, b) => a.data.year - b.data.year);
 const signatures = (await getCollection('painSignatures')).sort((a, b) => a.data.year - b.data.year);
@@ -17,51 +22,53 @@ const extra = ['poldrack2006', 'yarkoni2011', 'lieberman2015', 'wager2016', 'mor
 const refIds = [...new Set([...findings.flatMap((f) => f.data.refs.map((r) => r.id)), ...signatures.flatMap((s) => s.data.refs.map((r) => r.id)), ...extra])];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
 const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
-const EVIDENCE = { robust: 'Replicated', debated: 'Debated', 'single-study': 'Single study' } as const;
-const AVAIL = { open: 'Openly available', 'on-request': 'Available on request', 'not-shared': 'Not shared' } as const;
+const EVIDENCE = vocab(lang, { robust: { label: 'Replicated' }, debated: { label: 'Debated' }, 'single-study': { label: 'Single study' } }, FINDING_EVIDENCE_FR);
+const AVAIL = vocab(lang, { open: { label: 'Openly available' }, 'on-request': { label: 'Available on request' }, 'not-shared': { label: 'Not shared' } }, SIGNATURE_AVAILABILITY_FR);
+// English shows the kind key itself; French gets a label.
+const kindLabel = (k: string) => (lang === 'fr' ? FINDING_KINDS_FR[k]?.label ?? k : k);
 const byKind = (...kinds: string[]) => findings.filter((f) => kinds.includes(f.data.kind));
-const toc = [['methods', 'Methods'], ['where', 'Where'], ['meaning', 'What it means'], ['timing', 'Timing'], ['signatures', 'Signatures'], ['modulation', 'Modulation'], ['timeline', 'Timeline']];
+const toc = [['methods', T('Methods', 'Méthodes')], ['where', T('Where', 'Où')], ['meaning', T('What it means', 'Ce que cela signifie')], ['timing', T('Timing', 'Décours temporel')], ['signatures', T('Signatures', 'Signatures')], ['modulation', T('Modulation', 'Modulation')], ['timeline', T('Timeline', 'Chronologie')]];
 ---
 
-<Base title="Neuroimaging of pain" description="How brain imaging studies pain: methods, real meta-analytic brain maps, reverse inference, timing with EEG and MEG, brain signatures of pain, modulation, and a timeline of landmark studies.">
+<Base title={T('Neuroimaging of pain', 'Neuroimagerie de la douleur')} description={T('How brain imaging studies pain: methods, real meta-analytic brain maps, reverse inference, timing with EEG and MEG, brain signatures of pain, modulation, and a timeline of landmark studies.', 'Comment l’imagerie cérébrale étudie la douleur : méthodes, véritables cartes cérébrales méta-analytiques, inférence inverse, décours temporel en EEG et en MEG, signatures cérébrales de la douleur, modulation et chronologie des études marquantes.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Biology · neuroimaging</p>
-    <h1>Imaging pain in the human brain</h1>
-    <p class="lede">What brain imaging shows about pain, and what it cannot show. This first part covers acute pain evoked in healthy volunteers; chronic pain comes next.</p>
-    <nav class="toc" aria-label="On this page">{toc.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
+    <p class="eyebrow">{T('Pain Biology · neuroimaging', 'Biologie de la douleur · neuroimagerie')}</p>
+    <h1>{T('Imaging pain in the human brain', 'Imager la douleur dans le cerveau humain')}</h1>
+    <p class="lede">{T('What brain imaging shows about pain, and what it cannot show. This first part covers acute pain evoked in healthy volunteers; chronic pain comes next.', 'Ce que l’imagerie cérébrale montre de la douleur, et ce qu’elle ne peut pas montrer. Cette première partie porte sur la douleur aiguë provoquée chez des personnes volontaires en bonne santé; la douleur chronique suivra.')}</p>
+    <nav class="toc" aria-label={T('On this page', 'Sur cette page')}>{toc.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
   </header>
 
   <section id="methods">
-    <h2>How we image pain</h2>
-    <p class="intro muted">Each method trades speed against precision in space. Electrical recordings follow pain in milliseconds but localise poorly; blood-flow and tracer methods localise well but are slow (<a href={L('morton2016').href}>{L('morton2016').label}</a>).</p>
+    <h2>{T('How we image pain', 'Méthodes d’imagerie de la douleur')}</h2>
+    <p class="intro muted">{T('Each method trades speed against precision in space. Electrical recordings follow pain in milliseconds but localise poorly; blood-flow and tracer methods localise well but are slow (', 'Chaque méthode fait un compromis entre rapidité et précision spatiale. Les enregistrements électriques suivent la douleur à la milliseconde près, mais localisent mal; les méthodes fondées sur le débit sanguin ou sur des traceurs localisent bien, mais sont lentes (')}<a href={L('morton2016').href}>{L('morton2016').label}</a>).</p>
     <ResolutionChart />
   </section>
 
   <section id="where">
-    <h2>Where pain-related activity appears</h2>
-    <p class="intro muted">These are real meta-analytic maps from Neurosynth, which pools coordinates from thousands of published fMRI studies (<a href={L('yarkoni2011').href}>{L('yarkoni2011').label}</a>). A "consistency" map shows where studies of a topic tend to report activation. It answers "what does pain do to the brain?", not "does this activation mean pain?" (see <a href="#meaning">What it means</a>). The regions correspond to stations on the <a href={url('biology/')}>Pain circuits</a> figure.</p>
+    <h2>{T('Where pain-related activity appears', 'Où apparaît l’activité liée à la douleur')}</h2>
+    <p class="intro muted">{T('These are real meta-analytic maps from Neurosynth, which pools coordinates from thousands of published fMRI studies (', 'Voici de véritables cartes méta-analytiques de Neurosynth, qui regroupe les coordonnées de milliers d’études d’IRMf publiées (')}<a href={L('yarkoni2011').href}>{L('yarkoni2011').label}</a>{T('). A "consistency" map shows where studies of a topic tend to report activation. It answers "what does pain do to the brain?", not "does this activation mean pain?" (see', '). Une carte de « constance » montre où les études sur un sujet tendent à rapporter une activation. Elle répond à la question « que fait la douleur au cerveau? », et non « cette activation signifie-t-elle de la douleur? » (voir')} <a href="#meaning">{T('What it means', 'Ce que cela signifie')}</a>{T('). The regions correspond to stations on the', '). Les régions correspondent aux relais de la figure')} <a href={url('biology/')}>{T('Pain circuits', 'Circuits de la douleur')}</a>{T(' figure.', '.')}</p>
     <PainMapExplorer />
     <KeyStudies list={byKind('mapping', 'connectivity')} />
   </section>
 
   <section id="meaning">
-    <h2>What an activation means: reverse inference</h2>
-    <p class="intro muted">Seeing activity in a "pain region" and concluding that the person is in pain is called reverse inference. It is only as strong as the region's selectivity: if the region is also active in many situations without pain, its activation says little (<a href={L('poldrack2006').href}>{L('poldrack2006').label}</a>). Move the sliders to see why.</p>
+    <h2>{T('What an activation means: reverse inference', 'Ce que signifie une activation : l’inférence inverse')}</h2>
+    <p class="intro muted">{T('Seeing activity in a "pain region" and concluding that the person is in pain is called reverse inference. It is only as strong as the region\'s selectivity: if the region is also active in many situations without pain, its activation says little (', 'Observer de l’activité dans une « région de la douleur » et en conclure que la personne a mal, c’est ce qu’on appelle l’inférence inverse. Celle-ci ne vaut que ce que vaut la sélectivité de la région : si la région est aussi active dans de nombreuses situations sans douleur, son activation en dit peu (')}<a href={L('poldrack2006').href}>{L('poldrack2006').label}</a>{T('). Move the sliders to see why.', '). Déplacez les curseurs pour comprendre pourquoi.')}</p>
     <ReverseInference />
-    <p class="intro muted">A real example: a large Neurosynth reverse-inference analysis concluded that the dorsal anterior cingulate cortex is selective for pain (<a href={L('lieberman2015').href}>{L('lieberman2015').label}</a>), and a reply disputed that this analysis could establish selectivity (<a href={L('wager2016').href}>{L('wager2016').label}</a>). The studies below test specificity directly.</p>
-    <KeyStudies list={byKind('specificity')} label="Tests of specificity" />
+    <p class="intro muted">{T('A real example: a large Neurosynth reverse-inference analysis concluded that the dorsal anterior cingulate cortex is selective for pain (', 'Un exemple réel : une vaste analyse d’inférence inverse dans Neurosynth a conclu que le cortex cingulaire antérieur dorsal est sélectif pour la douleur (')}<a href={L('lieberman2015').href}>{L('lieberman2015').label}</a>{T('), and a reply disputed that this analysis could establish selectivity (', '), et une réplique a contesté que cette analyse puisse établir cette sélectivité (')}<a href={L('wager2016').href}>{L('wager2016').label}</a>{T('). The studies below test specificity directly.', '). Les études ci-dessous testent directement la spécificité.')}</p>
+    <KeyStudies list={byKind('specificity')} label={T('Tests of specificity', 'Tests de spécificité')} />
   </section>
 
   <section id="timing">
-    <h2>Timing: electrophysiology</h2>
-    <p class="intro muted">EEG and MEG follow the brain's response to a brief noxious stimulus millisecond by millisecond, and intracranial recordings do so inside the brain.</p>
+    <h2>{T('Timing: electrophysiology', 'Décours temporel : électrophysiologie')}</h2>
+    <p class="intro muted">{T('EEG and MEG follow the brain\'s response to a brief noxious stimulus millisecond by millisecond, and intracranial recordings do so inside the brain.', 'L’EEG et la MEG suivent milliseconde par milliseconde la réponse du cerveau à un bref stimulus nocif, et les enregistrements intracrâniens font de même à l’intérieur du cerveau.')}</p>
     <LepFigure />
     <KeyStudies list={byKind('timing')} />
   </section>
 
   <section id="signatures">
-    <h2>Brain signatures of pain</h2>
-    <p class="intro muted">Machine learning can combine activity across many regions into a single "signature" that predicts pain. Each one is only as good as its tests: in new people, against other unpleasant or salient states, and in patients.</p>
+    <h2>{T('Brain signatures of pain', 'Signatures cérébrales de la douleur')}</h2>
+    <p class="intro muted">{T('Machine learning can combine activity across many regions into a single "signature" that predicts pain. Each one is only as good as its tests: in new people, against other unpleasant or salient states, and in patients.', 'L’apprentissage automatique peut combiner l’activité de nombreuses régions en une seule « signature » qui prédit la douleur. Chacune ne vaut que ce que valent ses tests : chez de nouvelles personnes, face à d’autres états désagréables ou saillants, et en population clinique.')}</p>
     <KeyStudies list={byKind('decoding')} />
     <div class="sigs">
       {signatures.map((s) => (
@@ -69,15 +76,15 @@ const toc = [['methods', 'Methods'], ['where', 'Where'], ['meaning', 'What it me
           <header>
             <h3>{s.data.name} <span class="muted">({s.data.short}, {s.data.year})</span></h3>
             <span class="tag">{methods.get(s.data.method)}</span>
-            <span class={`tag av-${s.data.availability}`} title={s.data.availabilityNote}>{AVAIL[s.data.availability]}</span>
+            <span class={`tag av-${s.data.availability}`} title={s.data.availabilityNote}>{AVAIL(s.data.availability).label}</span>
           </header>
           <dl>
-            <dt>Predicts</dt><dd>{s.data.target}</dd>
-            <dt>Built from</dt><dd>{s.data.development}</dd>
-            <dt>Tested</dt><dd>{s.data.validation}</dd>
-            <dt>Specificity</dt><dd>{s.data.specificity}</dd>
-            <dt>Caveats</dt><dd>{s.data.caveats}</dd>
-            {s.data.availabilityNote && <><dt>Availability</dt><dd>{s.data.availabilityNote}</dd></>}
+            <dt>{T('Predicts', 'Prédit')}</dt><dd>{s.data.target}</dd>
+            <dt>{T('Built from', 'Construite à partir de')}</dt><dd>{s.data.development}</dd>
+            <dt>{T('Tested', 'Testée')}</dt><dd>{s.data.validation}</dd>
+            <dt>{T('Specificity', 'Spécificité')}</dt><dd>{s.data.specificity}</dd>
+            <dt>{T('Caveats', 'Mises en garde')}</dt><dd>{s.data.caveats}</dd>
+            {s.data.availabilityNote && <><dt>{T('Availability', 'Disponibilité')}</dt><dd>{s.data.availabilityNote}</dd></>}
           </dl>
           <p class="refs">{s.data.refs.map((r, i) => { const l = L(r.id); return <>{i > 0 && ' · '}<a href={l.href} title={l.title}>{l.label}</a></>; })}</p>
         </article>
@@ -86,15 +93,15 @@ const toc = [['methods', 'Methods'], ['where', 'Where'], ['meaning', 'What it me
   </section>
 
   <section id="modulation">
-    <h2>Modulation: expectation, attention and placebo</h2>
-    <p class="intro muted">The same stimulus can hurt more or less depending on context. Imaging shows where that modulation acts, from prefrontal cortex down to the spinal cord; see also the descending pathways on <a href={url('biology/?pathway=descending')}>Pain circuits</a>.</p>
+    <h2>{T('Modulation: expectation, attention and placebo', 'Modulation : attentes, attention et placebo')}</h2>
+    <p class="intro muted">{T('The same stimulus can hurt more or less depending on context. Imaging shows where that modulation acts, from prefrontal cortex down to the spinal cord; see also the descending pathways on', 'Un même stimulus peut faire plus ou moins mal selon le contexte. L’imagerie montre où agit cette modulation, du cortex préfrontal jusqu’à la moelle épinière; voir aussi les voies descendantes dans')} <a href={url('biology/?pathway=descending')}>{T('Pain circuits', 'Circuits de la douleur')}</a>.</p>
     <KeyStudies list={byKind('modulation', 'molecular')} />
   </section>
 
   <section id="timeline">
-    <h2>Landmark studies</h2>
-    <div class="tl-filter" role="group" aria-label="Filter by method" data-pagefind-ignore>
-      <button type="button" class="chip" data-m="" aria-pressed="true">All</button>
+    <h2>{T('Landmark studies', 'Études marquantes')}</h2>
+    <div class="tl-filter" role="group" aria-label={T('Filter by method', 'Filtrer par méthode')} data-pagefind-ignore>
+      <button type="button" class="chip" data-m="" aria-pressed="true">{T('All', 'Toutes')}</button>
       {[...new Set(findings.map((f) => f.data.method))].map((m) => <button type="button" class="chip" data-m={m} aria-pressed="false">{methods.get(m)}</button>)}
     </div>
     <ol class="tl">
@@ -103,9 +110,9 @@ const toc = [['methods', 'Methods'], ['where', 'Where'], ['meaning', 'What it me
           <span class="tl-year">{f.data.year}</span>
           <div class="card tl-card">
             <h3>{f.data.title}</h3>
-            <p class="tl-meta"><span class="tag">{methods.get(f.data.method)}</span> <span class="tag">{f.data.kind}</span> <span class={`tag ev-${f.data.evidence}`}>{EVIDENCE[f.data.evidence]}</span></p>
+            <p class="tl-meta"><span class="tag">{methods.get(f.data.method)}</span> <span class="tag">{kindLabel(f.data.kind)}</span> <span class={`tag ev-${f.data.evidence}`}>{EVIDENCE(f.data.evidence).label}</span></p>
             <p>{f.data.finding}</p>
-            <p class="tl-sig"><strong>Why it matters.</strong> {f.data.significance}</p>
+            <p class="tl-sig"><strong>{T('Why it matters.', 'Pourquoi c’est important.')}</strong> {f.data.significance}</p>
             <p class="tl-links">
               {f.data.stations.map((s) => <a href={url(`biology/?station=${s.id}`)}>{stations.get(s.id)}</a>)}
               {f.data.theories.map((t) => <a class="th" href={url(`theories/${t.id}/`)}>{theories.get(t.id)}</a>)}
@@ -117,7 +124,7 @@ const toc = [['methods', 'Methods'], ['where', 'Where'], ['meaning', 'What it me
     </ol>
   </section>
 
-  <p class="next card">Next: <strong>chronic pain</strong>. Brain structure and connectivity, the transition from acute to chronic back pain, neuroinflammation and receptor PET, and what replicates.</p>
+  <p class="next card">{T('Next:', 'À venir :')} <strong>{T('chronic pain', 'la douleur chronique')}</strong>{T('. Brain structure and connectivity, the transition from acute to chronic back pain, neuroinflammation and receptor PET, and what replicates.', '. Structure et connectivité cérébrales, passage de la lombalgie aiguë à la lombalgie chronique, neuro-inflammation et TEP des récepteurs, et ce qui se reproduit.')}</p>
 
   <style>
     section { margin-bottom: 2.8rem; scroll-margin-top: 130px; }

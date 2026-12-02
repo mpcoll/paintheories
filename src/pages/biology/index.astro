@@ -2,18 +2,22 @@
 import Base from '../../layouts/Base.astro';
 import PainCircuits from '../../components/PainCircuits.astro';
 import { url } from '../../lib/data';
+import { getLang, tr } from '../../i18n';
+
+const lang = getLang(Astro);
+const T = tr(lang);
 ---
-<Base title="Pain circuits" description="Interactive map of the ascending and descending pain pathways, with each station shown in 3D in the Planum brain atlas.">
+<Base title={T('Pain circuits', 'Circuits de la douleur')} description={T('Interactive map of the ascending and descending pain pathways, with each station shown in 3D in the Planum brain atlas.', 'Carte interactive des voies ascendantes et descendantes de la douleur, chaque relais étant présenté en 3D dans l’atlas cérébral Planum.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Biology · early version</p>
-    <h1>Pain circuits</h1>
-    <p class="lede">How nociceptive signals travel from the spinal cord to the brain, and how the brain modulates them on the way. Select a station to see it in 3D in <a href="https://planumatlas.com/" target="_blank" rel="noopener">Planum</a>, an open 3D atlas of the human brain.</p>
+    <p class="eyebrow">{T('Pain Biology · early version', 'Biologie de la douleur · version préliminaire')}</p>
+    <h1>{T('Pain circuits', 'Circuits de la douleur')}</h1>
+    <p class="lede">{T('How nociceptive signals travel from the spinal cord to the brain, and how the brain modulates them on the way. Select a station to see it in 3D in', 'Comment les signaux nociceptifs voyagent de la moelle épinière au cerveau, et comment le cerveau les module en chemin. Sélectionnez un relais pour le voir en 3D dans')} <a href="https://planumatlas.com/" target="_blank" rel="noopener">Planum</a>{T(', an open 3D atlas of the human brain.', ', un atlas 3D ouvert du cerveau humain.')}</p>
   </header>
 
   <PainCircuits />
 
   <p class="muted credit">
-    3D views: <a href="https://planumatlas.com/" target="_blank" rel="noopener">Planum</a>, an open atlas built from one person's MRI (MGH CDMD sub_013), with internal anatomy from published atlases. Regions are atlas estimates, not exact boundaries in this person, and are not clinical anatomy. See Planum's <a href="https://planumatlas.com/docs/reference/references.html" target="_blank" rel="noopener">references and data terms</a>. The schematic simplifies: it omits the trigeminal pathways, the spinoreticular and spinomesencephalic routes, and many cortical targets. More on the cellular level in <a href={url('mechanisms/')}>Mechanisms</a>.
+    {T('3D views:', 'Vues 3D :')} <a href="https://planumatlas.com/" target="_blank" rel="noopener">Planum</a>{T(', an open atlas built from one person\'s MRI (MGH CDMD sub_013), with internal anatomy from published atlases. Regions are atlas estimates, not exact boundaries in this person, and are not clinical anatomy. See Planum\'s', ', un atlas ouvert construit à partir de l’IRM d’une seule personne (MGH CDMD sub_013), avec une anatomie interne tirée d’atlas publiés. Les régions sont des estimations tirées d’atlas, et non les limites exactes chez cette personne; elles ne constituent pas une anatomie clinique. Consultez les')} <a href="https://planumatlas.com/docs/reference/references.html" target="_blank" rel="noopener">{T('references and data terms', 'références et conditions d’utilisation des données')}</a>{T('. The schematic simplifies: it omits the trigeminal pathways, the spinoreticular and spinomesencephalic routes, and many cortical targets. More on the cellular level in', ' de Planum. Le schéma simplifie : il omet les voies trigéminales, les voies spinoréticulaire et spinomésencéphalique ainsi que de nombreuses cibles corticales. Pour le niveau cellulaire, voir')} <a href={url('mechanisms/')}>{T('Mechanisms', 'Mécanismes')}</a>.
   </p>
 
   <style>

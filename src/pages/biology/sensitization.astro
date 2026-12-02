@@ -5,50 +5,54 @@ import SensitizationCurve from '../../components/SensitizationCurve.astro';
 import HyperalgesiaZones from '../../components/HyperalgesiaZones.astro';
 import InflammationFigure from '../../components/InflammationFigure.astro';
 import { cite, url, type Reference } from '../../lib/data';
+import { getLang, tr } from '../../i18n';
+
+const lang = getLang(Astro);
+const T = tr(lang);
 
 const ids = ['loeser2008', 'treede1992', 'woolf2000', 'woolf2011', 'latremoliere2009', 'basbaum2009', 'ji2016'];
 const refs = new Map(((await getEntries(ids.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
 const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
 const cites = (keys: string[]) => keys.map(L);
 ---
-<Base title="Sensitization: allodynia, hyperalgesia and inflammation" description="Interactive illustrations of allodynia and hyperalgesia, primary and secondary hyperalgesia, and the inflammatory mediators that sensitise nociceptors.">
+<Base title={T('Sensitization: allodynia, hyperalgesia and inflammation', 'Sensibilisation : allodynie, hyperalgésie et inflammation')} description={T('Interactive illustrations of allodynia and hyperalgesia, primary and secondary hyperalgesia, and the inflammatory mediators that sensitise nociceptors.', 'Illustrations interactives de l’allodynie et de l’hyperalgésie, de l’hyperalgésie primaire et secondaire, et des médiateurs inflammatoires qui sensibilisent les nocicepteurs.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Pain Biology · sensitization</p>
-    <h1>Allodynia, hyperalgesia and inflammation</h1>
-    <p class="lede">After an injury the pain system becomes more sensitive. Stimuli that did not hurt start to hurt, and painful stimuli hurt more. This protects the injured area while it heals; when it persists, it contributes to chronic pain.</p>
-    <nav class="toc" aria-label="On this page">
-      <a href="#definitions">Allodynia and hyperalgesia</a><a href="#zones">Primary and secondary</a><a href="#inflammation-section">Inflammation</a>
+    <p class="eyebrow">{T('Pain Biology · sensitization', 'Biologie de la douleur · sensibilisation')}</p>
+    <h1>{T('Allodynia, hyperalgesia and inflammation', 'Allodynie, hyperalgésie et inflammation')}</h1>
+    <p class="lede">{T('After an injury the pain system becomes more sensitive. Stimuli that did not hurt start to hurt, and painful stimuli hurt more. This protects the injured area while it heals; when it persists, it contributes to chronic pain.', 'Après une lésion, le système de la douleur devient plus sensible. Des stimuli qui ne faisaient pas mal commencent à faire mal, et les stimuli douloureux font plus mal. Cela protège la région lésée pendant sa guérison; quand cette sensibilité persiste, elle contribue à la douleur chronique.')}</p>
+    <nav class="toc" aria-label={T('On this page', 'Sur cette page')}>
+      <a href="#definitions">{T('Allodynia and hyperalgesia', 'Allodynie et hyperalgésie')}</a><a href="#zones">{T('Primary and secondary', 'Primaire et secondaire')}</a><a href="#inflammation-section">{T('Inflammation', 'Inflammation')}</a>
     </nav>
   </header>
 
   <section id="definitions">
-    <h2>Allodynia and hyperalgesia</h2>
+    <h2>{T('Allodynia and hyperalgesia', 'Allodynie et hyperalgésie')}</h2>
     <div class="defs">
       <article class="card def allo">
-        <h3>Allodynia</h3>
-        <p>Pain from a stimulus that does not normally provoke pain, such as light touch or clothing on sunburnt skin.</p>
+        <h3>{T('Allodynia', 'Allodynie')}</h3>
+        <p>{T('Pain from a stimulus that does not normally provoke pain, such as light touch or clothing on sunburnt skin.', 'Douleur causée par un stimulus qui ne provoque normalement pas de douleur, comme un toucher léger ou le contact des vêtements sur une peau brûlée par le soleil.')}</p>
       </article>
       <article class="card def hyper">
-        <h3>Hyperalgesia</h3>
-        <p>Increased pain from a stimulus that is normally painful, such as a pinprick near a cut.</p>
+        <h3>{T('Hyperalgesia', 'Hyperalgésie')}</h3>
+        <p>{T('Increased pain from a stimulus that is normally painful, such as a pinprick near a cut.', 'Douleur accrue causée par un stimulus normalement douloureux, comme une piqûre près d’une coupure.')}</p>
       </article>
     </div>
-    <p class="muted src">Definitions follow IASP terminology ({cites(['loeser2008']).map((l) => <a href={l.href} title={l.title}>{l.label}</a>)}). Both are signs of sensitization of the pain pathways, peripheral, central, or both ({cites(['woolf2000', 'treede1992']).map((l, i) => <>{i > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}).</p>
+    <p class="muted src">{T('Definitions follow IASP terminology (', 'Les définitions suivent la terminologie de l’IASP (')}{cites(['loeser2008']).map((l) => <a href={l.href} title={l.title}>{l.label}</a>)}{T('). Both are signs of sensitization of the pain pathways, peripheral, central, or both (', '). Les deux sont des signes de sensibilisation des voies de la douleur, périphérique, centrale ou les deux (')}{cites(['woolf2000', 'treede1992']).map((l, i) => <>{i > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}).</p>
     <SensitizationCurve />
-    <p class="muted src">Schematic stimulus–response function: sensitization shifts the curve to the left (lower threshold) and up (stronger responses).</p>
+    <p class="muted src">{T('Schematic stimulus–response function: sensitization shifts the curve to the left (lower threshold) and up (stronger responses).', 'Fonction stimulus-réponse schématique : la sensibilisation déplace la courbe vers la gauche (seuil plus bas) et vers le haut (réponses plus fortes).')}</p>
   </section>
 
   <section id="zones">
-    <h2>Primary and secondary hyperalgesia</h2>
-    <p class="muted intro">Testing the skin around an injury with different stimuli reveals nested zones. Their pattern shows where the sensitization happens: in the nociceptors at the injured site (primary hyperalgesia) or in the central nervous system (secondary hyperalgesia). See <a href={url('theories/central-sensitization/')}>central sensitization</a> and the <a href={url('biology/periphery/#gate')}>gate simulator</a>'s "inhibition lost" scenarios.</p>
+    <h2>{T('Primary and secondary hyperalgesia', 'Hyperalgésie primaire et secondaire')}</h2>
+    <p class="muted intro">{T('Testing the skin around an injury with different stimuli reveals nested zones. Their pattern shows where the sensitization happens: in the nociceptors at the injured site (primary hyperalgesia) or in the central nervous system (secondary hyperalgesia). See', 'Tester la peau autour d’une lésion avec différents stimuli révèle des zones emboîtées. Leur disposition montre où se produit la sensibilisation : dans les nocicepteurs au site de la lésion (hyperalgésie primaire) ou dans le système nerveux central (hyperalgésie secondaire). Voir la')} <a href={url('theories/central-sensitization/')}>{T('central sensitization', 'sensibilisation centrale')}</a> {T('and the', 'et les scénarios « inhibition perdue » du')} <a href={url('biology/periphery/#gate')}>{T('gate simulator', 'simulateur du portillon')}</a>{T('\'s "inhibition lost" scenarios.', '.')}</p>
     <HyperalgesiaZones />
   </section>
 
   <section id="inflammation-section">
-    <h2>Inflammation</h2>
-    <p class="muted intro">Damaged tissue and immune cells release a mix of mediators, the "inflammatory soup", that activate and sensitise nociceptor endings. Nociceptors in turn release neuropeptides that amplify inflammation. Select a mediator to follow it from its source to its receptor ({cites(['basbaum2009', 'ji2016']).map((l, i) => <>{i > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}).</p>
+    <h2>{T('Inflammation', 'Inflammation')}</h2>
+    <p class="muted intro">{T('Damaged tissue and immune cells release a mix of mediators, the "inflammatory soup", that activate and sensitise nociceptor endings. Nociceptors in turn release neuropeptides that amplify inflammation. Select a mediator to follow it from its source to its receptor (', 'Les tissus lésés et les cellules immunitaires libèrent un mélange de médiateurs, la « soupe inflammatoire », qui activent et sensibilisent les terminaisons des nocicepteurs. Les nocicepteurs libèrent à leur tour des neuropeptides qui amplifient l’inflammation. Sélectionnez un médiateur pour le suivre de sa source jusqu’à son récepteur (')}{cites(['basbaum2009', 'ji2016']).map((l, i) => <>{i > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}).</p>
     <InflammationFigure />
-    <p class="muted src">Related theories: <a href={url('theories/neuroimmune-theory/')}>neuroimmune theory</a>, <a href={url('theories/central-sensitization/')}>central sensitization</a>, <a href={url('theories/nociplastic-pain/')}>nociplastic pain</a>.</p>
+    <p class="muted src">{T('Related theories:', 'Théories connexes :')} <a href={url('theories/neuroimmune-theory/')}>{T('neuroimmune theory', 'théorie neuro-immunitaire')}</a>, <a href={url('theories/central-sensitization/')}>{T('central sensitization', 'sensibilisation centrale')}</a>, <a href={url('theories/nociplastic-pain/')}>{T('nociplastic pain', 'douleur nociplastique')}</a>.</p>
   </section>
 
   <style>

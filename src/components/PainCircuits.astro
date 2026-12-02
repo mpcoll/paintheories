@@ -8,6 +8,11 @@ import { getCollection, getEntries } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { cite, url, type Reference } from '../lib/data';
 import { planumLink, planumTourLink } from '../lib/planum';
+import { getLang, tr, vocab } from '../i18n';
+import { CIRCUIT_BANDS_FR, PATHWAY_KINDS_FR, PATHWAY_LEGEND_FR } from '../i18n/vocab/biology';
+
+const lang = getLang(Astro);
+const T = tr(lang);
 
 const stations = await getCollection('circuitStations');
 const imaging = (await getCollection('imagingFindings')).sort((x, y) => x.data.year - y.data.year);
@@ -45,15 +50,29 @@ const POS: Record<string, [number, number]> = {
   'anterolateral-tract': [231, 606],
   'dorsal-horn': [473, 672],
 };
-const BANDS = [
-  { label: 'Cortex', y0: 22, y1: 176 },
-  { label: 'Thalamus', y0: 192, y1: 260 },
-  { label: 'Limbic', y0: 270, y1: 338 },
-  { label: 'Midbrain', y0: 350, y1: 418 },
-  { label: 'Pons', y0: 424, y1: 490 },
-  { label: 'Medulla', y0: 496, y1: 562 },
-  { label: 'Spinal cord', y0: 574, y1: 706 },
+const BANDS_EN = [
+  { id: 'cortex', label: 'Cortex', y0: 22, y1: 176 },
+  { id: 'thalamus', label: 'Thalamus', y0: 192, y1: 260 },
+  { id: 'limbic', label: 'Limbic', y0: 270, y1: 338 },
+  { id: 'midbrain', label: 'Midbrain', y0: 350, y1: 418 },
+  { id: 'pons', label: 'Pons', y0: 424, y1: 490 },
+  { id: 'medulla', label: 'Medulla', y0: 496, y1: 562 },
+  { id: 'spinal', label: 'Spinal cord', y0: 574, y1: 706 },
 ];
+const BAND = vocab(lang, Object.fromEntries(BANDS_EN.map((b) => [b.id, b])), CIRCUIT_BANDS_FR);
+const BANDS = BANDS_EN.map((b) => BAND(b.id));
+const LEGEND = vocab(lang, { lateral: { label: 'Lateral' }, medial: { label: 'Medial' }, spinoparabrachial: { label: 'Spinoparabrachial' }, cortical: { label: 'Cortical integration' }, descending: { label: 'Descending' } }, PATHWAY_LEGEND_FR);
+const kindLabel = (k: string) => (lang === 'fr' ? PATHWAY_KINDS_FR[k]?.label ?? k : k);
+// Strings used by the client script.
+const I18N = {
+  sources: T('Sources: ', 'Sources : '),
+  connections: T('Connections', 'Connexions'),
+  connection: T('Connection', 'Connexion'),
+  stations: T('Stations', 'Relais'),
+  theories: T('Theories', 'Théories'),
+  mechanisms: T('Mechanisms', 'Mécanismes'),
+  imaging: T('Imaging evidence', 'Données d’imagerie'),
+};
 const STYLE: Record<string, { cls: string; offset: number }> = {
   lateral: { cls: 'pw-lateral', offset: -4 },
   medial: { cls: 'pw-medial', offset: 4 },
@@ -139,8 +158,8 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
 ---
 
 <div class="pc" id="pain-circuits" data-active="all">
-  <div class="pc-chips" role="group" aria-label="Show pathway" data-pagefind-ignore>
-    <button type="button" class="chip" data-pw="all" aria-pressed="true">All pathways</button>
+  <div class="pc-chips" role="group" aria-label={T('Show pathway', 'Afficher une voie')} data-pagefind-ignore>
+    <button type="button" class="chip" data-pw="all" aria-pressed="true">{T('All pathways', 'Toutes les voies')}</button>
     {sortedPathways.map((p) => (
       <button type="button" class="chip" data-pw={p.id} aria-pressed="false">
         <span class={`sw ${STYLE[p.id].cls}`} aria-hidden="true"></span>{p.data.name}
@@ -151,7 +170,7 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
   <div class="pc-grid">
     <figure class="card pc-figure">
       <svg viewBox={`0 0 ${W} ${H}`} class="pc-svg" role="img" aria-labelledby="pc-title">
-        <title id="pc-title">Schematic of the pain circuits: ascending lateral, medial and spinoparabrachial pathways from the dorsal horn to the brain, and descending modulation from the brain to the dorsal horn. Select a station to see it in 3D.</title>
+        <title id="pc-title">{T('Schematic of the pain circuits: ascending lateral, medial and spinoparabrachial pathways from the dorsal horn to the brain, and descending modulation from the brain to the dorsal horn. Select a station to see it in 3D.', 'Schéma des circuits de la douleur : voies ascendantes latérale, médiane et spinoparabrachiale, de la corne dorsale au cerveau, et modulation descendante, du cerveau à la corne dorsale. Sélectionnez un relais pour le voir en 3D.')}</title>
         <defs>
           {Object.values(STYLE).map((st) => (
             <marker id={`m-${st.cls}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
@@ -172,8 +191,8 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
               const d = edgePath(e.from.id, e.to.id, STYLE[p.id].offset);
               const m = `url(#m-${STYLE[p.id].cls})`;
               return (
-                <g class="eg" data-edge={key} data-pw={p.id} tabindex="0" role="button" aria-label={`${edgeMap[key].label}: show sources`}>
-                  <title>{edgeMap[key].label}: select for sources</title>
+                <g class="eg" data-edge={key} data-pw={p.id} tabindex="0" role="button" aria-label={T(`${edgeMap[key].label}: show sources`, `${edgeMap[key].label} : afficher les sources`)}>
+                  <title>{T(`${edgeMap[key].label}: select for sources`, `${edgeMap[key].label} : sélectionner pour voir les sources`)}</title>
                   <path class={`edge ${STYLE[p.id].cls}`} data-pw={p.id} d={d} marker-end={m} marker-start={e.reciprocal ? m : undefined} />
                   <path class="hit" d={d} />
                 </g>
@@ -185,7 +204,7 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
           const [x, y] = POS[s.id];
           const w = nodeW(s.data.short);
           return (
-            <g class="st" data-id={s.id} data-pw={(membership.get(s.id) ?? []).join(' ')} tabindex="0" role="button" aria-label={`${s.data.name}: show details and 3D view`}>
+            <g class="st" data-id={s.id} data-pw={(membership.get(s.id) ?? []).join(' ')} tabindex="0" role="button" aria-label={T(`${s.data.name}: show details and 3D view`, `${s.data.name} : afficher les détails et la vue 3D`)}>
               <rect x={x - w / 2} y={y - NODE_H / 2} width={w} height={NODE_H} rx="9" />
               <text x={x} y={y + 5} text-anchor="middle">{s.data.short}</text>
             </g>
@@ -193,14 +212,14 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
         })}
       </svg>
       <figcaption>
-        <ul class="legend" aria-label="Pathways">
-          <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" class="lg pw-lateral" /></svg>Lateral</li>
-          <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" class="lg pw-medial" /></svg>Medial</li>
-          <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" class="lg pw-spinoparabrachial" /></svg>Spinoparabrachial</li>
-          <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" class="lg pw-cortical" /></svg>Cortical integration</li>
-          <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" class="lg pw-descending" /></svg>Descending</li>
+        <ul class="legend" aria-label={T('Pathways', 'Voies')}>
+          <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" class="lg pw-lateral" /></svg>{LEGEND('lateral').label}</li>
+          <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" class="lg pw-medial" /></svg>{LEGEND('medial').label}</li>
+          <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" class="lg pw-spinoparabrachial" /></svg>{LEGEND('spinoparabrachial').label}</li>
+          <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" class="lg pw-cortical" /></svg>{LEGEND('cortical').label}</li>
+          <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" class="lg pw-descending" /></svg>{LEGEND('descending').label}</li>
         </ul>
-        Schematic: positions show levels, not exact anatomy. Signals from the left side of the body cross to the right side of the brain. Select a station to see it in 3D, or an arrow for the evidence behind that connection.
+        {T('Schematic: positions show levels, not exact anatomy. Signals from the left side of the body cross to the right side of the brain. Select a station to see it in 3D, or an arrow for the evidence behind that connection.', 'Schéma : les positions indiquent des niveaux, et non l’anatomie exacte. Les signaux provenant du côté gauche du corps croisent vers le côté droit du cerveau. Sélectionnez un relais pour le voir en 3D, ou une flèche pour voir les données sur lesquelles repose cette connexion.')}
       </figcaption>
     </figure>
 
@@ -212,9 +231,9 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
       <p class="pc-refs"></p>
       <div class="pc-conn"></div>
       <div class="pc-3d">
-        <iframe title="Selected station in Planum's 3D brain atlas" loading="lazy" allow="fullscreen" src="about:blank"></iframe>
+        <iframe title={T('Selected station in Planum\'s 3D brain atlas', 'Relais sélectionné dans l’atlas cérébral 3D Planum')} loading="lazy" allow="fullscreen" src="about:blank"></iframe>
       </div>
-      <p class="pc-open"><a class="btn" target="_blank" rel="noopener">Open in Planum ↗</a></p>
+      <p class="pc-open"><a class="btn" target="_blank" rel="noopener">{T('Open in Planum ↗', 'Ouvrir dans Planum ↗')}</a></p>
       <div class="pc-links"></div>
     </aside>
   </div>
@@ -222,7 +241,7 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
   <section class="pc-pathways">
     {sortedPathways.map((p) => (
       <article class="card pc-pathway" id={`pathway-${p.id}`}>
-        <h3><span class={`sw ${STYLE[p.id].cls}`} aria-hidden="true"></span>{p.data.name} <span class="muted kind">{p.data.kind}</span></h3>
+        <h3><span class={`sw ${STYLE[p.id].cls}`} aria-hidden="true"></span>{p.data.name} <span class="muted kind">{kindLabel(p.data.kind)}</span></h3>
         <p>{p.data.summary}</p>
         <p class="route">
           {p.data.stations.map((s, i) => (
@@ -231,10 +250,10 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
         </p>
         <p class="pc-small">
           {p.data.refs.map((r, i) => { const l = refLink(r.id); return <>{i > 0 && ' · '}<a href={l.href} title={l.title}>{l.label}</a></>; })}
-          {p.data.planumTour && <> · <a href={planumTourLink(p.data.planumTour)} target="_blank" rel="noopener">Guided tour in Planum ↗</a></>}
+          {p.data.planumTour && <> · <a href={planumTourLink(p.data.planumTour)} target="_blank" rel="noopener">{T('Guided tour in Planum ↗', 'Visite guidée dans Planum ↗')}</a></>}
         </p>
         <details class="pc-edges">
-          <summary>Connections and sources ({p.data.edges.length})</summary>
+          <summary>{T('Connections and sources', 'Connexions et sources')} ({p.data.edges.length})</summary>
           <ul>
             {p.data.edges.map((e) => {
               const E = edgeMap[`${p.id}:${e.from.id}>${e.to.id}`];
@@ -253,7 +272,7 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
   </section>
 </div>
 
-<script type="application/json" id="pc-data" set:html={JSON.stringify({ stations: payload, edges: edgeMap })} />
+<script type="application/json" id="pc-data" set:html={JSON.stringify({ stations: payload, edges: edgeMap, i18n: I18N })} />
 
 <style>
   .pc-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
@@ -339,7 +358,7 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
 
 <script>
   const root = document.getElementById('pain-circuits')!;
-  const { stations: data, edges } = JSON.parse(document.getElementById('pc-data')!.textContent!);
+  const { stations: data, edges, i18n: I } = JSON.parse(document.getElementById('pc-data')!.textContent!);
   const panel = root.querySelector('.pc-panel')!;
   const frame = panel.querySelector('iframe')!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -356,16 +375,16 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
     panel.querySelector('.pc-name')!.textContent = s.name;
     panel.querySelector('.pc-role')!.textContent = s.role;
     panel.querySelector('.pc-note')!.textContent = s.note ?? '';
-    panel.querySelector('.pc-refs')!.innerHTML = 'Sources: ' + s.refs.map((r: any) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
+    panel.querySelector('.pc-refs')!.innerHTML = I.sources + s.refs.map((r: any) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
     panel.querySelector('.pc-conn')!.innerHTML = s.connections.length
-      ? `<h3>Connections</h3><ul>${s.connections.map((c: any) => `<li><button type="button" class="linklike" data-edge-select="${c.key}">${c.dir} ${esc(c.other)}</button></li>`).join('')}</ul>`
+      ? `<h3>${I.connections}</h3><ul>${s.connections.map((c: any) => `<li><button type="button" class="linklike" data-edge-select="${c.key}">${c.dir} ${esc(c.other)}</button></li>`).join('')}</ul>`
       : '';
     if (frame.dataset.src !== s.embed) { frame.src = s.embed; frame.dataset.src = s.embed; }
     (panel.querySelector('.pc-open a') as HTMLAnchorElement).href = s.planum;
     panel.querySelector('.pc-links')!.innerHTML =
-      (s.theories.length ? `<div><h3>Theories</h3><ul>${links(s.theories).replace(/<a /g, '<li><a ').replace(/<\/a>/g, '</a></li>')}</ul></div>` : '') +
-      (s.mechanisms.length ? `<div><h3>Mechanisms</h3><ul>${links(s.mechanisms).replace(/<a /g, '<li><a ').replace(/<\/a>/g, '</a></li>')}</ul></div>` : '')
-      + (s.imaging.length ? `<div><h3>Imaging evidence</h3><ul class="img-l">${links(s.imaging).replace(/<a /g, '<li><a ').replace(/<\/a>/g, '</a></li>')}</ul></div>` : '');
+      (s.theories.length ? `<div><h3>${I.theories}</h3><ul>${links(s.theories).replace(/<a /g, '<li><a ').replace(/<\/a>/g, '</a></li>')}</ul></div>` : '') +
+      (s.mechanisms.length ? `<div><h3>${I.mechanisms}</h3><ul>${links(s.mechanisms).replace(/<a /g, '<li><a ').replace(/<\/a>/g, '</a></li>')}</ul></div>` : '')
+      + (s.imaging.length ? `<div><h3>${I.imaging}</h3><ul class="img-l">${links(s.imaging).replace(/<a /g, '<li><a ').replace(/<\/a>/g, '</a></li>')}</ul></div>` : '');
     if (push) {
       const p = new URLSearchParams(location.search);
       p.delete('edge');
@@ -380,12 +399,12 @@ const sortedPathways = [...pathways].sort((a, b) => order.indexOf(a.id) - order.
     panel.classList.add('edge-mode');
     root.querySelectorAll('.st').forEach((n) => n.classList.toggle('sel', [e.from, e.to].includes((n as HTMLElement).dataset.id)));
     root.querySelectorAll<SVGGElement>('.eg').forEach((n) => n.classList.toggle('sel', n.dataset.edge === key));
-    panel.querySelector('.pc-pw')!.textContent = `Connection · ${e.pathwayName}`;
+    panel.querySelector('.pc-pw')!.textContent = `${I.connection} · ${e.pathwayName}`;
     panel.querySelector('.pc-name')!.textContent = e.label;
     panel.querySelector('.pc-role')!.textContent = e.note;
     panel.querySelector('.pc-note')!.textContent = '';
-    panel.querySelector('.pc-refs')!.innerHTML = 'Sources: ' + e.refs.map((r: any) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
-    panel.querySelector('.pc-conn')!.innerHTML = `<h3>Stations</h3><ul>${[e.from, e.to].map((id) => `<li><button type="button" class="linklike" data-station-select="${id}">${esc(data[id].name)}</button></li>`).join('')}</ul>`;
+    panel.querySelector('.pc-refs')!.innerHTML = I.sources + e.refs.map((r: any) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
+    panel.querySelector('.pc-conn')!.innerHTML = `<h3>${I.stations}</h3><ul>${[e.from, e.to].map((id) => `<li><button type="button" class="linklike" data-station-select="${id}">${esc(data[id].name)}</button></li>`).join('')}</ul>`;
     if (push) {
       const p = new URLSearchParams(location.search);
       p.delete('station');

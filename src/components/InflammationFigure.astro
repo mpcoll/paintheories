@@ -6,6 +6,12 @@
  */
 import { getCollection, getEntries } from 'astro:content';
 import { cite, url, type Reference } from '../lib/data';
+import { getLang, tr } from '../i18n';
+import { INFLAMMATION_SOURCES_FR, RECEPTOR_LABELS_FR } from '../i18n/vocab/biology';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const fr = lang === 'fr';
 
 const order = ['bradykinin', 'pge2', 'ngf', 'protons', 'atp', 'cytokines', 'histamine-serotonin'];
 const mediators = (await getCollection('inflammatoryMediators')).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
@@ -25,6 +31,27 @@ const ry = (i: number) => 56 + i * 42;
 const RECEPTOR_LABEL: Record<string, string> = {
   bradykinin: 'B2', pge2: 'EP', ngf: 'TrkA', protons: 'TRPV1 / ASIC', atp: 'P2X3', cytokines: 'Cytokine R', 'histamine-serotonin': 'H1 / 5-HT',
 };
+if (fr) {
+  for (const [k, v] of Object.entries(INFLAMMATION_SOURCES_FR)) if (SOURCES[k]) SOURCES[k].label = v.label;
+  for (const [k, v] of Object.entries(RECEPTOR_LABELS_FR)) if (RECEPTOR_LABEL[k]) RECEPTOR_LABEL[k] = v.label;
+}
+// Strings for the client script.
+const I18N = {
+  sources: T('Sources: ', 'Sources : '),
+  neuroEyebrow: T('Nociceptor → tissue', 'Nocicepteur → tissu'),
+  neuroName: T('Neurogenic inflammation', 'Inflammation neurogène'),
+  neuroFacts: T(
+    '<dt>Released</dt><dd>Substance P, CGRP (from peripheral terminals)</dd><dt>Effects</dt><dd>Vasodilation (redness, warmth), plasma leakage (swelling), recruitment and activation of immune cells</dd>',
+    '<dt>Libérés</dt><dd>Substance P, CGRP (par les terminaisons périphériques)</dd><dt>Effets</dt><dd>Vasodilatation (rougeur, chaleur), extravasation plasmatique (enflure), recrutement et activation des cellules immunitaires</dd>',
+  ),
+  neuroEffect: T(
+    'Activated nociceptors do not only signal to the spinal cord: they also release neuropeptides from their peripheral endings. This drives the flare around an injury and interacts with immune cells, which can amplify or, in some settings, restrain inflammation.',
+    'Les nocicepteurs activés ne font pas que transmettre des signaux à la moelle épinière : ils libèrent aussi des neuropeptides par leurs terminaisons périphériques. Ce processus produit la rougeur diffuse (érythème) autour d’une lésion et interagit avec les cellules immunitaires, ce qui peut amplifier ou, dans certains contextes, freiner l’inflammation.',
+  ),
+  mediator: T('Inflammatory mediator', 'Médiateur inflammatoire'),
+  source: T('Source', 'Source'),
+  receptor: T('Receptor', 'Récepteur'),
+};
 const payload = mediators.map((m, i) => ({
   id: m.id, name: m.data.name, source: m.data.source, receptor: m.data.receptor, effect: m.data.effect,
   refs: m.data.refs.map((r) => link(r.id)),
@@ -34,20 +61,20 @@ const payload = mediators.map((m, i) => ({
 const neuro = { refs: ['chiu2012', 'pinhoribeiro2017'].map(link) };
 ---
 <div class="inf card" id="inflammation">
-  <div class="inf-buttons" role="group" aria-label="Mediator">
+  <div class="inf-buttons" role="group" aria-label={T('Mediator', 'Médiateur')}>
     {mediators.map((m, i) => <button type="button" class="chip" data-m={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{m.data.short}</button>)}
-    <button type="button" class="chip neuro-chip" data-m="neurogenic" aria-pressed="false">Neurogenic inflammation</button>
+    <button type="button" class="chip neuro-chip" data-m="neurogenic" aria-pressed="false">{T('Neurogenic inflammation', 'Inflammation neurogène')}</button>
   </div>
   <div class="inf-grid">
     <svg viewBox="0 0 760 420" role="img" aria-labelledby="inf-title">
-      <title id="inf-title">Cells at an injury release mediators that bind receptors on the nociceptor terminal and sensitise it; the nociceptor sends more signals to the spinal cord and releases substance P and CGRP, which dilate blood vessels and make them leak.</title>
+      <title id="inf-title">{T('Cells at an injury release mediators that bind receptors on the nociceptor terminal and sensitise it; the nociceptor sends more signals to the spinal cord and releases substance P and CGRP, which dilate blood vessels and make them leak.', 'Au site d’une lésion, des cellules libèrent des médiateurs qui se lient à des récepteurs de la terminaison du nocicepteur et la sensibilisent; le nocicepteur envoie plus de signaux à la moelle épinière et libère de la substance P et du CGRP, qui dilatent les vaisseaux sanguins et les rendent perméables.')}</title>
       <defs>
         <marker id="inf-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk" /></marker>
       </defs>
       <rect class="tissue" x="8" y="20" width="330" height="320" rx="18" />
-      <text class="t-xs" x="20" y="40">Injured tissue</text>
+      <text class="t-xs" x="20" y="40">{T('Injured tissue', 'Tissu lésé')}</text>
       <rect class="vessel" x="8" y="346" width="744" height="34" rx="17" />
-      <text class="t-xs" x="740" y="368" text-anchor="end">blood vessel</text>
+      <text class="t-xs" x="740" y="368" text-anchor="end">{T('blood vessel', 'vaisseau sanguin')}</text>
       {Object.entries(SOURCES).map(([k, s]) => (
         <g class="src" data-src={k}>
           <circle cx={s.x} cy={s.y} r={k === 'plasma' ? 9 : 16} />
@@ -56,7 +83,7 @@ const neuro = { refs: ['chiu2012', 'pinhoribeiro2017'].map(link) };
       ))}
       <path class="axon" d={`M${RX + 4},40 L${RX + 4},330 M${RX + 4},185 C${RX + 120},185 ${RX + 160},185 700,185`} />
       <rect class="terminal" x={RX - 8} y="36" width="24" height="296" rx="12" />
-      <text class="t-xs" x={RX + 4} y="28" text-anchor="middle">nociceptor terminal</text>
+      <text class="t-xs" x={RX + 4} y="28" text-anchor="middle">{T('nociceptor terminal', 'terminaison nociceptive')}</text>
       {mediators.map((m, i) => (
         <g class="rec" data-r={i}>
           <circle cx={RX - 8} cy={ry(i)} r="7" />
@@ -66,14 +93,14 @@ const neuro = { refs: ['chiu2012', 'pinhoribeiro2017'].map(link) };
       <path class="flow" d={payload[0].path} marker-end="url(#inf-arr)" />
       <g class="out">
         <path d="M600,185 L716,185" class="out-line" marker-end="url(#inf-arr)" />
-        <text x="640" y="166" class="out-t" text-anchor="middle">to spinal cord</text>
-        <text x="640" y="208" class="t-xs" text-anchor="middle">lower threshold,</text>
-        <text x="640" y="226" class="t-xs" text-anchor="middle">more firing</text>
+        <text x="640" y="166" class="out-t" text-anchor="middle">{T('to spinal cord', 'vers la moelle épinière')}</text>
+        <text x="640" y="208" class="t-xs" text-anchor="middle">{T('lower threshold,', 'seuil abaissé,')}</text>
+        <text x="640" y="226" class="t-xs" text-anchor="middle">{T('more firing', 'décharges accrues')}</text>
       </g>
       <g class="neuro">
         <path d={`M${RX + 4},330 C${RX + 4},346 ${RX + 70},340 ${RX + 90},356`} class="neuro-line" marker-end="url(#inf-arr)" />
         <text x={RX + 100} y="306" class="neuro-t">substance P, CGRP</text>
-        <text x={RX + 100} y="324" class="t-xs">vasodilation, plasma leakage</text>
+        <text x={RX + 100} y="324" class="t-xs">{T('vasodilation, plasma leakage', 'vasodilatation, extravasation')}</text>
       </g>
     </svg>
     <div class="inf-side" aria-live="polite">
@@ -85,7 +112,7 @@ const neuro = { refs: ['chiu2012', 'pinhoribeiro2017'].map(link) };
     </div>
   </div>
 </div>
-<script type="application/json" id="inf-data" set:html={JSON.stringify({ mediators: payload, neuro })} />
+<script type="application/json" id="inf-data" set:html={JSON.stringify({ mediators: payload, neuro, i18n: I18N })} />
 
 <style>
   .inf { padding: 1rem 1.1rem .8rem; }
@@ -130,16 +157,17 @@ const neuro = { refs: ['chiu2012', 'pinhoribeiro2017'].map(link) };
   const D = JSON.parse(document.getElementById('inf-data')!.textContent!);
   const esc = (s: string) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const side = root.querySelector('.inf-side')!;
-  const refsHtml = (refs: any[]) => 'Sources: ' + refs.map((r) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
+  const I = D.i18n;
+  const refsHtml = (refs: any[]) => I.sources + refs.map((r) => `<a href="${r.href}" title="${esc(r.title)}">${esc(r.label)}</a>`).join(' · ');
   function show(id: string) {
     root.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String((c as HTMLElement).dataset.m === id)));
     root.classList.toggle('neuro-on', id === 'neurogenic');
     if (id === 'neurogenic') {
       root.querySelectorAll('.src, .rec').forEach((e) => e.classList.remove('on'));
-      side.querySelector('.inf-eyebrow')!.textContent = 'Nociceptor → tissue';
-      side.querySelector('.inf-name')!.textContent = 'Neurogenic inflammation';
-      side.querySelector('.inf-facts')!.innerHTML = '<dt>Released</dt><dd>Substance P, CGRP (from peripheral terminals)</dd><dt>Effects</dt><dd>Vasodilation (redness, warmth), plasma leakage (swelling), recruitment and activation of immune cells</dd>';
-      side.querySelector('.inf-effect')!.textContent = 'Activated nociceptors do not only signal to the spinal cord: they also release neuropeptides from their peripheral endings. This drives the flare around an injury and interacts with immune cells, which can amplify or, in some settings, restrain inflammation.';
+      side.querySelector('.inf-eyebrow')!.textContent = I.neuroEyebrow;
+      side.querySelector('.inf-name')!.textContent = I.neuroName;
+      side.querySelector('.inf-facts')!.innerHTML = I.neuroFacts;
+      side.querySelector('.inf-effect')!.textContent = I.neuroEffect;
       side.querySelector('.inf-refs')!.innerHTML = refsHtml(D.neuro.refs);
       return;
     }
@@ -147,9 +175,9 @@ const neuro = { refs: ['chiu2012', 'pinhoribeiro2017'].map(link) };
     root.querySelector('.flow')!.setAttribute('d', m.path);
     root.querySelectorAll<SVGGElement>('.src').forEach((g) => g.classList.toggle('on', g.dataset.src === m.sourceCell));
     root.querySelectorAll<SVGGElement>('.rec').forEach((g) => g.classList.toggle('on', Number(g.dataset.r) === m.receptorIndex));
-    side.querySelector('.inf-eyebrow')!.textContent = 'Inflammatory mediator';
+    side.querySelector('.inf-eyebrow')!.textContent = I.mediator;
     side.querySelector('.inf-name')!.textContent = m.name;
-    side.querySelector('.inf-facts')!.innerHTML = `<dt>Source</dt><dd>${esc(m.source)}</dd><dt>Receptor</dt><dd>${esc(m.receptor)}</dd>`;
+    side.querySelector('.inf-facts')!.innerHTML = `<dt>${I.source}</dt><dd>${esc(m.source)}</dd><dt>${I.receptor}</dt><dd>${esc(m.receptor)}</dd>`;
     side.querySelector('.inf-effect')!.textContent = m.effect;
     side.querySelector('.inf-refs')!.innerHTML = refsHtml(m.refs);
   }
