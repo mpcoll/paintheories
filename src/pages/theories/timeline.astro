@@ -9,7 +9,7 @@ const lang = getLang(Astro);
 const T = tr(lang);
 const D = vocab(lang, DOMAINS, DOMAINS_FR);
 const K = vocab(lang, KINDS, KINDS_FR);
-const theories = await getTheories();
+const theories = await getTheories(getLang(Astro));
 const era = (y: number) => (y < 1800 ? T('Before 1800', 'Avant 1800') : y < 1900 ? T('19th century', 'XIXe siècle') : T(`${Math.floor(y / 10) * 10}s`, `Années ${Math.floor(y / 10) * 10}`));
 const groups = new Map<string, typeof theories>();
 for (const t of theories) groups.set(era(t.data.year), [...(groups.get(era(t.data.year)) ?? []), t]);

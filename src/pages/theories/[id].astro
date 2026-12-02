@@ -9,6 +9,7 @@ import { computeMetrics, fmt, CITATION_DATE } from '../../lib/metrics';
 import { getTheories, url, cite, formatReference, resolveRefs, type Theory, type Mechanism } from '../../lib/data';
 import { KINDS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS } from '../../data/taxonomy';
 import { getLang, tr, t as ui, vocab, fmtNum } from '../../i18n';
+import { localizer } from '../../lib/translate';
 import * as FR from '../../i18n/vocab/theories';
 
 export async function getStaticPaths() {
@@ -16,8 +17,11 @@ export async function getStaticPaths() {
   return theories.map((theory) => ({ params: { id: theory.id }, props: { theory, all: theories } }));
 }
 
-const { theory, all } = Astro.props as { theory: Theory; all: Theory[] };
+const props = Astro.props as { theory: Theory; all: Theory[] };
 const lang = getLang(Astro);
+const loc = await localizer(lang);
+const theory = loc(props.theory);
+const all = lang === 'en' ? props.all : props.all.map((t) => loc(t) as Theory);
 const T = tr(lang);
 const K = vocab(lang, KINDS, FR.KINDS_FR);
 const LV = vocab(lang, LEVELS, FR.LEVELS_FR);
@@ -27,14 +31,14 @@ const ST = vocab(lang, STATUSES, FR.STATUSES_FR);
 const REL = vocab(lang, RELATIONS, FR.RELATIONS_FR);
 const num = (n: number) => (lang === 'fr' ? fmtNum(lang, n) : fmt(n));
 const d = theory.data;
-const { Content } = await render(theory);
+const { Content } = await render(theory.tr?.body ? theory.tr : props.theory);
 const byId = new Map(all.map((t) => [t.id, t]));
 
 const outgoing = d.relations.map((r) => ({ ...r, other: byId.get(r.target.id)! }));
 const incoming = all.flatMap((t) =>
   t.data.relations.filter((r) => r.target.id === theory.id).map((r) => ({ ...r, other: t })),
 );
-const mechanisms = d.mechanisms.length ? ((await getEntries(d.mechanisms)) as Mechanism[]) : [];
+const mechanisms = d.mechanisms.length ? ((await getEntries(d.mechanisms)) as Mechanism[]).map((m) => loc(m) as Mechanism) : [];
 const foundational = await resolveRefs(d.foundational);
 const foundIds = new Set(d.foundational.map((r) => r.id));
 const otherIds = [...new Set([...d.keyReferences, ...d.evidence.flatMap((e) => e.refs)].map((r) => r.id))].filter((id) => !foundIds.has(id));
@@ -43,7 +47,8 @@ const keyRefs = (await resolveRefs(otherIds.map((id) => ({ id, collection: 'refe
 );
 const openQuestions = (await getCollection('gaps'))
   .filter((g) => g.data.predictions.some((p) => p.theory.id === theory.id))
-  .sort((a, b) => a.data.order - b.data.order);
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((g) => loc(g));
 const met = computeMetrics(all).get(theory.id)!;
 const historyLinked = (await getCollection('historyEvents')).filter((e) => e.data.theories.some((x) => x.id === theory.id)).sort((a, b) => a.data.year - b.data.year);
 const debatesLinked = (await getCollection('debates')).filter((d) => d.data.theories.some((x) => x.id === theory.id) || d.data.positions.some((p) => p.theory?.id === theory.id)).sort((a, b) => a.data.order - b.data.order);
@@ -55,7 +60,7 @@ const conditions = (await getCollection('conditions')).filter((c) => c.data.theo
 const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.draft'), reviewed: '' }[d.review];
 ---
 
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} translated={theory.translated} translationReview={theory.tr?.data.review} translationStale={theory.stale}>
   <p class="crumbs"><a href={url('theories/')}>{ui(lang, 'mod.theories')}</a> / <a href={url('theories/all/')}>{ui(lang, 'sub.allTheories')}</a> / {K(d.kind).label}</p>
   <div class="theory-hero">
   <header class={`theory-head d-${d.domain}`}>

@@ -10,7 +10,7 @@ const lang = getLang(Astro);
 const T = tr(lang);
 const K = vocab(lang, KINDS, KINDS_FR);
 const S = vocab(lang, STATUSES, STATUSES_FR);
-const theories = await getTheories();
+const theories = await getTheories(getLang(Astro));
 type Opt = { label: string };
 const opts = <V extends Record<string, Opt>>(en: V, fr: Partial<Record<keyof V, Opt>>) => {
   const V = vocab(lang, en, fr);

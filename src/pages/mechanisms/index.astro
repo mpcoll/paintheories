@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getTheories, url } from '../../lib/data';
+import { getTheories, getMechanisms, url } from '../../lib/data';
 import { LEVELS } from '../../data/taxonomy';
 import { getLang, tr, vocab } from '../../i18n';
 import { LEVELS_FR } from '../../i18n/vocab/theories';
@@ -11,8 +11,8 @@ const T = tr(lang);
 const LV = vocab(lang, LEVELS, LEVELS_FR);
 const usedBy = (n: number) => T(`used by ${n} ${n === 1 ? 'theory' : 'theories'}`, `utilisé par ${n} ${n > 1 ? 'théories' : 'théorie'}`);
 
-const mechanisms = (await getCollection('mechanisms')).sort((a, b) => a.data.title.localeCompare(b.data.title));
-const theories = await getTheories();
+const mechanisms = (await getMechanisms(getLang(Astro))).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const theories = await getTheories(getLang(Astro));
 const users = (id: string) => theories.filter((t) => t.data.mechanisms.some((m) => m.id === id));
 ---
 <Base title={T('Mechanisms', 'Mécanismes')} description={T('Mechanisms and constructs invoked by pain theories.', 'Mécanismes et construits invoqués par les théories de la douleur.')} translated={lang === 'fr'}>

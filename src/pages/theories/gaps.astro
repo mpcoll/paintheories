@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
 import { getTheories, getReferences, cite, url } from '../../lib/data';
 import { DOMAINS, DOMAIN_STYLE, QUESTIONS, PAIN_TYPES } from '../../data/taxonomy';
+import { localizer } from '../../lib/translate';
 import { getLang, tr, vocab } from '../../i18n';
 import { DOMAINS_FR, QUESTIONS_FR, PAIN_TYPES_FR } from '../../i18n/vocab/theories';
 
@@ -14,10 +15,10 @@ const Q = vocab(lang, QUESTIONS, QUESTIONS_FR);
 const P = vocab(lang, PAIN_TYPES, PAIN_TYPES_FR);
 const nFindings = (n: number) => T(`${n} findings`, `${n} ${n > 1 ? 'résultats' : 'résultat'}`);
 
-const theories = await getTheories();
+const theories = await getTheories(getLang(Astro));
 const byId = new Map(theories.map((t) => [t.id, t]));
 const refs = new Map((await getReferences()).map((r) => [r.id, r]));
-const gaps = (await getCollection('gaps')).sort((a, b) => a.data.order - b.data.order);
+const gaps = (await getCollection('gaps')).map(await localizer(getLang(Astro))).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(gaps.map(async (g) => ({ g, Content: (await render(g)).Content })));
 
 // ---- Data-driven gaps, computed from the theory records ----

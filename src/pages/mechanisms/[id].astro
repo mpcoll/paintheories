@@ -4,23 +4,25 @@ import Base from '../../layouts/Base.astro';
 import { getTheories, url, formatReference, resolveRefs, type Mechanism } from '../../lib/data';
 import { LEVELS } from '../../data/taxonomy';
 import { getLang, tr, t as ui, vocab } from '../../i18n';
+import { localizer } from '../../lib/translate';
 import { LEVELS_FR } from '../../i18n/vocab/theories';
 
 export async function getStaticPaths() {
   return (await getCollection('mechanisms')).map((m) => ({ params: { id: m.id }, props: { m } }));
 }
-const { m } = Astro.props as { m: Mechanism };
+const { m: mEn } = Astro.props as { m: Mechanism };
 const lang = getLang(Astro);
+const m = (await localizer(lang))(mEn);
 const T = tr(lang);
 const LV = vocab(lang, LEVELS, LEVELS_FR);
-const { Content } = await render(m);
-const users = (await getTheories()).filter((t) => t.data.mechanisms.some((x) => x.id === m.id));
+const { Content } = await render(m.tr?.body ? m.tr : mEn);
+const users = (await getTheories(lang)).filter((t) => t.data.mechanisms.some((x) => x.id === m.id));
 const refs = await resolveRefs(m.data.references);
 const treats = (await getCollection('treatments')).filter((t) => t.data.mechanisms.some((x) => x.id === m.id)).sort((a, b) => a.data.title.localeCompare(b.data.title));
 const measures = (await getCollection('instruments')).filter((i) => i.data.mechanisms.some((x) => x.id === m.id)).sort((a, b) => a.data.title.localeCompare(b.data.title));
 const conds = (await getCollection('conditions')).filter((c) => c.data.mechanisms.some((x) => x.id === m.id)).sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
-<Base title={m.data.title} description={m.data.summary}>
+<Base title={m.data.title} description={m.data.summary} translated={m.translated} translationReview={m.tr?.data.review} translationStale={m.stale}>
   <p class="muted" style="margin:0"><a href={url('mechanisms/')}>{ui(lang, 'sub.mechanisms')}</a></p>
   <h1>{m.data.title}</h1>
   <p class="lede">{m.data.summary}</p>

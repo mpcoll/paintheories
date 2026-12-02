@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getTheories, getReferences, theoryRecord, cite, url } from '../../lib/data';
+import { getTheories, getMechanisms, getReferences, theoryRecord, cite, url } from '../../lib/data';
 import { KINDS, DOMAINS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS } from '../../data/taxonomy';
 import { getLang, tr, vocab } from '../../i18n';
 import * as FR from '../../i18n/vocab/theories';
@@ -28,8 +28,8 @@ const i18n = {
   seeFindings: T('See findings →', 'Voir les résultats →'),
 };
 
-const theories = (await getTheories()).map(theoryRecord);
-const mechanisms = Object.fromEntries((await getCollection('mechanisms')).map((m) => [m.id, { title: m.data.title, url: url(`mechanisms/${m.id}/`) }]));
+const theories = (await getTheories(getLang(Astro))).map(theoryRecord);
+const mechanisms = Object.fromEntries((await getMechanisms(getLang(Astro))).map((m) => [m.id, { title: m.data.title, url: url(`mechanisms/${m.id}/`) }]));
 const refs = Object.fromEntries((await getReferences()).map((r) => [r.id, cite(r)]));
 const payload = {
   theories, mechanisms, refs, refUrl: url('references/'),

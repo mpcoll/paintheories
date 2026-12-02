@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getTheories, theoryRecord, url } from '../../lib/data';
+import { getTheories, getMechanisms, theoryRecord, url } from '../../lib/data';
 import { DOMAINS, DOMAIN_STYLE, RELATIONS } from '../../data/taxonomy';
 import MapFilters from '../../components/MapFilters.astro';
 import SizeToggle from '../../components/SizeToggle.astro';
@@ -15,9 +15,9 @@ const T = tr(lang);
 const D = vocab(lang, DOMAINS, DOMAINS_FR);
 const R = vocab(lang, RELATIONS, RELATIONS_FR);
 
-const theoryEntries = await getTheories();
+const theoryEntries = await getTheories(getLang(Astro));
 const theories = theoryEntries.map(theoryRecord);
-const mechanisms = (await getCollection('mechanisms')).map((m) => ({
+const mechanisms = (await getMechanisms(getLang(Astro))).map((m) => ({
   id: m.id,
   title: m.data.title,
   summary: m.data.summary,

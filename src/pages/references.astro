@@ -6,7 +6,7 @@ import { getLang, tr } from '../i18n';
 const lang = getLang(Astro);
 const T = tr(lang);
 const refs = await getReferences();
-const theories = await getTheories();
+const theories = await getTheories(getLang(Astro));
 const citedBy = (id: string) =>
   theories.filter((t) => [...t.data.foundational, ...t.data.keyReferences].some((r) => r.id === id));
 ---

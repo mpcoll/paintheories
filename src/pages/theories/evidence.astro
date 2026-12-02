@@ -14,7 +14,7 @@ const pl = (n: number, one: string, many: string) => (n > 1 ? many : one);
 const barLabel = (s: number, c: number, m: number) =>
   T(`${s} supporting, ${c} contradicting, ${m} mixed`, `${s} en appui, ${c} ${pl(c, 'contraire', 'contraires')}, ${m} ${pl(m, 'mitigé', 'mitigés')}`);
 
-const theories = await getTheories();
+const theories = await getTheories(getLang(Astro));
 const refs = new Map((await getReferences()).map((r) => [r.id, r]));
 const rows = theories
   .map((t) => {

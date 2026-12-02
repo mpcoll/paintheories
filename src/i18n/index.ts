@@ -37,6 +37,7 @@ const UI = {
     'review.stub': 'Stub: only the basic facts are filled in.', 'review.draft': 'Draft: not yet reviewed by a domain expert.',
     'review.report': 'Spotted an error?', 'review.reportLink': 'Report it on GitHub',
     'tr.draft': 'Translation: draft, not yet reviewed.',
+    'tr.stale': 'The English page has been updated since this translation was made.',
   },
   fr: {
     'nav.theories': 'Théories', 'nav.biology': 'Biologie', 'nav.conditions': 'Affections', 'nav.treatments': 'Traitements',
@@ -62,6 +63,7 @@ const UI = {
     'review.stub': 'Ébauche : seuls les faits de base sont présentés.', 'review.draft': 'Version préliminaire : pas encore révisée par une ou un spécialiste.',
     'review.report': 'Vous avez repéré une erreur?', 'review.reportLink': 'Signalez-la sur GitHub',
     'tr.draft': 'Traduction : version préliminaire, pas encore révisée.',
+    'tr.stale': 'La page anglaise a été mise à jour depuis cette traduction; consultez-la pour la version la plus récente.',
   },
 } as const;
 

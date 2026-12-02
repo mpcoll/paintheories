@@ -7,7 +7,7 @@ import { getLang, tr } from '../../i18n';
 
 const lang = getLang(Astro);
 const T = tr(lang);
-const theories = await getTheories();
+const theories = await getTheories(getLang(Astro));
 ---
 <Base title={T('Pain Theories', 'Théories de la douleur')} description={T('An open, structured map of scientific theories and models of pain.', 'Une carte ouverte et structurée des théories et modèles scientifiques de la douleur.')} translated={lang === 'fr'}>
   <section class="hero">

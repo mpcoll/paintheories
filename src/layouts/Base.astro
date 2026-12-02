@@ -12,6 +12,8 @@ interface Props {
   translated?: boolean;
   /** Review state of the translation, shown on French pages that are translated. */
   translationReview?: 'draft' | 'reviewed';
+  /** The English entry changed after the translation was made. */
+  translationStale?: boolean;
 }
 const {
   title,
@@ -19,6 +21,7 @@ const {
   searchable = true,
   translated = false,
   translationReview = 'draft',
+  translationStale = false,
 } = Astro.props;
 const lang = getLang(Astro);
 const other = lang === 'fr' ? 'en' : 'fr';
@@ -229,7 +232,7 @@ const biologySub: [string, string, boolean][] = [
     </header>
     <main class="wrap" data-pagefind-body={searchable ? '' : undefined}>
       {lang === 'fr' && !translated && <p class="tr-note" data-pagefind-ignore lang="fr">{L('tr.untranslated')}</p>}
-      {lang === 'fr' && translated && translationReview === 'draft' && <p class="tr-note" data-pagefind-ignore>{L('tr.draft')}</p>}
+      {lang === 'fr' && translated && (translationReview === 'draft' || translationStale) && <p class="tr-note" data-pagefind-ignore>{translationReview === 'draft' && L('tr.draft')}{translationStale && <> <a data-keep-lang href={enPath}>{L('tr.stale')}</a></>}</p>}
       <slot />
     </main>
     <footer class="site-footer">
