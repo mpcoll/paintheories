@@ -1,0 +1,17 @@
+{
+  "Injury": "Lésion",
+  "hidden state,": "état caché,",
+  "needs recovery": "doit se rétablir",
+  "indirect signals": "signaux indirects",
+  "Internal estimate": "Estimation interne",
+  "of the injury (POMDP)": "de la lésion (POMDP)",
+  "control": "contrôle",
+  "Tonic pain": "Douleur tonique",
+  "protect,": "protéger,",
+  "withhold actions": "retenir des actions",
+  "probing": "l’examen",
+  "reduces": "réduit",
+  "uncertainty": "l’incertitude",
+  "faulty inference": "inférence défaillante",
+  "Chronic pain": "Chronicisation"
+}
