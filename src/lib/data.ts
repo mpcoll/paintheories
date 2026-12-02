@@ -1,5 +1,7 @@
 import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 import { citationLabel } from '../scripts/remark-citations.mjs';
+import { localizer } from './translate';
+import type { Lang } from '../i18n';
 
 export type Theory = CollectionEntry<'theories'>;
 export type Reference = CollectionEntry<'references'>;
@@ -10,9 +12,19 @@ const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 /** Prefix an internal path with the site base (configured in astro.config.mjs). */
 export const url = (path = '') => BASE + path.replace(/^\//, '');
 
-export async function getTheories() {
+/** Theories in chronological order; with lang 'fr', text fields come from the French translations. */
+export async function getTheories(lang: Lang = 'en') {
   const all = await getCollection('theories');
-  return all.sort((a, b) => a.data.year - b.data.year || a.data.title.localeCompare(b.data.title));
+  const loc = await localizer(lang);
+  return all
+    .sort((a, b) => a.data.year - b.data.year || a.data.title.localeCompare(b.data.title))
+    .map((t) => loc(t) as Theory);
+}
+
+/** Mechanisms, localised like getTheories. */
+export async function getMechanisms(lang: Lang = 'en') {
+  const loc = await localizer(lang);
+  return (await getCollection('mechanisms')).map((m) => loc(m) as Mechanism);
 }
 
 export async function getReferences() {
