@@ -9,9 +9,16 @@ import { getLang, tr } from '../i18n';
 interface Props { theory: Theory }
 const { theory } = Astro.props;
 const svgs = import.meta.glob('../diagrams/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const svg = svgs[`../diagrams/${theory.id}.svg`];
+const lang = getLang(Astro);
+// French labels: src/diagrams/fr/<id>.json maps each English <text>/<tspan> string to its French version.
+const labels = import.meta.glob('../diagrams/fr/*.json', { import: 'default', eager: true }) as Record<string, Record<string, string>>;
+const map = lang === 'fr' ? labels[`../diagrams/fr/${theory.id}.json`] : undefined;
+const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const unesc = (x: string) => x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const raw = svgs[`../diagrams/${theory.id}.svg`];
+const svg = raw && map ? raw.replace(/(<(text|tspan)\b[^>]*>)([^<]+)(?=<)/g, (m, open, _tag, txt) => { const k = unesc(txt.trim()); return k in map ? open + txt.replace(txt.trim(), esc(map[k])) : m; }) : raw;
 const d = theory.data.diagram;
-const T = tr(getLang(Astro));
+const T = tr(lang);
 const after = d?.after.length ? ((await getEntries(d.after)) as Reference[]) : [];
 ---
 {svg && d && (
