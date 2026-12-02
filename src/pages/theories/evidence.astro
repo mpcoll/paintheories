@@ -2,7 +2,17 @@
 import Base from '../../layouts/Base.astro';
 import DomainBadge from '../../components/DomainBadge.astro';
 import { getTheories, getReferences, cite, url } from '../../lib/data';
-import { EVIDENCE_METHODS } from '../../data/taxonomy';
+import { EVIDENCE_METHODS, EVIDENCE_DIRECTIONS } from '../../data/taxonomy';
+import { getLang, tr, vocab } from '../../i18n';
+import { EVIDENCE_METHODS_FR, EVIDENCE_DIRECTIONS_FR } from '../../i18n/vocab/theories';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const M = vocab(lang, EVIDENCE_METHODS, EVIDENCE_METHODS_FR);
+const DIR = vocab(lang, EVIDENCE_DIRECTIONS, EVIDENCE_DIRECTIONS_FR);
+const pl = (n: number, one: string, many: string) => (n > 1 ? many : one);
+const barLabel = (s: number, c: number, m: number) =>
+  T(`${s} supporting, ${c} contradicting, ${m} mixed`, `${s} en appui, ${c} ${pl(c, 'contraire', 'contraires')}, ${m} ${pl(m, 'mitigé', 'mitigés')}`);
 
 const theories = await getTheories();
 const refs = new Map((await getReferences()).map((r) => [r.id, r]));
@@ -15,22 +25,22 @@ const rows = theories
 const maxTotal = Math.max(1, ...rows.map((r) => r.total));
 const findings = theories.flatMap((t) => t.data.evidence.map((e) => ({ t, e })));
 const icon = { supports: '✓', contradicts: '✕', mixed: '±' } as const;
-const dirLabel = { supports: 'Supports', contradicts: 'Contradicts', mixed: 'Mixed' } as const;
+const dirLabel = { supports: DIR('supports').label, contradicts: DIR('contradicts').label, mixed: DIR('mixed').label };
 const usedMethods = [...new Set(findings.map((f) => f.e.method).filter(Boolean))] as (keyof typeof EVIDENCE_METHODS)[];
 ---
 
-<Base title="Evidence" description="Key empirical findings supporting and contradicting pain theories, with links to the papers.">
+<Base title={T('Evidence', 'Données probantes')} description={T('Key empirical findings supporting and contradicting pain theories, with links to the papers.', 'Principaux résultats empiriques qui appuient ou contredisent les théories de la douleur, avec des liens vers les articles.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Evidence</p>
-    <h1>Key findings across theories</h1>
-    <p class="lede">{findings.length} empirical findings bearing on {rows.length} theories, each linked to the papers that report it. Use the table for the overall balance and the list to filter findings by theory, direction or study type.</p>
+    <p class="eyebrow">{T('Evidence', 'Données probantes')}</p>
+    <h1>{T('Key findings across theories', 'Résultats clés pour l’ensemble des théories')}</h1>
+    <p class="lede">{T(`${findings.length} empirical findings bearing on ${rows.length} theories, each linked to the papers that report it. Use the table for the overall balance and the list to filter findings by theory, direction or study type.`, `${findings.length} résultats empiriques portant sur ${rows.length} théories, chacun relié aux articles qui le rapportent. Consultez le tableau pour l’équilibre d’ensemble et la liste pour filtrer les résultats par théorie, par direction ou par type d’étude.`)}</p>
   </header>
 
-  <h2>Evidence balance</h2>
-  <p class="muted" style="font-size:.9rem;margin-top:0">Counts of key findings listed on each theory page. These are curated highlights, not a systematic review: a higher count means more is documented here, not that a theory is better supported.</p>
+  <h2>{T('Evidence balance', 'Équilibre des données probantes')}</h2>
+  <p class="muted" style="font-size:.9rem;margin-top:0">{T('Counts of key findings listed on each theory page. These are curated highlights, not a systematic review: a higher count means more is documented here, not that a theory is better supported.', 'Nombre de résultats clés présentés sur la page de chaque théorie. Il s’agit d’une sélection de faits saillants, et non d’une revue systématique : un nombre plus élevé signifie que davantage de résultats sont documentés ici, et non qu’une théorie est mieux appuyée.')}</p>
   <div class="table-wrap">
     <table class="balance">
-      <thead><tr><th>Theory</th><th style="text-align:right">✓ Supporting</th><th style="text-align:right">✕ Contradicting</th><th style="text-align:right">± Mixed</th><th style="min-width:180px">Balance</th></tr></thead>
+      <thead><tr><th>{T('Theory', 'Théorie')}</th><th style="text-align:right">✓ {T('Supporting', 'En appui')}</th><th style="text-align:right">✕ {T('Contradicting', 'Contraires')}</th><th style="text-align:right">± {T('Mixed', 'Mitigés')}</th><th style="min-width:180px">{T('Balance', 'Équilibre')}</th></tr></thead>
       <tbody>
         {rows.map((r) => (
           <tr>
@@ -39,7 +49,7 @@ const usedMethods = [...new Set(findings.map((f) => f.e.method).filter(Boolean))
             <td class="num">{r.c}</td>
             <td class="num">{r.m}</td>
             <td>
-              <div class="bar" role="img" aria-label={`${r.s} supporting, ${r.c} contradicting, ${r.m} mixed`} style={`width:${(r.total / maxTotal) * 100}%`}>
+              <div class="bar" role="img" aria-label={barLabel(r.s, r.c, r.m)} style={`width:${(r.total / maxTotal) * 100}%`}>
                 {r.s > 0 && <span class="seg s" style={`flex:${r.s}`} />}
                 {r.c > 0 && <span class="seg c" style={`flex:${r.c}`} />}
                 {r.m > 0 && <span class="seg m" style={`flex:${r.m}`} />}
@@ -51,21 +61,21 @@ const usedMethods = [...new Set(findings.map((f) => f.e.method).filter(Boolean))
     </table>
   </div>
 
-  <h2>All findings</h2>
+  <h2>{T('All findings', 'Tous les résultats')}</h2>
   <form class="filters" id="ev-filters" data-pagefind-ignore>
-    <label>Search<input type="search" name="q" placeholder="e.g. placebo, fibromyalgia, fMRI" /></label>
-    <label>Theory
-      <select name="theory"><option value="">All</option>{rows.map((r) => <option value={r.t.id}>{r.t.data.shortTitle ?? r.t.data.title}</option>)}</select>
+    <label>{T('Search', 'Recherche')}<input type="search" name="q" placeholder={T('e.g. placebo, fibromyalgia, fMRI', 'p. ex. placebo, Melzack')} /></label>
+    <label>{T('Theory', 'Théorie')}
+      <select name="theory"><option value="">{T('All', 'Toutes')}</option>{rows.map((r) => <option value={r.t.id}>{r.t.data.shortTitle ?? r.t.data.title}</option>)}</select>
     </label>
-    <label>Direction
-      <select name="direction"><option value="">All</option><option value="supports">Supports</option><option value="contradicts">Contradicts</option><option value="mixed">Mixed</option></select>
+    <label>{T('Direction', 'Direction')}
+      <select name="direction"><option value="">{T('All', 'Toutes')}</option><option value="supports">{dirLabel.supports}</option><option value="contradicts">{dirLabel.contradicts}</option><option value="mixed">{dirLabel.mixed}</option></select>
     </label>
-    <label>Study type
-      <select name="method"><option value="">All</option>{usedMethods.map((m) => <option value={m}>{EVIDENCE_METHODS[m].label}</option>)}</select>
+    <label>{T('Study type', 'Type d’étude')}
+      <select name="method"><option value="">{T('All', 'Tous')}</option>{usedMethods.map((m) => <option value={m}>{M(m).label}</option>)}</select>
     </label>
-    <button class="btn" type="reset">Clear</button>
+    <button class="btn" type="reset">{T('Clear', 'Effacer')}</button>
   </form>
-  <p class="muted" id="ev-count" aria-live="polite" style="font-size:.9rem"></p>
+  <p class="muted" id="ev-count" aria-live="polite" style="font-size:.9rem" data-tpl={T('{shown} of {total} findings shown', 'Résultats affichés : {shown} sur {total}')}></p>
 
   <ul class="ev-all">
     {findings.map(({ t, e }) => (
@@ -78,7 +88,7 @@ const usedMethods = [...new Set(findings.map((f) => f.e.method).filter(Boolean))
       >
         <span class="ev-badge" title={dirLabel[e.direction]}><span aria-hidden="true">{icon[e.direction]}</span><span class="sr">{dirLabel[e.direction]}</span></span>
         <div>
-          <p class="ev-theory"><a href={url(`theories/${t.id}/#key-findings`)}>{t.data.shortTitle ?? t.data.title}</a> · <span>{dirLabel[e.direction]}</span>{e.method && <> · {EVIDENCE_METHODS[e.method].label}</>}</p>
+          <p class="ev-theory"><a href={url(`theories/${t.id}/#key-findings`)}>{t.data.shortTitle ?? t.data.title}</a> · <span>{dirLabel[e.direction]}</span>{e.method && <> · {M(e.method).label}</>}</p>
           <p class="ev-text">{e.finding}</p>
           <p class="ev-refs">
             {e.refs.map((r) => {
@@ -91,7 +101,7 @@ const usedMethods = [...new Set(findings.map((f) => f.e.method).filter(Boolean))
     ))}
   </ul>
 
-  <p class="muted" style="font-size:.85rem">Download as <a href={url('data/evidence.csv')}>evidence.csv</a>.</p>
+  <p class="muted" style="font-size:.85rem">{T('Download as', 'Télécharger le fichier')} <a href={url('data/evidence.csv')}>evidence.csv</a>.</p>
 
   <style>
     .num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -131,7 +141,7 @@ const usedMethods = [...new Set(findings.map((f) => f.e.method).filter(Boolean))
         li.hidden = !ok;
         if (ok) n++;
       }
-      count.textContent = `${n} of ${items.length} findings shown`;
+      count.textContent = (count.dataset.tpl ?? '').replace('{shown}', String(n)).replace('{total}', String(items.length));
       const params = new URLSearchParams();
       for (const [k, v] of fd.entries()) if (v) params.set(k, String(v));
       history.replaceState(null, '', params.size ? `?${params}` : location.pathname);

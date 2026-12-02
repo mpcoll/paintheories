@@ -8,23 +8,30 @@
  * (or clicking "All") resets the group. State is mirrored in the URL (?kind=…&q=…).
  */
 import { KINDS, QUESTIONS } from '../data/taxonomy';
+import { getLang, tr, vocab } from '../i18n';
+import { KINDS_FR, QUESTIONS_FR } from '../i18n/vocab/theories';
 
 interface Props { counts?: { kinds: Record<string, number>; questions: Record<string, number> } }
 const { counts } = Astro.props;
+const lang = getLang(Astro);
+const T = tr(lang);
+const K = vocab(lang, KINDS, KINDS_FR);
+const Q = vocab(lang, QUESTIONS, QUESTIONS_FR);
 const groups = [
-  { key: 'kind', label: 'Type', vocab: KINDS, counts: counts?.kinds },
-  { key: 'q', label: 'Scope', vocab: QUESTIONS, counts: counts?.questions },
-] as const;
+  { key: 'kind', label: T('Type', 'Type'), aria: T('Filter by type', 'Filtrer par type'), all: T('All', 'Tous'), keys: Object.keys(KINDS), V: (k: string) => K(k as keyof typeof KINDS), counts: counts?.kinds },
+  { key: 'q', label: T('Scope', 'Portée'), aria: T('Filter by scope', 'Filtrer par portée'), all: T('All', 'Toutes'), keys: Object.keys(QUESTIONS), V: (k: string) => Q(k as keyof typeof QUESTIONS), counts: counts?.questions },
+];
+const status = { all: T('Showing all {total} entries', 'Toutes les entrées sont affichées ({total})'), some: T('Showing {shown} of {total} entries', 'Entrées affichées : {shown} sur {total}') };
 ---
 
-<div class="map-filters" data-pagefind-ignore>
+<div class="map-filters" data-pagefind-ignore data-all={status.all} data-some={status.some}>
   {groups.map((g) => (
-    <div class="mf-group" role="group" aria-label={`Filter by ${g.label.toLowerCase()}`} data-group={g.key}>
+    <div class="mf-group" role="group" aria-label={g.aria} data-group={g.key}>
       <span class="mf-label">{g.label}</span>
-      <button type="button" class="chip" data-value="" aria-pressed="true">All</button>
-      {Object.entries(g.vocab).map(([k, v]) => (
-        <button type="button" class="chip" data-value={k} aria-pressed="false" title={v.description}>
-          {v.label}{g.counts?.[k] !== undefined && <span class="n">{g.counts[k]}</span>}
+      <button type="button" class="chip" data-value="" aria-pressed="true">{g.all}</button>
+      {g.keys.map((k) => (
+        <button type="button" class="chip" data-value={k} aria-pressed="false" title={g.V(k).description}>
+          {g.V(k).label}{g.counts?.[k] !== undefined && <span class="n">{g.counts[k]}</span>}
         </button>
       ))}
     </div>
@@ -95,7 +102,8 @@ const groups = [
     // Let the map report how many entries match.
     window.addEventListener('mapfilter:count', (e) => {
       const { shown, total } = (e as CustomEvent).detail;
-      root.querySelector('.mf-status')!.textContent = shown === total ? `Showing all ${total} entries` : `Showing ${shown} of ${total} entries`;
+      const tpl = (shown === total ? root.dataset.all : root.dataset.some) ?? '';
+      root.querySelector('.mf-status')!.textContent = tpl.replace('{shown}', String(shown)).replace('{total}', String(total));
     });
 
     // Defer the first dispatch until listeners (map scripts) are registered.

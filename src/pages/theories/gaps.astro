@@ -4,6 +4,15 @@ import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
 import { getTheories, getReferences, cite, url } from '../../lib/data';
 import { DOMAINS, DOMAIN_STYLE, QUESTIONS, PAIN_TYPES } from '../../data/taxonomy';
+import { getLang, tr, vocab } from '../../i18n';
+import { DOMAINS_FR, QUESTIONS_FR, PAIN_TYPES_FR } from '../../i18n/vocab/theories';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const D = vocab(lang, DOMAINS, DOMAINS_FR);
+const Q = vocab(lang, QUESTIONS, QUESTIONS_FR);
+const P = vocab(lang, PAIN_TYPES, PAIN_TYPES_FR);
+const nFindings = (n: number) => T(`${n} findings`, `${n} ${n > 1 ? 'résultats' : 'résultat'}`);
 
 const theories = await getTheories();
 const byId = new Map(theories.map((t) => [t.id, t]));
@@ -27,34 +36,34 @@ const painTypeCounts = (Object.keys(PAIN_TYPES) as (keyof typeof PAIN_TYPES)[]).
 const name = (id: string) => byId.get(id)?.data.shortTitle ?? byId.get(id)?.data.title ?? id;
 ---
 
-<Base title="Gaps" description="Main open questions in pain theory, with competing testable predictions and studies that could decide between them.">
+<Base title={T('Gaps', 'Lacunes')} description={T('Main open questions in pain theory, with competing testable predictions and studies that could decide between them.', 'Principales questions ouvertes en théorie de la douleur, avec des prédictions vérifiables concurrentes et des études qui pourraient les départager.')} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Research agenda</p>
-    <h1>Gaps and testable predictions</h1>
-    <p class="lede">Open questions where theories on the map make competing predictions, with a study design that could decide between them. Below them is an automatic analysis of where the map's own evidence is thin.</p>
+    <p class="eyebrow">{T('Research agenda', 'Programme de recherche')}</p>
+    <h1>{T('Gaps and testable predictions', 'Lacunes et prédictions vérifiables')}</h1>
+    <p class="lede">{T("Open questions where theories on the map make competing predictions, with a study design that could decide between them. Below them is an automatic analysis of where the map's own evidence is thin.", 'Questions ouvertes pour lesquelles les théories de la carte font des prédictions concurrentes, chacune accompagnée d’un devis d’étude qui pourrait les départager. Elles sont suivies d’une analyse automatique des points où les données probantes de la carte elle-même sont minces.')}</p>
   </header>
 
-  <Notice>Predictions are derived by the map's editors from each theory's core claims; proponents might state them differently. These are proposals for discussion, not settled readings of the theories.</Notice>
+  <Notice>{T("Predictions are derived by the map's editors from each theory's core claims; proponents might state them differently. These are proposals for discussion, not settled readings of the theories.", 'Les prédictions sont dérivées par l’équipe éditoriale de la carte à partir des affirmations centrales de chaque théorie; les personnes qui défendent ces théories pourraient les formuler autrement. Il s’agit de propositions à discuter, et non de lectures arrêtées des théories.')}</Notice>
 
-  <nav class="toc card" aria-label="Open questions">
-    <p class="eyebrow" style="margin-bottom:.5rem">Main open questions</p>
+  <nav class="toc card" aria-label={T('Open questions', 'Questions ouvertes')}>
+    <p class="eyebrow" style="margin-bottom:.5rem">{T('Main open questions', 'Principales questions ouvertes')}</p>
     <ol>
       {gaps.map((g) => <li><a href={`#${g.id}`}>{g.data.title}</a></li>)}
-      <li><a href="#evidence-gaps">Where the evidence is thin (automatic analysis)</a></li>
+      <li><a href="#evidence-gaps">{T('Where the evidence is thin (automatic analysis)', 'Là où les données probantes sont minces (analyse automatique)')}</a></li>
     </ol>
   </nav>
 
   {rendered.map(({ g, Content }, i) => (
     <section class="gap" id={g.id}>
-      <p class="gap-num">Open question {i + 1}</p>
+      <p class="gap-num">{T('Open question', 'Question ouverte')} {i + 1}</p>
       <h2>{g.data.title}</h2>
       <p class="gap-sum">{g.data.summary}</p>
-      <div class="tags">{g.data.questions.map((q) => <span class="tag">{QUESTIONS[q].label}</span>)}</div>
+      <div class="tags">{g.data.questions.map((q) => <span class="tag">{Q(q).label}</span>)}</div>
 
-      <h3>Competing predictions</h3>
+      <h3>{T('Competing predictions', 'Prédictions concurrentes')}</h3>
       <div class="table-wrap">
         <table class="preds">
-          <thead><tr><th style="width:26%">Theory</th><th>Predicts</th></tr></thead>
+          <thead><tr><th style="width:26%">{T('Theory', 'Théorie')}</th><th>{T('Predicts', 'Prédit')}</th></tr></thead>
           <tbody>
             {g.data.predictions.map((p) => {
               const t = byId.get(p.theory.id)!;
@@ -74,11 +83,11 @@ const name = (id: string) => byId.get(id)?.data.shortTitle ?? byId.get(id)?.data
 
       <div class="test">
         <div class="card">
-          <h3>A study that could decide</h3>
+          <h3>{T('A study that could decide', 'Une étude qui pourrait trancher')}</h3>
           <p>{g.data.test.design}</p>
         </div>
         <div class="card">
-          <h3>What would be decisive</h3>
+          <h3>{T('What would be decisive', 'Ce qui serait décisif')}</h3>
           <p>{g.data.test.decisive}</p>
         </div>
       </div>
@@ -86,8 +95,8 @@ const name = (id: string) => byId.get(id)?.data.shortTitle ?? byId.get(id)?.data
       <div class="prose gap-body"><Content /></div>
 
       <p class="gap-actions">
-        <a class="btn" href={url(`theories/compare/?ids=${g.data.predictions.slice(0, 4).map((p) => p.theory.id).join(',')}`)}>Compare these theories</a>
-        <span class="muted gap-refs">Key papers: {g.data.references.map((r, j) => {
+        <a class="btn" href={url(`theories/compare/?ids=${g.data.predictions.slice(0, 4).map((p) => p.theory.id).join(',')}`)}>{T('Compare these theories', 'Comparer ces théories')}</a>
+        <span class="muted gap-refs">{T('Key papers:', 'Articles clés :')} {g.data.references.map((r, j) => {
           const ref = refs.get(r.id)!;
           return <>{j > 0 && ' · '}<a href={ref.data.doi ? `https://doi.org/${ref.data.doi}` : url(`references/#${r.id}`)} title={ref.data.title}>{cite(ref)}</a></>;
         })}</span>
@@ -96,24 +105,24 @@ const name = (id: string) => byId.get(id)?.data.shortTitle ?? byId.get(id)?.data
   ))}
 
   <section id="evidence-gaps" class="auto">
-    <p class="gap-num">Automatic analysis</p>
-    <h2>Where the evidence on this map is thin</h2>
-    <p class="muted" style="max-width:var(--measure)">Computed from the structured entries every time the site is built. It reflects what has been curated on this map, not the whole literature, but it points to theories and questions that deserve attention.</p>
+    <p class="gap-num">{T('Automatic analysis', 'Analyse automatique')}</p>
+    <h2>{T('Where the evidence on this map is thin', 'Là où les données probantes de cette carte sont minces')}</h2>
+    <p class="muted" style="max-width:var(--measure)">{T('Computed from the structured entries every time the site is built. It reflects what has been curated on this map, not the whole literature, but it points to theories and questions that deserve attention.', 'Calculée à partir des entrées structurées chaque fois que le site est généré. Elle reflète ce qui a été répertorié sur cette carte, et non l’ensemble de la littérature, mais elle signale des théories et des questions qui méritent l’attention.')}</p>
 
-    <h3>Coverage: which questions each domain addresses</h3>
-    <p class="muted" style="font-size:.9rem;margin-top:0">Number of theories in each domain that address each question. Empty and near-empty cells are candidate gaps in theory, not just in evidence.</p>
+    <h3>{T('Coverage: which questions each domain addresses', 'Couverture : les questions abordées par chaque domaine')}</h3>
+    <p class="muted" style="font-size:.9rem;margin-top:0">{T('Number of theories in each domain that address each question. Empty and near-empty cells are candidate gaps in theory, not just in evidence.', 'Nombre de théories de chaque domaine qui abordent chaque question. Les cellules vides ou presque vides signalent des lacunes possibles sur le plan théorique, et pas seulement sur le plan des données probantes.')}</p>
     <div class="table-wrap">
       <table class="heat">
-        <thead><tr><th>Question</th>{domains.map((d) => <th><span class={`dom dom-${d}`} aria-hidden="true">{DOMAIN_STYLE[d].symbol}</span> {DOMAINS[d].label}</th>)}</tr></thead>
+        <thead><tr><th>{T('Question', 'Question')}</th>{domains.map((d) => <th><span class={`dom dom-${d}`} aria-hidden="true">{DOMAIN_STYLE[d].symbol}</span> {D(d).label}</th>)}</tr></thead>
         <tbody>
           {questions.map((q) => (
             <tr>
-              <th scope="row">{QUESTIONS[q].label}</th>
+              <th scope="row">{Q(q).label}</th>
               {domains.map((d) => {
                 const list = cell(q, d);
                 const pct = list.length ? 10 + Math.round((list.length / maxCell) * 60) : 0;
                 return (
-                  <td class={list.length === 0 ? 'zero' : ''} style={list.length ? `background: color-mix(in srgb, var(--d1) ${pct}%, var(--surface))` : ''} title={list.map((t) => t.data.title).join(', ') || 'No theories'}>
+                  <td class={list.length === 0 ? 'zero' : ''} style={list.length ? `background: color-mix(in srgb, var(--d1) ${pct}%, var(--surface))` : ''} title={list.map((t) => t.data.title).join(', ') || T('No theories', 'Aucune théorie')}>
                     {list.length || '—'}
                   </td>
                 );
@@ -126,27 +135,27 @@ const name = (id: string) => byId.get(id)?.data.shortTitle ?? byId.get(id)?.data
 
     <div class="auto-grid">
       <div class="card">
-        <h3>No contradicting finding documented ({noContra.length})</h3>
-        <p class="muted">Either untested by critical studies or not yet curated. A theory that has never failed a test is not yet well tested.</p>
-        <ul class="tlist">{noContra.map((t) => <li><a href={url(`theories/${t.id}/#key-findings`)}>{name(t.id)}</a> <span class="muted">({t.data.evidence.length} findings)</span></li>)}</ul>
+        <h3>{T('No contradicting finding documented', 'Aucun résultat contraire documenté')} ({noContra.length})</h3>
+        <p class="muted">{T('Either untested by critical studies or not yet curated. A theory that has never failed a test is not yet well tested.', 'Ces théories n’ont pas encore été soumises à des études critiques, ou ces études n’ont pas encore été répertoriées ici. Une théorie qui n’a jamais échoué à un test n’est pas encore bien testée.')}</p>
+        <ul class="tlist">{noContra.map((t) => <li><a href={url(`theories/${t.id}/#key-findings`)}>{name(t.id)}</a> <span class="muted">({nFindings(t.data.evidence.length)})</span></li>)}</ul>
       </div>
       <div class="card">
-        <h3>No clinical, longitudinal or trial evidence ({labOnly.length})</h3>
-        <p class="muted">All documented findings come from laboratory, animal, imaging, genetic or modelling studies, so the theory's relevance to people with pain is untested here.</p>
-        <ul class="tlist">{labOnly.map((t) => <li><span class={`dom dom-${t.data.domain}`} title={DOMAINS[t.data.domain].label} aria-label={DOMAINS[t.data.domain].label}>{DOMAIN_STYLE[t.data.domain].symbol}</span> <a href={url(`theories/${t.id}/#key-findings`)}>{name(t.id)}</a></li>)}</ul>
+        <h3>{T('No clinical, longitudinal or trial evidence', 'Aucune donnée clinique, longitudinale ou issue d’essais')} ({labOnly.length})</h3>
+        <p class="muted">{T("All documented findings come from laboratory, animal, imaging, genetic or modelling studies, so the theory's relevance to people with pain is untested here.", 'Tous les résultats documentés proviennent d’études en laboratoire, chez l’animal, en imagerie, en génétique ou en modélisation; la pertinence de la théorie pour les personnes qui ont de la douleur n’est donc pas vérifiée ici.')}</p>
+        <ul class="tlist">{labOnly.map((t) => <li><span class={`dom dom-${t.data.domain}`} title={D(t.data.domain).label} aria-label={D(t.data.domain).label}>{DOMAIN_STYLE[t.data.domain].symbol}</span> <a href={url(`theories/${t.id}/#key-findings`)}>{name(t.id)}</a></li>)}</ul>
       </div>
       <div class="card">
-        <h3>Thin evidence base ({thin.length})</h3>
-        <p class="muted">Fewer than four documented findings.</p>
+        <h3>{T('Thin evidence base', 'Données probantes minces')} ({thin.length})</h3>
+        <p class="muted">{T('Fewer than four documented findings.', 'Moins de quatre résultats documentés.')}</p>
         <ul class="tlist">{thin.map((t) => <li><a href={url(`theories/${t.id}/#key-findings`)}>{name(t.id)}</a> <span class="muted">({t.data.evidence.length})</span></li>)}</ul>
-        <h3 style="margin-top:1.25rem">Pain types addressed</h3>
-        <p class="muted">Number of theories addressing each type. Few theories are specific to nociceptive, neuropathic or nociplastic pain.</p>
-        <ul class="tlist">{painTypeCounts.map(({ p, n }) => <li>{PAIN_TYPES[p].label}: <strong>{n}</strong></li>)}</ul>
+        <h3 style="margin-top:1.25rem">{T('Pain types addressed', 'Types de douleur abordés')}</h3>
+        <p class="muted">{T('Number of theories addressing each type. Few theories are specific to nociceptive, neuropathic or nociplastic pain.', 'Nombre de théories qui abordent chaque type. Peu de théories sont propres à la douleur nociceptive, neuropathique ou nociplastique.')}</p>
+        <ul class="tlist">{painTypeCounts.map(({ p, n }) => <li>{P(p).label}{T(':', ' :')} <strong>{n}</strong></li>)}</ul>
       </div>
     </div>
   </section>
 
-  <p class="muted" style="font-size:.85rem;margin-top:2rem">Download the open questions as <a href={url('data/gaps.json')}>gaps.json</a>. Suggestions for new open questions are welcome on <a href="https://github.com/mpcoll/paintheories/issues">GitHub</a>.</p>
+  <p class="muted" style="font-size:.85rem;margin-top:2rem">{T('Download the open questions as', 'Téléchargez les questions ouvertes dans le fichier')} <a href={url('data/gaps.json')}>gaps.json</a>. {T('Suggestions for new open questions are welcome on', 'Les suggestions de nouvelles questions ouvertes sont les bienvenues sur')} <a href="https://github.com/mpcoll/paintheories/issues">GitHub</a>.</p>
 
   <style>
     .toc ol { margin: 0; padding-left: 1.3rem; display: grid; gap: .3rem; }

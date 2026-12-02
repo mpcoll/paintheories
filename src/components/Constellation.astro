@@ -11,9 +11,17 @@ import { filterCounts } from '../lib/filters';
 import MapFilters from './MapFilters.astro';
 import SizeToggle from './SizeToggle.astro';
 import { computeMetrics, scales, fmt } from '../lib/metrics';
+import { getLang, tr, vocab, fmtNum } from '../i18n';
+import { DOMAINS_FR, DOMAIN_LINES_FR } from '../i18n/vocab/theories';
 
 interface Props { theories: Theory[] }
 const { theories } = Astro.props;
+const lang = getLang(Astro);
+const T = tr(lang);
+const D = vocab(lang, DOMAINS, DOMAINS_FR);
+const num = (n: number) => (lang === 'fr' ? fmtNum(lang, n) : fmt(n));
+const countTpl = { one: T('{n} theory →', '{n} théorie →'), many: T('{n} theories →', '{n} théories →'), some: T('{n} of {total} shown →', '{n} sur {total} affichées →') };
+const countText = (n: number) => (n === 1 ? countTpl.one : countTpl.many).replace('{n}', String(n));
 
 // Left gutter holds the domain labels for each band.
 const W = 1280, GUTTER = 200, PAD_L = GUTTER + 50, PAD_R = 110;
@@ -76,7 +84,7 @@ function shape(kind: string, cx: number, cy: number) {
 const ticks = tickYears(minY, maxY);
 const metrics = computeMetrics(theories);
 const { out: SC, maxC, maxI } = scales(metrics);
-const LABEL_LINES: Record<keyof typeof DOMAINS, string[]> = {
+const LABEL_LINES: Record<keyof typeof DOMAINS, string[]> = lang === 'fr' ? DOMAIN_LINES_FR : {
   neurobiological: ['Neurobiological'],
   cognitive: ['Cognitive &', 'computational'],
   psychosocial: ['Behavioural &', 'psychosocial'],
@@ -85,35 +93,35 @@ const LABEL_LINES: Record<keyof typeof DOMAINS, string[]> = {
 };
 ---
 
-<figure class="constellation">
+<figure class="constellation" data-one={countTpl.one} data-many={countTpl.many} data-some={countTpl.some}>
   <MapFilters counts={filterCounts(theories)} />
   <SizeToggle maxCitations={maxC} maxInfluence={maxI} />
   <figcaption class="cap">
-    <ul class="legend dom-legend" aria-label="Domains">
-      {allDomains.map((d) => <li><span class={`sym dom-${d}`} aria-hidden="true">{DOMAIN_STYLE[d].symbol}</span>{DOMAINS[d].label}</li>)}
+    <ul class="legend dom-legend" aria-label={T('Domains', 'Domaines')}>
+      {allDomains.map((d) => <li><span class={`sym dom-${d}`} aria-hidden="true">{DOMAIN_STYLE[d].symbol}</span>{D(d).label}</li>)}
     </ul>
-    <ul class="legend" aria-label="Relation types">
-      <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="2" /></svg>builds on / extends</li>
-      <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" /></svg>challenges</li>
-      <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round" /></svg>integrates / related to</li>
-      <li class="muted">Hover a theory to highlight its links</li>
+    <ul class="legend" aria-label={T('Relation types', 'Types de relations')}>
+      <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="2" /></svg>{T('builds on / extends', 's’appuie sur / prolonge')}</li>
+      <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" /></svg>{T('challenges', 'conteste')}</li>
+      <li><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round" /></svg>{T('integrates / related to', 'intègre / en lien avec')}</li>
+      <li class="muted">{T('Hover a theory to highlight its links', 'Survolez une théorie pour mettre ses liens en évidence')}</li>
     </ul>
-    <span class="hint">Swipe to see the full timeline →</span>
+    <span class="hint">{T('Swipe to see the full timeline →', 'Balayez pour voir toute la chronologie →')}</span>
   </figcaption>
   <div class="scroll">
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="const-title">
-    <title id="const-title">All theories on the map, positioned by year of proposal and domain, with lines showing relations between them.</title>
+    <title id="const-title">{T('All theories on the map, positioned by year of proposal and domain, with lines showing relations between them.', 'Toutes les théories de la carte, placées selon leur année de proposition et leur domaine, avec des lignes indiquant les relations entre elles.')}</title>
     {bands.map((b) => {
       const st = DOMAIN_STYLE[b.d];
       const lines = LABEL_LINES[b.d];
       return (
         <a href={url(`theories/all/?domain=${b.d}`)} class="band-group">
-          <title>{`${DOMAINS[b.d].label}: ${DOMAINS[b.d].description}`}</title>
+          <title>{T(`${D(b.d).label}: ${D(b.d).description}`, `${D(b.d).label} : ${D(b.d).description}`)}</title>
           <rect class="band" x="0" y={b.y0} width={W} height={b.h} rx="10" style={`--bc: var(--d${st.slot})`} />
           <rect x="0" y={b.y0} width="5" height={b.h} rx="2.5" style={`fill: var(--d${st.slot})`} />
           <path d={shape(st.shape, 26, b.y0 + 24)} style={`fill: var(--d${st.slot})`} class="band-sym" />
           {lines.map((l, i) => <text class="band-label" x="44" y={b.y0 + 29 + i * 18}>{l}</text>)}
-          <text class="band-count" x="44" y={b.y0 + 31 + lines.length * 18} data-domain={b.d} data-total={b.count}>{b.count} {b.count === 1 ? 'theory' : 'theories'} →</text>
+          <text class="band-count" x="44" y={b.y0 + 31 + lines.length * 18} data-domain={b.d} data-total={b.count}>{countText(b.count)}</text>
         </a>
       );
     })}
@@ -133,7 +141,7 @@ const LABEL_LINES: Record<keyof typeof DOMAINS, string[]> = {
       return (
         <a href={url(`theories/${t.id}/`)} class="node" data-id={t.id} data-domain={t.data.domain} data-kind={t.data.kind} data-questions={t.data.questions.join(' ')}
           data-sc={SC.get(t.id)!.citations ?? ''} data-si={SC.get(t.id)!.influence}>
-          <title>{`${t.data.title} (${t.data.year}) — ${t.data.summary}\nCitations of founding work(s): ${metrics.get(t.id)!.citations === null ? 'unknown' : '≈ ' + fmt(metrics.get(t.id)!.citations!)} · Influence on this map: ${metrics.get(t.id)!.influence}`}</title>
+          <title>{`${t.data.title} (${t.data.year}) — ${t.data.summary}\n${T('Citations of founding work(s):', 'Citations des publications fondatrices :')} ${metrics.get(t.id)!.citations === null ? T('unknown', 'inconnues') : '≈ ' + num(metrics.get(t.id)!.citations!)} · ${T('Influence on this map:', 'Influence sur cette carte :')} ${metrics.get(t.id)!.influence}`}</title>
           <path d={shape(st.shape, p.x, p.y)} style={`fill: var(--d${st.slot})`} />
           <text x={p.x} y={p.y + 22} text-anchor="middle">{t.data.shortTitle ?? t.data.title}</text>
         </a>
@@ -211,7 +219,9 @@ const LABEL_LINES: Record<keyof typeof DOMAINS, string[]> = {
     document.querySelectorAll<SVGTextElement>('.constellation .band-count').forEach((el) => {
       const total = Number(el.dataset.total);
       const n = [...nodes].filter((x) => x.dataset.domain === el.dataset.domain && !x.classList.contains('off')).length;
-      el.textContent = n === total ? `${total} ${total === 1 ? 'theory' : 'theories'} →` : `${n} of ${total} shown →`;
+      const fig = el.closest<HTMLElement>('.constellation')!.dataset;
+      const tpl = n === total ? (total === 1 ? fig.one : fig.many) : fig.some;
+      el.textContent = (tpl ?? '').replace('{n}', String(n === total ? total : n)).replace('{total}', String(total));
     });
     window.dispatchEvent(new CustomEvent('mapfilter:count', { detail: { shown, total: nodes.length } }));
   });

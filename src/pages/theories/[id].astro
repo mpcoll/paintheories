@@ -8,6 +8,8 @@ import TheoryDiagram from '../../components/TheoryDiagram.astro';
 import { computeMetrics, fmt, CITATION_DATE } from '../../lib/metrics';
 import { getTheories, url, cite, formatReference, resolveRefs, type Theory, type Mechanism } from '../../lib/data';
 import { KINDS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS } from '../../data/taxonomy';
+import { getLang, tr, t as ui, vocab, fmtNum } from '../../i18n';
+import * as FR from '../../i18n/vocab/theories';
 
 export async function getStaticPaths() {
   const theories = await getTheories();
@@ -15,6 +17,15 @@ export async function getStaticPaths() {
 }
 
 const { theory, all } = Astro.props as { theory: Theory; all: Theory[] };
+const lang = getLang(Astro);
+const T = tr(lang);
+const K = vocab(lang, KINDS, FR.KINDS_FR);
+const LV = vocab(lang, LEVELS, FR.LEVELS_FR);
+const Q = vocab(lang, QUESTIONS, FR.QUESTIONS_FR);
+const PT = vocab(lang, PAIN_TYPES, FR.PAIN_TYPES_FR);
+const ST = vocab(lang, STATUSES, FR.STATUSES_FR);
+const REL = vocab(lang, RELATIONS, FR.RELATIONS_FR);
+const num = (n: number) => (lang === 'fr' ? fmtNum(lang, n) : fmt(n));
 const d = theory.data;
 const { Content } = await render(theory);
 const byId = new Map(all.map((t) => [t.id, t]));
@@ -41,35 +52,35 @@ const instrumentsLinked = (await getCollection('instruments')).filter((i) => i.d
 const treatmentsLinked = (await getCollection('treatments')).filter((t) => t.data.theories.some((x) => x.id === theory.id)).sort((a, b) => a.data.title.localeCompare(b.data.title));
 const imagingFindings = (await getCollection('imagingFindings')).filter((f) => f.data.theories.some((x) => x.id === theory.id)).sort((a, b) => a.data.year - b.data.year);
 const conditions = (await getCollection('conditions')).filter((c) => c.data.theories.some((x) => x.id === theory.id)).sort((a, b) => a.data.title.localeCompare(b.data.title));
-const reviewLabel = { stub: 'Stub — only the basic facts are filled in.', draft: 'Draft — not yet reviewed by a domain expert.', reviewed: '' }[d.review];
+const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.draft'), reviewed: '' }[d.review];
 ---
 
 <Base title={d.title} description={d.summary}>
-  <p class="crumbs"><a href={url('theories/')}>Pain Theories</a> / <a href={url('theories/all/')}>All theories</a> / {KINDS[d.kind].label}</p>
+  <p class="crumbs"><a href={url('theories/')}>{ui(lang, 'mod.theories')}</a> / <a href={url('theories/all/')}>{ui(lang, 'sub.allTheories')}</a> / {K(d.kind).label}</p>
   <div class="theory-hero">
   <header class={`theory-head d-${d.domain}`}>
     <p class="eyebrow">{d.year} · {d.proponents.slice(0, 3).join(', ')}{d.proponents.length > 3 ? ' et al.' : ''}</p>
     <h1>{d.title}</h1>
-    {d.aliases.length > 0 && <p class="aka">Also known as {d.aliases.join('; ')}</p>}
+    {d.aliases.length > 0 && <p class="aka">{T('Also known as', 'Aussi appelée')} {d.aliases.join('; ')}</p>}
     <p class="lede">{d.summary}</p>
     <div class="tags">
       <DomainBadge domain={d.domain} />
-      <span class="tag">{KINDS[d.kind].label}</span>
-      <span class="tag" title={STATUSES[d.status].description}>Status: {STATUSES[d.status].label}</span>
+      <span class="tag">{K(d.kind).label}</span>
+      <span class="tag" title={ST(d.status).description}>{T('Status:', 'Statut :')} {ST(d.status).label}</span>
     </div>
   </header>
   <TheoryDiagram theory={theory} />
   </div>
-  {reviewLabel && <div data-pagefind-ignore><Notice>{reviewLabel} Spotted an error? <a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>Report it on GitHub</a>.</Notice></div>}
+  {reviewLabel && <div data-pagefind-ignore><Notice>{`${reviewLabel} ${ui(lang, 'review.report')} `}<a href={`https://github.com/mpcoll/paintheories/issues/new?title=${encodeURIComponent('Correction: ' + d.title)}`}>{ui(lang, 'review.reportLink')}</a>.</Notice></div>}
 
   <div class="theory-layout">
     <article class={`prose article d-${d.domain}`}>
-      <h2>Core claims</h2>
+      <h2>{T('Core claims', 'Affirmations centrales')}</h2>
       <ol class="claims">{d.coreClaims.map((c) => <li>{c}</li>)}</ol>
       {
         d.predictions.length > 0 && (
           <>
-            <h2>Testable predictions</h2>
+            <h2>{T('Testable predictions', 'Prédictions vérifiables')}</h2>
             <ul class="claims">{d.predictions.map((p) => <li>{p}</li>)}</ul>
           </>
         )
@@ -77,35 +88,35 @@ const reviewLabel = { stub: 'Stub — only the basic facts are filled in.', draf
       <EvidenceTable evidence={d.evidence} />
       <Content />
 
-      <h2 id="references">References</h2>
-      <h3>Foundational</h3>
+      <h2 id="references">{T('References', 'Références')}</h2>
+      <h3>{T('Foundational', 'Publications fondatrices')}</h3>
       <ul class="refs">
         {foundational.map((r) => { const f = formatReference(r.data); return <li>{f.text} {f.doiUrl && <a class="doi" href={f.doiUrl}>DOI ↗</a>}</li>; })}
       </ul>
       {keyRefs.length > 0 && <>
-        <h3>Reviews, tests and critiques</h3>
+        <h3>{T('Reviews, tests and critiques', 'Revues, mises à l’épreuve et critiques')}</h3>
         <ul class="refs">
           {keyRefs.map((r) => { const f = formatReference(r.data); return <li>{f.text} {f.doiUrl && <a class="doi" href={f.doiUrl}>DOI ↗</a>}</li>; })}
         </ul>
       </>}
-      <p class="muted" style="font-size:.85rem">Last updated {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/theories/${theory.id}.md`}>View source</a></p>
+      <p class="muted" style="font-size:.85rem">{T('Last updated', 'Dernière mise à jour :')} {d.updated.toISOString().slice(0, 10)} · <a href={`https://github.com/mpcoll/paintheories/blob/main/src/content/theories/${theory.id}.md`}>{T('View source', 'Voir la source')}</a></p>
     </article>
 
     <aside class="side" data-pagefind-ignore>
       <section class="card">
-        <h2>At a glance</h2>
+        <h2>{T('At a glance', 'En bref')}</h2>
         <dl class="facts">
-          <dt>Proposed</dt><dd>{d.year}</dd>
-          <dt>Proponents</dt><dd>{d.proponents.join(', ')}</dd>
-          <dt>Levels</dt><dd>{d.levels.map((l) => LEVELS[l].label).join(', ')}</dd>
-          <dt>Explains</dt><dd>{d.questions.map((q) => QUESTIONS[q].label).join(' ')}</dd>
-          <dt>Pain types</dt><dd>{d.painTypes.map((p) => PAIN_TYPES[p].label).join(', ')}</dd>
-          <dt>Citations</dt>
-          <dd>{met.citations === null ? <span class="muted">Unknown (founding work not indexed)</span> : <>≈ {fmt(met.citations)}{met.known < met.total && <span class="muted"> ({met.known} of {met.total} works indexed)</span>}</>}
-            <span class="muted cit-src">Founding publications, all fields · OpenAlex, {CITATION_DATE}</span></dd>
-          <dt>Influence</dt>
-          <dd>{met.influence} {met.influence === 1 ? 'theory relates' : 'theories relate'} to it on this map</dd>
-          <dt>Key papers</dt>
+          <dt>{T('Proposed', 'Proposée en')}</dt><dd>{d.year}</dd>
+          <dt>{T('Proponents', 'Proposée par')}</dt><dd>{d.proponents.join(', ')}</dd>
+          <dt>{T('Levels', 'Niveaux')}</dt><dd>{d.levels.map((l) => LV(l).label).join(', ')}</dd>
+          <dt>{T('Explains', 'Explique')}</dt><dd>{d.questions.map((q) => Q(q).label).join(' ')}</dd>
+          <dt>{T('Pain types', 'Types de douleur')}</dt><dd>{d.painTypes.map((p) => PT(p).label).join(', ')}</dd>
+          <dt>{T('Citations', 'Citations')}</dt>
+          <dd>{met.citations === null ? <span class="muted">{T('Unknown (founding work not indexed)', 'Inconnu (publication fondatrice non indexée)')}</span> : <>≈ {num(met.citations)}{met.known < met.total && <span class="muted"> ({T(`${met.known} of ${met.total} works indexed`, `${met.known} publications indexées sur ${met.total}`)})</span>}</>}
+            <span class="muted cit-src">{T('Founding publications, all fields', 'Publications fondatrices, toutes disciplines')} · OpenAlex, {CITATION_DATE}</span></dd>
+          <dt>{T('Influence', 'Influence')}</dt>
+          <dd>{T(`${met.influence} ${met.influence === 1 ? 'theory relates' : 'theories relate'} to it on this map`, `${met.influence} ${met.influence > 1 ? 'théories y sont liées' : 'théorie y est liée'} sur cette carte`)}</dd>
+          <dt>{T('Key papers', 'Articles clés')}</dt>
           <dd class="keypapers">
             {foundational.map((r) => (
               <a href={r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${r.id}`)} title={r.data.title}>
@@ -117,72 +128,72 @@ const reviewLabel = { stub: 'Stub — only the basic facts are filled in.', draf
       </section>
       {(outgoing.length > 0 || incoming.length > 0) && (
         <section class="card">
-          <h2>Relations</h2>
+          <h2>{T('Relations', 'Relations')}</h2>
           <ul>
-            {outgoing.map((r) => <li><span class="rel-type">{RELATIONS[r.type].label}</span><a href={url(`theories/${r.other.id}/`)}>{r.other.data.shortTitle ?? r.other.data.title}</a>{r.note && <span class="note">{r.note}</span>}</li>)}
-            {incoming.map((r) => <li><span class="rel-type">{RELATIONS[r.type].inverse}</span><a href={url(`theories/${r.other.id}/`)}>{r.other.data.shortTitle ?? r.other.data.title}</a></li>)}
+            {outgoing.map((r) => <li><span class="rel-type">{REL(r.type).label}</span><a href={url(`theories/${r.other.id}/`)}>{r.other.data.shortTitle ?? r.other.data.title}</a>{r.note && <span class="note">{r.note}</span>}</li>)}
+            {incoming.map((r) => <li><span class="rel-type">{REL(r.type).inverse}</span><a href={url(`theories/${r.other.id}/`)}>{r.other.data.shortTitle ?? r.other.data.title}</a></li>)}
           </ul>
-          <a class="more" href={url(`theories/map/?focus=${theory.id}`)}>Show on map →</a>
+          <a class="more" href={url(`theories/map/?focus=${theory.id}`)}>{T('Show on map →', 'Voir sur la carte →')}</a>
         </section>
       )}
       {mechanisms.length > 0 && (
         <section class="card">
-          <h2>Mechanisms invoked</h2>
+          <h2>{T('Mechanisms invoked', 'Mécanismes invoqués')}</h2>
           <ul>{mechanisms.map((m) => <li><a href={url(`mechanisms/${m.id}/`)}>{m.data.title}</a></li>)}</ul>
         </section>
       )}
       {treatmentsLinked.length > 0 && (
         <section class="card">
-          <h2>Treatments it motivates</h2>
+          <h2>{T('Treatments it motivates', 'Traitements qui s’en inspirent')}</h2>
           <ul>{treatmentsLinked.map((t) => <li><a href={url(`treatments/${t.id}/`)}>{t.data.title}</a></li>)}</ul>
         </section>
       )}
       {historyLinked.length > 0 && (
         <section class="card">
-          <h2>In history</h2>
+          <h2>{T('In history', 'Dans l’histoire')}</h2>
           <ul>{historyLinked.map((e) => <li><a href={url(`history/#e-${e.id}`)}>{e.data.year}: {e.data.title}</a></li>)}</ul>
         </section>
       )}
       {debatesLinked.length > 0 && (
         <section class="card">
-          <h2>Philosophical questions</h2>
+          <h2>{T('Philosophical questions', 'Questions philosophiques')}</h2>
           <ul>{debatesLinked.map((d) => <li><a href={url(`philosophy/${d.id}/`)}>{d.data.title}</a></li>)}</ul>
         </section>
       )}
       {paradigmsLinked.length > 0 && (
         <section class="card">
-          <h2>Tested with paradigms</h2>
+          <h2>{T('Tested with paradigms', 'Paradigmes qui la mettent à l’épreuve')}</h2>
           <ul>{paradigmsLinked.map((p) => <li><a href={url(`assessment/paradigms/#p-${p.id}`)}>{p.data.name}</a></li>)}</ul>
         </section>
       )}
       {instrumentsLinked.length > 0 && (
         <section class="card">
-          <h2>Measured with</h2>
+          <h2>{T('Measured with', 'Instruments de mesure')}</h2>
           <ul>{instrumentsLinked.map((i) => <li><a href={url(`assessment/${i.id}/`)}>{i.data.title}</a></li>)}</ul>
         </section>
       )}
       {imagingFindings.length > 0 && (
         <section class="card">
-          <h2>Imaging findings</h2>
+          <h2>{T('Imaging findings', 'Résultats en imagerie')}</h2>
           <ul>{imagingFindings.map((f) => <li><a href={url(`biology/imaging/#f-${f.id}`)}>{f.data.year} · {f.data.title}</a></li>)}</ul>
         </section>
       )}
       {conditions.length > 0 && (
         <section class="card">
-          <h2>Conditions it addresses</h2>
+          <h2>{T('Conditions it addresses', 'Affections qu’elle aborde')}</h2>
           <ul>{conditions.map((c) => <li><a href={url(`conditions/${c.id}/`)}>{c.data.title}</a></li>)}</ul>
         </section>
       )}
       {openQuestions.length > 0 && (
         <section class="card">
-          <h2>Open questions</h2>
+          <h2>{T('Open questions', 'Questions ouvertes')}</h2>
           <ul>{openQuestions.map((g) => <li><a href={url(`theories/gaps/#${g.id}`)}>{g.data.title}</a></li>)}</ul>
         </section>
       )}
       <section class="card">
-        <h2>Compare</h2>
-        <p style="margin:0;font-size:.9rem;color:var(--ink-2)">See this theory side by side with others.</p>
-        <a class="more" href={url(`theories/compare/?ids=${theory.id}`)}>Open comparison →</a>
+        <h2>{T('Compare', 'Comparer')}</h2>
+        <p style="margin:0;font-size:.9rem;color:var(--ink-2)">{T('See this theory side by side with others.', 'Voir cette théorie côte à côte avec d’autres.')}</p>
+        <a class="more" href={url(`theories/compare/?ids=${theory.id}`)}>{T('Open comparison →', 'Ouvrir la comparaison →')}</a>
       </section>
     </aside>
   </div>

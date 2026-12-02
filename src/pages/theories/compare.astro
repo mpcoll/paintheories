@@ -3,21 +3,49 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { getTheories, getReferences, theoryRecord, cite, url } from '../../lib/data';
 import { KINDS, DOMAINS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS } from '../../data/taxonomy';
+import { getLang, tr, vocab } from '../../i18n';
+import * as FR from '../../i18n/vocab/theories';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+type VE = { label: string; description?: string; [k: string]: unknown };
+const loc = <V extends Record<string, VE>>(en: V, fr: Partial<Record<keyof V, VE>>) => {
+  const V = vocab(lang, en, fr);
+  return Object.fromEntries(Object.keys(en).map((k) => [k, V(k)]));
+};
+const i18n = {
+  theory: T('Theory', 'Théorie'),
+  rows: {
+    year: T('Year', 'Année'), proponents: T('Proponents', 'Proposée par'), summary: T('Summary', 'Résumé'), kind: T('Kind', 'Type'),
+    domain: T('Domain', 'Domaine'), status: T('Status', 'Statut'), levels: T('Levels', 'Niveaux'), questions: T('Questions', 'Questions'),
+    painTypes: T('Pain types', 'Types de douleur'), coreClaims: T('Core claims', 'Affirmations centrales'), predictions: T('Predictions', 'Prédictions'),
+    findings: T('Key findings', 'Résultats clés'), mechanisms: T('Mechanisms', 'Mécanismes'), relations: T('Relations', 'Relations'),
+    foundational: T('Foundational', 'Publications fondatrices'),
+  },
+  supporting: T('{n} supporting', '{n} en appui'),
+  contradicting: [T('{n} contradicting', '{n} contraire'), T('{n} contradicting', '{n} contraires')],
+  mixed: [T('{n} mixed', '{n} mitigé'), T('{n} mixed', '{n} mitigés')],
+  seeFindings: T('See findings →', 'Voir les résultats →'),
+};
 
 const theories = (await getTheories()).map(theoryRecord);
 const mechanisms = Object.fromEntries((await getCollection('mechanisms')).map((m) => [m.id, { title: m.data.title, url: url(`mechanisms/${m.id}/`) }]));
 const refs = Object.fromEntries((await getReferences()).map((r) => [r.id, cite(r)]));
 const payload = {
   theories, mechanisms, refs, refUrl: url('references/'),
-  vocab: { kind: KINDS, domain: DOMAINS, levels: LEVELS, questions: QUESTIONS, painTypes: PAIN_TYPES, status: STATUSES, relations: RELATIONS },
+  vocab: {
+    kind: loc(KINDS, FR.KINDS_FR), domain: loc(DOMAINS, FR.DOMAINS_FR), levels: loc(LEVELS, FR.LEVELS_FR), questions: loc(QUESTIONS, FR.QUESTIONS_FR),
+    painTypes: loc(PAIN_TYPES, FR.PAIN_TYPES_FR), status: loc(STATUSES, FR.STATUSES_FR), relations: loc(RELATIONS, FR.RELATIONS_FR),
+  },
+  i18n,
 };
 ---
 
-<Base title="Compare theories" description="Compare pain theories side by side." searchable={false}>
+<Base title={T('Compare theories', 'Comparer des théories')} description={T('Compare pain theories side by side.', 'Comparer des théories de la douleur côte à côte.')} searchable={false} translated={lang === 'fr'}>
   <header class="page-head">
-    <p class="eyebrow">Analyse</p>
-    <h1>Compare theories</h1>
-    <p class="lede">Choose two to four theories to see their claims, scope and evidence base side by side. The URL updates so a comparison can be shared.</p>
+    <p class="eyebrow">{T('Analyse', 'Analyse')}</p>
+    <h1>{T('Compare theories', 'Comparer des théories')}</h1>
+    <p class="lede">{T('Choose two to four theories to see their claims, scope and evidence base side by side. The URL updates so a comparison can be shared.', 'Choisissez de deux à quatre théories pour voir côte à côte leurs affirmations, leur portée et leurs données probantes. L’adresse URL se met à jour pour que la comparaison puisse être partagée.')}</p>
   </header>
 
   <div class="filters" id="pickers" data-pagefind-ignore></div>
@@ -25,7 +53,7 @@ const payload = {
   <div class="table-wrap" id="out" hidden>
     <table><thead></thead><tbody></tbody></table>
   </div>
-  <p class="muted" id="empty">Select at least one theory.</p>
+  <p class="muted" id="empty">{T('Select at least one theory.', 'Sélectionnez au moins une théorie.')}</p>
 
   <script type="application/json" id="cmp-data" set:html={JSON.stringify(payload)} />
 
@@ -39,6 +67,8 @@ const payload = {
 
   <script>
     const D = JSON.parse(document.getElementById('cmp-data')!.textContent!);
+    const L = D.i18n;
+    const R = L.rows;
     const byId = new Map<string, any>(D.theories.map((t: any) => [t.id, t]));
     const esc = (s: string) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
     const pickers = document.getElementById('pickers')!;
@@ -47,7 +77,7 @@ const payload = {
     const options = ['<option value="">—</option>', ...D.theories.map((t: any) => `<option value="${t.id}">${esc(t.title)} (${t.year})</option>`)].join('');
     for (let i = 0; i < N; i++) {
       const label = document.createElement('label');
-      label.innerHTML = `Theory ${i + 1}<select data-i="${i}">${options}</select>`;
+      label.innerHTML = `${esc(L.theory)} ${i + 1}<select data-i="${i}">${options}</select>`;
       pickers.append(label);
     }
     const selects = Array.from(pickers.querySelectorAll('select'));
@@ -70,28 +100,29 @@ const payload = {
       // Values shared by every selected theory are shown in bold.
       const shared = (f: string) => new Set<string>(chosen.length > 1 ? chosen[0][f].filter((k: string) => chosen.every((t) => t[f].includes(k))) : []);
       const rows: [string, (t: any) => string][] = [
-        ['Year', (t) => String(t.year)],
-        ['Proponents', (t) => esc(t.proponents.join(', '))],
-        ['Summary', (t) => esc(t.summary)],
-        ['Kind', (t) => esc(D.vocab.kind[t.kind].label)],
-        ['Domain', (t) => esc(D.vocab.domain[t.domain].label)],
-        ['Status', (t) => esc(D.vocab.status[t.status].label)],
-        ['Levels', (t) => vocabList('levels', t.levels, shared('levels'))],
-        ['Questions', (t) => vocabList('questions', t.questions, shared('questions'))],
-        ['Pain types', (t) => vocabList('painTypes', t.painTypes, shared('painTypes'))],
-        ['Core claims', (t) => list(t.coreClaims.map(esc))],
-        ['Predictions', (t) => list(t.predictions.map(esc))],
-        ['Key findings', (t) => {
+        [R.year, (t) => String(t.year)],
+        [R.proponents, (t) => esc(t.proponents.join(', '))],
+        [R.summary, (t) => esc(t.summary)],
+        [R.kind, (t) => esc(D.vocab.kind[t.kind].label)],
+        [R.domain, (t) => esc(D.vocab.domain[t.domain].label)],
+        [R.status, (t) => esc(D.vocab.status[t.status].label)],
+        [R.levels, (t) => vocabList('levels', t.levels, shared('levels'))],
+        [R.questions, (t) => vocabList('questions', t.questions, shared('questions'))],
+        [R.painTypes, (t) => vocabList('painTypes', t.painTypes, shared('painTypes'))],
+        [R.coreClaims, (t) => list(t.coreClaims.map(esc))],
+        [R.predictions, (t) => list(t.predictions.map(esc))],
+        [R.findings, (t) => {
           const n = (d: string) => t.evidence.filter((e: any) => e.direction === d).length;
-          return t.evidence.length ? `✓ ${n('supports')} supporting<br>✕ ${n('contradicts')} contradicting<br>± ${n('mixed')} mixed<br><a href="${t.url}#key-findings">See findings →</a>` : '<span class="muted">—</span>';
+          const fill = (tpl: string | string[], k: number) => (Array.isArray(tpl) ? tpl[k > 1 ? 1 : 0] : tpl).replace('{n}', String(k));
+          return t.evidence.length ? `✓ ${esc(fill(L.supporting, n('supports')))}<br>✕ ${esc(fill(L.contradicting, n('contradicts')))}<br>± ${esc(fill(L.mixed, n('mixed')))}<br><a href="${t.url}#key-findings">${esc(L.seeFindings)}</a>` : '<span class="muted">—</span>';
         }],
-        ['Mechanisms', (t) => list(t.mechanisms.map((m: string) => `<a href="${D.mechanisms[m].url}">${esc(D.mechanisms[m].title)}</a>`))],
-        ['Relations', (t) => list(t.relations.map((r: any) => `${esc(D.vocab.relations[r.type].label)} <a href="${byId.get(r.target).url}">${esc(byId.get(r.target).shortTitle)}</a>`))],
-        ['Foundational', (t) => list(t.foundational.map((r: string) => `<a href="${D.refUrl}#${r}">${esc(D.refs[r])}</a>`))],
+        [R.mechanisms, (t) => list(t.mechanisms.map((m: string) => `<a href="${D.mechanisms[m].url}">${esc(D.mechanisms[m].title)}</a>`))],
+        [R.relations, (t) => list(t.relations.map((r: any) => `${esc(D.vocab.relations[r.type].label)} <a href="${byId.get(r.target).url}">${esc(byId.get(r.target).shortTitle)}</a>`))],
+        [R.foundational, (t) => list(t.foundational.map((r: string) => `<a href="${D.refUrl}#${r}">${esc(D.refs[r])}</a>`))],
       ];
       out.querySelector('thead')!.innerHTML = `<tr><th></th>${chosen.map((t) => `<th><a href="${t.url}">${esc(t.title)}</a></th>`).join('')}</tr>`;
       out.querySelector('tbody')!.innerHTML = rows
-        .map(([label, f]) => `<tr><th scope="row">${label}</th>${chosen.map((t) => `<td>${f(t)}</td>`).join('')}</tr>`)
+        .map(([label, f]) => `<tr><th scope="row">${esc(label)}</th>${chosen.map((t) => `<td>${f(t)}</td>`).join('')}</tr>`)
         .join('');
     }
     selects.forEach((s) => s.addEventListener('change', render));
