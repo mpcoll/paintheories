@@ -1,0 +1,72 @@
+# French version: translation guide
+
+English is served at `/`, French at `/fr/`. Every page exists in both languages. A page without French
+content renders its English text under the French interface with a notice ("Cette page n'est pas encore
+traduite"). Links inside `/fr/` pages are rewritten to `/fr/...` after the build
+(`src/integrations/localize-links.mjs`); write links with `url()` as usual.
+
+## Variety and typography
+
+- Quebec French, following the OQLF (Banque de dépannage linguistique, Grand dictionnaire terminologique).
+- Non-breaking space before the colon and inside « guillemets »; no space before `;` `!` `?`.
+  `tr()`, `t()` and `vocab()` add the non-breaking spaces automatically, so type a normal space.
+- Sentence case in headings. Decimal comma in French prose (0,5); numbers computed in code use
+  `fmtNum(lang, n)`. Values quoted from a source keep the source's numbers.
+- Prefer epicene wording (« les personnes », « le personnel », « les spécialistes ») over doublets.
+- Abbreviations: keep the international acronym when the French literature uses it (fMRI → IRMf,
+  VAS → EVA, NRS → EN [échelle numérique], QST → QST, ICD-11 → CIM-11, IASP, IMMPACT, NICE, GRADE).
+
+## Mechanics
+
+- Language of a page: `const lang = getLang(Astro)` (from `src/i18n`). Inline strings:
+  `const T = tr(lang); T('English', 'Français')`.
+- Interface strings shared by many pages: `t(lang, key)` in `src/i18n/index.ts`.
+- Vocabularies: French labels in `src/i18n/vocab/<module>.ts` as partial maps keyed like the English
+  vocabulary; read with `const V = vocab(lang, ENGLISH_VOCAB, FRENCH_VOCAB); V(key).label`.
+- Client scripts: pass strings from the server in a JSON `<script type="application/json">` block or
+  `data-*` attributes; never hard-code English in a script.
+- A page whose own text is translated passes `translated` to `<Base>` (French draft notice shown until
+  reviewed). Entry content (titles, summaries, bodies of collection entries) is translated in waves.
+
+## What is not translated
+
+- Quotations of official texts are never translated by us. Use an official French version when the
+  issuing body publishes one (WHO CIM-11 French titles, IASP's French definition); otherwise keep the
+  original wording and add a translation marked « traduction libre, non officielle ».
+- Reference lists, citation labels, titles of works, names of instruments and their items.
+- The brand "Pain Knowledge".
+
+## Terminology (keep consistent)
+
+| English | Français |
+|---|---|
+| pain | douleur |
+| chronic pain / chronic primary pain | douleur chronique / douleur chronique primaire |
+| condition (pain condition) | affection (affection douloureuse) |
+| evidence | données probantes |
+| guideline | ligne directrice |
+| outcome / core outcome | résultat / résultat essentiel |
+| effect size / certainty | taille d'effet / certitude |
+| theory / model / framework | théorie / modèle / cadre |
+| gate control theory | théorie du portillon |
+| neuromatrix | neuromatrice |
+| mechanism | mécanisme |
+| nociceptor / nociception | nocicepteur / nociception |
+| nociceptive / neuropathic / nociplastic | nociceptive / neuropathique / nociplastique |
+| central / peripheral sensitization | sensibilisation centrale / périphérique |
+| allodynia / hyperalgesia | allodynie / hyperalgésie |
+| dorsal horn | corne dorsale |
+| descending modulation | modulation descendante |
+| fear-avoidance | peur-évitement |
+| catastrophizing | dramatisation (catastrophisme) |
+| placebo / nocebo | placebo / nocebo |
+| conditioned pain modulation | modulation conditionnée de la douleur |
+| temporal summation | sommation temporelle |
+| quantitative sensory testing | tests sensoriels quantitatifs (QST) |
+| threshold / tolerance | seuil / tolérance |
+| rating scale | échelle d'évaluation |
+| evoked potential | potentiel évoqué |
+| low back pain | lombalgie |
+| draft / reviewed | version préliminaire / révisé |
+| overview | survol |
+| open question / gap | question ouverte / lacune |

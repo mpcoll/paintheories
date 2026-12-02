@@ -2,6 +2,10 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/data';
+import { getLang, tr, t } from '../i18n';
+
+const lang = getLang(Astro);
+const T = tr(lang);
 
 const theories = await getCollection('theories');
 const mechanisms = await getCollection('mechanisms');
@@ -26,77 +30,77 @@ type Module = {
 };
 const modules: Module[] = [
   {
-    name: 'Pain Theories',
+    name: t(lang, 'mod.theories'),
     href: 'theories/',
     status: 'live',
-    blurb: 'Scientific theories and models of pain in a common format, linked to the mechanisms they invoke, the evidence for and against them, and the open questions they raise.',
-    stats: [`${theories.length} theories`, `${findings} key findings`, `${gaps.length} open questions`],
+    blurb: T('Scientific theories and models of pain in a common format, linked to the mechanisms they invoke, the evidence for and against them, and the open questions they raise.', 'Les théories et modèles scientifiques de la douleur présentés dans un format commun, reliés aux mécanismes qu’ils invoquent, aux données qui les appuient ou les contredisent et aux questions qu’ils laissent ouvertes.'),
+    stats: [T(`${theories.length} theories`, `${theories.length} théories`), T(`${findings} key findings`, `${findings} résultats clés`), T(`${gaps.length} open questions`, `${gaps.length} questions ouvertes`)],
     icon: 'M5 19 L11 7 L19 12 M5 19 L19 12',
   },
   {
-    name: 'Pain Biology',
+    name: t(lang, 'mod.biology'),
     href: 'biology/',
     status: 'early',
-    blurb: 'Pain circuits from the spinal cord to the cortex, shown in 3D in the Planum brain atlas, plus the mechanisms that theories invoke.',
-    stats: [`${circuitStations.length} circuit stations`, `${mechanisms.length} mechanisms`],
+    blurb: T('Pain circuits from the spinal cord to the cortex, shown in 3D in the Planum brain atlas, plus the mechanisms that theories invoke.', 'Les circuits de la douleur, de la moelle épinière au cortex, présentés en 3D dans l’atlas cérébral Planum, ainsi que les mécanismes invoqués par les théories.'),
+    stats: [T(`${circuitStations.length} circuit stations`, `${circuitStations.length} relais du circuit`), T(`${mechanisms.length} mechanisms`, `${mechanisms.length} mécanismes`)],
     icon: 'M12 3 C8 7 8 11 12 13 C16 15 16 19 12 21 M8 6 H16 M8 18 H16 M7 12 H17',
   },
   {
-    name: 'Pain Conditions',
+    name: t(lang, 'mod.conditions'),
     href: 'conditions/',
     status: 'early',
-    blurb: 'Chronic pain conditions classified three ways (traditional family, ICD-11 chronic pain codes and IASP mechanistic descriptors), with prevalence, criteria, mechanisms and the theories proposed to explain each.',
-    stats: [`${conditions.length} conditions`, 'ICD-11 MG30', 'nociceptive · neuropathic · nociplastic'],
+    blurb: T('Chronic pain conditions classified three ways (traditional family, ICD-11 chronic pain codes and IASP mechanistic descriptors), with prevalence, criteria, mechanisms and the theories proposed to explain each.', 'Les affections douloureuses chroniques classées de trois façons (famille traditionnelle, codes de douleur chronique de la CIM-11 et descripteurs mécanistiques de l’IASP), avec leur prévalence, leurs critères, leurs mécanismes et les théories proposées pour les expliquer.'),
+    stats: [T(`${conditions.length} conditions`, `${conditions.length} affections`), T('ICD-11 MG30', 'CIM-11 MG30'), T('nociceptive · neuropathic · nociplastic', 'nociceptive · neuropathique · nociplastique')],
     icon: 'M4 6 H20 M4 12 H20 M4 18 H14',
   },
   {
-    name: 'Pain Treatments',
+    name: t(lang, 'mod.treatments'),
     href: 'treatments/',
     status: 'early',
-    blurb: 'Medicines, psychological, physical and interventional treatments: where they act, the size and certainty of their effects by condition, and what guidelines recommend.',
-    stats: [`${treatments.length} treatments`, 'evidence map', 'NICE · NeuPSIG · CDC · EULAR · ACP'],
+    blurb: T('Medicines, psychological, physical and interventional treatments: where they act, the size and certainty of their effects by condition, and what guidelines recommend.', 'Médicaments et traitements psychologiques, physiques et interventionnels : où ils agissent, l’ampleur et la certitude de leurs effets selon l’affection, et ce que recommandent les lignes directrices.'),
+    stats: [T(`${treatments.length} treatments`, `${treatments.length} traitements`), T('evidence map', 'carte des données probantes'), 'NICE · NeuPSIG · CDC · EULAR · ACP'],
     icon: 'M10 4 H14 V10 H20 V14 H14 V20 H10 V14 H4 V10 H10 Z',
   },
   {
-    name: 'Pain Assessment',
+    name: t(lang, 'mod.assessment'),
     href: 'assessment/',
     status: 'early',
-    blurb: 'Rating scales, questionnaires, observational scales, quantitative sensory testing and neurophysiology: what each measures, in whom, how well, and on what terms.',
-    stats: [`${instruments.length} instruments`, 'IMMPACT core outcomes', 'meaningful change'],
+    blurb: T('Rating scales, questionnaires, observational scales, quantitative sensory testing and neurophysiology: what each measures, in whom, how well, and on what terms.', 'Échelles d’évaluation, questionnaires, échelles d’observation, tests sensoriels quantitatifs, neurophysiologie et paradigmes expérimentaux : ce que chacun mesure, chez qui, avec quelle qualité et à quelles conditions.'),
+    stats: [T(`${instruments.length} instruments`, `${instruments.length} instruments`), T('IMMPACT core outcomes', 'résultats essentiels IMMPACT'), T('meaningful change', 'changement significatif')],
     icon: 'M4 20 V10 M10 20 V4 M16 20 V13 M22 20 H2',
   },
   {
-    name: 'Pain Philosophy',
+    name: t(lang, 'mod.philosophy'),
     href: 'philosophy/',
     status: 'early',
-    blurb: 'The questions under pain science: what pain is, whether it is bad, whether it can be known from outside, who can feel it, what we owe people in pain, and how traditions have understood it.',
-    stats: [`${debates.length} questions`, `${philCases.length} cases`, 'IASP definitions compared'],
+    blurb: T('The questions under pain science: what pain is, whether it is bad, whether it can be known from outside, who can feel it, what we owe people in pain, and how traditions have understood it.', 'Les questions qui sous-tendent la science de la douleur : ce qu’est la douleur, si elle est mauvaise, si on peut la connaître de l’extérieur, qui peut la ressentir, ce que nous devons aux personnes qui souffrent et comment les traditions l’ont comprise.'),
+    stats: [T(`${debates.length} questions`, `${debates.length} questions`), T(`${philCases.length} cases`, `${philCases.length} cas`), T('IASP definitions compared', 'définitions de l’IASP comparées')],
     icon: 'M12 3 A9 9 0 1 1 11.99 3 M9.5 9.5 A2.5 2.5 0 1 1 12 12 V14 M12 17 V17.5',
   },
   {
-    name: 'Pain History',
+    name: t(lang, 'mod.history'),
     href: 'history/',
     status: 'early',
-    blurb: 'How pain has been explained, treated, measured, organised and lived, from ancient remedies to the 2020 definition, with science and medicine next to religion, war, law, inequality and ethics.',
-    stats: [`${historyEvents.length} events`, `${historyPeople.length} people`, 'lane timeline'],
+    blurb: T('How pain has been explained, treated, measured, organised and lived, from ancient remedies to the 2020 definition, with science and medicine next to religion, war, law, inequality and ethics.', 'Comment la douleur a été expliquée, traitée, mesurée, organisée et vécue, des remèdes anciens à la définition de 2020, la science et la médecine côtoyant la religion, la guerre, le droit, les inégalités et l’éthique.'),
+    stats: [T(`${historyEvents.length} events`, `${historyEvents.length} événements`), T(`${historyPeople.length} people`, `${historyPeople.length} personnes`), T('lane timeline', 'chronologie par thèmes')],
     icon: 'M12 3 A9 9 0 1 1 11.99 3 M12 7 V12 L15.5 14',
   },
 ];
-const statusLabel = { live: 'Available', early: 'Early version', planned: 'Planned' };
+const statusLabel = { live: T('Available', 'Disponible'), early: T('Early version', 'Version préliminaire'), planned: T('Planned', 'Prévu') };
 ---
 
-<Base title="Pain Knowledge">
+<Base title="Pain Knowledge" translated={true}>
   <section class="hero">
-    <p class="eyebrow">An open portal on pain science</p>
+    <p class="eyebrow">{T('An open portal on pain science', 'Un portail ouvert sur la science de la douleur')}</p>
     <h1>Pain <em>Knowledge</em></h1>
-    <p class="lede">Structured, evidence-linked modules on pain: what pain is, how it works, and how to treat it. Every entry follows a common format, cites verified sources, and can be downloaded as open data.</p>
+    <p class="lede">{T('Structured, evidence-linked modules on pain: what pain is, how it works, and how to treat it. Every entry follows a common format, cites verified sources, and can be downloaded as open data.', 'Des modules structurés et appuyés sur les données probantes : ce qu’est la douleur, comment elle fonctionne et comment la traiter. Chaque fiche suit un format commun, cite des sources vérifiées et peut être téléchargée en données ouvertes.')}</p>
     <p class="cta">
-      <a class="btn btn-primary" href={url('theories/')}>Explore Pain Theories <span aria-hidden="true">→</span></a>
-      <a class="btn" href={url('search/')}>Search the portal</a>
+      <a class="btn btn-primary" href={url('theories/')}>{T('Explore Pain Theories', 'Explorer les théories de la douleur')} <span aria-hidden="true">→</span></a>
+      <a class="btn" href={url('search/')}>{T('Search the portal', 'Rechercher dans le portail')}</a>
     </p>
   </section>
 
-  <h2 class="sec">Modules</h2>
+  <h2 class="sec">{T('Modules', 'Modules')}</h2>
   <div class="modules">
     {modules.map((m) => {
       const Tag = m.href ? 'a' : 'div';
@@ -109,7 +113,7 @@ const statusLabel = { live: 'Available', early: 'Early version', planned: 'Plann
           <h3>{m.name}</h3>
           <p>{m.blurb}</p>
           {m.stats && <p class="mstats">{m.stats.join(' · ')}</p>}
-          {m.href && <span class="mlink">Open module →</span>}
+          {m.href && <span class="mlink">{T('Open module', 'Ouvrir le module')} →</span>}
         </Tag>
       );
     })}
