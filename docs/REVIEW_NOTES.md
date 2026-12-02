@@ -248,3 +248,11 @@ Replies to objections (batch r, 2026-12-01):
 - WHO ladder steps not listed (the source read does not name them). "Total pain" dated 1958 to 1967 after Clark.
 - Left out for lack of a readable source: the Jeffrey Lawson case details (candidates: J. R. Lawson 1986 letter in Birth, AAP 1987 "Neonatal anesthesia"), Purdue 2020 plea, IOM 2011 report, Huskisson 1974 VAS, Zimmermann 1983 guidelines.
 - Images: CC BY-SA and CC BY images (Saunders, St Christopher's, Wall, Melzack, Nobel diagram) keep their licences, credited and linked on each page; the site's CC BY licence covers text only.
+
+Antiquity to 1799 (batch a):
+- Approximate years where sources give only a century or period: Aristotle (-350), Herophilus and Erasistratus (-300), Roman remedies (50), Galen (150), Avicenna's pain types (1020), late-medieval devotion (1300), House of Wisdom (800), Salerno (1000 to 1299), judicial torture (1250 to 1750).
+- Contested, attributed in the text: opium in Sumerian and Ebers papyrus readings; Paracelsus "is thought to have invented" laudanum; Sushruta's date (about 600 BCE) from one surgical-history review; check against Indology sources.
+- Sources disagree on Galen's death (about 200 vs 216; 216 used, approx) and Paré's birth (1509 vs 1510; 1509 used, approx).
+- vincenot2025 contains errors (e.g. Galen's pain types, a Descartes quotation in the wrong work); used only where other sources agree. Wood 2015's "around 1656" for Stone's willow bark not used.
+- Left out: Sydenham and laudanum, Louis XIV's fistula (1686), dwale, Paré's phantom-limb date, Bentham as a person (no readable sources).
+- Haller has no portrait (Commons rate-limited the download).
