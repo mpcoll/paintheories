@@ -1,0 +1,9 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: IRM fonctionnelle (BOLD)
+  short: IRMf
+  measures: Variations de l’oxygénation sanguine qui suivent l’activité neuronale locale (la réponse hémodynamique).
+  strengths: Couverture du cerveau entier avec une résolution de l’ordre du millimètre; l’outil de base de l’imagerie de la douleur et des signatures multivariées.
+  limits: Lente et indirecte; la réponse hémodynamique accuse un retard de quelques secondes sur les événements neuronaux.
+  painUse: "Cartographie des réponses aux stimulus nocifs, modulation par les attentes ou l’attention, et signatures issues de l’apprentissage automatique."

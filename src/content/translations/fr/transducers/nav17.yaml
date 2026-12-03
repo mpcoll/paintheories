@@ -1,0 +1,6 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  kind: Canal sodique dépendant du voltage (SCN9A)
+  detects: Fixe le seuil de décharge
+  role: Amplifie les petites dépolarisations pour que les nocicepteurs atteignent leur seuil de décharge. Les mutations perte de fonction de SCN9A causent une incapacité congénitale à ressentir la douleur.

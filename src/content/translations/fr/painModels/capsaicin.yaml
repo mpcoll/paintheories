@@ -1,0 +1,14 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Capsaïcine
+  aliases:
+  - Capsaïcine intradermique
+  - Capsaïcine topique
+  - Modèle de la capsaïcine
+  summary: "La capsaïcine, la substance piquante des piments, injectée dans la peau ou appliquée sur celle-ci, provoque une douleur de brûlure, un érythème (flare) et des zones d’hyperalgésie primaire et secondaire. Le modèle humain classique de l’hyperalgésie neurogène et de la sensibilisation centrale."
+  durationNote: "Après une injection intradermique de 100 µg, l’hyperalgésie à la chaleur et à l’effleurement disparaissait en 1 à 2 h, alors que l’hyperalgésie aux stimulus ponctuels durait de 13 à 24 h."
+  procedure: "Une petite injection intradermique dans la face antérieure de l’avant-bras (des doses de 0,01 à 100 µg dans 10 µl ont été comparées) ou une application topique. Les zones d’érythème et d’hyperalgésie à la piqûre, à l’effleurement et à la chaleur sont cartographiées de l’extérieur vers l’intérieur, et la douleur est évaluée au fil du temps."
+  fibres: "L’injection produisait une douleur de brûlure intense et trois zones emboîtées dans la peau non lésée environnante. La plus grande (moyenne de 55 cm2) était hyperalgésique aux stimulus ponctuels; à l’intérieur se trouvaient une zone de sensibilité à l’effleurement doux (38 cm2) et une petite zone d’hyperalgésie à la chaleur (2 cm2). L’extension de l’hyperalgésie mécanique à distance de l’injection dépendait de l’activité neuronale, et non de substances algogènes transportées à partir du site."
+  strengths: "Hyperalgésie secondaire et allodynie fiables et dépendantes de la dose dans une peau saine, distinctes du site lésé, ce qui permet d’étudier les mécanismes de la sensibilisation centrale chez l’humain. L’ampleur et la durée de la douleur ainsi que l’étendue et la durée de l’hyperalgésie mécanique augmentent avec la dose."
+  limits: "La capsaïcine topique produit un érythème étendu difficile à distinguer de la lésion primaire, et l’ampleur et la durée des effets dépendent de la dose; les doses doivent donc être appariées d’une étude à l’autre."

@@ -1,0 +1,14 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Douleur ischémique (test du garrot à effort sous-maximal)
+  aliases:
+  - Test du garrot à effort sous-maximal
+  - Test de douleur au garrot
+  - SETT
+  summary: "La circulation sanguine de l’avant-bras est interrompue par un garrot et la personne fait travailler sa main, ce qui produit une douleur profonde qui s’accroît sur plusieurs minutes. Utilisé comme modèle de douleur musculaire tonique et comme stimulus conditionnant."
+  durationNote: "La douleur s’accroît sur plusieurs minutes; dans un protocole, elle était évaluée chaque minute jusqu’à un maximum de 30 min. La borne inférieure est un placement selon l’ordre de grandeur pour des essais plus courts, limités par la tolérance."
+  procedure: "Un garrot artériel placé sur le bras interrompt la circulation sanguine, puis la personne fait travailler les muscles de l’avant-bras. La douleur est évaluée à intervalles (par exemple chaque minute sur une EVA de 0 à 100) et additionnée, ou le temps toléré est noté."
+  fibres: "Tissu musculaire profond. L’adénosine endogène est considérée comme un médiateur important de la douleur dans l’ischémie; la théophylline, un antagoniste des récepteurs de l’adénosine, a réduit la somme des scores de douleur par rapport au placebo chez 19 volontaires."
+  strengths: "Un modèle de douleur musculaire endogène, tonique plutôt que bref. Avec les opioïdes, la douleur tonique de forte intensité est davantage atténuée que la douleur de courte durée; les modèles toniques sont donc informatifs dans les études d’analgésiques. Comme stimulus conditionnant hétérotopique, la douleur ischémique de l’avant-bras a relevé de la même façon les seuils de douleur à la pression sur les deux cuisses."
+  limits: "La façon dont l’exercice est effectué (durée et effort) influe fortement sur les cotes de douleur, et les cotes n’augmentent pas de façon linéaire avec le temps; les protocoles doivent donc être standardisés et comparés avec soin."

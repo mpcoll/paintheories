@@ -1,0 +1,9 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  target: "Intensité d’une douleur soutenue (tonique) sur plusieurs minutes, dans une perspective de douleur clinique."
+  development: "Modèle prédictif fondé sur la connectivité fonctionnelle dynamique du cerveau entier, entraîné sur des données d’IRMf recueillies pendant que les personnes participantes avaient sur la langue une sauce piquante riche en capsaïcine (douleur orofaciale tonique; étude d’entraînement de 19 personnes participantes), et choisi parmi des modèles candidats à l’aide de jeux de données d’entraînement et de validation."
+  validation: "A prédit les variations des cotes de douleur chez une même personne dans trois jeux de données indépendants (r = 0,47 à 0,64). Dans deux jeux de données cliniques (192 personnes participantes), il a prédit la sévérité de la douleur dorsale subaiguë et chronique (r = 0,56 à 0,57, selon la tâche) et a distingué les patientes et patients ayant une douleur dorsale chronique des témoins en bonne santé avec une exactitude de 71 à 73 %."
+  specificity: "A distingué la douleur tonique d’un goût amer aversif non douloureux et d’une odeur aversive avec une exactitude de 76 à 85 %. Les patrons de connectivité de la douleur tonique et de la douleur clinique étaient semblables et distincts de ceux de la douleur expérimentale phasique."
+  caveats: "Entraîné sur un seul modèle de douleur tonique (capsaïcine orale) et mis à l’épreuve en clinique uniquement dans la douleur dorsale, où les patientes et patients et les témoins ont été classés avec une exactitude de 71 à 73 %."
+  availabilityNote: "Selon la page des concepteurs (cocoanlab.github.io/tops et github.com/cocoanlab/tops), les poids du modèle sont partagés uniquement pour la recherche, dans le cadre d’une entente de confidentialité mutuelle; le code des tutoriels et les données de connectivité sont publics (GitHub, figshare)."

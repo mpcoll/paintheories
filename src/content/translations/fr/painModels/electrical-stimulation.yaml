@@ -1,0 +1,15 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Stimulation électrique
+  aliases:
+  - Stimulation électrique transcutanée
+  - Stimulation électrique intraépidermique
+  - IES
+  - Choc électrique
+  summary: "Un courant appliqué à travers la peau ou dans celle-ci excite directement les fibres nerveuses, avec une durée et une intensité précises. Les électrodes de surface recrutent aussi les grosses fibres; la stimulation intraépidermique de faible intensité active sélectivement les nocicepteurs Aδ."
+  durationNote: Des impulsions uniques produisent une douleur brève (placée à environ 1 s comme ordre de grandeur). Une stimulation transcutanée continue à 5 Hz a maintenu une douleur et des zones d’hyperalgésie stables pendant 2 h.
+  procedure: "La stimulation transcutanée classique utilise des électrodes de surface. La stimulation intraépidermique utilise une électrode-aiguille dont la pointe est insérée à environ 0,2 mm dans l’épiderme, à faible intensité (par exemple deux fois le seuil de perception). Dans un modèle de douleur et d’hyperalgésie évoquées électriquement, une stimulation transcutanée à forte densité de courant (5 Hz, environ 68 mA) a produit une douleur d’environ 5 sur 10 et des zones stables d’hyperalgésie à la piqûre (environ 44 cm2) et d’allodynie au toucher (environ 28 cm2) pendant 2 h. La stimulation du nerf sural ou tibial évoque le réflexe nociceptif de flexion, et de brefs chocs d’intensité graduée au bout des doigts évoquent une dilatation pupillaire et des déclarations de douleur graduées."
+  fibres: "Le courant excite directement les fibres plutôt que par leur stimulus naturel; les fibres qui répondent dépendent donc de l’électrode et de l’intensité. La stimulation transcutanée à deux fois le seuil sensoriel donnait une vitesse de conduction de 44 m/s (grosses fibres A). La stimulation intraépidermique donnait environ 15 m/s, comme la stimulation laser; à faible intensité, ses réponses étaient abolies par la dénervation à la capsaïcine et suivaient le blocage des fibres Aδ mais non celui des fibres Aβ; elle active donc sélectivement les nocicepteurs Aδ. Le réflexe de flexion RIII est porté par de petites afférences Aδ à seuil élevé."
+  strengths: "Contrôle exact de la durée et de l’intensité, avec une atteinte tissulaire minimale. L’électrode-aiguille intraépidermique est simple, ne nécessite aucun appareil particulier et ne provoque ni saignement ni brûlure. Le modèle à fort courant a permis de suivre le décours temporel des effets des médicaments analgésiques et antihyperalgésiques avec une haute résolution temporelle."
+  limits: "La stimulation de surface classique n’est pas sélective pour les nocicepteurs et coactive de grosses fibres non nociceptives. La stimulation intraépidermique n’est sélective qu’à faible intensité. Des afférences autres que les fibres Aδ nociceptives, provenant de la peau et des muscles, contribuent aussi au réflexe de flexion."

@@ -1,0 +1,12 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Nocicepteurs C peptidergiques
+  short: C (peptidergiques)
+  myelin: Amyéliniques
+  diameter: "0,2–1,5 µm"
+  velocity: "0,5–2 m/s"
+  threshold: Seuil élevé (nocif)
+  signals: "Deuxième douleur, lente, brûlante et mal localisée. La plupart répondent à plusieurs types de stimulus nocifs (polymodaux)."
+  markers: "Libèrent la substance P et le CGRP; expriment TrkA, le récepteur du NGF."
+  role: Principale entrée des neurones de projection de la lame I. Les peptides libérés agissent aussi en périphérie et contribuent à l’inflammation neurogène.

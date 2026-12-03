@@ -1,0 +1,11 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Synchronisation dans la bande gamma induite par laser
+  short: ERS gamma
+  target: "Intensité de la douleur chez une même personne et sensibilité à la douleur d’une personne à l’autre, pour de brefs stimulus laser nociceptifs."
+  development: "Il ne s’agit pas d’une carte de poids entraînée. Une caractéristique temps-fréquence de l’EEG de scalp aux électrodes centrales après des stimulus laser sur le dos de la main (de 60 à 85 Hz, de 180 à 260 ms après le stimulus, dans l’analyse principale), étudiée chez 96 personnes en bonne santé, avec des enregistrements chez le rat à titre de comparaison."
+  validation: "L’ERS gamma était corrélée aux cotes de douleur chez une même personne (r moyen = 0,16) et aussi d’une personne à l’autre (r = 0,24 pour la caractéristique prédéfinie; r = 0,29 pour un agrégat défini à partir des données), alors que les ondes N1, N2 et P2 ne suivaient la douleur que chez une même personne. Des études antérieures en MEG et en EEG associaient les oscillations gamma au-dessus de S1 à la perception de la douleur, y compris lorsque la saillance était réduite par la répétition."
+  specificity: "Chez 107 autres personnes, l’ERS gamma ne suivait pas les différences entre personnes dans les cotes d’intensité de stimulus auditifs, visuels ou somatosensoriels non nociceptifs également saillants."
+  caveats: "Les corrélations entre personnes sont modestes (r d’environ 0,2 à 0,3); c’est donc un marqueur de groupe, et non un test individuel. Les oscillations gamma au scalp sont vulnérables aux artéfacts musculaires et oculomoteurs, que les auteurs ont traités par des vérifications de la topographie et de l’électro-oculogramme. Mise à l’épreuve avec une brève chaleur laser chez des volontaires en bonne santé."
+  availabilityNote: Il n’y a pas de poids à partager; la caractéristique est définie dans la section des méthodes de l’article. Nous n’avons trouvé ni déclaration de disponibilité des données ni jeu de données public pour l’étude.

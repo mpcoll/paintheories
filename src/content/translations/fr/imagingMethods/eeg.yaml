@@ -1,0 +1,8 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Électroencéphalographie (EEG)
+  measures: Variations de tension au cuir chevelu produites par la somme des courants synaptiques de grandes populations de neurones corticaux.
+  strengths: "Précision temporelle de l’ordre de la milliseconde, faible coût et portabilité; permet de décomposer une réponse douloureuse en composantes précoces et tardives et en oscillations."
+  limits: "Faible résolution spatiale; les sources doivent être estimées (le problème inverse), et les sources profondes sont peu fiables."
+  painUse: "Potentiels évoqués par laser, synchronisés sur une brève chaleur nocive, et oscillations comme l’activité dans la bande gamma."

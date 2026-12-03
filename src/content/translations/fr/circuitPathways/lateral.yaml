@@ -1,0 +1,11 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Système spinothalamique latéral
+  summary: "De la corne dorsale, par le thalamus latéral, jusqu’au cortex somatosensoriel, à l’opercule pariétal et à l’insula postérieure. Associé à la dimension sensorielle-discriminative de la douleur, c’est-à-dire où elle se situe, quelle est son intensité et comment elle se ressent."
+  edges:
+  - note: "Des neurones de projection de la lame I et des lames plus profondes envoient des axones qui, pour la plupart, croisent la ligne médiane et montent jusqu’au tronc cérébral et au thalamus. Chez le rat, la plupart des neurones de projection de la lame I sont marqués à partir de cibles situées du côté opposé."
+  - note: "Le traçage antérograde chez le singe montre des terminaisons spinothalamiques dans les noyaux ventral postérolatéral (VPL) et ventral postéro-inférieur (VPI). Craig et ses collègues ont décrit un noyau ventromédian postérieur (VMpo) recevant des influx de la lame I, qu’ils ont proposé comme spécifique de la douleur et de la température."
+  - note: "Le traçage antérograde et rétrograde combiné chez le singe-écureuil montre que les neurones du VPL, du VPI et du noyau central latéral qui reçoivent des terminaisons spinothalamiques projettent vers l’aire de la main de S1."
+  - note: "Le traçage transneuronal de la moelle épinière jusqu’au cortex, en passant par le thalamus, marque le cortex somatosensoriel secondaire (SII) comme une cible corticale majeure du système spinothalamique."
+  - note: L’insula granulaire (postérieure) est une cible corticale majeure du système spinothalamique en traçage transneuronal. Craig et ses collègues ont proposé le VMpo comme son relais thalamique.

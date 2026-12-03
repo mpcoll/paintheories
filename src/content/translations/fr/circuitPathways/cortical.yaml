@@ -1,0 +1,12 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Intégration corticale et corticolimbique
+  summary: "Au-delà des premiers relais corticaux, les signaux nociceptifs sont intégrés dans l’insula, le cortex cingulaire et le cortex préfrontal. L’insula est interconnectée sur toute sa longueur et avec le cortex cingulaire antérieur; l’insula antérieure, l’amygdale et le cortex préfrontal médian projettent vers le noyau accumbens, et ces circuits corticolimbiques codent la valeur de la douleur et du soulagement et sont mis en cause dans la douleur chronique."
+  edges:
+  - note: "L’insula est interconnectée sur toute sa longueur. Chez l’humain, la stimulation intracérébrale montre que la plupart des connexions intra-insulaires sont réciproques, sans direction claire de l’arrière vers l’avant. Craig a proposé une progression de l’arrière vers l’avant dans la façon dont les signaux corporels sont représentés."
+  - note: "L’insula et le cortex cingulaire sont reliés réciproquement chez le singe, et l’insula antérieure et le cortex cingulaire antérieur sont coactivés comme un seul système fonctionnel en imagerie chez l’humain."
+  - note: "Le cortex préfrontal médian projette vers le noyau accumbens. L’activation de cette projection soulage la douleur dans un modèle de neuropathie chez le rat et, chez l’humain, une connectivité fonctionnelle plus forte entre l’accumbens et le cortex préfrontal médian prédit la transition vers la douleur dorsale chronique."
+  - note: "Le cortex préfrontal médian et l’amygdale sont reliés dans les deux sens; chez le singe, les connexions préfrontales les plus denses avec l’amygdale se trouvent dans les aires orbitofrontales postérieures et médianes postérieures, et les aires cingulaires 25 et 24 envoient plus de projections vers l’amygdale qu’elles n’en reçoivent."
+  - note: "L’amygdale basolatérale envoie une importante projection vers le striatum, y compris le striatum ventral et le noyau accumbens (traçage chez le rat)."
+  - note: "L’insula agranulaire et l’insula dysgranulaire ventrale (antérieure) projettent vers la coque et le striatum ventral médian chez le singe, tandis que l’insula granulaire projette vers le striatum dorsolatéral, sensorimoteur."

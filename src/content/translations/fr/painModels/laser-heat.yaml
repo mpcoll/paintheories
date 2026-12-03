@@ -1,0 +1,15 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Chaleur laser
+  aliases:
+  - Chaleur radiante
+  - Stimulation laser
+  - Laser CO2
+  - "Laser Nd:YAP"
+  summary: "De brèves impulsions de lumière laser infrarouge chauffent une petite zone de peau. Les stimulateurs laser peuvent activer sélectivement les nocicepteurs Aδ et C, et des impulsions intenses évoquent une double sensation, une douleur en piqûre puis une brûlure. C’est le stimulus de référence des potentiels évoqués par laser."
+  durationNote: Chaque impulsion dure quelques millisecondes et évoque une brève sensation de piqûre (Aδ) puis de brûlure (C). Placé à environ une seconde comme ordre de grandeur; les sources citées ne rapportent pas la durée des sensations.
+  procedure: "De brèves impulsions laser sont dirigées vers la peau, habituellement de la main ou de l’avant-bras. Les lasers utilisés en recherche sur la douleur comprennent les lasers CO2 (10 600 nm), thulium-YAG (2000 nm), néodyme-YAG (1064 nm), à semi-conducteur (par exemple 970 nm), à argon et à vapeur de cuivre; la correspondance entre la longueur d’onde et les propriétés thermiques de la peau détermine la façon dont le stimulateur chauffe le tissu. Pour enregistrer de façon fiable les réponses des fibres C, plus de 80 stimulus sont délivrés dans un petit territoire cutané."
+  fibres: "Les stimulateurs laser permettent d’activer sélectivement les nocicepteurs Aδ et C, et des méthodes particulières limitent l’activation aux seuls nocicepteurs C. Des impulsions intenses activent les deux à la fois, ce qui produit une douleur en piqûre liée aux Aδ suivie d’une sensation de brûlure prolongée liée aux C."
+  strengths: "La chaleur est délivrée sous forme de rayonnement plutôt que par une sonde appuyée sur la peau, et l’entrée est limitée aux nocicepteurs Aδ et C; les réponses cérébrales évoquées peuvent donc être attribuées aux afférences nociceptives. Avec des paramètres optimaux, les réponses des fibres C peuvent être détectées chez la plupart des personnes même lorsqu’elles sont précédées de réponses Aδ, ce qui importe pour évaluer la fonction des petites fibres."
+  limits: "De brèves impulsions modélisent la douleur phasique, et non la douleur continue. Les réponses évoquées ne sont pas spécifiques de la nociception; elles peuvent s’expliquer par une activité multimodale et somatosensorielle, et la partie multimodale est corrélée à la saillance du stimulus. Séparer les réponses C des réponses Aδ exige des paramètres de stimulation appropriés ou des méthodes qui évitent l’activation des Aδ."

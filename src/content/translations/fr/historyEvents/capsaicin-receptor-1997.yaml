@@ -1,0 +1,11 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  title: Le récepteur de la capsaïcine est cloné
+  summary: >-
+    Le laboratoire de David Julius a isolé, par clonage d’expression, un ADNc codant le récepteur de la capsaïcine à partir de neurones sensoriels. Le récepteur, nommé plus tard TRPV1, est un canal cationique non sélectif de la famille TRP qui est aussi activé par la chaleur dans la plage nociceptive, ce qui suggère qu’il transduit la chaleur douloureuse.
+  pages:
+    - label: Nocicepteurs et transducteurs
+  image:
+    alt: Modèle informatique du canal ionique TRPV1 inséré dans une bicouche lipidique.
+    caption: Modèle par homologie du canal TRPV1 dans une membrane cellulaire (rendu de 2008).

@@ -1,0 +1,13 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Solution saline hypertonique intramusculaire
+  aliases:
+  - Douleur musculaire par solution saline hypertonique
+  - Douleur musculaire induite par solution saline
+  summary: Une solution saline hypertonique administrée dans un muscle en bolus ou en perfusion continue produit une douleur musculaire profonde accompagnée d’une douleur projetée vers une région éloignée. Un modèle de référence de la douleur musculaire locale et projetée.
+  durationNote: "Après une injection unique dans l’infra-épineux, la douleur projetée durait environ 12 min; une perfusion continue maintient la douleur aussi longtemps qu’elle dure (20 min ou plus dans une étude en TEP). Les changements de sensibilité thermique dans la région de projection persistaient au-delà de la douleur pendant une période d’observation de 60 à 120 min."
+  procedure: "Une solution saline hypertonique (de 5 à 6 %) est injectée dans un muscle comme le tibial antérieur, le vaste latéral, l’infra-épineux ou l’érecteur du rachis lombaire, en bolus ou à l’aide d’une pompe à perfusion commandée par ordinateur. L’intensité de la douleur est évaluée au fil du temps sur une échelle visuelle analogique, et la personne participante dessine les zones de douleur locale et projetée."
+  fibres: "Tissu musculaire profond. La douleur est ressentie localement et projetée ailleurs, par exemple vers le bras à partir de l’infra-épineux; dans la région de projection, les seuils de détection du froid et du chaud augmentaient et restaient élevés pendant toute la période d’observation."
+  strengths: "Produit une douleur musculaire à la fois locale et projetée dont l’intensité et l’étendue peuvent être quantifiées, et des injections successives permettent d’étudier la sommation temporelle et spatiale de la douleur musculaire. La perfusion tonique a servi à imager la réponse cérébrale à une douleur musculaire de longue durée. L’intensité moyenne de la douleur avait un CCI de 0,71 sur trois visites."
+  limits: "La douleur provoquée par la même injection varie chez une même personne d’une visite à l’autre (coefficient de variation d’environ 16 % pour l’intensité moyenne; changement minimal détectable de 11 sur 100). Le modèle est effractif, nécessite une aiguille dans le muscle, et la douleur s’estompe en quelques minutes à moins que la solution saline ne soit perfusée en continu."
