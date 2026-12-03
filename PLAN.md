@@ -157,8 +157,9 @@ plus a marked unofficial translation; every translation is a draft until the own
 - [x] Infrastructure: i18n routing with fallback, toggle, interface strings, link rewriting, typography.
 - [x] Interface of all modules and portal pages; vocabulary labels.
 - [x] Entry content, wave 1: theories, mechanisms, open questions.
-- [ ] Theory diagram labels.
-- [ ] Wave 2: conditions, treatments, instruments, philosophy (debates, cases, glossary) — wire into pages.
+- [x] Theory diagram labels.
+- [x] Wave 2: conditions, treatments, philosophy (debates, cases, glossary); all pages read translations automatically.
+- [ ] Instruments.
 - [ ] Wave 3: history (events, people, essays), biology data (stations, pathways, fibres, transducers,
       mediators, imaging), experimental models and paradigms.
 - [ ] Owner review of translations (set `review: reviewed`).
