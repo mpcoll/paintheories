@@ -1,0 +1,16 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  roles: [médecin, alchimiste]
+  summary: >-
+    Médecin germano-suisse qui a rejeté la médecine de Galien et d’Avicenne, a introduit des remèdes chimiques et minéraux et a souligné l’importance de la dose. Le laudanum, une teinture d’opium, lui est souvent attribué.
+  contributions:
+    - text: >-
+        A administré à Érasme, à Bâle en 1526, contre la goutte, du laudanum, décrit comme « a tincture of opium that Paracelsus is thought to have invented » (« une teinture d’opium que Paracelse aurait inventée », traduction libre, non officielle).
+    - text: >-
+        Comme médecin de la ville de Bâle, a brûlé publiquement les livres de Galien et d’Avicenne; il a été contraint de quitter la ville en 1528.
+    - text: A été parmi les premiers à souligner l’importance de la posologie dans le traitement médicamenteux.
+  image:
+    alt: Portrait peint d’un homme coiffé d’un bonnet et vêtu d’un manteau sombres, présumé être Paracelse.
+    caption: >-
+      Portrait présumé de Paracelse, l’une des nombreuses copies anonymes du XVIIe siècle d’après Quentin Massys.

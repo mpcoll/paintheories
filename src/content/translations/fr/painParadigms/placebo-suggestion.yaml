@@ -1,0 +1,28 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Analgésie placebo par suggestion verbale
+  summary: "Un traitement inerte, comme une crème, est appliqué en suggérant qu’il soulage la douleur. La douleur sous traitement est comparée à la douleur à un site ou lors d’une séance témoin. Isole la contribution des attentes."
+  manipulation: Ce que l’on dit à la personne au sujet d’un traitement inerte.
+  phases:
+  - label: Niveau de base
+    detail: Stimulus douloureux sans traitement.
+  - label: Suggestion
+    detail: Traitement inerte présenté comme un analgésique.
+  - label: Test
+    detail: Stimulus identiques aux sites traité et témoin.
+  readouts: "Cotes d’intensité et de caractère désagréable de la douleur, douleur attendue, réponses cérébrales."
+  expected:
+    yLabel: Cote de douleur
+    x:
+    - Témoin
+    - Placebo
+    series:
+    - label: Cote de douleur
+    caption: Des stimulus identiques font moins mal au site ou lors de la séance avec le traitement inerte; la différence par rapport au témoin est l’effet placebo.
+  findings:
+  - text: "L’analgésie placebo était liée à une diminution de l’activité dans des régions sensibles à la douleur, dont le thalamus, l’insula et le cortex cingulaire antérieur, et à une augmentation de l’activité préfrontale pendant l’anticipation de la douleur."
+  - text: "Dans la douleur ischémique du bras, les réponses placebo suscitées par des indices d’attente étaient complètement bloquées par l’antagoniste opioïde naloxone."
+  - text: "La naloxone a réduit les effets placebo comportementaux et neuronaux, y compris les réponses dans la substance grise périaqueducale et le bulbe rostral ventromédian, et a aboli le couplage induit par le placebo entre le cortex cingulaire antérieur rostral et la substance grise périaqueducale."
+  - text: "L’analgésie placebo et l’analgésie opioïde augmentaient toutes deux l’activité du cortex cingulaire antérieur rostral, qui covariait avec l’activité du tronc cérébral."
+  cautions: "Les cotes seules ne permettent pas de savoir si un placebo modifie l’expérience ou seulement la façon dont les personnes la déclarent, une question que les premières études d’imagerie cherchaient à trancher. Dans des comparaisons directes, la suggestion verbale seule produisait des effets plus faibles que le conditionnement ou l’observation."

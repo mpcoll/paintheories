@@ -1,0 +1,26 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: "Odeurs, émotion et attention"
+  summary: "Des odeurs agréables ou désagréables sont présentées avec une chaleur douloureuse pendant que l’attention est dirigée soit vers la douleur, soit vers l’odeur, ce qui sépare les effets de l’émotion de ceux de l’attention."
+  manipulation: Valence de l’odeur (agréable ou désagréable) croisée avec la direction de l’attention (douleur ou odeur).
+  phases:
+  - label: Consigne
+    detail: Porter attention à la chaleur ou à l’odeur.
+  - label: Stimulation
+    detail: Chaleur avec une odeur agréable ou désagréable.
+  - label: Cotes
+    detail: "Intensité, caractère désagréable, humeur."
+  readouts: "Intensité et caractère désagréable de la douleur, cotes d’humeur et d’anxiété."
+  expected:
+    yLabel: Cote
+    x:
+    - Odeur agréable
+    - Odeur désagréable
+    series:
+    - label: Intensité
+    - label: Caractère désagréable
+    caption: "La valence de l’odeur modifie le caractère désagréable de la douleur, mais non son intensité; porter attention à la douleur plutôt qu’à l’odeur augmente plutôt l’intensité."
+  findings:
+  - text: "Porter attention à la douleur la rendait nettement plus intense et un peu plus désagréable sans modifier l’humeur; la valence de l’odeur modifiait l’humeur, l’anxiété et le caractère désagréable de la douleur, mais non l’intensité de la douleur, et le caractère désagréable était corrélé à l’humeur."
+  cautions: "L’émotion et l’attention sont confondues dans la plupart des devis; il faut les croiser, comme ici, pour les distinguer."

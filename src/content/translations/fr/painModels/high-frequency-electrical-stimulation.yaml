@@ -1,0 +1,14 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Stimulation électrique à haute fréquence
+  aliases:
+  - HFS
+  - Modèle électrique de PLT
+  - Stimulation électrique conditionnante
+  summary: De brefs trains d’impulsions électriques à haute fréquence appliqués sur la peau augmentent la douleur provoquée par des stimulus ultérieurs à ce site et causent une hyperalgésie à la piqûre dans la peau environnante. Un modèle humain d’amplification de la douleur semblable à la potentialisation à long terme.
+  durationNote: "L’hyperalgésie secondaire ne diminuait pas pendant plus de 3 h dans la première étude; plus tard, des demi-vies de 6,9 h (augmentation homotopique de la douleur) et de 4,9 h (hyperalgésie secondaire) ont été rapportées, avec un retour complet à la normale en 48 h et en 24 h."
+  procedure: "Des trains conditionnants d’impulsions électriques à 100 Hz (par exemple 5 trains de 1 s) sont délivrés par une électrode cutanée. La douleur provoquée par des stimulus tests électriques délivrés par la même électrode, et par des sondes ponctuelles dans la peau adjacente, est mesurée avant et après."
+  fibres: "La stimulation cible les afférences cutanées peptidergiques. La stimulation à haute fréquence a augmenté de 27 % la douleur aux stimulus tests électriques et de deux à trois fois la douleur aux sondes ponctuelles dans la peau adjacente, et a aussi causé une douleur au toucher léger (allodynie). La stimulation à basse fréquence (1 Hz pendant 17 min) a au contraire réduit la douleur de 27 %, à l’image de la dépression à long terme."
+  strengths: "Utilise des protocoles de stimulation qui induisent une potentialisation ou une dépression à long terme dans les voies nociceptives spinales chez l’animal, ce qui permet de comparer la perception humaine à la plasticité synaptique. Le décours temporel des changements induits peut être suivi chez chaque personne."
+  limits: "Ce ne sont pas toutes les personnes qui présentent une augmentation marquée; dans une étude portant sur 55 personnes, 28 ont montré une augmentation de plus de 20 %. Les changements homotopiques et secondaires avaient des décours temporels qui n’étaient pas corrélés entre eux."

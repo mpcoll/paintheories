@@ -1,0 +1,9 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Voie spinoparabrachiale
+  summary: "De la lame I au noyau parabrachial, puis jusqu’à l’amygdale et à l’hypothalamus. Elle relie la nociception à l’émotion, à la régulation autonome et à l’homéostasie."
+  edges:
+  - note: "Environ 85 % des neurones de projection de la lame I de la moelle lombaire du rat peuvent être marqués à partir du bulbe rachidien ventrolatéral caudal ou de l’aire parabrachiale latérale, surtout du côté opposé."
+  - note: "Des neurones parabrachiaux spécifiquement nociceptifs projettent vers le noyau central de l’amygdale (rat). Chez la souris, des neurones parabrachiaux exprimant le CGRP relaient les signaux de douleur vers l’amygdale centrale et sont nécessaires à la formation d’une mémoire de menace."
+  - note: "Le traçage antérograde chez le rat montre des projections parabrachiales denses vers le noyau hypothalamique ventromédian, l’aire rétrochiasmatique et les noyaux préoptiques."

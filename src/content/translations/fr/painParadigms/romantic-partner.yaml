@@ -1,0 +1,26 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Photos du ou de la partenaire et soutien social
+  summary: "La douleur est évaluée pendant que les personnes regardent des photos de leur partenaire amoureux ou amoureuse, d’une connaissance tout aussi attirante et familière, ou effectuent une tâche de distraction, afin de vérifier si les proches réduisent la douleur au-delà de la distraction."
+  manipulation: "Photos du ou de la partenaire ou d’une connaissance, avec une tâche de distraction comme comparaison."
+  phases:
+  - label: Tâche
+    detail: "Photos du ou de la partenaire, photos d’une connaissance ou tâche verbale."
+  - label: Stimulation
+    detail: Douleur thermique modérée ou forte.
+  - label: Cotes
+    detail: Cotes de douleur.
+  readouts: "Cotes de douleur, réponses cérébrales."
+  expected:
+    yLabel: Cote de douleur
+    x:
+    - Connaissance
+    - Partenaire
+    - Distraction
+    series:
+    - label: Cote de douleur
+    caption: "Les photos du ou de la partenaire et la distraction réduisent toutes deux la douleur, mais par des voies différentes."
+  findings:
+  - text: "Chez des personnes dans les neuf premiers mois d’une relation amoureuse, regarder des photos de leur partenaire et effectuer une tâche de distraction par association de mots réduisaient tous deux la douleur; seule la condition du ou de la partenaire sollicitait des régions de la récompense comme le noyau accumbens, le noyau caudé et le cortex orbitofrontal, et une analgésie plus grande allait de pair avec une activité plus forte dans ces régions."
+  cautions: Les effets dépendent de la relation et de photos témoins appariées (tout aussi attirantes et familières); les échantillons sont souvent petits.

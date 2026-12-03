@@ -1,0 +1,25 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Indices prédictifs
+  summary: "Des indices signalent si le prochain stimulus sera légèrement ou très douloureux, et lors de certains essais, le même stimulus suit l’un ou l’autre indice. La différence entre les cotes données à des stimulus identiques mesure à quel point les attentes façonnent la douleur à chaque essai."
+  manipulation: "Indices associés à une douleur forte ou faible, avec des essais occasionnels non concordants à une intensité commune."
+  phases:
+  - label: Apprentissage
+    detail: Indices associés à des intensités de stimulus faibles ou élevées.
+  - label: Test
+    detail: Stimulus identiques après des indices de douleur forte et faible.
+  readouts: "Douleur attendue essai par essai, cotes de douleur, réponses cérébrales et physiologiques."
+  expected:
+    yLabel: Cote de douleur
+    x:
+    - Indice de douleur faible
+    - Indice de douleur forte
+    series:
+    - label: Cote de douleur
+    caption: Le même stimulus est évalué comme plus douloureux après un indice qui prédit une douleur forte.
+  findings:
+  - text: "Les indices prédisant une douleur forte augmentaient les déclarations de douleur et les réponses évoquées par la chaleur dans la plupart des régions de traitement de la douleur; le cortex cingulaire antérieur, l’insula antérieure et le thalamus médiaient les effets des indices, lesquels étaient à leur tour médiés par l’activité d’anticipation dans le cortex orbitofrontal médian et le striatum ventral."
+  - text: "La douleur déclarée et les réponses neuronales à la douleur s’assimilaient aux attentes fondées sur les indices, et les réponses à la douleur prédisaient les attentes suivantes, une boucle qui se renforce elle-même avec un biais de confirmation dans l’apprentissage."
+  - text: "L’anticipation de la douleur activait des sites du lobe frontal médian, de l’insula et du cervelet distincts, mais proches, de ceux de la douleur elle-même."
+  cautions: "Les attentes se mettent à jour d’un essai à l’autre, et cette mise à jour est biaisée en faveur de la confirmation de l’indice; l’effet d’un indice peut donc changer au cours d’une expérience. L’anticipation a ses propres corrélats neuronaux; les devis doivent donc séparer la période d’anticipation du stimulus."

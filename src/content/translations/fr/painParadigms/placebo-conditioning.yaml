@@ -1,0 +1,29 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Analgésie placebo par conditionnement
+  summary: "Pendant l’entraînement, le traitement inerte ou l’indice est associé à un stimulus abaissé à l’insu de la personne, de sorte que celle-ci éprouve un soulagement. Au test, le stimulus revient à son niveau initial. Combine l’apprentissage et les attentes."
+  manipulation: Réduction de l’intensité du stimulus à l’insu de la personne chaque fois que le traitement inerte ou l’indice est présent pendant l’entraînement.
+  phases:
+  - label: Niveau de base
+    detail: Stimulus à l’intensité du test.
+  - label: Conditionnement
+    detail: Traitement ou indice associé à un stimulus abaissé à l’insu de la personne.
+  - label: Test
+    detail: Traitement ou indice avec le stimulus ramené au niveau de base.
+  readouts: "Cotes de douleur, douleur attendue, désir de soulagement, douleur remémorée."
+  expected:
+    yLabel: Cote de douleur
+    x:
+    - Niveau de base
+    - Conditionnement
+    - Test
+    series:
+    - label: Témoin
+    - label: Indice placebo
+    caption: "Pendant le conditionnement, le stimulus est abaissé à l’insu de la personne en présence de l’indice, et la douleur diminue. Au test, le stimulus est revenu au niveau de base, mais la douleur reste plus faible en présence de l’indice."
+  findings:
+  - text: "Dans une comparaison de manipulations combinées, par attentes seulement et par conditionnement seulement, le conditionnement était plus puissant que les attentes verbales pour produire une réponse placebo."
+  - text: "Les effets placebo sur la douleur sensorielle et affective étaient gradués selon l’ampleur de l’abaissement subreptice du stimulus pendant le conditionnement, mais ils étaient fortement associés aux attentes et non au désir de soulagement."
+  - text: "Le conditionnement avec la morphine produisait une réponse placebo réversible par la naloxone; le conditionnement avec le kétorolac, un non-opioïde, seul produisait une réponse insensible à la naloxone. Les attentes déclenchent les opioïdes endogènes, alors que le conditionnement active le système précis qui a été conditionné."
+  cautions: "La phase d’entraînement exige de tromper la personne sur l’intensité du stimulus. Comme le conditionnement façonne aussi les attentes, les deux sont difficiles à séparer; mesurer la douleur attendue au test aide à le faire."

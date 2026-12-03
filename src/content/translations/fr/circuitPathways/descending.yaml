@@ -1,0 +1,15 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Modulation descendante
+  summary: "Le cortex préfrontal et cingulaire, l’amygdale et l’hypothalamus agissent sur la substance grise périaqueducale, qui agit sur la corne dorsale par l’intermédiaire du bulbe rostral ventromédian. Des influx noradrénergiques provenant du locus coeruleus ajoutent une voie parallèle. Ces voies peuvent inhiber ou faciliter la douleur."
+  edges:
+  - note: "Chez le singe, les aires préfrontales latérales 46 et 9 projettent vers les aires cingulaires antérieures 24 et 25. En imagerie chez l’humain, l’activité du CPFDL est corrélée négativement avec les cotes de douleur et s’accompagne d’un couplage plus faible entre le mésencéphale et le thalamus médian. La voie fonctionnelle allant du CPFDL au contrôle descendant est inférée plutôt que tracée."
+  - note: "Les aires préfrontales médianes et cingulaires antérieures projettent vers des colonnes longitudinales de la SGPA (traçage chez le singe). Chez l’humain, le couplage entre le CCA rostral et la SGPA augmente pendant l’analgésie placebo, et la naloxone l’abolit."
+  - note: "Les aires préfrontales médianes 25, 32 et 10m projettent principalement vers les colonnes dorsolatérales de la SGPA (traçage chez le singe)."
+  - note: "L’aire cingulaire 24 projette vers la SGPA chez le singe, et les aires 24 et 32 fournissent la plus grande part des influx corticaux vers la SGPA chez le rat."
+  - note: Le noyau central de l’amygdale projette vers la SGPA (traçage antérograde et rétrograde chez le chat; traçage rétrograde chez le singe).
+  - note: Le traçage rétrograde chez le rat montre que l’hypothalamus fournit la plus grande part des influx descendants vers la SGPA.
+  - note: La SGPA a peu de projections spinales directes; elle contrôle la nociception dans la corne dorsale en grande partie par l’intermédiaire du bulbe rostral ventromédian.
+  - note: Les neurones du RVM projettent par le funicule dorsolatéral vers la corne dorsale. Les cellules ON facilitent et les cellules OFF inhibent la transmission nociceptive.
+  - note: "Des neurones pontospinaux noradrénergiques libèrent de la noradrénaline dans la corne dorsale, ce qui inhibe principalement la douleur par les récepteurs adrénergiques α2. Chez le rat, l’activation optogénétique du locus coeruleus peut réduire ou augmenter la nociception, selon la sous-population."

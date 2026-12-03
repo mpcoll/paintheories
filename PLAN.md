@@ -160,6 +160,6 @@ plus a marked unofficial translation; every translation is a draft until the own
 - [x] Theory diagram labels.
 - [x] Wave 2: conditions, treatments, philosophy (debates, cases, glossary); all pages read translations automatically.
 - [x] Instruments.
-- [ ] Wave 3: history (events, people, essays), biology data (stations, pathways, fibres, transducers,
+- [x] Wave 3: history (events, people, essays), biology data (stations, pathways, fibres, transducers,
       mediators, imaging), experimental models and paradigms.
 - [ ] Owner review of translations (set `review: reviewed`).

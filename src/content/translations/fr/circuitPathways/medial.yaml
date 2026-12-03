@@ -1,0 +1,9 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Système médian
+  summary: "De la corne dorsale, par le thalamus médian et intralaminaire, jusqu’au cortex cingulaire. Associé à la dimension affective-motivationnelle de la douleur, c’est-à-dire son caractère désagréable et l’envie d’agir."
+  edges:
+  - note: "Des neurones de projection de la lame I et des lames plus profondes envoient des axones qui, pour la plupart, croisent la ligne médiane et montent jusqu’au tronc cérébral et au thalamus. Chez le rat, la plupart des neurones de projection de la lame I sont marqués à partir de cibles situées du côté opposé."
+  - note: "Dans le thalamus médian du singe, les terminaisons spinothalamiques se concentrent dans les noyaux médiodorsal et central latéral."
+  - note: Le cortex cingulaire antérieur reçoit ses influx thalamiques principalement des noyaux de la ligne médiane et intralaminaires. Le traçage transneuronal montre des influx spinothalamiques qui atteignent les aires motrices cingulaires dans le sillon cingulaire.

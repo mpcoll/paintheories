@@ -1,0 +1,9 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: IRMf de la moelle épinière
+  short: IRMf spinale
+  measures: "Signal BOLD dans la moelle épinière, techniquement plus difficile à obtenir que dans le cerveau parce que la moelle est petite et bouge."
+  strengths: "Montre la modulation au premier relais de la nociception, avant que les signaux n’atteignent le cerveau."
+  limits: Faible rapport signal-bruit; peu de laboratoires et d’études.
+  painUse: Vérifier si le placebo ou l’attention modifient les réponses de la corne dorsale.

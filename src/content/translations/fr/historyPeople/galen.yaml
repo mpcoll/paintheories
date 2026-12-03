@@ -1,0 +1,18 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  roles: [médecin, anatomiste, philosophe]
+  summary: >-
+    Médecin grec de la Rome impériale dont les écrits ont façonné la médecine occidentale pendant plus de mille ans et ont plus tard été traduits en arabe. Il considérait la douleur comme le signe d’une rupture de continuité et a tenté de lui donner un vocabulaire précis. Les sources divergent sur la date de sa mort, qu’elles situent vers 200 ou 216 apr. J.-C.
+  contributions:
+    - text: >-
+        Soutenait que le cerveau était le principal organe de perception de la douleur, les nerfs lui transmettant la sensation douloureuse; il a énoncé trois conditions de la perception de la douleur : un organe pour recevoir l’impression, un passage de liaison et un centre organisateur.
+    - text: >-
+        A affirmé que la lésion, une rupture ou interruption de continuité, était la seule cause de la douleur, une conception qu’Avicenne a plus tard contestée.
+    - text: >-
+        Dans Des lieux affectés, a construit un vocabulaire de termes littéraux pour les sensations douloureuses, convenus entre patients et médecins, afin de rendre les descriptions des patients utilisables pour le diagnostic.
+    - text: >-
+        A décrit l’opium comme « the strongest of the drugs which numb the senses and induce a deadening sleep » (« le plus fort des médicaments qui engourdissent les sens et provoquent un sommeil de plomb », traduction libre, non officielle).
+  image:
+    alt: Portrait lithographié d’un homme barbu coiffé d’un couvre-chef, identifié comme Galien.
+    caption: Galien tel qu’imaginé dans une lithographie de Pierre-Roch Vigneron.

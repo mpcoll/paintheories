@@ -1,0 +1,28 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Apprentissage du soulagement de la douleur
+  summary: "Pendant une douleur continue, des indices ou des actions prédisent le soulagement. L’apprentissage est modélisé par l’apprentissage par renforcement, ce qui relie les erreurs de prédiction et l’incertitude aux signaux cérébraux et au niveau de la douleur continue."
+  manipulation: "Indices (pavloviens) ou actions (instrumentales) qui mènent, avec une certaine probabilité, au soulagement d’une douleur tonique."
+  phases:
+  - label: Douleur tonique
+    detail: Douleur expérimentale continue.
+  - label: Apprentissage
+    detail: Indices ou choix suivis d’un soulagement avec une certaine probabilité.
+  - label: Modélisation
+    detail: Ajustement essai par essai d’un modèle d’apprentissage par renforcement.
+  readouts: "Choix, attentes de soulagement, cotes de douleur, conductance cutanée, réponses cérébrales."
+  expected:
+    yLabel: Soulagement attendu
+    x:
+    - Début
+    - Milieu
+    - Fin
+    series:
+    - label: Indice neutre
+    - label: Indice prédisant le soulagement
+    caption: "Au fil des essais, les personnes apprennent à attendre un soulagement de l’indice ou de l’action qui y mène."
+  findings:
+  - text: "Des personnes soumises à une douleur expérimentale prolongée pouvaient être conditionnées à prédire le soulagement, conformément à la théorie de l’apprentissage par la récompense, avec des signaux d’apprentissage dans l’amygdale et le mésencéphale reflétés par des signaux opposés, de type aversif, dans le cortex orbitofrontal latéral et le cortex cingulaire antérieur."
+  - text: "Lorsque des personnes apprenaient à mettre fin à une douleur tonique, des erreurs de prédiction apparaissaient dans le putamen dorsal, et un signal d’incertitude dans le cortex cingulaire antérieur prégénual contrôlait le taux d’apprentissage tout en modulant de façon paramétrique le niveau de douleur tonique."
+  cautions: Les conclusions dépendent du modèle computationnel choisi et de la qualité de son ajustement aux données de chaque personne; la comparaison de modèles et la récupération des paramètres font partie de l’analyse.

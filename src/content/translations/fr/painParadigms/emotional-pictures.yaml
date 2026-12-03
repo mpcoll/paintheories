@@ -1,0 +1,28 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Visionnement d’images émotionnelles
+  summary: "Des stimulus douloureux sont administrés pendant que la personne regarde des images désagréables, neutres ou agréables. Les cotes de douleur et le réflexe nociceptif de flexion montrent si l’émotion modifie la douleur au niveau de l’expérience et de la moelle épinière."
+  manipulation: Valence émotionnelle des images regardées pendant la stimulation.
+  phases:
+  - label: Image
+    detail: "Image désagréable, neutre ou agréable."
+  - label: Stimulus
+    detail: Stimulus électrique douloureux pendant l’image.
+  - label: Réponses
+    detail: Cote de douleur et réflexe de flexion.
+  readouts: "Cotes de douleur, réflexe nociceptif de flexion, cotes de valence et d’éveil des images, réponses cérébrales."
+  expected:
+    yLabel: Réponse
+    x:
+    - Désagréable
+    - Neutre
+    - Agréable
+    series:
+    - label: Cote de douleur
+    - label: Réflexe de flexion
+    caption: "Les images désagréables augmentent et les images agréables diminuent à la fois la douleur et le réflexe spinal, en parallèle."
+  findings:
+  - text: "Regarder des images désagréables augmentait le réflexe nociceptif de flexion et les cotes de douleur, alors que les images agréables inhibaient les deux; c’est la valence émotionnelle, et non l’éveil, qui médiait les effets."
+  - text: "Les émotions induites par les images modulaient les réponses à des stimulus électriques douloureux dans l’insula, le thalamus, l’amygdale et d’autres régions; l’activité de l’insula droite covariait avec la variation de la douleur, alors que l’activité du thalamus, de l’amygdale et du cortex préfrontal était associée à la variation du réflexe spinal."
+  cautions: Les images modifient aussi l’éveil et l’attention; on recueille donc des cotes de valence et d’éveil pour vérifier ce qui a produit l’effet.

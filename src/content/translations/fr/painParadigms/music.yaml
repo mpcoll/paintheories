@@ -1,0 +1,26 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Musique
+  summary: "La douleur est évaluée pendant que la personne écoute de la musique agréable ou désagréable, appariée pour l’éveil, ou reste en silence, afin de vérifier si la musique réduit la douleur par les émotions qu’elle induit."
+  manipulation: "Musique agréable ou désagréable, appariée pour l’éveil, par rapport au silence."
+  phases:
+  - label: Écoute
+    detail: "Musique agréable, musique désagréable ou silence."
+  - label: Stimulus
+    detail: Chaleur tiède et douloureuse sur l’avant-bras.
+  - label: Cotes
+    detail: Intensité et caractère désagréable.
+  readouts: "Intensité et caractère désagréable de la douleur, cotes de tiédeur, caractère agréable de la musique."
+  expected:
+    yLabel: Cote de douleur
+    x:
+    - Silence
+    - Musique agréable
+    - Musique désagréable
+    series:
+    - label: Cote de douleur
+    caption: La musique agréable diminue l’intensité et le caractère désagréable de la douleur; une musique désagréable de même niveau d’éveil ne modifie pas la douleur.
+  findings:
+  - text: "Par rapport au silence, seuls les extraits agréables réduisaient l’intensité et le caractère désagréable de la douleur, et la douleur diminuait à mesure que le caractère agréable de la musique augmentait; les extraits désagréables ne modifiaient pas la douleur, et aucun des deux ne modifiait la perception de la tiédeur."
+  cautions: "Le choix de la musique, la familiarité et les préférences varient d’une personne à l’autre; le caractère agréable est donc évalué par chaque personne participante."

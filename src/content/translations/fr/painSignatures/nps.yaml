@@ -1,0 +1,9 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  target: "Intensité de la douleur évoquée par une chaleur nocive, chez des personnes prises individuellement."
+  development: "Patron issu de l’apprentissage automatique entraîné sur des réponses IRMf à une chaleur douloureuse; poids dans le thalamus, l’insula postérieure et antérieure, le cortex somatosensoriel secondaire, le cortex cingulaire antérieur, la substance grise périaqueducale et d’autres régions."
+  validation: "Quatre études, 114 personnes participantes. Chaleur douloureuse par rapport à la tiédeur non douloureuse, à l’anticipation de la douleur et au rappel de la douleur avec une sensibilité et une spécificité de 94 % ou plus; chaleur par rapport à la tiédeur dans un nouvel échantillon avec 93 %; réponse fortement réduite par l’opioïde rémifentanil."
+  specificity: "Douleur physique par rapport à la douleur sociale (rejet amoureux) avec une sensibilité de 85 % et une spécificité de 73 %, et 95 % dans un choix forcé de la condition la plus douloureuse."
+  caveats: "Conçue à partir d’une brève chaleur nocive chez des volontaires en bonne santé; c’est une mesure de la douleur nociceptive évoquée, et non un test de la douleur clinique."
+  availabilityNote: Le dépôt de patrons du CANlab (github.com/canlab/Neuroimaging_Pattern_Masks) indique que la NPS est disponible pour la recherche sur demande auprès de Tor Wager; elle ne figure pas parmi ses téléchargements publics.

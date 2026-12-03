@@ -1,0 +1,14 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  roles: [chirurgien]
+  summary: >-
+    Chirurgien-barbier français qui a servi quatre rois de France et transformé le traitement des blessures de guerre. Il soutenait qu’un chirurgien devait opérer avec douceur pour réduire la douleur, et il a été parmi les premiers à décrire la douleur du membre fantôme. Les sources situent sa naissance en 1509 ou en 1510.
+  contributions:
+    - text: >-
+        A soutenu qu’un chirurgien devait opérer avec douceur pour réduire la douleur et améliorer l’issue, et a introduit la ligature artérielle pour prévenir l’hémorragie lors des amputations.
+    - text: A donné l’une des premières descriptions des membres fantômes après une amputation.
+    - text: Est devenu chirurgien officiel du roi en 1562.
+  image:
+    alt: Portrait gravé d’un homme barbu portant une fraise.
+    caption: Ambroise Paré dans une gravure posthume de William Holl.

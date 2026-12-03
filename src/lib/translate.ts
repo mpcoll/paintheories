@@ -14,7 +14,8 @@ type TrEntry = CollectionEntry<'translations'>;
 let cache: Map<string, TrEntry> | undefined;
 
 async function all() {
-  if (!cache) cache = new Map((await getCollection('translations')).map((e) => [e.id, e]));
+  // the glob loader lowercases ids (fr/philCases/x -> fr/philcases/x), so keys are compared in lower case
+  if (!cache) cache = new Map((await getCollection('translations')).map((e) => [e.id.toLowerCase(), e]));
   return cache;
 }
 
@@ -42,7 +43,7 @@ export type Localized<E> = E & { tr?: TrEntry; translated: boolean; stale: boole
 export async function localizer(lang: Lang) {
   const map = lang === 'en' ? new Map<string, TrEntry>() : await all();
   return <E extends { id: string; collection: string; data: any }>(entry: E): Localized<E> => {
-    const tr = map.get(`${lang}/${entry.collection}/${entry.id}`);
+    const tr = map.get(`${lang}/${entry.collection}/${entry.id}`.toLowerCase());
     if (!tr) return { ...entry, translated: false, stale: false };
     const upd: Date | undefined = entry.data?.updated;
     const stale = !!(upd && tr.data.sourceUpdated && upd.getTime() > tr.data.sourceUpdated.getTime());

@@ -1,0 +1,14 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Test du presseur au froid
+  aliases:
+  - CPT
+  - Tâche du presseur au froid
+  - Immersion en eau froide
+  summary: "La main ou l’avant-bras est maintenu dans l’eau froide, ce qui produit une douleur qui monte lentement et à laquelle la personne met fin en retirant le membre. Le début de la douleur, son intensité et le temps de tolérance sont notés; c’est aussi un stimulus conditionnant courant pour la modulation conditionnée de la douleur."
+  durationNote: "La douleur dure jusqu’à ce que la personne retire le membre; la durée est donc égale au temps de tolérance, qui dépend fortement de la température de l’eau et de la personne. Placé entre quelques dizaines de secondes et quelques minutes comme ordre de grandeur, et non comme une valeur rapportée par les sources citées."
+  procedure: "La main, ou la main et l’avant-bras, est immergée dans l’eau froide, de préférence en circulation continue à une température contrôlée, et le début de la douleur (seuil), son intensité et la tolérance (temps jusqu’au retrait) sont notés. Les études chez l’adulte ont utilisé des températures d’environ 1 à 7 °C; chez les enfants et les adolescentes et adolescents, 10 °C ± 1 °C est recommandé. Comme stimulus conditionnant, des stimulus tests appliqués ailleurs sont mesurés avant puis pendant ou après l’immersion."
+  fibres: "Question non réglée. Dans une étude de refroidissement du dos de la main par de l’eau glacée, la douleur apparaissait et augmentait alors que la peau était déjà insensible à la piqûre, et des blocs nerveux autour des veines ou à l’intérieur de celles-ci la soulageaient, ce qui concorde avec l’hypothèse de nocicepteurs situés dans la paroi des veines cutanées qui véhiculeraient la douleur au froid."
+  strengths: "Simple et largement utilisé chez l’adulte et chez l’enfant (au moins 24 études publiées portant sur plus de 1700 enfants, sans effet indésirable rapporté). Le seuil et la tolérance à la douleur ont montré une excellente stabilité test-retest sur deux semaines chez des étudiantes et étudiants testés à 4 ou 6 °C. Comme stimulus conditionnant, il a produit des effets de CPM sur les seuils de douleur à la pression par brassard, la tolérance et la sommation temporelle."
+  limits: "De petites différences de température de l’eau modifient le temps de tolérance et l’intensité de la douleur; il faut donc une eau en circulation à une température fixe et rapportée, et les protocoles diffèrent d’un laboratoire à l’autre. Dans une étude, les hommes toléraient le stimulus plus longtemps que les femmes. Le test a été conçu comme épreuve cardiovasculaire et sert à étudier les réponses de stress autonomes et hormonales; le stimulus est donc aussi une sollicitation cardiovasculaire et un facteur de stress."

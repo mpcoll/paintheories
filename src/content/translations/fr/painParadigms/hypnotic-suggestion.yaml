@@ -1,0 +1,27 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Suggestion hypnotique
+  summary: "Sous hypnose, des suggestions visent soit le caractère désagréable, soit l’intensité d’un stimulus douloureux, ce qui peut dissocier les dimensions affective et sensorielle de la douleur."
+  manipulation: Suggestions visant à augmenter ou à diminuer le caractère désagréable ou l’intensité.
+  phases:
+  - label: Induction
+    detail: Induction hypnotique.
+  - label: Suggestion
+    detail: "Augmenter ou diminuer le caractère désagréable, ou l’intensité."
+  - label: Test
+    detail: Stimulus douloureux avec des cotes distinctes.
+  readouts: "Cotes distinctes d’intensité et de caractère désagréable, fréquence cardiaque, réponses cérébrales."
+  expected:
+    yLabel: Cote
+    x:
+    - Désagrément accru
+    - Désagrément réduit
+    series:
+    - label: Intensité
+    - label: Caractère désagréable
+    caption: "Les suggestions visant le caractère désagréable font varier les cotes de caractère désagréable, alors que les cotes d’intensité restent les mêmes."
+  findings:
+  - text: "Les suggestions modifiaient le caractère désagréable des stimulus nocifs sans changer l’intensité perçue; l’activité du cortex cingulaire antérieur variait avec le caractère désagréable, alors que le cortex somatosensoriel primaire n’était pas modifié."
+  - text: "La modulation du caractère désagréable était en grande partie indépendante de l’intensité, l’augmentation de la fréquence cardiaque était corrélée au caractère désagréable mais non à l’intensité, et les suggestions visant la sensation modifiaient l’intensité, avec des changements secondaires du caractère désagréable."
+  cautions: "Les réponses dépendent de la suggestibilité hypnotique, qui varie d’une personne à l’autre."

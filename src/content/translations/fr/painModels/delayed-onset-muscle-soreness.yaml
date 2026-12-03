@@ -1,0 +1,14 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Courbatures d’apparition retardée
+  aliases:
+  - DOMS
+  - Douleur musculaire après l’exercice
+  - Modèle de l’exercice excentrique
+  summary: Un exercice excentrique inhabituel d’un muscle produit une douleur et une sensibilité qui apparaissent au cours de la journée suivante et s’estompent en quelques jours. Un modèle d’hyperalgésie musculaire induite par l’exercice.
+  durationNote: "Dans l’étude citée, toutes les mesures de douleur indiquaient des courbatures de 24 à 48 h après l’exercice."
+  procedure: "La personne effectue un exercice excentrique intensif d’un muscle (par exemple le premier interosseux dorsal de la main à 114 % de la contraction volontaire maximale), l’autre côté servant de témoin. Les seuils de douleur à la pression, les cotes de douleur et de sensibilité et les zones de douleur sont suivis sur plusieurs jours."
+  fibres: "Tissu musculaire profond. Les seuils de douleur à la pression et les cotes de sensibilité n’indiquaient pas de douleur significative immédiatement après l’exercice, mais seulement à partir de 24 h, alors que les descripteurs du McGill et les zones de douleur l’indiquaient."
+  strengths: "Un modèle endogène d’hyperalgésie musculaire sans injection, dans lequel le décours temporel sur plusieurs jours peut être suivi et l’autre membre sert de témoin."
+  limits: "L’intensité des courbatures dépend de l’exercice et de la personne, et elles sont retardées; les études nécessitent donc plusieurs visites. Dans l’étude citée, la pression artérielle moyenne était réduite à 48 h."

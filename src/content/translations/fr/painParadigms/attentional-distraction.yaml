@@ -1,0 +1,23 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Distraction attentionnelle
+  summary: "La douleur est comparée pendant que la personne effectue une tâche exigeante et une tâche témoin moins exigeante, afin de mesurer comment le retrait de l’attention modifie la douleur et son traitement neuronal."
+  manipulation: Charge cognitive d’une tâche simultanée.
+  phases:
+  - label: Tâche
+    detail: Version exigeante ou facile de la même tâche.
+  - label: Stimulation
+    detail: Stimulus douloureux identiques pendant les deux versions.
+  readouts: "Cotes de douleur, performance à la tâche, réponses cérébrales."
+  expected:
+    yLabel: Cote de douleur
+    x:
+    - Tâche facile
+    - Tâche exigeante
+    series:
+    - label: Cote de douleur
+    caption: Les mêmes stimulus font moins mal pendant la version plus exigeante de la tâche.
+  findings:
+  - text: "L’intensité de la douleur était plus faible pendant la version d’interférence, plus exigeante, d’une tâche de Stroop de comptage que pendant la version neutre; les régions cingulaires antérieures affectives et orbitofrontales étaient plus actives, et de nombreuses régions liées à la douleur moins actives, pendant la distraction."
+  cautions: La difficulté de la tâche modifie l’éveil et les attentes autant que l’attention; les tâches témoins doivent donc être appariées le plus étroitement possible.

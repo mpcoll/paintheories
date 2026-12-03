@@ -1,0 +1,26 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Hyperalgésie nocebo
+  summary: "On dit à la personne qu’un traitement ou un indice augmentera la douleur, parfois après un conditionnement au cours duquel il a été associé à des stimulus plus forts. La douleur dépasse alors celle d’une condition témoin sans traitement. L’image inversée de l’analgésie placebo."
+  manipulation: "Suggestion verbale d’aggravation, seule ou avec conditionnement."
+  phases:
+  - label: Niveau de base
+    detail: Stimulus non douloureux ou légèrement douloureux.
+  - label: Suggestion ou conditionnement
+    detail: Indice ou traitement présenté comme aggravant la douleur.
+  - label: Test
+    detail: Stimulus identiques avec l’indice ou le traitement.
+  readouts: "Cotes de douleur, y compris le fait que des stimulus non douloureux deviennent douloureux ou non."
+  expected:
+    yLabel: Cote de douleur
+    x:
+    - Témoin
+    - Nocebo
+    series:
+    - label: Cote de douleur
+    caption: "Des stimulus identiques font plus mal avec la suggestion nocebo; des stimulus légers, voire non douloureux, peuvent être évalués comme douloureux."
+  findings:
+  - text: "Des suggestions verbales d’augmentation de la douleur, à elles seules, transformaient des stimulus tactiles en douleur et des stimulus douloureux de faible intensité en douleur de forte intensité; l’ajout d’un conditionnement produisait des effets semblables, contrairement à l’analgésie placebo, où le conditionnement s’ajoute à la suggestion."
+  - text: "Dans 10 études comportant une condition témoin sans traitement, l’effet nocebo sur la douleur était modéré à grand (g le plus faible = 0,62, g le plus élevé = 1,03) et très variable, et plus grand lorsque la suggestion était combinée au conditionnement."
+  cautions: Augmenter délibérément la douleur exige une attention particulière lors du consentement et du débreffage. Les effets varient beaucoup d’une étude et d’une personne à l’autre; les résultats individuels sont donc difficiles à prédire.

@@ -1,0 +1,14 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Douleur à la pression
+  aliases:
+  - Algométrie de pression
+  - Algométrie de pression par brassard
+  - Algométrie par brassard
+  summary: "Une pression mousse sur un muscle, exercée par la sonde d’un algomètre manuel ou par un brassard pneumatique commandé par ordinateur, produit une douleur des tissus profonds. Fournit les seuils de douleur à la pression et la tolérance, des fonctions stimulus-réponse, la sommation temporelle et des réponses aux stimulus tests de la CPM."
+  durationNote: "La pression augmente jusqu’à ce que le seuil ou la tolérance soit atteint, en quelques secondes à quelques dizaines de secondes par essai. Placement selon l’ordre de grandeur; les résumés cités ne rapportent pas la durée des essais."
+  procedure: "En algométrie manuelle, une sonde de surface fixe est appuyée sur la peau au-dessus d’un muscle à vitesse constante jusqu’à ce que la pression devienne douloureuse (seuil de douleur à la pression); elle fait partie de la batterie de QST du DFNS. En algométrie par brassard, un brassard pneumatique de type garrot est gonflé autour de la jambe ou du bras par un compresseur commandé par ordinateur pendant que la personne évalue sa douleur en continu sur une échelle visuelle analogique électronique, ce qui donne le seuil de détection de la douleur, la tolérance et la fonction stimulus-réponse. Des stimulus répétés au brassard à l’intensité de tolérance testent la sommation temporelle, et des mesures au brassard avant et après un stimulus conditionnant testent la CPM."
+  fibres: "Surtout les tissus profonds. L’anesthésie locale du muscle situé sous le brassard a relevé les seuils de douleur à la pression, alors que l’anesthésie de la peau ne les modifiait pas. La douleur musculaire est généralement attribuée aux afférences musculaires du groupe III (Aδ) et du groupe IV (C)."
+  strengths: "Sonde la sensibilité des tissus profonds, ce qui importe dans la douleur musculosquelettique. Des personnes formées obtiennent des seuils manuels constants. Chez 136 personnes en bonne santé, l’algométrie par brassard et l’algométrie manuelle avaient une fidélité test-retest bonne à excellente (CCI de 0,60 à 0,90); l’algométrie par brassard est indépendante de la personne qui l’effectue, et elle était sensible à la CPM."
+  limits: "Les résultats manuels dépendent de la façon dont la sonde est appliquée; les personnes qui font les mesures doivent donc être formées à une vitesse fixe. Les seuils dépendent du site, de l’âge et du sexe. Les valeurs manuelles et au brassard ne sont pas interchangeables (seuils de détection de la douleur à la pression au-dessus du gastrocnémien de 482 et de 26 kPa), et les effets de l’âge différaient entre les deux méthodes."

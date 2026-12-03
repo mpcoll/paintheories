@@ -1,0 +1,12 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Nocicepteurs C non peptidergiques
+  short: C (non peptidergiques)
+  myelin: Amyéliniques
+  diameter: "0,2–1,5 µm"
+  velocity: "0,5–2 m/s"
+  threshold: Seuil élevé (nocif)
+  signals: Stimulus mécaniques et autres stimulus nocifs; une classe de nocicepteurs de petit diamètre distincte sur le plan moléculaire.
+  markers: "Fixent la lectine IB4; expriment Ret, le récepteur du GDNF, et le récepteur MrgprD."
+  role: "Se terminent dans la partie interne de la lame II, en grande partie sur des interneurones, une cible spinale différente de celle des fibres peptidergiques. Cette ségrégation est l’un des arguments selon lesquels la douleur est transmise par des lignes en partie séparées."

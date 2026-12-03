@@ -1,0 +1,24 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Apprentissage par observation de l’analgésie placebo
+  summary: "La personne regarde d’abord quelqu’un d’autre (une personne complice) sembler bénéficier d’un traitement ou d’un indice, puis reçoit le même traitement avec des stimulus identiques."
+  manipulation: Observation d’une personne démonstratrice qui déclare moins de douleur lorsqu’un indice est présent.
+  phases:
+  - label: Observation
+    detail: Une personne démonstratrice déclare moins de douleur avec l’indice.
+  - label: Test
+    detail: La personne participante reçoit des stimulus avec et sans l’indice.
+  readouts: "Cotes de douleur, questionnaires d’empathie, fréquence cardiaque."
+  expected:
+    yLabel: Effet placebo
+    x:
+    - Suggestion verbale
+    - Conditionnement
+    - Observation
+    series:
+    - label: Effet placebo
+    caption: Regarder quelqu’un en bénéficier produit un effet placebo semblable à celui que produit l’expérience directe; la suggestion verbale seule en produit un plus faible.
+  findings:
+  - text: "L’observation du bénéfice apparent d’une personne démonstratrice a produit une analgésie placebo importante, corrélée positivement aux scores d’empathie et semblable à celle produite par un conditionnement vécu directement, alors que la suggestion verbale seule produisait des effets significativement plus faibles."
+  cautions: "Fait appel à une tromperie au sujet de la personne démonstratrice, qui doit être justifiée et suivie d’un débreffage."

@@ -1,0 +1,26 @@
+review: draft
+sourceUpdated: 2026-12-02
+data:
+  name: Peur ou anxiété
+  summary: "Les seuils de douleur sont mesurés après l’induction de la peur (chocs brefs), de l’anxiété (menace de choc) ou d’un état neutre, afin de vérifier si les deux états défensifs poussent la douleur dans des directions opposées."
+  manipulation: "Peur provoquée par des chocs brefs ou anxiété provoquée par la menace de choc, par rapport à une condition neutre."
+  phases:
+  - label: Niveau de base
+    detail: Seuils de douleur.
+  - label: Induction émotionnelle
+    detail: "Chocs (peur), menace de choc (anxiété) ou rien."
+  - label: Test
+    detail: Nouvelle mesure des seuils de douleur.
+  readouts: "Seuils de douleur à la chaleur, cotes émotionnelles, conductance cutanée, fréquence cardiaque."
+  expected:
+    yLabel: Variation du seuil de douleur
+    x:
+    - Neutre
+    - Peur
+    - Anxiété
+    series:
+    - label: Variation du seuil
+    caption: "La peur élève les seuils de douleur (moins de réactivité), alors que l’anxiété les abaisse (plus de réactivité)."
+  findings:
+  - text: "La peur induite par des chocs brefs diminuait la réactivité à la douleur provoquée par une chaleur radiante, alors que l’anxiété suscitée par la menace de choc l’augmentait; l’autoévaluation, la conductance cutanée et la fréquence cardiaque confirmaient les états émotionnels visés."
+  cautions: La peur et l’anxiété sont difficiles à induire de façon nette et à vérifier; des vérifications de la manipulation par autoévaluation et par mesures physiologiques font partie du devis.
