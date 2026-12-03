@@ -89,4 +89,11 @@ Translations of collection entries live in `src/content/translations/<lang>/<col
 - Proper names, titles of works and quoted official texts stay as published (see above).
 - Use typographic apostrophes (’) in French text.
 - `review: draft` until the owner checks the translation.
+- Pages pick translations up automatically: import `getCollection`, `getEntries`, `getEntry` and
+  `render` from `src/lib/content.ts` (never from `astro:content`). On a French page they return
+  entries with the translated text overlaid (`e.translated`, `e.stale`, `e.tr`); the language is set
+  per page by `src/middleware.ts`, which is why the build runs with `concurrency: 1`. Entry pages
+  (`[id].astro`) pass their getStaticPaths props through `localize()` and give `translated`,
+  `translationReview` and `translationStale` to `<Base>`.
+- Theory diagram labels: `src/diagrams/fr/<id>.json` maps each English SVG label to its French text.
 - Run `npm run tr:check` (structure and citations) and `npm run check && npm run build`.
