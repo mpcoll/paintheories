@@ -8,7 +8,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SECTIONS = ['theories', 'biology', 'mechanisms', 'conditions', 'treatments', 'assessment', 'philosophy', 'history', 'references', 'search', 'about', 'gaps', 'map', 'timeline', 'compare', 'evidence', 'data'];
+const SECTIONS = ['theories', 'biology', 'mechanisms', 'conditions', 'treatments', 'assessment', 'philosophy', 'history', 'references', 'search', 'about', 'gaps', 'map', 'timeline', 'compare', 'evidence', 'data', 'translation-status'];
 // internal page paths only (end with "/" or "#..."), never files with an extension
 const PAGE = new RegExp(`(["'(=])/((?:${SECTIONS.join('|')})/(?:[^"'()#?\\s.]*/)?)((?:\\?[^"'()#\\s]*)?(?:#[^"'()\\s]*)?)(?=["')\\s])`, 'g');
 const ROOT = /(href=["'])\/(["'#])/g;
