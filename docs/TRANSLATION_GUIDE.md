@@ -34,6 +34,12 @@ traduite"). Links inside `/fr/` pages are rewritten to `/fr/...` after the build
   issuing body publishes one (WHO CIM-11 French titles, IASP's French definition); otherwise keep the
   original wording and add a translation marked « traduction libre, non officielle ».
 - Reference lists, citation labels, titles of works, names of instruments and their items.
+- Checked in December 2026, no official French version exists for: the IASP Declaration of Montréal
+  (IASP offers English, German and Portuguese), the Canadian Pain Society 2015 opioid position
+  statement, and the IASP terminology definitions (nociceptive, neuropathic, nociplastic; IASP's
+  official French covers only the 2020 definition of pain). Keep these in English with a marked free
+  translation. Authors who wrote in French (e.g. Descartes) are quoted in the original from a
+  published edition, named in the reference's `note`.
 - The brand "Pain Knowledge".
 
 ## Terminology (keep consistent)
