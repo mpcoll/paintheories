@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
       <li>Chaque fiche cite les publications qui ont proposé la théorie ainsi que les principales recensions, mises à l’épreuve et critiques.</li>
       <li>Les références qui ont un DOI sont récupérées dans <a href="https://www.crossref.org/">Crossref</a> et vérifiées. Les travaux plus anciens sans DOI sont saisis à la main et signalés.</li>
       <li>Les fiches portent la mention <em>ébauche</em>, <em>version préliminaire</em> ou <em>révisée</em>. Les versions préliminaires n’ont pas encore été vérifiées par une ou un spécialiste du domaine.</li>
-      <li>La version française est traduite à partir de l’anglais; chaque traduction reste une version préliminaire jusqu’à sa révision. Les textes officiels (définitions de l’IASP, titres de la CIM-11, recommandations des lignes directrices) ne sont cités en français que dans leur version française officielle.</li>
+      <li>La version française est traduite à partir de l’anglais; chaque traduction reste une version préliminaire jusqu’à sa révision. Les textes officiels (définitions de l’IASP, titres de la CIM-11, recommandations des lignes directrices) ne sont cités en français que dans leur version française officielle. L’<a href={url('translation-status/')}>état des traductions</a> indique lesquelles ont été révisées.</li>
     </ul>
     ) : (
     <ul>
@@ -43,6 +43,7 @@ const year = new Date().getFullYear();
       <li>Each entry cites the publications that proposed the theory and key reviews, tests and critiques.</li>
       <li>References with a DOI are retrieved from and checked against <a href="https://www.crossref.org/">Crossref</a>. Older works without a DOI are entered by hand and flagged.</li>
       <li>Entries are marked <em>stub</em>, <em>draft</em> or <em>reviewed</em>. Drafts have not yet been checked by a domain expert.</li>
+      <li>The site also exists in French; the <a href={url('translation-status/')}>translation status</a> page shows which translations have been reviewed.</li>
     </ul>
     )}
 

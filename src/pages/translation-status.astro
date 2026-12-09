@@ -1,0 +1,175 @@
+---
+/**
+ * Review checklist for the French translations of entry content (src/content/translations/fr/...).
+ * Lists every English entry of each translated collection with the state of its French version:
+ * missing, draft, reviewed, or stale (English updated after the translation). Owners review a
+ * translation by setting `review: reviewed` in its file (the "Edit" link opens it on GitHub).
+ * Reads astro:content directly on purpose: it needs the English entries and the raw translations,
+ * not the localised entries that src/lib/content.ts returns on French pages.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/data';
+import { getLang, tr, fmtNum } from '../i18n';
+import { essayUrl, personUrl } from '../lib/history';
+import { debateUrl, caseUrl } from '../lib/philosophy';
+import { conditionUrl } from '../lib/conditions';
+import { instrumentUrl } from '../lib/assessment';
+import { treatmentUrl } from '../lib/treatments';
+
+const lang = getLang(Astro);
+const T = tr(lang);
+const REPO = 'https://github.com/mpcoll/paintheories';
+
+type Group = { col: string; en: string; fr: string; href: (id: string) => string };
+const GROUPS: Group[] = [
+  { col: 'theories', en: 'Theories', fr: 'Théories', href: (id) => url(`theories/${id}/`) },
+  { col: 'mechanisms', en: 'Mechanisms', fr: 'Mécanismes', href: (id) => url(`mechanisms/${id}/`) },
+  { col: 'gaps', en: 'Open questions', fr: 'Questions ouvertes', href: (id) => url(`theories/gaps/#${id}`) },
+  { col: 'conditions', en: 'Conditions', fr: 'Affections', href: conditionUrl },
+  { col: 'treatments', en: 'Treatments', fr: 'Traitements', href: treatmentUrl },
+  { col: 'instruments', en: 'Assessment instruments', fr: 'Instruments d’évaluation', href: instrumentUrl },
+  { col: 'painModels', en: 'Experimental pain models', fr: 'Modèles expérimentaux de douleur', href: (id) => url(`assessment/experimental/#m-${id}`) },
+  { col: 'painParadigms', en: 'Paradigms', fr: 'Paradigmes', href: (id) => url(`assessment/paradigms/#p-${id}`) },
+  { col: 'circuitStations', en: 'Circuit stations', fr: 'Relais des circuits', href: () => url('biology/') },
+  { col: 'circuitPathways', en: 'Circuit pathways', fr: 'Voies des circuits', href: (id) => url(`biology/#pathway-${id}`) },
+  { col: 'fibreTypes', en: 'Fibre types', fr: 'Types de fibres', href: () => url('biology/periphery/') },
+  { col: 'transducers', en: 'Transducers', fr: 'Transducteurs', href: () => url('biology/periphery/') },
+  { col: 'inflammatoryMediators', en: 'Inflammatory mediators', fr: 'Médiateurs inflammatoires', href: () => url('biology/sensitization/') },
+  { col: 'imagingMethods', en: 'Imaging methods', fr: 'Méthodes d’imagerie', href: () => url('biology/imaging/') },
+  { col: 'imagingFindings', en: 'Imaging findings', fr: 'Résultats d’imagerie', href: (id) => url(`biology/imaging/#f-${id}`) },
+  { col: 'painSignatures', en: 'Pain signatures', fr: 'Signatures de la douleur', href: (id) => url(`biology/imaging/#sig-${id}`) },
+  { col: 'debates', en: 'Philosophical debates', fr: 'Débats philosophiques', href: debateUrl },
+  { col: 'philCases', en: 'Cases', fr: 'Cas', href: caseUrl },
+  { col: 'glossary', en: 'Glossary', fr: 'Glossaire', href: (id) => url(`philosophy/glossary/#g-${id}`) },
+  { col: 'historyEssays', en: 'History essays', fr: 'Essais historiques', href: essayUrl },
+  { col: 'historyEvents', en: 'History events', fr: 'Événements historiques', href: (id) => url(`history/#e-${id}`) },
+  { col: 'historyPeople', en: 'People', fr: 'Personnes', href: personUrl },
+];
+
+type Status = 'missing' | 'draft' | 'reviewed' | 'stale';
+// The glob loader lowercases translation ids (see src/lib/translate.ts).
+const translations = new Map((await getCollection('translations')).map((e) => [e.id.toLowerCase(), e]));
+const name = (d: any): string => d?.title ?? d?.name ?? d?.term ?? d?.label ?? '';
+
+const groups = await Promise.all(
+  GROUPS.map(async (g) => {
+    const entries = (await getCollection(g.col as any)) as any[];
+    const rows = entries
+      .map((e) => {
+        const t = translations.get(`fr/${g.col}/${e.id}`.toLowerCase());
+        const upd: Date | undefined = e.data?.updated;
+        const stale = !!(t && upd && t.data.sourceUpdated && upd.getTime() > t.data.sourceUpdated.getTime());
+        const status: Status = !t ? 'missing' : stale ? 'stale' : t.data.review === 'reviewed' ? 'reviewed' : 'draft';
+        return {
+          id: e.id,
+          en: name(e.data) || e.id,
+          fr: name(t?.data.data) || name(e.data) || e.id,
+          href: g.href(e.id),
+          status,
+          file: t?.filePath,
+        };
+      })
+      .sort((a, b) => a.en.localeCompare(b.en));
+    const count = (s: Status) => rows.filter((r) => r.status === s).length;
+    return { ...g, rows, reviewed: count('reviewed'), total: rows.length };
+  }),
+);
+const all = groups.flatMap((g) => g.rows);
+const totals = Object.fromEntries((['missing', 'draft', 'reviewed', 'stale'] as Status[]).map((s) => [s, all.filter((r) => r.status === s).length])) as Record<Status, number>;
+const LABEL: Record<Status, string> = {
+  missing: T('Not translated', 'Non traduit'),
+  draft: T('Draft', 'Version préliminaire'),
+  reviewed: T('Reviewed', 'Révisé'),
+  stale: T('English updated', 'Anglais mis à jour'),
+};
+const pct = (n: number, d: number) => (d ? Math.round((100 * n) / d) : 0);
+---
+
+<Base
+  title={T('Translation status', 'État des traductions')}
+  description={T('Review checklist for the French translations of Pain Knowledge.', 'Liste de révision des traductions françaises de Pain Knowledge.')}
+  searchable={false}
+  translated={lang === 'fr'}
+>
+  <header class="page-head">
+    <p class="eyebrow">{T('French version', 'Version française')}</p>
+    <h1>{T('Translation status', 'État des traductions')}</h1>
+    <p class="lede">
+      {T(
+        'Every entry translated into French, with the state of its translation. To mark one as reviewed, open its file (Edit) and set review: reviewed; the page updates at the next deployment.',
+        'Chaque entrée traduite en français, avec l’état de sa traduction. Pour en marquer une comme révisée, ouvrez son fichier (Modifier) et indiquez review: reviewed; la page se met à jour au prochain déploiement.',
+      )}
+    </p>
+  </header>
+
+  <section class="ts-summary" aria-label={T('Summary', 'Sommaire')}>
+    <p class="ts-big"><strong>{fmtNum(lang, totals.reviewed)}</strong> / {fmtNum(lang, all.length)} {T('reviewed', 'révisées')} ({pct(totals.reviewed, all.length)} %)</p>
+    <div class="ts-bar" role="img" aria-label={`${pct(totals.reviewed, all.length)} %`}><span style={`width:${pct(totals.reviewed, all.length)}%`}></span></div>
+    <div class="ts-filters" role="group" aria-label={T('Show', 'Afficher')}>
+      <button type="button" data-f="all" aria-pressed="true">{T('All', 'Toutes')} ({fmtNum(lang, all.length)})</button>
+      {(['draft', 'stale', 'missing', 'reviewed'] as Status[]).map((s) => (
+        <button type="button" data-f={s} aria-pressed="false" disabled={totals[s] === 0}><span class={`ts-dot s-${s}`}></span>{LABEL[s]} ({fmtNum(lang, totals[s])})</button>
+      ))}
+    </div>
+  </section>
+
+  {groups.map((g) => (
+    <section class="ts-group" id={`t-${g.col}`}>
+      <h2>{T(g.en, g.fr)} <span class="ts-count">{fmtNum(lang, g.reviewed)} / {fmtNum(lang, g.total)}</span></h2>
+      <div class="table-wrap">
+        <table class="ts-table">
+          <thead>
+            <tr><th scope="col">{T('Status', 'État')}</th><th scope="col">{T('English', 'Anglais')}</th><th scope="col">{T('French', 'Français')}</th><th scope="col">{T('File', 'Fichier')}</th></tr>
+          </thead>
+          <tbody>
+            {g.rows.map((r) => (
+              <tr data-s={r.status}>
+                <td><span class={`ts-dot s-${r.status}`}></span>{LABEL[r.status]}</td>
+                <td><a data-keep-lang href={r.href}>{r.en}</a></td>
+                <td>{r.status === 'missing' ? '—' : <a href={r.href} lang="fr">{r.fr}</a>}</td>
+                <td>{r.file && <a href={`${REPO}/edit/main/${r.file}`}>{T('Edit', 'Modifier')}</a>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.ts-filters button');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.f!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLTableRowElement>('.ts-table tbody tr').forEach((tr) => (tr.hidden = f !== 'all' && tr.dataset.s !== f));
+      document.querySelectorAll<HTMLElement>('.ts-group').forEach((g) => (g.hidden = !g.querySelector('tbody tr:not([hidden])')));
+    }),
+  );
+</script>
+
+<style>
+  .ts-summary { margin: 1rem 0 2rem; }
+  .ts-big { font-size: 1.15rem; margin: 0 0 0.5rem; }
+  .ts-bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; max-width: 32rem; }
+  .ts-bar span { display: block; height: 100%; background: var(--ev-support); }
+  .ts-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .ts-filters button { font: inherit; font-size: 0.9rem; padding: 0.3rem 0.7rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; }
+  .ts-filters button[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+  .ts-filters button:disabled { opacity: 0.5; cursor: default; }
+  .ts-group h2 { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+  .ts-count { font-size: 0.9rem; font-weight: 400; color: var(--ink-3); }
+  .ts-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .ts-table th, .ts-table td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .ts-table td:first-child { white-space: nowrap; color: var(--ink-2); }
+  .ts-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: 0.05em; }
+  .s-reviewed { background: var(--ev-support); }
+  .s-draft { background: var(--ev-mixed); }
+  .s-stale { background: var(--ev-contra); }
+  .s-missing { background: transparent; border: 1.5px solid var(--ink-3); }
+  @media (max-width: 600px) {
+    .ts-table td:first-child { white-space: normal; }
+  }
+</style>

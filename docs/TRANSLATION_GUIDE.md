@@ -88,7 +88,8 @@ Translations of collection entries live in `src/content/translations/<lang>/<col
   never summarise or add; keep hedges ("suggests", "in rats", "small sample").
 - Proper names, titles of works and quoted official texts stay as published (see above).
 - Use typographic apostrophes (’) in French text.
-- `review: draft` until the owner checks the translation.
+- `review: draft` until the owner checks the translation. The page /translation-status/ lists every
+  translation with its state (draft, reviewed, stale, missing) and an edit link to its file.
 - Pages pick translations up automatically: import `getCollection`, `getEntries`, `getEntry` and
   `render` from `src/lib/content.ts` (never from `astro:content`). On a French page they return
   entries with the translated text overlaid (`e.translated`, `e.stale`, `e.tr`); the language is set
