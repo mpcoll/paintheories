@@ -1,7 +1,7 @@
 ---
 review: draft
-sourceUpdated: 2026-11-27
-sourceHash: "02df9e15d2c5"
+sourceUpdated: 2026-12-10
+sourceHash: "331857aa8e4e"
 data:
   title: Thérapie par l’exercice
   aliases: ["Exercice", "Exercice thérapeutique", "Programmes d’activité physique", "Exercice supervisé en groupe"]
@@ -19,14 +19,17 @@ data:
     - comparator: Autres traitements conservateurs
       outcome: Douleur (échelle de 0 à 100)
       effect: "DM -9,1 (IC à 95 % -12,6 à -5,6); non cliniquement importante"
-    - comparator: Absence d’exercice (témoin sans exercice ou sans traitement), arthrose du genou
-      outcome: Douleur au genou immédiatement après le traitement (exercice au sol)
-      effect: "DMS -0,49 (IC à 95 % -0,39 à -0,59), soit l’équivalent de 12 points (10 à 15) sur une échelle de 0 à 100; 44 essais, 3537 personnes"
+    - comparator: Absence de traitement, soins habituels ou éducation limitée, arthrose du genou
+      outcome: Douleur immédiatement après le traitement (exercice au sol; échelle de 0 à 100)
+      effect: "Amélioration moyenne de 13,14 points (IC à 95 % 10,36 à 15,91); 56 études, 4184 personnes; l’intervalle comprend des valeurs supérieures et inférieures à la différence minimale importante de 12 points retenue par la revue"
+    - comparator: Témoin d’attention ou placebo, arthrose du genou
+      outcome: Douleur immédiatement après le traitement (exercice au sol; échelle de 0 à 100)
+      effect: "Amélioration moyenne de 8,70 points (IC à 95 % 5,70 à 11,70); 28 études, 2873 personnes; sous la différence minimale importante de 12 points retenue par la revue"
     - comparator: Témoin (traitement habituel, liste d’attente ou activité habituelle)
       outcome: Intensité de la douleur à la fin de l’entraînement aérobique (échelle de 0 à 100)
       effect: "DM -11,06 (IC à 95 % -18,34 à -3,77); 6 études, 351 personnes; amélioration absolue de 11 %"
   harms:
-    summary: "Les événements indésirables sont mal rapportés; lorsqu’ils le sont, il s’agit surtout d’une augmentation des courbatures ou de douleurs musculaires qui s’estompent en quelques semaines. Dans les essais sur la lombalgie qui les mesuraient systématiquement, la médiane était de 0,14 effet indésirable par personne avec l’exercice et de 0,12 avec les traitements de comparaison, surtout mineurs."
+    summary: "Les événements indésirables sont mal rapportés; lorsqu’ils le sont, il s’agit surtout d’une augmentation des courbatures ou de douleurs musculaires qui s’estompent en quelques semaines. Dans les essais sur la lombalgie qui les mesuraient systématiquement, la médiane était de 0,14 effet indésirable par personne avec l’exercice et de 0,12 avec les traitements de comparaison, surtout mineurs. Dans l’arthrose du genou, l’exercice pourrait augmenter les événements indésirables par rapport à l’absence de traitement, aux soins habituels ou à une éducation limitée (RR 3,17, IC à 95 % 1,17 à 8,57; faible certitude), sans augmenter les abandons en cours d’étude."
   guidelines:
     - population: Personnes de 16 ans et plus ayant une douleur chronique primaire
     - population: Personnes ayant de l’arthrose
@@ -41,7 +44,7 @@ Pendant de nombreuses années, le repos et l’inactivité étaient conseillés 
 
 ## Données probantes
 
-Une synthèse de 21 revues Cochrane a trouvé des effets favorables, mais inconstants, sur la douleur et des améliorations surtout petites à modérées de la fonction physique, avec des données probantes de faible qualité parce que la plupart des essais étaient petits et courts [@geneen2017]. Les revues propres à une condition donnent des estimations plus claires : dans la lombalgie chronique, l’exercice a réduit la douleur d’une ampleur cliniquement importante par rapport à l’absence de traitement, aux soins habituels ou au placebo [@hayden2021]; dans l’arthrose du genou, l’exercice au sol a réduit la douleur immédiatement après le traitement (données probantes de haute qualité), et un bénéfice plus petit se maintenait deux à six mois plus tard [@fransen2015]; et dans la fibromyalgie, l’entraînement aérobique pourrait réduire légèrement la douleur [@bidonde2017]. Par rapport à d’autres traitements conservateurs, l’avantage pour la lombalgie est petit, et aucune différence n’a été trouvée par rapport à la thérapie manuelle [@hayden2021].
+Une synthèse de 21 revues Cochrane a trouvé des effets favorables, mais inconstants, sur la douleur et des améliorations surtout petites à modérées de la fonction physique, avec des données probantes de faible qualité parce que la plupart des essais étaient petits et courts [@geneen2017]. Les revues propres à une condition donnent des estimations plus claires : dans la lombalgie chronique, l’exercice a réduit la douleur d’une ampleur cliniquement importante par rapport à l’absence de traitement, aux soins habituels ou au placebo [@hayden2021]; dans l’arthrose du genou, une mise à jour de 2024 portant sur 139 essais a montré que l’exercice au sol pourrait améliorer la douleur immédiatement après le traitement par rapport à l’absence de traitement ou aux soins habituels, ainsi que par rapport à un témoin d’attention ou à un placebo (données probantes de faible certitude), bien que les auteurs aient jugé l’importance clinique de ces bénéfices incertaine et noté que, dans la plupart des essais, les personnes savaient quel traitement elles recevaient [@lawford2024]; et dans la fibromyalgie, l’entraînement aérobique pourrait réduire légèrement la douleur [@bidonde2017]. Par rapport à d’autres traitements conservateurs, l’avantage pour la lombalgie est petit, et aucune différence n’a été trouvée par rapport à la thérapie manuelle [@hayden2021].
 
 ## En pratique
 

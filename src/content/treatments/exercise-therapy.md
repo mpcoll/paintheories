@@ -34,12 +34,20 @@ evidence:
     refs: [hayden2021]
   - group: osteoarthritis
     condition: osteoarthritis
-    comparator: No exercise (non-exercise or no-treatment control), knee osteoarthritis
-    outcome: Knee pain immediately after treatment (land-based exercise)
-    effect: "SMD -0.49 (95% CI -0.39 to -0.59), equivalent to 12 points (10 to 15) on a 0 to 100 scale; 44 trials, 3537 participants"
+    comparator: No treatment, usual care or limited education, knee osteoarthritis
+    outcome: Pain immediately after treatment (land-based exercise; 0 to 100 scale)
+    effect: "Mean 13.14 points better (95% CI 10.36 to 15.91); 56 studies, 4184 participants; the interval includes values above and below the review's minimal important difference of 12 points"
     size: small
-    certainty: high
-    refs: [fransen2015]
+    certainty: low
+    refs: [lawford2024]
+  - group: osteoarthritis
+    condition: osteoarthritis
+    comparator: Attention control or placebo, knee osteoarthritis
+    outcome: Pain immediately after treatment (land-based exercise; 0 to 100 scale)
+    effect: "Mean 8.70 points better (95% CI 5.70 to 11.70); 28 studies, 2873 participants; below the review's minimal important difference of 12 points"
+    size: small
+    certainty: low
+    refs: [lawford2024]
   - group: fibromyalgia
     condition: fibromyalgia
     comparator: Control (treatment as usual, wait list or usual activity)
@@ -49,8 +57,8 @@ evidence:
     certainty: low
     refs: [bidonde2017]
 harms:
-  summary: Adverse events are poorly reported; where they are, they are mostly increased soreness or muscle pain that settles within a few weeks. In low back pain trials that measured them systematically, the median was 0.14 adverse effects per participant with exercise and 0.12 with comparison treatments, mostly minor.
-  refs: [geneen2017, hayden2021]
+  summary: Adverse events are poorly reported; where they are, they are mostly increased soreness or muscle pain that settles within a few weeks. In low back pain trials that measured them systematically, the median was 0.14 adverse effects per participant with exercise and 0.12 with comparison treatments, mostly minor. In knee osteoarthritis, exercise may increase adverse events compared with no treatment, usual care or limited education (RR 3.17, 95% CI 1.17 to 8.57; low certainty), without increasing study withdrawals.
+  refs: [geneen2017, hayden2021, lawford2024]
 guidelines:
   - guideline: nice-ng193
     recommendation: strong-for
@@ -75,9 +83,9 @@ guidelines:
 mechanisms: []
 theories: []
 related: [graded-exposure, interdisciplinary-programmes, pain-science-education, spinal-manipulation]
-references: [geneen2017, hayden2021, fransen2015, bidonde2017, rice2019, koltyn2014, nice2021, nice2016, nice2022, macfarlane2017, qaseem2017]
+references: [geneen2017, hayden2021, lawford2024, bidonde2017, rice2019, koltyn2014, nice2021, nice2016, nice2022, macfarlane2017, qaseem2017]
 review: draft
-updated: 2026-11-27
+updated: 2026-12-10
 ---
 
 ## Overview
@@ -86,7 +94,7 @@ For many years rest and inactivity were advised for chronic pain; exercise is no
 
 ## Evidence
 
-An overview of 21 Cochrane reviews found favourable but inconsistent effects on pain and mostly small to moderate improvements in physical function, with low-quality evidence because most trials were small and short [@geneen2017]. Condition-specific reviews give clearer estimates: in chronic low back pain exercise reduced pain by a clinically important amount compared with no treatment, usual care or placebo [@hayden2021]; in knee osteoarthritis land-based exercise reduced pain immediately after treatment (high-quality evidence), and a smaller benefit was sustained two to six months later [@fransen2015]; and in fibromyalgia aerobic training may slightly reduce pain [@bidonde2017]. Against other conservative treatments the advantage for back pain is small, and no difference was found against manual therapy [@hayden2021].
+An overview of 21 Cochrane reviews found favourable but inconsistent effects on pain and mostly small to moderate improvements in physical function, with low-quality evidence because most trials were small and short [@geneen2017]. Condition-specific reviews give clearer estimates: in chronic low back pain exercise reduced pain by a clinically important amount compared with no treatment, usual care or placebo [@hayden2021]; in knee osteoarthritis, a 2024 update of 139 trials found that land-based exercise may improve pain immediately after treatment compared with no treatment or usual care, and with attention control or placebo (low-certainty evidence), although the authors judged these benefits of uncertain clinical importance and noted that participants in most trials knew which treatment they received [@lawford2024]; and in fibromyalgia aerobic training may slightly reduce pain [@bidonde2017]. Against other conservative treatments the advantage for back pain is small, and no difference was found against manual therapy [@hayden2021].
 
 ## In practice
 

@@ -13981,22 +13981,6 @@
   issue: "10"
   doi: 10.1002/14651858.cd009790.pub2
   source: crossref
-- id: fransen2015
-  type: article
-  authors:
-    - Fransen, M.
-    - McConnell, S.
-    - Harmer, A. R.
-    - Van der Esch, M.
-    - Simic, M.
-    - Bennell, K. L.
-  year: 2015
-  title: Exercise for osteoarthritis of the knee
-  container: Cochrane Database of Systematic Reviews
-  volume: "2015"
-  issue: "1"
-  doi: 10.1002/14651858.cd004376.pub3
-  source: crossref
 - id: bidonde2017
   type: article
   authors:
@@ -20505,3 +20489,23 @@
   doi: 10.1002/14651858.cd010958.pub2
   note: Metadata from PubMed (PMID 25058164); Crossref returns the 2014 protocol's record for this DOI.
   source: manual
+- id: lawford2024
+  type: article
+  authors:
+    - Lawford, B. J.
+    - Hall, M.
+    - Hinman, R. S.
+    - Van der Esch, M.
+    - Harmer, A. R.
+    - Spiers, L.
+    - Kimp, A.
+    - Dell'Isola, A.
+    - Bennell, K. L.
+  year: 2024
+  title: Exercise for osteoarthritis of the knee
+  container: Cochrane Database of Systematic Reviews
+  volume: "2024"
+  issue: "12"
+  pages: CD004376
+  doi: 10.1002/14651858.cd004376.pub4
+  source: crossref
