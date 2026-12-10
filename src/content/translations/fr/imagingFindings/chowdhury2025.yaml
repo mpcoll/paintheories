@@ -1,0 +1,7 @@
+review: draft
+sourceUpdated: 2026-12-10
+sourceHash: "678e93f47eb1"
+data:
+  title: "La fréquence alpha de pic, avec l’excitabilité corticomotrice, prédisait la douleur pendant des semaines de douleur à la mâchoire"
+  finding: "150 adultes en bonne santé âgés de 18 à 44 ans ont reçu des injections de facteur de croissance nerveuse dans le masséter droit aux jours 0 et 2, ce qui a causé une douleur à la mâchoire durant jusqu’à 4 semaines. La FAP sensorimotrice (EEG) et l’excitabilité corticomotrice (SMT) ont été enregistrées aux jours 0, 2 et 5. Une régression logistique entraînée sur 100 personnes (AUC = 1,00) classait la sensibilité à la douleur dans un ensemble de test indépendant de 50 personnes avec une AUC de 0,88 (IC à 95 % 0,78–0,99). Les deux mesures montraient une fidélité test-retest bonne à excellente."
+  significance: "Passe de la corrélation à la prédiction chez des personnes que le modèle n’avait pas vues, pour une douleur durant plusieurs semaines. La FAP était combinée à une mesure en SMT, si bien que le résumé ne donne pas sa contribution seule; les auteurs comprennent le groupe qui a proposé la FAP; et la douleur était provoquée chez des adultes en bonne santé."

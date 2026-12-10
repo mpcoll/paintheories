@@ -20171,3 +20171,286 @@
   pages: 776-784
   doi: 10.1136/jnnp-2011-301936
   source: crossref
+- id: furman2019
+  type: article
+  authors:
+    - Furman, A. J.
+    - Thapa, T.
+    - Summers, S. J.
+    - Cavaleri, R.
+    - Fogarty, J. S.
+    - Steiner, G. Z.
+    - Schabrun, S. M.
+    - Seminowicz, D. A.
+  year: 2019
+  title: Cerebral peak alpha frequency reflects average pain severity in a human model of sustained, musculoskeletal pain
+  container: Journal of Neurophysiology
+  volume: "122"
+  issue: "4"
+  pages: 1784-1793
+  doi: 10.1152/jn.00279.2019
+  source: crossref
+- id: chowdhury2025
+  type: article
+  authors:
+    - Chowdhury, N. S.
+    - Bi, C.
+    - Furman, A. J.
+    - Chiang, A. K. I.
+    - Skippen, P.
+    - Si, E.
+    - Millard, S. K.
+    - Margerison, S. M.
+    - Spies, D.
+    - Keaser, M. L.
+    - Da Silva, J. T.
+    - Chen, S.
+    - Schabrun, S. M.
+    - Seminowicz, D. A.
+  year: 2025
+  title: Predicting Individual Pain Sensitivity Using a Novel Cortical Biomarker Signature
+  container: JAMA Neurology
+  volume: "82"
+  issue: "3"
+  pages: "237"
+  doi: 10.1001/jamaneurol.2024.4857
+  source: crossref
+- id: may2025
+  type: article
+  authors:
+    - May, E. S.
+    - Tiemann, L.
+    - Gil Ávila, C.
+    - Bott, F. S.
+    - Hohn, V. D.
+    - Gross, J.
+    - Ploner, M.
+  year: 2025
+  title: Assessing the predictive value of peak alpha frequency for the sensitivity to pain
+  container: Pain
+  volume: "166"
+  issue: "9"
+  pages: 2076-2090
+  doi: 10.1097/j.pain.0000000000003571
+  source: crossref
+- id: valentini2022
+  type: article
+  authors:
+    - Valentini, E.
+    - Halder, S.
+    - McInnerney, D.
+    - Cooke, J.
+    - Gyimes, I. L.
+    - Romei, V.
+  year: 2022
+  title: Assessing the specificity of the relationship between brain alpha oscillations and tonic pain
+  container: NeuroImage
+  volume: "255"
+  pages: "119143"
+  doi: 10.1016/j.neuroimage.2022.119143
+  source: crossref
+- id: mazaheri2022
+  type: article
+  authors:
+    - Mazaheri, A.
+    - Seminowicz, D. A.
+    - Furman, A. J.
+  year: 2022
+  title: "Peak alpha frequency as a candidate biomarker of pain sensitivity: the importance of distinguishing slow from slowing"
+  container: NeuroImage
+  volume: "262"
+  pages: "119560"
+  doi: 10.1016/j.neuroimage.2022.119560
+  source: crossref
+- id: huber2025
+  type: article
+  authors:
+    - Huber, F. A.
+    - Kell, P. A.
+    - Shadlow, J. O.
+    - Rhudy, J. L.
+  year: 2025
+  title: "Cerebral peak alpha frequency: Associations with chronic pain onset and pain modulation"
+  container: Neurobiology of Pain
+  volume: "18"
+  pages: "100180"
+  doi: 10.1016/j.ynpai.2025.100180
+  source: crossref
+- id: sarnthein2006
+  type: article
+  authors:
+    - Sarnthein, J.
+    - Stern, J.
+    - Aufenberg, C.
+    - Rousson, V.
+    - Jeanmonod, D.
+  year: 2006
+  title: Increased EEG power and slowed dominant frequency in patients with neurogenic pain
+  container: Brain
+  volume: "129"
+  issue: "1"
+  pages: 55-64
+  doi: 10.1093/brain/awh631
+  source: crossref
+- id: boord2008
+  type: article
+  authors:
+    - Boord, P.
+    - Siddall, P. J.
+    - Tran, Y.
+    - Herbert, D.
+    - Middleton, J.
+    - Craig, A.
+  year: 2008
+  title: Electroencephalographic slowing and reduced reactivity in neuropathic pain following spinal cord injury
+  container: Spinal Cord
+  volume: "46"
+  issue: "2"
+  pages: 118-123
+  doi: 10.1038/sj.sc.3102077
+  source: crossref
+- id: wydenkeller2009
+  type: article
+  authors:
+    - Wydenkeller, S.
+    - Maurizio, S.
+    - Dietz, V.
+    - Halder, P.
+  year: 2009
+  title: "Neuropathic pain in spinal cord injury: significance of clinical and electrophysiological measures"
+  container: European Journal of Neuroscience
+  volume: "30"
+  issue: "1"
+  pages: 91-99
+  doi: 10.1111/j.1460-9568.2009.06801.x
+  source: crossref
+- id: mussigmann2022
+  type: article
+  authors:
+    - Mussigmann, T.
+    - Bardel, B.
+    - Lefaucheur, J. P.
+  year: 2022
+  title: Resting-state electroencephalography (EEG) biomarkers of chronic neuropathic pain. A systematic review
+  container: NeuroImage
+  volume: "258"
+  pages: "119351"
+  doi: 10.1016/j.neuroimage.2022.119351
+  source: crossref
+- id: devries2013
+  type: article
+  authors:
+    - De Vries, M.
+    - Wilder-Smith, O.
+    - Jongsma, M.
+    - Van den Broeke, E.
+    - Arns, M.
+    - Van Goor, H.
+    - Van Rijn, C.
+  year: 2013
+  title: "Altered resting state EEG in chronic pancreatitis patients: toward a marker for chronic pain"
+  container: Journal of Pain Research
+  pages: "815"
+  doi: 10.2147/jpr.s50919
+  source: crossref
+- id: lim2016
+  type: article
+  authors:
+    - Lim, M.
+    - Kim, J. S.
+    - Kim, D. J.
+    - Chung, C. K.
+  year: 2016
+  title: Increased Low- and High-Frequency Oscillatory Activity in the Prefrontal Cortex of Fibromyalgia Patients
+  container: Frontiers in Human Neuroscience
+  volume: "10"
+  doi: 10.3389/fnhum.2016.00111
+  source: crossref
+- id: tadinh2019
+  type: article
+  authors:
+    - Ta Dinh, S.
+    - Nickel, M. M.
+    - Tiemann, L.
+    - May, E. S.
+    - Heitmann, H.
+    - Hohn, V. D.
+    - Edenharter, G.
+    - Utpadel-Fischler, D.
+    - Tölle, T. R.
+    - Sauseng, P.
+    - Gross, J.
+    - Ploner, M.
+  year: 2019
+  title: Brain dysfunction in chronic pain patients assessed by resting-state electroencephalography
+  container: Pain
+  volume: "160"
+  issue: "12"
+  pages: 2751-2765
+  doi: 10.1097/j.pain.0000000000001666
+  source: crossref
+- id: kisler2020
+  type: article
+  authors:
+    - Kisler, L. B.
+    - Kim, J. A.
+    - Hemington, K. S.
+    - Rogachov, A.
+    - Cheng, J. C.
+    - Bosma, R. L.
+    - Osborne, N. R.
+    - Dunkley, B. T.
+    - Inman, R. D.
+    - Davis, K. D.
+  year: 2020
+  title: Abnormal alpha band power in the dynamic pain connectome is a marker of chronic pain with a neuropathic component
+  container: "NeuroImage: Clinical"
+  volume: "26"
+  pages: "102241"
+  doi: 10.1016/j.nicl.2020.102241
+  source: crossref
+- id: zebhauser2023
+  type: article
+  authors:
+    - Zebhauser, P. T.
+    - Hohn, V. D.
+    - Ploner, M.
+  year: 2023
+  title: "Resting-state electroencephalography and magnetoencephalography as biomarkers of chronic pain: a systematic review"
+  container: Pain
+  volume: "164"
+  issue: "6"
+  pages: 1200-1221
+  doi: 10.1097/j.pain.0000000000002825
+  source: crossref
+- id: mclain2025
+  type: article
+  authors:
+    - McLain, N.
+    - Cavaleri, R.
+    - Kutch, J.
+  year: 2025
+  title: Peak alpha frequency differs between chronic back pain and chronic widespread pain
+  container: European Journal of Pain
+  volume: "29"
+  issue: "3"
+  pages: e4737
+  doi: 10.1002/ejp.4737
+  source: crossref
+- id: cavaleri2025
+  type: article
+  authors:
+    - Cavaleri, R.
+    - McLain, N. J.
+    - Heindel, M.
+    - Schrepf, A.
+    - Rodriguez, L. V.
+    - Kutch, J. J.
+  year: 2025
+  title: Peak alpha frequency is related to the degree of widespread pain, but not pain intensity or duration, among people with urologic chronic pelvic pain syndrome
+  container: PAIN Reports
+  volume: "10"
+  issue: "2"
+  pages: e1251
+  doi: 10.1097/pr9.0000000000001251
+  source: crossref

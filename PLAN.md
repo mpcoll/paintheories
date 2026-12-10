@@ -102,7 +102,7 @@ without a DOI are marked `source: manual`.
 - `/conditions/prevalence/`: ranked prevalence chart (general population vs people with an underlying condition, never mixed).
 - `/conditions/classification/`: ICD-11 chronic pain tree (WHO 2026-01), primary vs secondary, extension codes, worked example, history.
 - `/conditions/descriptors/`: nociceptive / neuropathic / nociplastic, grading flowcharts (Finnerup 2016; Kosek 2021 simplified), mixed pain, condition matrix, debates.
-- `/conditions/imaging/`: brain imaging in chronic pain (moved from Biology): cross-condition themes with sourced synthesis paragraphs, then nerve pain, headache and orofacial, visceral and pelvic; all 40 patient studies as cards.
+- `/conditions/imaging/`: brain imaging in chronic pain (moved from Biology): cross-condition themes with sourced synthesis paragraphs, then nerve pain, headache and orofacial, visceral and pelvic; resting rhythms (peak alpha frequency in patients, kind `rhythm`, kept in one section); all 46 patient studies as cards.
 - `/conditions/crosswalk/`: alluvial strands family → ICD-11 → descriptor, plus category × descriptor matrix.
 - Decisions (owner, 2026-11-27): chronic conditions only; ICD-11 only (no ICD-10); no AAPT lens; prevalence included; treatment left for the Pain Treatments module; body map included.
 - Next: owner review of all condition entries (review: draft); more conditions on request.

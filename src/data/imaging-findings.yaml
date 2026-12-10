@@ -828,3 +828,147 @@
   conditions: [endometriosis]
   stations: [cingulate]
   refs: [assanie2012]
+
+# ---------- Resting rhythms: peak alpha frequency (kind: rhythm) ----------
+# Healthy volunteers (population: experimental) -> /biology/imaging/ ; patients (clinical) -> /conditions/imaging/
+
+- id: furman2018
+  title: Slower pain-free peak alpha frequency predicted more pain in prolonged pain models
+  year: 2018
+  method: eeg
+  kind: rhythm
+  population: experimental
+  finding: "Sensorimotor peak alpha frequency (PAF), recorded at rest before capsaicin-heat pain, correlated with later pain: slower PAF went with more pain. The decrease in PAF from the pain-free to the prolonged-pain state also correlated with pain; together the two uncorrelated measures accounted for 50% of the variability. A follow-up (61 people, 46 retested about 8 weeks later) found the relation for phasic heat and capsaicin-heat pain at both visits."
+  significance: "Proposes a pain-free trait that might flag people who will hurt more after injury, and so perhaps people at risk of chronic pain. The follow-up identified the most pain-sensitive people in a separate, independent dataset. Both studies come from one group and used laboratory pain models in healthy volunteers."
+  evidence: debated
+  evidenceNote: "In 159 people PAF did not consistently predict pain from brief laser stimuli [@may2025], and slowing during tonic pain was not specific to pain [@valentini2022]; the original authors reply that slowing during pain differs from a slow pain-free PAF [@mazaheri2022]."
+  theories: []
+  stations: []
+  refs: [furman2018, furman2020, may2025, valentini2022, mazaheri2022]
+
+- id: chowdhury2025
+  title: Peak alpha frequency with corticomotor excitability predicted pain over weeks of jaw pain
+  year: 2025
+  method: eeg
+  kind: rhythm
+  population: experimental
+  finding: "150 healthy adults aged 18 to 44 received nerve growth factor injections into the right masseter on days 0 and 2, causing jaw pain lasting up to 4 weeks. Sensorimotor PAF (EEG) and corticomotor excitability (TMS) were recorded on days 0, 2 and 5. A logistic regression trained on 100 people (AUC = 1.00) classified pain sensitivity in a held-out test set of 50 with AUC = 0.88 (95% CI 0.78–0.99). Both measures showed good to excellent test-retest reliability."
+  significance: "Moves from correlation to prediction in people the model had not seen, over a pain lasting weeks. PAF was combined with a TMS measure, so the abstract does not give its contribution alone; the authors include the group that proposed PAF; and the pain was induced in healthy adults."
+  evidence: single-study
+  theories: []
+  stations: []
+  refs: [chowdhury2025]
+
+- id: may2025
+  title: Resting peak alpha frequency did not consistently predict brief laser pain in 159 people
+  year: 2025
+  method: eeg
+  kind: rhythm
+  population: experimental
+  finding: "159 healthy participants aged 18 to 86 rated brief painful laser stimuli in 2 sessions 1 month apart. S1 PAF was stable across sessions (R = 0.89). Multiverse analyses did not provide consistent evidence that resting PAF predicted between-person differences in pain: 9 of 144 analysis variants supported the relation in session 1, a finding not replicated in session 2. PAF just before each stimulus did not predict within-person variation in either session."
+  significance: "The authors conclude that PAF is not a general determinant of all types of pain. The stimuli lasted milliseconds, whereas earlier studies used pain lasting minutes to weeks, so the study tests how far the relation generalises rather than repeating the original design."
+  evidence: single-study
+  theories: []
+  stations: []
+  refs: [may2025]
+
+- id: valentini2022
+  title: Alpha slowing during tonic pain was not specific to pain
+  year: 2022
+  method: eeg
+  kind: rhythm
+  population: experimental
+  finding: "EEG in 36 volunteers during consecutive 5-minute sessions of painful hot water, innocuous warm water and an aversive, non-painful sound matched for unpleasantness. Individual alpha frequency was lower during hot than warm water, but over centro-parietal sites it did not differ between hot water and the sound; parieto-occipital sites showed the opposite pattern, with faster frequency during hot water. Alpha frequency did not mediate the effect of condition on unpleasantness."
+  significance: "Questions whether alpha slowing during pain marks pain itself rather than unpleasant stimulation. Participants rated unpleasantness, not pain intensity, throughout, and the sample was modest."
+  evidence: debated
+  evidenceNote: "The original PAF group replied that slowing during pain must be distinguished from a slow pain-free PAF, which they propose as the biomarker, and raised methodological concerns [@mazaheri2022]."
+  theories: []
+  stations: []
+  refs: [valentini2022, mazaheri2022]
+
+- id: sarnthein2006
+  title: More resting EEG power and a slower dominant peak in chronic neurogenic pain
+  year: 2006
+  method: eeg
+  kind: rhythm
+  population: clinical
+  finding: "Resting EEG in 15 patients with chronic neurogenic pain and 15 controls. Patients had higher power from 2 to 25 Hz and a dominant peak shifted to lower frequencies, with maximal differences at 7–9 Hz; peak height and peak frequency together classified 87% of people correctly. In 7 patients followed after central lateral thalamotomy (median pain relief 70% at 3 and 95% at 12 months), theta power fell gradually and approached normal values only after 12 months."
+  significance: "The authors propose that neurogenic pain and these EEG changes both arise from tightly coupled thalamocortical loops (thalamocortical dysrhythmia). The sample was small, most patients took centrally acting medication (6 did not), and the surgical follow-up had no control group."
+  evidence: debated
+  evidenceNote: "In 101 patients with mixed chronic pain, peak frequency did not differ from controls [@tadinh2019], and a systematic review found no PAF difference in 7 of 12 cross-sectional studies [@zebhauser2023]."
+  theories: []
+  conditions: []
+  stations: [medial-thalamus]
+  refs: [sarnthein2006, tadinh2019, zebhauser2023]
+
+- id: boord2008
+  title: Slower EEG in neuropathic pain after spinal cord injury
+  year: 2008
+  method: eeg
+  kind: rhythm
+  population: clinical
+  finding: "EEG in 16 people with paraplegia (8 with and 8 without neuropathic pain) and matched able-bodied controls showed significant slowing in those with neuropathic pain, and reduced spectral reactivity to opening and closing the eyes. A second group found that deafferentation itself slowed the 6–12 Hz peak; beyond this effect, people with below-level neuropathic pain had slower EEG, and peak frequency classified 84% correctly in those with spinothalamic dysfunction."
+  significance: "Including injured people without pain separates pain from the effects of the injury. Samples were small. A systematic review of neuropathic pain studies concluded that the dominant peak frequency was lower in the theta–alpha band, while noting that confounders such as medication were rarely taken into account."
+  evidence: robust
+  theories: []
+  conditions: [spinal-cord-injury-pain]
+  stations: []
+  refs: [boord2008, wydenkeller2009, mussigmann2022]
+
+- id: devries2013
+  title: Lower peak alpha frequency in chronic pancreatitis pain, more so with longer pain
+  year: 2013
+  method: eeg
+  kind: rhythm
+  population: clinical
+  finding: "Resting EEG in 16 patients with persistent abdominal pain from chronic pancreatitis and healthy controls matched for age, sex and education. Average PAF was lower in patients (P = 0.049; the abstract gives means of 9.9 and 9.5 Hz), particularly over parietal and occipital regions in exploratory analysis, and the shift in PAF was larger with longer pain duration. Peak alpha power did not differ between groups."
+  significance: "Extends reports of PAF slowing from neuropathic to visceral pain. The group difference was small and the sample modest, and because the design is cross-sectional the link with pain duration cannot show whether slowing follows pain or precedes it."
+  evidence: single-study
+  theories: []
+  conditions: [chronic-pancreatitis]
+  stations: []
+  refs: [devries2013]
+
+- id: lim2016
+  title: Slower dominant alpha peak and more theta, beta and gamma power in fibromyalgia (MEG)
+  year: 2016
+  method: meg
+  kind: rhythm
+  population: clinical
+  finding: "Resting MEG in 18 women with fibromyalgia and 18 age- and sex-matched controls. Patients showed general increases in theta, beta and gamma power along with a slowing of the dominant alpha peak. Theta increases localised to left dorsolateral prefrontal and orbitofrontal cortex; beta and gamma increases to insula, motor, S1, S2 and prefrontal cortex. Higher prefrontal high-frequency activity went with higher affective pain scores."
+  significance: "The authors link the changes to aberrant thalamocortical oscillation and suggest treatments that restore thalamocortical rhythm. The sample was small, all female and cross-sectional."
+  evidence: debated
+  evidenceNote: "In other samples, people with chronic widespread pain did not differ from controls and had faster PAF than people with chronic back pain [@mclain2025], whereas in pelvic pain widespread pain went with slower PAF than localised pain [@cavaleri2025]."
+  theories: []
+  conditions: [fibromyalgia]
+  stations: [dlpfc, s1, operculum]
+  refs: [lim2016, mclain2025, cavaleri2025]
+
+- id: tadinh2019
+  title: No shift of peak frequency in 101 people with chronic pain
+  year: 2019
+  method: eeg
+  kind: rhythm
+  population: clinical
+  finding: "Resting EEG in 101 patients with chronic pain (47 back pain, 30 widespread pain, the rest joint or neuropathic pain) and 84 age- and sex-matched controls. Global and local measures of brain activity did not differ: peak frequency was 9.8 ± 1.2 Hz in patients and 10.0 ± 1.4 Hz in controls (P = 0.20), and other peak estimation methods agreed. Patients had more frontal theta and gamma connectivity; a classifier separated the groups with 57% accuracy."
+  significance: "A large, data-driven analysis that, in the authors' words, does not directly support the thalamocortical dysrhythmia model. The sample mixed diagnoses, and medication other than benzodiazepines was not restricted."
+  evidence: debated
+  evidenceNote: "Smaller studies reported slowing in neurogenic and spinal cord injury pain [@sarnthein2006; @boord2008] and chronic pancreatitis [@devries2013]; a reanalysis of another sample suggests that PAF differs by diagnosis [@mclain2025]."
+  theories: []
+  conditions: []
+  stations: []
+  refs: [tadinh2019, sarnthein2006, boord2008, devries2013, mclain2025]
+
+- id: kisler2020
+  title: No peak-alpha slowing in chronic back pain from ankylosing spondylitis (MEG)
+  year: 2020
+  method: meg
+  kind: rhythm
+  population: clinical
+  finding: "Resting MEG in 45 people with chronic back pain from ankylosing spondylitis and 38 age- and sex-matched controls. Patients had more theta power in the default mode network and less low-gamma power in default mode and ascending nociceptive nodes, but no beta attenuation or peak-alpha slowing. Patients without a likely neuropathic component (painDETECT) did not differ from controls; those with one had more alpha power in ascending nociceptive nodes."
+  significance: "The same group had reported alpha slowing in multiple sclerosis-related neuropathic pain; in back pain from ankylosing spondylitis it was absent. The neuropathic subgroup was defined by a screening questionnaire, not by diagnosis."
+  evidence: single-study
+  theories: []
+  conditions: [axial-spondyloarthritis]
+  stations: []
+  refs: [kisler2020]
