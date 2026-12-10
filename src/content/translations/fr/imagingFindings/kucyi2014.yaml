@@ -1,7 +1,8 @@
 review: draft
 sourceUpdated: 2026-12-10
-sourceHash: "b2eb2366d00d"
+sourceHash: "35a695df694a"
 data:
   title: "La connectivité entre cortex préfrontal médian et mode par défaut est liée à la rumination sur la douleur"
   finding: "L’IRMf au repos chez 17 personnes ayant un trouble temporomandibulaire et 17 témoins appariés a montré, chez les patients, une connectivité accrue du cortex préfrontal médian avec d’autres régions du mode par défaut (cortex cingulaire postérieur/précunéus, cortex rétrosplénial). Chez les patients seulement, la rumination sur la douleur était corrélée positivement à la connectivité du cortex préfrontal médian avec ces régions, ainsi qu’avec le thalamus médian et la substance grise périaqueducale/périventriculaire."
   significance: "Relie un carrefour du mode par défaut à une caractéristique psychologique de la douleur chronique et à des régions de modulation descendante. Le sens de l’effet n’est pas constant d’une étude à l’autre; un autre groupe a trouvé une connectivité réduite du cortex préfrontal médian avec les régions postérieures du mode par défaut dans la lombalgie, le SDRC et l’arthrose du genou."
+  evidenceNote: "Le sens de l’effet n’est pas constant : un autre groupe a trouvé une connectivité préfrontale médiane réduite, et non accrue, avec les régions postérieures du mode par défaut dans d’autres conditions de douleur chronique."

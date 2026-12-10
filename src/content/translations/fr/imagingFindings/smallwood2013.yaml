@@ -1,7 +1,8 @@
 review: draft
 sourceUpdated: 2026-12-10
-sourceHash: "167bc6a20561"
+sourceHash: "2fac950ac5ac"
 data:
   title: "Des méta-analyses trouvent des différences de matière grise dans la douleur chronique, au-delà des régions de la douleur"
   finding: "Une méta-analyse fondée sur les coordonnées d’études de morphométrie à base de voxels a trouvé 12 amas de volume de matière grise plus faible chez les patients ayant une douleur chronique que chez les témoins, dans des régions liées à la perception de la douleur et dans de nombreuses autres; l’hippocampe et le gyrus parahippocampique droits étaient les seules régions de volume plus élevé. Une méta-analyse fondée sur les réseaux a trouvé des changements communs et propres à chaque condition, les changements communs touchant le cortex préfrontal, l’insula antérieure, le cortex cingulaire, les noyaux gris centraux, le thalamus et la SGPA."
   significance: "Le regroupement des études montre que les différences de matière grise se retrouvent d’une condition à l’autre, mais ne se recoupent qu’en partie, et que l’on observe à la fois des diminutions et des augmentations. Smallwood et ses collègues proposent que de nombreuses régions soient liées à des comorbidités comme la fatigue et les atteintes cognitives et émotionnelles; Cauda et ses collègues soulignent la controverse persistante sur le sens du changement et le rôle de la comorbidité psychiatrique."
+  evidenceNote: "Les régions regroupées ne se recoupent qu’en partie, on observe des diminutions comme des augmentations, et la question de savoir si les changements reflètent la douleur ou des comorbidités (humeur, fatigue, troubles psychiatriques) n’est pas tranchée."

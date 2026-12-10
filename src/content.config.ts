@@ -236,11 +236,12 @@ const imagingFindings = defineCollection({
     finding: z.string().max(500),
     significance: z.string().max(400),
     evidence: z.enum(['robust', 'debated', 'single-study']),
+    evidenceNote: z.string().max(300).optional(), // why it is debated: one sentence, supported by the finding's refs; required when evidence is 'debated'
     stations: z.array(reference('circuitStations')).default([]),
     theories: z.array(reference('theories')).default([]),
     conditions: z.array(reference('conditions')).default([]),
     refs: z.array(reference('references')).min(1),
-  }),
+  }).refine((d) => d.evidence !== 'debated' || !!d.evidenceNote, { message: 'evidence: debated needs an evidenceNote saying why' }),
 });
 const painSignatures = defineCollection({
   loader: file('src/data/pain-signatures.yaml'),

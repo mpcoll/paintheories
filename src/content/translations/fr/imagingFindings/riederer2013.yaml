@@ -1,7 +1,8 @@
 review: draft
 sourceUpdated: 2026-12-10
-sourceHash: "42509074c6e3"
+sourceHash: "2b2ce288cd9c"
 data:
   title: "Céphalée par surconsommation de médicaments : la matière grise du mésencéphale diminuait après le sevrage chez les répondeurs"
   finding: "Morphométrie à base de voxels longitudinale chez des patients ayant une céphalée par surconsommation de médicaments, avant et après le sevrage du médicament surconsommé. Seuls les patients dont l’état s’était nettement amélioré montraient une diminution de la matière grise auparavant accrue dans le mésencéphale, dont la substance grise périaqueducale et le noyau cunéiforme. Les patients sans réponse au traitement avaient moins de matière grise orbitofrontale, et la réponse au traitement était corrélée à la quantité de matière grise orbitofrontale."
   significance: "Les auteurs interprètent le changement mésencéphalique comme une plasticité du système de modulation de la douleur, et la faible matière grise orbitofrontale comme un prédicteur possible d’une mauvaise réponse. Une autre étude longitudinale (27 patients, 27 témoins) n’a trouvé aucune différence structurelle avant ni 6 mois après le sevrage; une méta-analyse ALE de 5 études VBM rapportait des augmentations mésencéphaliques et des diminutions orbitofrontales."
+  evidenceNote: "Une autre étude longitudinale n’a trouvé aucune différence structurelle par rapport aux témoins, avant ou 6 mois après le sevrage."

@@ -12,7 +12,7 @@ const EVIDENCE = vocab(lang, { robust: { label: 'Replicated' }, debated: { label
 {list.length > 0 && (
   <div class="ks">
     <p class="ks-h">{label}</p>
-    <ul>{list.map((f) => <li><a href={`#f-${f.id}`}><span class="ks-y">{f.data.year}</span> {f.data.title}</a> <span class={`ev ev-${f.data.evidence}`}>{EVIDENCE(f.data.evidence).label}</span></li>)}</ul>
+    <ul>{list.map((f) => <li><a href={`#f-${f.id}`}><span class="ks-y">{f.data.year}</span> {f.data.title}</a> <span class={`ev ev-${f.data.evidence}`}>{EVIDENCE(f.data.evidence).label}</span>{f.data.evidenceNote && <span class="why">{f.data.evidenceNote}</span>}</li>)}</ul>
   </div>
 )}
 <style>
@@ -24,4 +24,5 @@ const EVIDENCE = vocab(lang, { robust: { label: 'Replicated' }, debated: { label
   .ev { font-size: .72rem; color: var(--ink-3); margin-left: .3rem; }
   .ev-robust { color: var(--ev-support); }
   .ev-debated { color: var(--ev-mixed); }
+  .why { display: block; font-size: .8rem; color: var(--ink-3); margin: .05rem 0 .2rem 2.6rem; }
 </style>

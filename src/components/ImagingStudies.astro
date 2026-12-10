@@ -36,6 +36,7 @@ const sorted = [...list].sort((a, b) => a.data.year - b.data.year);
         <h3>{f.data.title}</h3>
         <p class="tl-meta"><span class="tag">{methods.get(f.data.method)}</span> <span class="tag">{kindLabel(f.data.kind)}</span> <span class={`tag ev-${f.data.evidence}`}>{EVIDENCE(f.data.evidence).label}</span></p>
         <p>{f.data.finding}</p>
+        {f.data.evidenceNote && <p class="tl-why"><strong>{T('Why debated.', 'Pourquoi c’est débattu.')}</strong> {f.data.evidenceNote}</p>}
         <p class="tl-sig"><strong>{T('Why it matters.', 'Pourquoi c’est important.')}</strong> {f.data.significance}</p>
         <p class="tl-links">
           {f.data.conditions.map((c) => <a class="co" href={url(`conditions/${c.id}/`)}>{conditions.get(c.id)}</a>)}
@@ -67,6 +68,7 @@ const sorted = [...list].sort((a, b) => a.data.year - b.data.year);
   .tl-card p { margin: .3rem 0; font-size: .9rem; }
   .tl-meta { display: flex; flex-wrap: wrap; gap: .3rem; }
   .tl-sig { color: var(--ink-2); }
+  .tl-why { font-size: .85rem !important; color: var(--ink-2); border-left: 3px solid var(--ev-mixed); padding-left: .6rem; }
   .tl-links { display: flex; flex-wrap: wrap; gap: .3rem .8rem; font-size: .82rem; }
   .tl-links a::before { content: '◆ '; color: var(--ink-3); font-size: .7em; }
   .tl-links a.th::before { content: '◇ '; }
