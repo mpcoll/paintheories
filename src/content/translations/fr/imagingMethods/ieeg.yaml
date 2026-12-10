@@ -1,10 +1,10 @@
 review: draft
-sourceUpdated: 2026-12-02
-sourceHash: "af6d9e4a1fe4"
+sourceUpdated: 2026-12-10
+sourceHash: "0b6a997fcfa9"
 data:
   name: EEG intracrânien (électrodes profondes ou de surface)
   short: EEGi
   measures: "Potentiels de champ locaux enregistrés directement dans le cerveau chez des patientes et patients porteurs d’électrodes implantées, généralement en vue d’une chirurgie de l’épilepsie."
   strengths: "Précision temporelle de l’ordre de la milliseconde et précision spatiale de l’ordre du millimètre, y compris dans des régions profondes comme l’insula."
   limits: Seulement chez des patientes et patients dont les électrodes ont été placées pour des raisons cliniques; la couverture et les échantillons sont donc limités.
-  painUse: Vérifier si les réponses insulaires et operculaires sont spécifiques de la nociception.
+  painUse: Vérifier si les réponses insulaires sont spécifiques de la nociception.

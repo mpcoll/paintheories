@@ -1,10 +1,10 @@
 review: draft
-sourceUpdated: 2026-12-02
-sourceHash: "53a17a3694e2"
+sourceUpdated: 2026-12-10
+sourceHash: "4138da0007ac"
 data:
   name: IRM structurelle et de diffusion
   short: IRM structurelle
   measures: "Volume ou épaisseur de la matière grise, et structure de la matière blanche d’après la diffusion de l’eau."
   strengths: Anatomie à l’échelle du millimètre; peut être répétée sur des mois ou des années.
   limits: Aucune information sur l’activité du moment.
-  painUse: "Structure cérébrale dans la douleur chronique et son évolution dans le temps (traitée dans la section sur la douleur chronique, à venir)."
+  painUse: "Structure cérébrale dans la douleur chronique et son évolution dans le temps (voir Imagerie cérébrale de la douleur chronique, dans le module Conditions)."

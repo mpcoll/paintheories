@@ -1,10 +1,10 @@
 review: draft
-sourceUpdated: 2026-12-02
-sourceHash: "32a4df1ef674"
+sourceUpdated: 2026-12-10
+sourceHash: "9eef01c5f1e2"
 data:
   name: IRMf de la moelle épinière
   short: IRMf spinale
-  measures: "Signal BOLD dans la moelle épinière, techniquement plus difficile à obtenir que dans le cerveau parce que la moelle est petite et bouge."
+  measures: "Signal BOLD dans la moelle épinière, techniquement plus difficile à obtenir que dans le cerveau parce que la moelle est mince, que les images sont déformées par l’inhomogénéité du champ magnétique et que les battements cardiaques et la respiration ajoutent un fort bruit physiologique."
   strengths: "Montre la modulation au premier relais de la nociception, avant que les signaux n’atteignent le cerveau."
-  limits: Faible rapport signal-bruit; peu de laboratoires et d’études.
+  limits: Faible rapport signal-bruit et fort bruit physiologique dû aux battements cardiaques et à la respiration.
   painUse: Vérifier si le placebo ou l’attention modifient les réponses de la corne dorsale.

@@ -1,9 +1,9 @@
 review: draft
-sourceUpdated: 2026-12-02
-sourceHash: "a38ab8f8f593"
+sourceUpdated: 2026-12-10
+sourceHash: "a89bdf1da610"
 data:
   name: Magnétoencéphalographie (MEG)
   measures: Champs magnétiques produits par les mêmes courants neuronaux que ceux qu’enregistre l’EEG.
   strengths: "Précision temporelle de l’ordre de la milliseconde, avec une meilleure résolution spatiale que l’EEG."
-  limits: Coûteuse et non mobile; les sources profondes restent peu fiables.
+  limits: "Nécessite une salle blindée contre les champs magnétiques, donc non portable; les sources profondes restent peu fiables."
   painUse: Décours temporel et oscillations des réponses corticales à de brefs stimulus nocifs.

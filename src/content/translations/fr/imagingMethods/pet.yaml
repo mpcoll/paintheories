@@ -1,10 +1,10 @@
 review: draft
-sourceUpdated: 2026-12-02
-sourceHash: "94654be58212"
+sourceUpdated: 2026-12-10
+sourceHash: "5458be823c77"
 data:
   name: Tomographie par émission de positons (TEP)
   short: TEP
   measures: "Traceurs radioactifs qui renseignent sur le débit sanguin, le métabolisme ou la liaison de molécules comme les récepteurs opioïdes."
   strengths: "Mesure la neurochimie, par exemple la libération d’opioïdes endogènes, ce qu’aucune autre méthode ne peut faire."
   limits: "Lente (minutes), utilise des radiations et est coûteuse."
-  painUse: "Premières cartographies des réponses à la douleur, et liaison aux récepteurs opioïdes et dopaminergiques pendant la douleur et le placebo."
+  painUse: "Réponses du débit sanguin et du métabolisme aux stimulus douloureux, libération d’opioïdes endogènes pendant la douleur et le placebo, et fonction opioïde et dopaminergique dans la douleur chronique."

@@ -10063,7 +10063,7 @@
   year: 2026
   title: "Nociplastic Pain: A Contemporary Narrative Review of Mechanisms, Clinical Assessment, Controversies, and Management"
   container: Journal of Pain Research
-  volume: Volume 19
+  volume: "19"
   pages: 1-21
   doi: 10.2147/jpr.s642440
   source: crossref
@@ -10874,7 +10874,7 @@
   year: 2023
   title: Different Types of Pain in Complex Regional Pain Syndrome Require a Personalized Treatment Strategy
   container: Journal of Pain Research
-  volume: Volume 16
+  volume: "16"
   pages: 4379-4391
   doi: 10.2147/jpr.s432209
   source: crossref
@@ -12538,13 +12538,13 @@
 - id: morton2016
   type: article
   authors:
-    - Morton, D.
-    - Jones, A.
-    - Sandhu, J.
+    - Morton, D. L.
+    - Sandhu, J. S.
+    - Jones, A. K. P.
   year: 2016
   title: "Brain imaging of pain: state of the art"
   container: Journal of Pain Research
-  volume: Volume 9
+  volume: "9"
   pages: 613-624
   doi: 10.2147/jpr.s60433
   source: crossref
@@ -13844,7 +13844,7 @@
   year: 2026
   title: "Effects of Graded Exposure on Functional Improvement, Quality of Life, and Mental Health in Chronic Musculoskeletal Pain: A Systematic Review and Meta-Analysis"
   container: Journal of Pain Research
-  volume: Volume 19
+  volume: "19"
   pages: 1-28
   doi: 10.2147/jpr.s631975
   source: crossref
@@ -19012,7 +19012,7 @@
   year: 2016
   title: "Effectiveness of the World Health Organization Cancer Pain Relief Guidelines: an integrative review"
   container: Journal of Pain Research
-  volume: Volume 9
+  volume: "9"
   pages: 515-534
   doi: 10.2147/jpr.s97759
   source: crossref
@@ -20508,4 +20508,19 @@
   issue: "12"
   pages: CD004376
   doi: 10.1002/14651858.cd004376.pub4
+  source: crossref
+- id: eippert2017
+  type: article
+  authors:
+    - Eippert, F.
+    - Kong, Y.
+    - Jenkinson, M.
+    - Tracey, I.
+    - Brooks, J. C. W.
+  year: 2017
+  title: "Denoising spinal cord fMRI data: Approaches to acquisition and analysis"
+  container: NeuroImage
+  volume: "154"
+  pages: 255-266
+  doi: 10.1016/j.neuroimage.2016.09.065
   source: crossref
