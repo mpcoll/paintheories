@@ -1,8 +1,8 @@
 review: draft
 sourceUpdated: 2026-12-10
-sourceHash: "8a1adebe4937"
+sourceHash: "0f9b73ab4e00"
 data:
   title: "Dans le SDRC, une carte de la main rétrécie dans S1 suivait la douleur et s’inversait avec le rétablissement"
   finding: "La magnétoencéphalographie chez 12 patients a cartographié les doigts 1 et 5 par rapport à la lèvre inférieure. La représentation de la main dans S1 était plus petite du côté atteint par le SDRC et son centre s’était déplacé vers la lèvre; cette réorganisation était corrélée à la douleur du SDRC (r = 0,792) et à l’hyperalgésie mécanique (r = 0,860). Chez 10 patients suivis pendant un an ou plus, la réorganisation s’inversait à mesure qu’ils s’amélioraient, et la diminution de la douleur était corrélée à sa récupération."
-  significance: "Longtemps considérée comme une preuve de réorganisation de S1 dans le SDRC et comme une justification des traitements visant à restaurer les cartes corporelles. La revue systématique (15 études) n’a pas non plus trouvé de différence d’activation, de désinhibition ni de latence."
-  evidenceNote: "Une revue systématique n’a trouvé une carte de la main plus petite que dans quelques études, à risque de biais élevé, et l’IRMf à haute résolution a ensuite trouvé la carte largement préservée."
+  significance: "Longtemps considérée comme une preuve de réorganisation de S1 dans le SDRC et comme une justification des traitements visant à restaurer les cartes corporelles. Sur 15 études, une revue systématique n’a trouvé aucune différence d’activation, de désinhibition ni de latence."
+  evidenceNote: "Une revue systématique n’a trouvé une carte de la main plus petite que dans quelques études, à risque de biais élevé [@dipietro2013], et l’IRMf à haute résolution a ensuite trouvé la carte largement préservée [@mancini2019]."

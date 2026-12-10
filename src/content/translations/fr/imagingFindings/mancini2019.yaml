@@ -1,8 +1,8 @@
 review: draft
 sourceUpdated: 2026-12-10
-sourceHash: "cc1eb0026d63"
+sourceHash: "8193760dd382"
 data:
   title: "L’IRMf à haute résolution a trouvé la carte des doigts dans S1 largement préservée dans le SDRC chronique"
   finding: "Une IRMf à encodage de phase a cartographié le bout des doigts des deux mains chez des personnes ayant un SDRC unilatéral du membre supérieur (18 analysées) et des témoins en bonne santé appariés (17 analysés). L’aire, la position et la géométrie de la carte de la main atteinte dans S1 étaient largement comparables à celles de la main non atteinte et des témoins. Les mesures des cartes ne montraient aucune relation différentielle avec la gravité de la douleur, l’incapacité du membre supérieur ni la durée de la maladie."
   significance: "Remet en question la justification des traitements visant à restaurer la carte de la main. Les auteurs signalent une étude antérieure en IRMf où la carte de la main atteinte était plus petite que celle de l’autre main, mais semblable à celle des témoins."
-  evidenceNote: "Ce résultat contredit des rapports antérieurs, surtout en EEG et en MEG, d’une carte de la main rétrécie, et il s’agit d’une seule étude transversale."
+  evidenceNote: "Ce résultat contredit des rapports antérieurs, surtout en EEG et en MEG, d’une carte de la main rétrécie [@maihofner2003; @dipietro2013], et il s’agit d’une seule étude transversale."

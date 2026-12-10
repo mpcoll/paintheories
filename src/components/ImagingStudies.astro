@@ -5,7 +5,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { getCollection, getEntries } from '../lib/content';
-import { cite, url, type Reference } from '../lib/data';
+import { cite, citeHtml, url, type Reference } from '../lib/data';
 import { getLang, tr, vocab } from '../i18n';
 import { FINDING_EVIDENCE_FR, FINDING_KINDS_FR } from '../i18n/vocab/biology';
 interface Props { list: CollectionEntry<'imagingFindings'>[] }
@@ -36,8 +36,8 @@ const sorted = [...list].sort((a, b) => a.data.year - b.data.year);
         <h3>{f.data.title}</h3>
         <p class="tl-meta"><span class="tag">{methods.get(f.data.method)}</span> <span class="tag">{kindLabel(f.data.kind)}</span> <span class={`tag ev-${f.data.evidence}`}>{EVIDENCE(f.data.evidence).label}</span></p>
         <p>{f.data.finding}</p>
-        {f.data.evidenceNote && <p class="tl-why"><strong>{T('Why debated.', 'Pourquoi c’est débattu.')}</strong> {f.data.evidenceNote}</p>}
         <p class="tl-sig"><strong>{T('Why it matters.', 'Pourquoi c’est important.')}</strong> {f.data.significance}</p>
+        {f.data.evidenceNote && <p class="tl-why"><strong>{T('Why debated.', 'Pourquoi c’est débattu.')}</strong> <Fragment set:html={citeHtml(f.data.evidenceNote, refs)} /></p>}
         <p class="tl-links">
           {f.data.conditions.map((c) => <a class="co" href={url(`conditions/${c.id}/`)}>{conditions.get(c.id)}</a>)}
           {f.data.stations.map((s) => <a href={url(`biology/?station=${s.id}`)}>{stations.get(s.id)}</a>)}

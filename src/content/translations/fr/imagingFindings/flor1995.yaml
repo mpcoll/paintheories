@@ -1,8 +1,8 @@
 review: draft
 sourceUpdated: 2026-12-10
-sourceHash: "d2c4e067be0c"
+sourceHash: "db70cacbb6d4"
 data:
   title: "La réorganisation de S1 après une amputation du bras était corrélée à la douleur du membre fantôme"
   finding: "L’imagerie de source neuromagnétique a mesuré la réorganisation du cortex somatosensoriel primaire chez des personnes amputées du bras. L’ampleur de la réorganisation était très fortement corrélée à l’intensité de la douleur du membre fantôme (r = 0,93), mais pas aux phénomènes fantômes non douloureux. Dans une étude de suivi, une anesthésie du plexus brachial a pratiquement supprimé la douleur fantôme chez 3 patients sur 6, et leur réorganisation a rapidement disparu; elle restait inchangée lorsque la douleur persistait et chez 4 personnes amputées sans douleur."
   significance: "Un fondement de la théorie de la plasticité inadaptée de la douleur fantôme et des traitements visant à inverser la réorganisation. L’étude avec anesthésie ne comptait que six patients ayant de la douleur."
-  evidenceNote: "Des travaux d’imagerie ultérieurs ont associé une douleur fantôme plus forte à une représentation de la main mieux préservée, et une étude longitudinale n’a trouvé aucune réorganisation à grande échelle après l’amputation."
+  evidenceNote: "Des travaux d’imagerie ultérieurs ont associé une douleur fantôme plus forte à une représentation de la main mieux préservée [@makin2013], et une étude longitudinale n’a trouvé aucune réorganisation à grande échelle après l’amputation [@schone2025]."

@@ -1,8 +1,8 @@
 review: draft
 sourceUpdated: 2026-12-10
-sourceHash: "6a84295ad077"
+sourceHash: "0312244e2c64"
 data:
   title: "Un noyau accumbens plus petit dans la lombalgie subaiguë qui a ensuite persisté"
   finding: "Le volume du noyau accumbens gauche était plus petit dans la lombalgie subaiguë et chronique que chez des témoins en bonne santé (d de Cohen = 0,70). Parmi 35 patients subaigus suivis pendant une durée médiane de 59,5 semaines, il était déjà plus petit à l’entrée chez les 16 dont la douleur a persisté et n’a pas changé au suivi. Les volumes de l’amygdale et de l’hippocampe ne différaient pas de ceux des témoins. La perte de puissance slow-5 de l’activité de repos du noyau accumbens n’apparaissait qu’à la phase chronique."
   significance: "Appui d’un groupe indépendant à l’idée d’une anatomie limbique comme facteur de risque dans la lombalgie, avec un changement de l’activité de repos du noyau accumbens qui n’apparaissait qu’une fois la douleur devenue chronique."
-  evidenceNote: "Ce résultat désigne le noyau accumbens plutôt que l’amygdale ou l’hippocampe proposés par une autre cohorte, et l’effet de volume dépendait de la méthode de segmentation."
+  evidenceNote: "Ce résultat désigne le noyau accumbens plutôt que l’amygdale ou l’hippocampe proposés par une autre cohorte [@vachonpresseau2016], et l’effet de volume dépendait de la méthode de segmentation."

@@ -3,16 +3,20 @@
 import type { CollectionEntry } from 'astro:content';
 import { getLang, tr, vocab } from '../i18n';
 import { FINDING_EVIDENCE_FR } from '../i18n/vocab/biology';
+import { getEntries } from '../lib/content';
+import { citeHtml, type Reference } from '../lib/data';
 interface Props { list: CollectionEntry<'imagingFindings'>[]; label?: string }
 const lang = getLang(Astro);
 const T = tr(lang);
 const { list, label = T('Key studies', 'Études clés') } = Astro.props;
+const noteKeys = [...new Set(list.flatMap((f) => [...(f.data.evidenceNote ?? '').matchAll(/@([a-z0-9]+)/g)].map((m) => m[1]!)))];
+const refs = new Map(((noteKeys.length ? await getEntries(noteKeys.map((id) => ({ collection: 'references' as const, id }))) : []) as Reference[]).map((r) => [r.id, r]));
 const EVIDENCE = vocab(lang, { robust: { label: 'Replicated' }, debated: { label: 'Debated' }, 'single-study': { label: 'Single study' } }, FINDING_EVIDENCE_FR);
 ---
 {list.length > 0 && (
   <div class="ks">
     <p class="ks-h">{label}</p>
-    <ul>{list.map((f) => <li><a href={`#f-${f.id}`}><span class="ks-y">{f.data.year}</span> {f.data.title}</a> <span class={`ev ev-${f.data.evidence}`}>{EVIDENCE(f.data.evidence).label}</span>{f.data.evidenceNote && <span class="why">{f.data.evidenceNote}</span>}</li>)}</ul>
+    <ul>{list.map((f) => <li><a href={`#f-${f.id}`}><span class="ks-y">{f.data.year}</span> {f.data.title}</a> <span class={`ev ev-${f.data.evidence}`}>{EVIDENCE(f.data.evidence).label}</span>{f.data.evidenceNote && <span class="why" set:html={citeHtml(f.data.evidenceNote, refs)} />}</li>)}</ul>
   </div>
 )}
 <style>

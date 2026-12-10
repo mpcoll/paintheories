@@ -236,12 +236,16 @@ const imagingFindings = defineCollection({
     finding: z.string().max(500),
     significance: z.string().max(400),
     evidence: z.enum(['robust', 'debated', 'single-study']),
-    evidenceNote: z.string().max(300).optional(), // why it is debated: one sentence, supported by the finding's refs; required when evidence is 'debated'
+    evidenceNote: z.string().max(420).optional(), // why it is debated: one sentence with [@key] citations, all from the finding's refs; required when evidence is 'debated'
     stations: z.array(reference('circuitStations')).default([]),
     theories: z.array(reference('theories')).default([]),
     conditions: z.array(reference('conditions')).default([]),
     refs: z.array(reference('references')).min(1),
-  }).refine((d) => d.evidence !== 'debated' || !!d.evidenceNote, { message: 'evidence: debated needs an evidenceNote saying why' }),
+  }).superRefine((d, ctx) => {
+    if (d.evidence === 'debated' && !d.evidenceNote) ctx.addIssue({ code: 'custom', message: 'evidence: debated needs an evidenceNote saying why' });
+    const own = new Set(d.refs.map((r) => r.id));
+    for (const m of (d.evidenceNote ?? '').matchAll(/@([a-z0-9]+)/g)) if (!own.has(m[1]!)) ctx.addIssue({ code: 'custom', message: `evidenceNote cites ${m[1]}, which is not in refs` });
+  }),
 });
 const painSignatures = defineCollection({
   loader: file('src/data/pain-signatures.yaml'),
