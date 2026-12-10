@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import SensitizationCurve from '../../components/SensitizationCurve.astro';
 import HyperalgesiaZones from '../../components/HyperalgesiaZones.astro';
 import InflammationFigure from '../../components/InflammationFigure.astro';
-import { cite, url, type Reference } from '../../lib/data';
+import { cite, url, type Reference, refHref } from '../../lib/data';
 import { getLang, tr } from '../../i18n';
 
 const lang = getLang(Astro);
@@ -12,7 +12,7 @@ const T = tr(lang);
 
 const ids = ['loeser2008', 'treede1992', 'woolf2000', 'woolf2011', 'latremoliere2009', 'basbaum2009', 'ji2016'];
 const refs = new Map(((await getEntries(ids.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
+const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: refHref(r), title: r.data.title }; };
 const cites = (keys: string[]) => keys.map(L);
 ---
 <Base title={T('Sensitization: allodynia, hyperalgesia and inflammation', 'Sensibilisation : allodynie, hyperalgésie et inflammation')} description={T('Interactive illustrations of allodynia and hyperalgesia, primary and secondary hyperalgesia, and the inflammatory mediators that sensitise nociceptors.', 'Illustrations interactives de l’allodynie et de l’hyperalgésie, de l’hyperalgésie primaire et secondaire, et des médiateurs inflammatoires qui sensibilisent les nocicepteurs.')} translated={lang === 'fr'}>

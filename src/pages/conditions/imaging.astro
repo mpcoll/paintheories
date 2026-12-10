@@ -3,7 +3,7 @@ import { getCollection, getEntries } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import KeyStudies from '../../components/KeyStudies.astro';
 import ImagingStudies from '../../components/ImagingStudies.astro';
-import { cite, url, type Reference } from '../../lib/data';
+import { cite, url, type Reference, refHref } from '../../lib/data';
 import { FAMILIES } from '../../data/conditions-taxonomy';
 import { getLang, tr, vocab } from '../../i18n';
 import { FAMILIES_FR } from '../../i18n/vocab/conditions';
@@ -27,7 +27,7 @@ const textRefs = ['sarnthein2006', 'boord2008', 'wydenkeller2009', 'lim2016', 'd
   'weiller1995', 'afridi2005', 'maniyar2014', 'schulte2020', 'schulte2016', 'jia2017', 'wang2020', 'masson2021', 'fumal2006', 'riederer2013', 'beckmann2018',
   'silverman1997', 'mertz2000', 'tillisch2011', 'kairys2015', 'kutch2017', 'assanie2012'];
 const refs = new Map(((await getEntries(textRefs.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const L = (id: string) => { const r = refs.get(id); if (!r) throw new Error(`conditions/imaging: unknown reference ${id}`); return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
+const L = (id: string) => { const r = refs.get(id); if (!r) throw new Error(`conditions/imaging: unknown reference ${id}`); return { label: cite(r), href: refHref(r), title: r.data.title }; };
 const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 /** Renders [@a; @b] in page text as linked citations. */
 const C = (text: string) => esc(text).replace(/\[(@[^\]]+)\]/g, (_, keys: string) => '(' + keys.split(';').map((k) => { const l = L(k.trim().slice(1)); return `<a href="${esc(l.href)}" title="${esc(l.title)}">${esc(l.label)}</a>`; }).join('; ') + ')');

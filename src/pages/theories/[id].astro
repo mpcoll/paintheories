@@ -6,7 +6,7 @@ import Notice from '../../components/Notice.astro';
 import EvidenceTable from '../../components/EvidenceTable.astro';
 import TheoryDiagram from '../../components/TheoryDiagram.astro';
 import { computeMetrics, fmt, CITATION_DATE } from '../../lib/metrics';
-import { getTheories, url, imagingFindingUrl, cite, formatReference, resolveRefs, type Theory, type Mechanism } from '../../lib/data';
+import { getTheories, url, imagingFindingUrl, cite, formatReference, resolveRefs, type Theory, type Mechanism, refHref } from '../../lib/data';
 import { KINDS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS } from '../../data/taxonomy';
 import { getLang, tr, t as ui, vocab, fmtNum } from '../../i18n';
 import { localizer } from '../../lib/translate';
@@ -124,7 +124,7 @@ const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.dra
           <dt>{T('Key papers', 'Articles clés')}</dt>
           <dd class="keypapers">
             {foundational.map((r) => (
-              <a href={r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${r.id}`)} title={r.data.title}>
+              <a href={refHref(r)} title={r.data.title}>
                 {cite(r)}{r.data.doi && <span aria-hidden="true"> ↗</span>}
               </a>
             ))}

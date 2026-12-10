@@ -1,13 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { url, cite, resolveRefs } from '../../lib/data';
+import { cite, resolveRefs, refHref } from '../../lib/data';
 import { DEFINITIONS, NOTES_2020, ETYMOLOGY, FOOTNOTE, CHANGES } from '../../data/pain-definitions';
 import { debateUrl } from '../../lib/philosophy';
 import { getLang, tr, frTypo } from '../../i18n';
 import { IASP2020_FR, DEFINITIONS_FR_FREE, DEFINITION_LABELS_FR, DEFINITION_NOTES_FR, NOTES_2020_FR_FREE, ETYMOLOGY_FR_FREE, FOOTNOTE_FR_FREE, CHANGES_FR } from '../../i18n/vocab/philosophy';
 
 const refs = await resolveRefs([...new Set(DEFINITIONS.flatMap((d) => d.refs))].map((id) => ({ id, collection: 'references' })));
-const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 const R = (id: string) => rl.get(id)!;
 const lang = getLang(Astro);
 const T = tr(lang);

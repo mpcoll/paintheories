@@ -1,7 +1,7 @@
 ---
 import { getCollection, getEntries } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
-import { url, cite, resolveRefs } from '../../lib/data';
+import { url, cite, resolveRefs, refHref } from '../../lib/data';
 import { getInstruments, instrumentUrl } from '../../lib/assessment';
 import { MODEL_MODALITIES, MODEL_TISSUES, MODEL_USES } from '../../data/assessment-taxonomy';
 import { getLang, tr, t, vocab } from '../../i18n';
@@ -19,7 +19,7 @@ const instName = new Map(instruments.map((i) => [i.id, i.data.title]));
 const mechIds = [...new Set(models.flatMap((m) => m.data.mechanisms.map((x) => x.id)))];
 const mechs = new Map(mechIds.length ? ((await getEntries(mechIds.map((id) => ({ collection: 'mechanisms' as const, id })))) as any[]).map((m) => [m.id, m.data.title]) : []);
 const refs = await resolveRefs([...new Set(models.flatMap((m) => m.data.refs.map((r) => r.id)))].map((id) => ({ id, collection: 'references' })));
-const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 const USE_ORDER = Object.keys(MODEL_USES) as (keyof typeof MODEL_USES)[];
 const TISSUE_ORDER = (Object.keys(MODEL_TISSUES) as (keyof typeof MODEL_TISSUES)[]).filter((t) => models.some((m) => m.data.tissue === t));
 const usesPresent = USE_ORDER.filter((u) => models.some((m) => m.data.uses.includes(u)));

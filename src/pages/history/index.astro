@@ -2,7 +2,7 @@
 import { getCollection, getEntries } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import HistoryTimeline from '../../components/HistoryTimeline.astro';
-import { url, cite, resolveRefs } from '../../lib/data';
+import { url, cite, resolveRefs, refHref } from '../../lib/data';
 import { getTimeline, getEssays, getPeople, essayUrl, personUrl, fmtYear, ERA_ORDER } from '../../lib/history';
 import { ERAS, LANES, LANE_COLOUR } from '../../data/history-taxonomy';
 import { getLang, tr, vocab } from '../../i18n';
@@ -19,7 +19,7 @@ const essays = await getEssays();
 const people = await getPeople();
 const events = await getCollection('historyEvents');
 const refs = await resolveRefs([...new Set(timeline.flatMap((i) => i.refs))].map((id) => ({ id, collection: 'references' })));
-const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : x.data.url ?? url(`references/#${x.id}`), title: x.data.title }]));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 const items = timeline.map((i) => ({ ...i, refLabels: i.refs.map((k) => rl.get(k)).filter(Boolean) as { label: string; href: string; title: string }[], anchor: `e-${i.id}` }));
 const eventById = new Map(events.map((e) => [e.id, e]));
 const linkNames = async (col: string, ids: string[]) => (ids.length ? new Map(((await getEntries(ids.map((id) => ({ collection: col as any, id })))) as any[]).map((x) => [x.id, x.data.shortTitle ?? x.data.title ?? x.data.name])) : new Map());

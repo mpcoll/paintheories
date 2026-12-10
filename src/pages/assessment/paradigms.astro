@@ -1,7 +1,7 @@
 ---
 import { getCollection, getEntries } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
-import { url, cite, resolveRefs } from '../../lib/data';
+import { url, cite, resolveRefs, refHref } from '../../lib/data';
 import { getInstruments, instrumentUrl } from '../../lib/assessment';
 import ExpectedChart from '../../components/ExpectedChart.astro';
 import { PARADIGM_FAMILIES } from '../../data/assessment-taxonomy';
@@ -25,7 +25,7 @@ const mIds = [...new Set(paradigms.flatMap((p) => p.data.mechanisms.map((t) => t
 const mechs = new Map(mIds.length ? ((await getEntries(mIds.map((id) => ({ collection: 'mechanisms' as const, id })))) as any[]).map((m) => [m.id, m.data.title]) : []);
 const refIds = [...new Set([...paradigms.flatMap((p) => [...p.data.findings.flatMap((f) => f.refs), ...p.data.cautionRefs].map((r) => r.id)), 'petersen2014', 'price1999', 'wager2004', 'colloca2009'])];
 const refs = await resolveRefs(refIds.map((id) => ({ id, collection: 'references' })));
-const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 const R = (id: string) => rl.get(id)!;
 /** Five CVD-validated slots; the sixth family uses a neutral ink, and every family is also named in text. */
 const FAM_COLOUR: Record<string, string> = { expectation: 'var(--d1)', conditioning: 'var(--d2)', instrumental: 'var(--d3)', emotion: 'var(--d4)', social: 'var(--d5)', attention: 'var(--ink-2)' };

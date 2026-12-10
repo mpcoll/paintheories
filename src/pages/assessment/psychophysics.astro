@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { url, cite, resolveRefs } from '../../lib/data';
+import { url, cite, resolveRefs, refHref } from '../../lib/data';
 import { getInstruments, instrumentUrl } from '../../lib/assessment';
 import { getLang, tr, t } from '../../i18n';
 
@@ -13,7 +13,7 @@ const d1 = (n: number) => (fr ? n.toFixed(1).replace('.', ',') : n.toFixed(1));
 const dec = (s: string) => (fr ? s.replace('.', ',') : s);
 
 const refs = await resolveRefs(['rolke2006', 'baron2017', 'yarnitsky2015', 'yarnitsky2010', 'price1977', 'price1983', 'rainville1997', 'rainville1999', 'yarnitsky1990', 'yarnitsky1994', 'defrin2006', 'grill2002'].map((id) => ({ id, collection: 'references' as const })));
-const r = Object.fromEntries(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const r = Object.fromEntries(refs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 const instruments = await getInstruments();
 const psych = instruments.filter((i) => i.data.category === 'psychophysical');
 const link = (id: string, text: string) => (instruments.some((i) => i.id === id) ? `<a href="${instrumentUrl(id)}">${text}</a>` : text);

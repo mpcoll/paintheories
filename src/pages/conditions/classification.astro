@@ -2,7 +2,7 @@
 import { getEntries } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import IcdHierarchy from '../../components/IcdHierarchy.astro';
-import { cite, url, type Reference } from '../../lib/data';
+import { cite, url, type Reference, refHref } from '../../lib/data';
 import { getConditions, conditionUrl, CATEGORY_ORDER } from '../../lib/conditions';
 import { ICD_CATEGORIES, ICD_MG30, ICD_EXTENSIONS, ICD_RELEASE } from '../../data/conditions-taxonomy';
 import { getLang, tr, t, vocab } from '../../i18n';
@@ -17,7 +17,7 @@ const ti = (code: string, en: string) => icdTitle(lang, code, en);
 const conditions = await getConditions();
 const refIds = ['who2026', 'treede2015', 'treede2019', 'nicholas2019', 'bennett2019', 'schug2019', 'perrot2019', 'aziz2019', 'scholz2019', 'benoliel2019', 'merskey1994'];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : r.data.url ?? url(`references/#${id}`), title: r.data.title }; };
+const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: refHref(r), title: r.data.title }; };
 const CAT_REF: Record<string, string> = { 'MG30.0': 'nicholas2019', 'MG30.1': 'bennett2019', 'MG30.2': 'schug2019', 'MG30.3': 'perrot2019', 'MG30.4': 'aziz2019', 'MG30.5': 'scholz2019', 'MG30.6': 'benoliel2019' };
 
 // Our paraphrases of the WHO definitions (third level).

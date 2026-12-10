@@ -147,7 +147,7 @@
   authors:
     - Ongaro, G.
     - Kaptchuk, T. J.
-  year: 2018
+  year: 2019
   title: Symptom perception, placebo effects, and the Bayesian brain
   container: Pain
   volume: "160"
@@ -273,7 +273,7 @@
   authors:
     - Melzack, R.
     - Katz, J.
-  year: 2012
+  year: 2013
   title: Pain
   container: WIREs Cognitive Science
   volume: "4"
@@ -431,7 +431,7 @@
     - Crombez, G.
     - Boersma, K.
     - Vlaeyen, J. W. S.
-  year: 2006
+  year: 2007
   title: "The Fear-Avoidance Model of Musculoskeletal Pain: Current State of Scientific Evidence"
   container: Journal of Behavioral Medicine
   volume: "30"
@@ -473,7 +473,7 @@
   authors:
     - Kuner, R.
     - Flor, H.
-  year: 2016
+  year: 2017
   title: Structural plasticity and reorganisation in chronic pain
   container: Nature Reviews Neuroscience
   volume: "18"
@@ -590,6 +590,7 @@
   year: 1664
   title: L’Homme de René Descartes
   publisher: Charles Angot
+  url: https://wellcomecollection.org/works/uft3tqv6
   source: manual
   note: "Written c. 1633; published posthumously. English translation: Treatise of Man (T. S. Hall, Trans.), Harvard University Press, 1972. French text quoted from C. Adam & P. Tannery (Eds.), Œuvres de Descartes, vol. XI, Léopold Cerf, 1909, pp. 141–142 (long s normalised)."
 - id: vonfrey1894
@@ -601,6 +602,7 @@
   container: Berichte über die Verhandlungen der Königlich Sächsischen Gesellschaft der Wissenschaften zu Leipzig, Mathematisch-Physische Classe
   volume: "46"
   pages: 185–196
+  url: https://archive.org/details/berichteberdiev40klasgoog
   source: manual
 - id: goldscheider1894
   type: book
@@ -609,6 +611,7 @@
   year: 1894
   title: Ueber den Schmerz in physiologischer und klinischer Hinsicht
   publisher: Hirschwald
+  url: https://archive.org/details/ueberdenschmerz00goldgoog
   source: manual
 - id: melzack1968
   type: chapter
@@ -622,6 +625,7 @@
     - Kenshalo, D. R.
   pages: 423–443
   publisher: Charles C Thomas
+  url: https://archive.org/details/skinsensesprocee0000inte
   source: manual
 - id: wall1967
   type: article
@@ -846,7 +850,7 @@
     - Xiao, B.
     - LaMotte, R. H.
     - Dong, X.
-  year: 2012
+  year: 2013
   title: A subpopulation of nociceptors specifically linked to itch
   container: Nature Neuroscience
   volume: "16"
@@ -1069,7 +1073,7 @@
     - Lee, J. E.
     - Tranel, D.
     - Rudrauf, D.
-  year: 2015
+  year: 2016
   title: Preserved emotional awareness of pain in a patient with extensive bilateral damage to the insula, anterior cingulate, and amygdala
   container: Brain Structure and Function
   volume: "221"
@@ -1095,7 +1099,7 @@
   authors:
     - Kucyi, A.
     - Davis, K. D.
-  year: 2016
+  year: 2017
   title: "The Neural Code for Pain: From Single-Cell Electrophysiology to the Dynamic Pain Connectome"
   container: The Neuroscientist
   volume: "23"
@@ -1143,7 +1147,7 @@
     - Kucyi, A.
     - Inman, R. D.
     - Davis, K. D.
-  year: 2015
+  year: 2016
   title: Abnormal cross-network functional connectivity in chronic pain and its association with clinical symptoms
   container: Brain Structure and Function
   volume: "221"
@@ -1806,7 +1810,7 @@
     - Tesarz, J.
     - Meyer-Lindenberg, A.
     - Treede, R. D.
-  year: 2024
+  year: 2025
   title: "Application of the grading system for “nociplastic pain” in chronic primary and chronic secondary pain conditions: a field study"
   container: Pain
   volume: "166"
@@ -2233,7 +2237,7 @@
     - McPhee, M. E.
     - Vaegter, H. B.
     - Graven-Nielsen, T.
-  year: 2019
+  year: 2020
   title: "Alterations in pronociceptive and antinociceptive mechanisms in patients with low back pain: a systematic review with meta-analysis"
   container: Pain
   volume: "161"
@@ -2316,6 +2320,7 @@
   year: 1959
   title: "Pain: problems pertaining to the transmission of nerve impulses which give rise to pain"
   publisher: Elsevier
+  url: https://archive.org/details/painproblemspert0000noor
   source: manual
 - id: livingston1943
   type: book
@@ -2324,6 +2329,7 @@
   year: 1943
   title: "Pain mechanisms: a physiologic interpretation of causalgia and its related states"
   publisher: Macmillan
+  url: https://archive.org/details/b32764820
   source: manual
 - id: harris1999
   type: article
@@ -2399,7 +2405,7 @@
     - McCormick, K.
     - Hudson, M.
     - Zalucki, N.
-  year: 2005
+  year: 2006
   title: Disrupted cortical proprioceptive representation evokes symptoms of peculiarity, foreignness and swelling, but not pain
   container: Rheumatology
   volume: "45"
@@ -2475,7 +2481,7 @@
     - Meeus, M.
     - De Kooning, M.
     - Nijs, J.
-  year: 2016
+  year: 2017
   title: "Sensorimotor Incongruence in People with Musculoskeletal Pain: A Systematic Review"
   container: Pain Practice
   volume: "17"
@@ -3116,8 +3122,10 @@
     - Fields, H. L.
   year: 2006
   title: "A motivation-decision model of pain: the role of opioids"
-  publisher: IASP Press (Proceedings of the 11th World Congress on Pain, eds. H. Flor, E. Kalso, J. O. Dostrovsky)
+  publisher: IASP Press
   pages: 449–459
+  url: https://archive.org/details/proceedingsof11t0000worl
+  container: Proceedings of the 11th World Congress on Pain (H. Flor, E. Kalso & J. O. Dostrovsky, Eds.)
   source: manual
 - id: fields2007
   type: article
@@ -3625,7 +3633,7 @@
     - Eccleston, C.
     - Legrain, V.
     - Van Damme, S.
-  year: 2012
+  year: 2013
   title: "Keeping pain out of your mind: The role of attentional set in pain"
   container: European Journal of Pain
   volume: "17"
@@ -4421,7 +4429,7 @@
     - Vlaeyen, J. W. S.
     - Moseley, G. L.
     - Stanton, T. R.
-  year: 2015
+  year: 2016
   title: Can Pain or Hyperalgesia Be a Classically Conditioned Response in Humans? A Systematic Review and Meta-Analysis
   container: Pain Medicine
   volume: "17"
@@ -4475,6 +4483,8 @@
   container: Archives of Physical Medicine and Rehabilitation
   volume: "54"
   pages: 399-408
+  url: https://pubmed.ncbi.nlm.nih.gov/4729785/
+  issue: "9"
   source: manual
 - id: fordyce1976
   type: book
@@ -4483,6 +4493,7 @@
   year: 1976
   title: Behavioral methods for chronic pain and illness
   publisher: C. V. Mosby
+  url: https://archive.org/details/behavioralmethod0000ford
   source: manual
 - id: turk1983
   type: book
@@ -4493,9 +4504,10 @@
   year: 1983
   title: "Pain and behavioral medicine: a cognitive-behavioral perspective"
   publisher: Guilford Press
+  url: https://archive.org/details/painbehavioralme00turk
   source: manual
 - id: hasenbring2000
-  type: article
+  type: chapter
   authors:
     - Hasenbring, M.
   year: 2000
@@ -4503,6 +4515,7 @@
   container: Progress in Brain Research
   volume: "129"
   pages: 525-534
+  doi: 10.1016/s0079-6123(00)29038-9
   source: manual
 - id: flor1987
   type: article
@@ -4642,7 +4655,7 @@
     - Turk, D. C.
     - Flor, H.
   year: 1987
-  title: "Pain &gt; pain behaviors: The utility and limitations of the pain behavior construct"
+  title: "Pain > pain behaviors: The utility and limitations of the pain behavior construct"
   container: Pain
   volume: "31"
   issue: "3"
@@ -4760,7 +4773,7 @@
     - Harvie, D. S.
     - Vlaeyen, J. W. S.
     - Moseley, G. L.
-  year: 2016
+  year: 2017
   title: Classical Conditioning Fails to Elicit Allodynia in an Experimental Study with Healthy Humans
   container: Pain Medicine
   volume: "18"
@@ -4936,7 +4949,7 @@
     - Sudhaus, S.
     - Willburger, R.
     - Hasenbring, M. I.
-  year: 2013
+  year: 2014
   title: "Physical activity and low back pain: the role of subgroups based on the avoidance-endurance model"
   container: Disability and Rehabilitation
   volume: "36"
@@ -5015,7 +5028,7 @@
     - Hasenbring, M. I.
     - Andrews, N. E.
     - Ebenbichler, G.
-  year: 2019
+  year: 2020
   title: Overactivity in Chronic Pain, the Role of Pain-related Endurance and Neuromuscular Activity
   container: The Clinical Journal of Pain
   volume: "36"
@@ -5311,7 +5324,7 @@
     - Sorjonen, K.
     - Ingvar, M.
     - Olsson, G. L.
-  year: 2012
+  year: 2013
   title: "Acceptance and commitment therapy for fibromyalgia: A randomized controlled trial"
   container: European Journal of Pain
   volume: "17"
@@ -5448,7 +5461,7 @@
     - Goldberg, J.
     - Buchwald, D.
     - Afari, N.
-  year: 2020
+  year: 2021
   title: "Posttraumatic Stress Disorder and Chronic Pain Conditions in Men: A Twin Study"
   container: Psychosomatic Medicine
   volume: "83"
@@ -5549,7 +5562,7 @@
     - McFarlane, A.
     - Knaevelsrud, C.
     - Bryant, R. A.
-  year: 2009
+  year: 2010
   title: Support for the mutual maintenance of pain and post-traumatic stress disorder symptoms
   container: Psychological Medicine
   volume: "40"
@@ -6246,7 +6259,7 @@
     - Yeates, K. O.
     - Schulte, F.
     - Noel, M.
-  year: 2020
+  year: 2021
   title: "A longitudinal examination of the interpersonal fear avoidance model of pain: the role of intolerance of uncertainty"
   container: Pain
   volume: "162"
@@ -6333,8 +6346,10 @@
     - Loeser, J. D.
   year: 1982
   title: Concepts of pain
-  publisher: Chronic Low-Back Pain (M. Stanton-Hicks & R. Boas, Eds.), Raven Press
+  publisher: Raven Press
   pages: 145-148
+  url: https://archive.org/details/chroniclowbackpa0000unse
+  container: Chronic low back pain (M. Stanton-Hicks & R. Boas, Eds.)
   source: manual
 - id: loeser1999
   type: article
@@ -6408,6 +6423,7 @@
   year: 2003
   title: Explain Pain
   publisher: Noigroup Publications
+  url: https://openlibrary.org/books/OL15497264M
   source: manual
 - id: moseley2007
   type: article
@@ -6501,7 +6517,7 @@
   authors:
     - Wood, L.
     - Hendrick, P. A.
-  year: 2018
+  year: 2019
   title: "A systematic review and meta‐analysis of pain neuroscience education for chronic low back pain: Short‐and long‐term outcomes of pain and disability"
   container: European Journal of Pain
   volume: "23"
@@ -6594,6 +6610,7 @@
   year: 1906
   title: The integrative action of the nervous system
   publisher: Charles Scribner's Sons
+  url: https://archive.org/details/integrativeacti03shergoog
   source: manual
 - id: walters2019
   type: article
@@ -6828,7 +6845,7 @@
     - Tartour, E.
     - George, N.
     - Fossati, P.
-  year: 2014
+  year: 2015
   title: A meta-analysis of the anterior cingulate contribution to social pain
   container: Social Cognitive and Affective Neuroscience
   volume: "10"
@@ -6892,6 +6909,7 @@
   year: 1962
   title: Bodily sensations
   publisher: Routledge & Kegan Paul
+  url: https://archive.org/details/bodilysensations0000dmar
   source: manual
 - id: pitcher1970
   type: article
@@ -6932,7 +6950,7 @@
   authors:
     - Aydede, M.
     - Fulkerson, M.
-  year: 2013
+  year: 2014
   title: "Affect: representationalists’ headache"
   container: Philosophical Studies
   volume: "170"
@@ -6997,7 +7015,7 @@
   type: article
   authors:
     - Bain, D.
-  year: 2012
+  year: 2013
   title: What makes pains unpleasant?
   container: Philosophical Studies
   volume: "166"
@@ -7009,7 +7027,7 @@
   type: article
   authors:
     - Bain, D.
-  year: 2013
+  year: 2014
   title: Pains that Don't Hurt
   container: Australasian Journal of Philosophy
   volume: "92"
@@ -7089,7 +7107,7 @@
   type: article
   authors:
     - Martínez, M.
-  year: 2010
+  year: 2011
   title: Imperative content and the painfulness of pain
   container: Phenomenology and the Cognitive Sciences
   volume: "10"
@@ -7102,7 +7120,7 @@
   authors:
     - Martínez, M.
     - Klein, C.
-  year: 2015
+  year: 2016
   title: Pain signals are predominantly imperative
   container: Biology & Philosophy
   volume: "31"
@@ -7164,6 +7182,7 @@
   year: 1988
   title: "The illness narratives: suffering, healing, and the human condition"
   publisher: Basic Books
+  url: https://archive.org/details/illnessnarrative0000klei
   source: manual
 - id: campbell2012
   type: article
@@ -7189,7 +7208,7 @@
     - Renn, C. L.
     - Johantgen, M.
     - Dorsey, S. G.
-  year: 2016
+  year: 2017
   title: "Racial and ethnic differences in experimental pain sensitivity: systematic review and meta-analysis"
   container: Pain
   volume: "158"
@@ -7293,7 +7312,7 @@
     - Wald, J. T.
     - Kallmes, D. F.
     - Jarvik, J. G.
-  year: 2014
+  year: 2015
   title: Systematic Literature Review of Imaging Features of Spinal Degeneration in Asymptomatic Populations
   container: American Journal of Neuroradiology
   volume: "36"
@@ -8604,7 +8623,7 @@
   authors:
     - An, X.
     - Bandler, R.
-    - �ng�r, D.
+    - Öngür, D.
     - Price, J. L.
   year: 1998
   title: Prefrontal cortical projections to longitudinal columns in the midbrain periaqueductal gray in Macaque monkeys
@@ -8752,7 +8771,7 @@
     - Guénot, M.
     - Bertrand, O.
     - Ryvlin, P.
-  year: 2013
+  year: 2014
   title: Intrainsular functional connectivity in human
   container: Human Brain Mapping
   volume: "35"
@@ -9211,6 +9230,7 @@
   title: "Classification of chronic pain: descriptions of chronic pain syndromes and definitions of pain terms"
   publisher: IASP Press
   note: 2nd edition.
+  url: https://archive.org/details/classificationof0000unse_o5f1
   source: manual
 - id: wolfe2016
   type: article
@@ -10287,7 +10307,7 @@
     - Noma, N.
     - Young, A.
     - Yan, Z.
-  year: 2021
+  year: 2022
   title: "Worldwide prevalence estimates of burning mouth syndrome: A systematic review and meta‐analysis"
   container: Oral Diseases
   volume: "28"
@@ -10526,7 +10546,7 @@
     - Michielsen, J.
     - Roussel, N.
     - Hage, R.
-  year: 2022
+  year: 2023
   title: "Low-back related leg pain: is the nerve guilty? How to differentiate the underlying pain mechanism"
   container: Journal of Manual & Manipulative Therapy
   volume: "31"
@@ -10606,7 +10626,7 @@
     - Fullen, B. M.
     - Stokes, D.
     - Lennon, O.
-  year: 2016
+  year: 2017
   title: "Neuropathic pain prevalence following spinal cord injury: A systematic review and meta‐analysis"
   container: European Journal of Pain
   volume: "21"
@@ -10632,7 +10652,7 @@
     - Widerström-Noga, E.
     - Yezierski, R. P.
     - Dijkers, M.
-  year: 2011
+  year: 2012
   title: "International Spinal Cord Injury Pain Classification: part I. Background and description"
   container: Spinal Cord
   volume: "50"
@@ -10697,7 +10717,7 @@
     - Barbanti, P.
     - Pozzilli, C.
     - Cruccu, G.
-  year: 2012
+  year: 2013
   title: A mechanism-based classification of pain in multiple sclerosis
   container: Journal of Neurology
   volume: "260"
@@ -11314,7 +11334,7 @@
     - Downham, C.
     - Sturrock, R. D.
     - Macfarlane, G. J.
-  year: 2013
+  year: 2014
   title: Global prevalence of ankylosing spondylitis
   container: Rheumatology
   volume: "53"
@@ -11567,8 +11587,8 @@
   year: 2015
   title: "Lack of Evidence for Central Sensitization in Idiopathic, Non-Traumatic Neck Pain: A Systematic Review"
   container: Pain Physician
-  volume: 3;18
-  issue: 3;5
+  volume: "18"
+  issue: "3"
   pages: 223-235
   doi: 10.36076/ppj.2015/18/223
   source: crossref
@@ -11623,7 +11643,7 @@
     - Pietropaolo, G.
     - Consonni, D.
     - Crosignani, P. G.
-  year: 2006
+  year: 2007
   title: "Association between endometriosis stage, lesion type, patient characteristics and severity of pelvic pain symptoms: a multivariate analysis of over 1000 patients"
   container: Human Reproduction
   volume: "22"
@@ -11644,7 +11664,7 @@
     - Williams, C.
     - Allaire, C.
     - Yong, P. J.
-  year: 2021
+  year: 2022
   title: Central sensitization inventory in endometriosis
   container: Pain
   volume: "163"
@@ -12186,7 +12206,7 @@
     - Brandow, A. M.
     - Farley, R. A.
     - Panepinto, J. A.
-  year: 2013
+  year: 2014
   title: Neuropathic pain in patients with sickle cell disease
   container: Pediatric Blood & Cancer
   volume: "61"
@@ -12512,6 +12532,8 @@
   container: Spine
   volume: "20"
   pages: 1S-73S
+  url: https://pubmed.ncbi.nlm.nih.gov/7604354/
+  issue: 8 Suppl
   source: manual
 - id: morton2016
   type: article
@@ -13338,17 +13360,6 @@
   pages: 490-502
   doi: 10.1093/bja/aer260
   source: crossref
-- id: derry2014
-  type: other
-  authors:
-    - Derry, S.
-    - Moore, R. A.
-  year: 2014
-  title: Topical lidocaine for neuropathic pain in adults
-  container: Cochrane Database of Systematic Reviews
-  publisher: John Wiley & Sons, Ltd
-  doi: 10.1002/14651858.cd010958
-  source: crossref
 - id: krumova2012
   type: article
   authors:
@@ -13553,7 +13564,7 @@
     - Rowbotham, M.
     - Wallace, M.
     - Eccleston, C.
-  year: 2020
+  year: 2021
   title: "Cannabinoids, cannabis, and cannabis-based medicine for pain management: a systematic review of randomised controlled trials"
   container: Pain
   volume: "162"
@@ -13698,7 +13709,7 @@
     - Shanman, R. M.
     - Sorbero, M. E.
     - Maglione, M. A.
-  year: 2016
+  year: 2017
   title: "Mindfulness Meditation for Chronic Pain: Systematic Review and Meta-analysis"
   container: Annals of Behavioral Medicine
   volume: "51"
@@ -14503,7 +14514,7 @@
     - Tölle, T.
     - Vollert, J.
     - Treede, R. D.
-    - on behalf of the German Neuropathic Pain Research Network (DFNS), and the EUROPAIN, and NEUROPAIN consortia
+    - German Neuropathic Pain Research Network (DFNS), EUROPAIN and NEUROPAIN consortia
   year: 2017
   title: "Peripheral neuropathic pain: a mechanism-related organizing principle based on sensory profiles"
   container: Pain
@@ -14678,6 +14689,8 @@
   container: Annals of the Academy of Medicine, Singapore
   volume: "23"
   pages: 129-138
+  url: https://pubmed.ncbi.nlm.nih.gov/8080219/
+  issue: "2"
   source: manual
 - id: tan2004
   type: article
@@ -14773,6 +14786,8 @@
   container: Physiotherapy
   volume: "66"
   pages: 271-273
+  url: https://pubmed.ncbi.nlm.nih.gov/6450426/
+  issue: "8"
   source: manual
 - id: fairbank2000
   type: article
@@ -14883,7 +14898,7 @@
     - Bair, M. J.
     - Damush, T. M.
     - Monahan, P. O.
-  year: 2017
+  year: 2018
   title: "Estimating minimally important differences for the PROMIS pain interference scales: results from 3 randomized clinical trials"
   container: Pain
   volume: "159"
@@ -14902,6 +14917,7 @@
   container: Pain Management
   volume: "3"
   pages: 35-43
+  note: No DOI, PubMed record or online copy found (the journal is not indexed); details as widely cited.
   source: manual
 - id: vlaeyen1995
   type: article
@@ -15033,7 +15049,7 @@
     - Williams, M. J.
     - Perez, Y.
     - Gatchel, R. J.
-  year: 2011
+  year: 2012
   title: The Development and Psychometric Validation of the Central Sensitization Inventory
   container: Pain Practice
   volume: "12"
@@ -15069,7 +15085,7 @@
     - Wood-Anderson, D.
     - Gilron, I.
     - Salomons, T. V.
-  year: 2022
+  year: 2023
   title: Do “central sensitization” questionnaires reflect measures of nociceptive sensitization or psychological constructs? A systematic review and meta-analyses
   container: Pain
   volume: "164"
@@ -15301,6 +15317,8 @@
   container: Pediatric Nursing
   volume: "23"
   pages: 293-297
+  url: https://pubmed.ncbi.nlm.nih.gov/9220806/
+  issue: "3"
   source: manual
 - id: voepellewis2010
   type: article
@@ -15370,7 +15388,7 @@
     - Wells, C.
     - Bouhassira, D.
     - Drewes, A. M.
-  year: 2017
+  year: 2018
   title: Assessment and manifestation of central sensitisation across different chronic pain conditions
   container: European Journal of Pain
   volume: "22"
@@ -15585,7 +15603,7 @@
     - Bach, C.
     - Thayer, J. F.
     - Hillecke, T. K.
-  year: 2013
+  year: 2014
   title: Two-Week Test–Retest Stability of the Cold Pressor Task Procedure at two different Temperatures as a Measure of Pain Threshold and Tolerance
   container: Pain Practice
   volume: "14"
@@ -15748,7 +15766,7 @@
     - Kunz, M.
     - Meixner, D.
     - Lautenbacher, S.
-  year: 2018
+  year: 2019
   title: Facial muscle movements encoding pain—a systematic review
   container: Pain
   volume: "160"
@@ -16514,7 +16532,7 @@
     - Tölle, T. R.
     - Gross, J.
     - Ploner, M.
-  year: 2018
+  year: 2019
   title: Prefrontal gamma oscillations reflect ongoing pain intensity in chronic back pain patients
   container: Human Brain Mapping
   volume: "40"
@@ -16586,7 +16604,7 @@
     - Tiemann, L.
     - Plant, C.
     - Ploner, M.
-  year: 2011
+  year: 2012
   title: Decoding an Individual's Sensitivity to Pain from the Multivariate Analysis of EEG Data
   container: Cerebral Cortex
   volume: "22"
@@ -16636,7 +16654,7 @@
     - Moayedi, M.
     - Iannetti, G. D.
     - Hu, L.
-  year: 2015
+  year: 2016
   title: Alpha and gamma oscillation amplitudes synergistically predict the perception of forthcoming nociceptive stimuli
   container: Human Brain Mapping
   volume: "37"
@@ -16743,7 +16761,7 @@
   type: article
   authors:
     - Bain, D.
-  year: 2017
+  year: 2019
   title: Why Take Painkillers?
   container: Noûs
   volume: "53"
@@ -16832,6 +16850,7 @@
   year: 1968
   title: A Materialist Theory of the Mind
   publisher: Routledge & Kegan Paul
+  url: https://archive.org/details/materialisttheor00arms
   source: manual
 - id: aydede2019b
   type: other
@@ -16884,7 +16903,7 @@
     - Reuter, K.
     - Sienhold, M.
     - Sytsma, J.
-  year: 2018
+  year: 2019
   title: Putting pain in its proper place
   container: Analysis
   volume: "79"
@@ -16897,7 +16916,7 @@
   authors:
     - Reuter, K.
     - Sytsma, J.
-  year: 2018
+  year: 2020
   title: Unfelt pain
   container: Synthese
   volume: "197"
@@ -16910,7 +16929,7 @@
   authors:
     - Liu, M.
     - Klein, C.
-  year: 2019
+  year: 2020
   title: "Pain and spatial inclusion: evidence from Mandarin"
   container: Analysis
   volume: "80"
@@ -16925,7 +16944,7 @@
     - Harrison, R.
     - Stazicker, J.
     - Salomons, T.
-  year: 2019
+  year: 2020
   title: Is the folk concept of pain polyeidic?
   container: Mind & Language
   volume: "35"
@@ -16943,7 +16962,7 @@
     - Sorensen, A. G.
     - Thomas, P.
     - Borg, E.
-  year: 2021
+  year: 2022
   title: Is Pain “All in your Mind”? Examining the General Public’s Views of Pain
   container: Review of Philosophy and Psychology
   volume: "13"
@@ -16996,7 +17015,7 @@
   type: article
   authors:
     - Corns, J.
-  year: 2014
+  year: 2015
   title: The Social Pain Posit
   container: Australasian Journal of Philosophy
   volume: "93"
@@ -17045,6 +17064,7 @@
   year: 2009
   title: Philosophical Investigations (translated by G. E. M. Anscombe, P. M. S. Hacker and J. Schulte; revised 4th edition by P. M. S. Hacker and J. Schulte)
   publisher: Wiley-Blackwell
+  url: https://openlibrary.org/books/OL23554274M
   source: manual
 - id: avramides2023
   type: other
@@ -17404,7 +17424,7 @@
 - id: iasp2011
   type: article
   authors:
-    - International Pain Summit of the In
+    - International Pain Summit of the International Association for the Study of Pain
   year: 2011
   title: "Declaration of Montréal: Declaration That Access to Pain Management Is a Fundamental Human Right"
   container: Journal of Pain & Palliative Care Pharmacotherapy
@@ -17500,6 +17520,8 @@
   container: Pain Research and Management
   volume: "20"
   pages: "287"
+  doi: 10.1155/2015/251464
+  issue: "6"
   source: manual
 - id: miller2005
   type: article
@@ -17595,7 +17617,7 @@
     - Buchman, D. Z.
     - Ho, A.
     - Goldberg, D. S.
-  year: 2016
+  year: 2017
   title: Investigating Trust, Expertise, and Epistemic Injustice in Chronic Pain
   container: Journal of Bioethical Inquiry
   volume: "14"
@@ -17610,6 +17632,7 @@
   year: 2007
   title: "Epistemic Injustice: Power and the Ethics of Knowing"
   publisher: Oxford University Press
+  doi: 10.1093/acprof:oso/9780198237907.001.0001
   source: manual
 - id: tosas2021
   type: article
@@ -17641,6 +17664,7 @@
   year: 1985
   title: "The Body in Pain: The Making and Unmaking of the World"
   publisher: Oxford University Press
+  url: https://openlibrary.org/books/OL2534821M
   source: manual
 - id: leder1990
   type: book
@@ -17649,6 +17673,7 @@
   year: 1990
   title: The Absent Body
   publisher: University of Chicago Press
+  url: https://archive.org/details/absentbody0000lede
   source: manual
 - id: bullington2009
   type: article
@@ -17713,6 +17738,7 @@
   year: 2000
   title: "The Connected Discourses of the Buddha: A New Translation of the Samyutta Nikaya"
   publisher: Wisdom Publications
+  url: https://openlibrary.org/books/OL6783202M
   source: manual
 - id: thanissaro1997
   type: other
@@ -18172,16 +18198,19 @@
   container: Vesalius
   volume: 19 (1)
   pages: 31-36
+  url: https://pubmed.ncbi.nlm.nih.gov/26050287/
   source: manual
 - id: conti2013
   type: article
   authors:
     - Conti, A. A.
   year: 2013
-  title: "Albrecht von Haller: an encyclopaedic cosmopolite in the history of Swiss medicine"
+  title: "Albrecht von Haller: un enciclopedico cosmopolita nella storia della medicina svizzera [Albrecht von Haller: an encyclopaedic cosmopolite in the history of Swiss medicine]"
   container: La Clinica Terapeutica
-  volume: 164 (5)
+  volume: "164"
   pages: e445-e448
+  doi: 10.7417/ct.2013.1625
+  issue: "5"
   source: manual
 - id: haller1755
   type: book
@@ -18410,7 +18439,7 @@
   type: article
   authors:
     - Snowise, N. G.
-  year: 2021
+  year: 2023
   title: Memorials to John Snow – Pioneer in anaesthesia and epidemiology
   container: Journal of Medical Biography
   volume: "31"
@@ -18766,7 +18795,7 @@
   title: La chirurgie de la douleur
   publisher: Masson
   source: manual
-  url: https://openlibrary.org/search?q=leriche+chirurgie+douleur
+  url: https://openlibrary.org/books/OL6369326M
 - id: bonica1953
   type: book
   authors:
@@ -18774,6 +18803,7 @@
   year: 1953
   title: The management of pain
   publisher: Lea & Febiger
+  url: https://archive.org/details/managementofpain0000boni_f8o1
   source: manual
 - id: head1893
   type: article
@@ -18854,7 +18884,7 @@
   container: Anesthesia & Analgesia
   volume: "46"
   issue: "4"
-  pages: 489???491
+  pages: 489-491
   doi: 10.1213/00000539-196707000-00025
   source: crossref
 - id: wall1975
@@ -18943,7 +18973,7 @@
   type: article
   authors:
     - Wood, J.
-  year: 2021
+  year: 2022
   title: Cicely Saunders, ‘Total Pain’ and emotional evidence at the end of life
   container: Medical Humanities
   volume: "48"
@@ -19096,6 +19126,8 @@
   container: "Proceedings of the Royal Society of London. Series B: Biological Sciences"
   volume: "244"
   pages: 39-44
+  doi: 10.1098/rspb.1991.0048
+  issue: "1309"
   source: manual
 - id: richmond2005
   type: article
@@ -19106,6 +19138,7 @@
   container: BMJ
   volume: "331"
   pages: "238"
+  doi: 10.1136/bmj.331.7510.238
   source: manual
 - id: iasp1986
   type: article
@@ -19116,6 +19149,7 @@
   container: Pain Supplement
   volume: "3"
   pages: S1-226
+  url: https://pubmed.ncbi.nlm.nih.gov/3461421/
   source: manual
 - id: iasp2023
   type: other
@@ -19151,6 +19185,7 @@
   year: 1986
   title: Cancer pain relief
   publisher: World Health Organization
+  url: https://iris.who.int/handle/10665/43944
   source: manual
 - id: apkarian2004
   type: article
@@ -19196,7 +19231,7 @@
     - Tracey, I.
   year: 2010
   title: "Thalamic atrophy associated with painful osteoarthritis of the hip is reversible after arthroplasty: A longitudinal voxel‐based morphometric study"
-  container: Arthritis &amp; Rheumatism
+  container: Arthritis & Rheumatism
   volume: "62"
   issue: "10"
   pages: 2930-2940
@@ -19422,7 +19457,7 @@
     - Harris, R. E.
   year: 2010
   title: Intrinsic brain connectivity in fibromyalgia is associated with chronic pain intensity
-  container: Arthritis &amp; Rheumatism
+  container: Arthritis & Rheumatism
   volume: "62"
   issue: "8"
   pages: 2545-2555
@@ -19479,7 +19514,7 @@
     - Auer, D. P.
   year: 2016
   title: "Functional reorganisation in chronic pain and neural correlates of pain sensitisation: A coordinate based meta-analysis of 266 cutaneous pain fMRI studies"
-  container: Neuroscience &amp; Biobehavioral Reviews
+  container: Neuroscience & Biobehavioral Reviews
   volume: "68"
   pages: 120-133
   doi: 10.1016/j.neubiorev.2016.04.001
@@ -19920,7 +19955,7 @@
     - Apkarian, A. V.
     - Landis, J. R.
     - Mayer, E. A.
-    - for the MAPP Research Network
+    - MAPP Research Network
   year: 2017
   title: "Resting-state functional connectivity predicts longitudinal pain symptom change in urologic chronic pelvic pain syndrome: a MAPP network study"
   container: Pain
@@ -20165,7 +20200,7 @@
     - Jungehulsing, G. J.
   year: 2012
   title: "Thalamic sensory strokes with and without pain: differences in lesion patterns in the ventral posterior thalamus"
-  container: Journal of Neurology, Neurosurgery &amp; Psychiatry
+  container: Journal of Neurology, Neurosurgery & Psychiatry
   volume: "83"
   issue: "8"
   pages: 776-784
@@ -20454,3 +20489,19 @@
   pages: e1251
   doi: 10.1097/pr9.0000000000001251
   source: crossref
+- id: derry2014
+  type: article
+  authors:
+    - Derry, S.
+    - Wiffen, P. J.
+    - Moore, R. A.
+    - Quinlan, J.
+  year: 2014
+  title: Topical lidocaine for neuropathic pain in adults
+  container: Cochrane Database of Systematic Reviews
+  volume: "2014"
+  issue: "7"
+  pages: CD010958
+  doi: 10.1002/14651858.cd010958.pub2
+  note: Metadata from PubMed (PMID 25058164); Crossref returns the 2014 protocol's record for this DOI.
+  source: manual

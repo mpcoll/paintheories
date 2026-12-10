@@ -1,7 +1,7 @@
 ---
 import { getEntries } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
-import { cite, url, type Reference } from '../../lib/data';
+import { cite, url, type Reference, refHref } from '../../lib/data';
 import { getConditions, conditionUrl, descriptorProfile, DESC_ORDER, CATEGORY_ORDER, categoriesOf } from '../../lib/conditions';
 import { DESCRIPTORS, DESCRIPTOR_ROLES, ICD_CATEGORIES } from '../../data/conditions-taxonomy';
 import { getLang, tr, t as ui, vocab, frTypo } from '../../i18n';
@@ -16,7 +16,7 @@ const C = vocab(lang, ICD_CATEGORIES, ICD_CATEGORIES_FR);
 const conditions = await getConditions();
 const ids = ['raja2020', 'kosek2016', 'granan2017', 'kosek2021', 'cohen2022', 'schmidt2024', 'yoo2024', 'fitzcharles2021', 'treede2008', 'finnerup2016', 'scholz2019', 'freynhagen2019', 'freynhagen2026', 'attal2026'];
 const refs = new Map(((await getEntries(ids.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
+const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: refHref(r), title: r.data.title }; };
 const A = (id: string) => { const l = L(id); return `<a href="${l.href}" title="${l.title.replace(/"/g, '&quot;')}">${l.label}</a>`; };
 
 const profiles = conditions.map((c) => ({ c, p: descriptorProfile(c) }));

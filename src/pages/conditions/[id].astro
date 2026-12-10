@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
 import BodyMap from '../../components/BodyMap.astro';
 import DescriptorPills from '../../components/DescriptorPills.astro';
-import { url, imagingFindingUrl, cite, formatReference, resolveRefs, type Mechanism, type Theory } from '../../lib/data';
+import { url, imagingFindingUrl, cite, formatReference, resolveRefs, type Mechanism, type Theory, refHref } from '../../lib/data';
 import { getConditions, conditionUrl, DESC_ORDER, ROLE_ORDER, type Condition } from '../../lib/conditions';
 import { getTreatments, treatmentsForCondition, treatmentUrl } from '../../lib/treatments';
 import { getInstruments, instrumentsFor, instrumentUrl } from '../../lib/assessment';
@@ -27,7 +27,7 @@ const refIds = [...new Set([
 ].map((r) => r.id))];
 const refs = await resolveRefs(refIds.map((id) => ({ id, collection: 'references' })));
 const byId = new Map(refs.map((r) => [r.id, r]));
-const links = (rs: { id: string }[]) => rs.map((r) => byId.get(r.id)!).map((r) => ({ label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${r.id}`), title: r.data.title }));
+const links = (rs: { id: string }[]) => rs.map((r) => byId.get(r.id)!).map((r) => ({ label: cite(r), href: refHref(r), title: r.data.title }));
 const sortedRefs = [...refs].sort((a, b) => a.data.authors[0].localeCompare(b.data.authors[0]) || a.data.year - b.data.year);
 
 const theories = d.theories.length ? ((await getEntries(d.theories)) as Theory[]) : [];

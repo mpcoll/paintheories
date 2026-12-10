@@ -3,7 +3,7 @@ import { getEntries, render, localize } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
 import ArgumentMap from '../../components/ArgumentMap.astro';
-import { url, cite, formatReference, resolveRefs } from '../../lib/data';
+import { url, cite, formatReference, resolveRefs, refHref } from '../../lib/data';
 import { getDebates, getPhilCases, debateUrl, casesFor, type Debate } from '../../lib/philosophy';
 import { instrumentUrl } from '../../lib/assessment';
 import { PHIL_AREAS, CASE_KINDS, FITS } from '../../data/philosophy-taxonomy';
@@ -28,7 +28,7 @@ const refIds = [...new Set([
 ].map((r) => r.id))];
 const refs = await resolveRefs(refIds.map((id) => ({ id, collection: 'references' })));
 const byId = new Map(refs.map((r) => [r.id, r]));
-const L = (rs: { id: string }[]) => rs.map((r) => byId.get(r.id)!).filter(Boolean).map((r) => ({ label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : r.data.url ?? url(`references/#${r.id}`), title: r.data.title }));
+const L = (rs: { id: string }[]) => rs.map((r) => byId.get(r.id)!).filter(Boolean).map((r) => ({ label: cite(r), href: refHref(r), title: r.data.title }));
 const refLabels = Object.fromEntries(refs.map((r) => [r.id, cite(r)]));
 const sortedRefs = [...refs].sort((a, b) => a.data.authors[0].localeCompare(b.data.authors[0]) || a.data.year - b.data.year);
 const get = async (col: string, rs: { id: string }[]) => (rs.length ? ((await getEntries(rs.map((r) => ({ collection: col as any, id: r.id })))) as any[]) : []);

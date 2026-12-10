@@ -44,16 +44,19 @@ export const cite = (r: Reference) => citationLabel(r.data);
 
 const escHtml = (x: string) => x.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 /** Escapes plain text and renders [@a; @b] in it as linked citations "(Author et al., year; …)" (DOI link, else the bibliography). Unknown keys throw. */
+/** Where a citation links: the DOI, else the work's own URL, else its entry on the references page. */
+export const refHref = (r: Reference) => (r.data.doi ? `https://doi.org/${r.data.doi}` : r.data.url ?? url(`references/#${r.id}`));
+
 export const citeHtml = (text: string, refs: Map<string, Reference>) =>
   escHtml(text).replace(/\[(@[^\]]+)\]/g, (_, keys: string) => '(' + keys.split(';').map((k) => {
     const id = k.trim().slice(1); const r = refs.get(id);
     if (!r) throw new Error(`citeHtml: reference ${id} not loaded`);
-    const href = r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`);
+    const href = refHref(r);
     return `<a href="${escHtml(href)}" title="${escHtml(r.data.title)}">${escHtml(cite(r))}</a>`;
   }).join('; ') + ')');
 
 /** APA-like plain-text formatting; used on pages and in exports. */
-export function formatReference(r: Reference['data']): { text: string; doiUrl?: string } {
+export function formatReference(r: Reference['data']): { text: string; doiUrl?: string; url?: string } {
   // Very long lists (consortium papers) are shortened to the first six authors, "et al."
   const authors =
     r.authors.length > 20
@@ -76,7 +79,7 @@ export function formatReference(r: Reference['data']): { text: string; doiUrl?: 
     if (r.pages) text += `, ${r.pages}`;
     text += '.';
   }
-  return { text, doiUrl: r.doi ? `https://doi.org/${r.doi}` : undefined };
+  return { text, doiUrl: r.doi ? `https://doi.org/${r.doi}` : undefined, url: r.doi ? undefined : r.url };
 }
 
 export async function resolveRefs(refs: { id: string }[]) {

@@ -5,7 +5,7 @@
  * (neurogenic inflammation). Data: src/data/inflammatory-mediators.yaml.
  */
 import { getCollection, getEntries } from '../lib/content';
-import { cite, url, type Reference } from '../lib/data';
+import { cite, type Reference, refHref } from '../lib/data';
 import { getLang, tr } from '../i18n';
 import { INFLAMMATION_SOURCES_FR, RECEPTOR_LABELS_FR } from '../i18n/vocab/biology';
 
@@ -17,7 +17,7 @@ const order = ['bradykinin', 'pge2', 'ngf', 'protons', 'atp', 'cytokines', 'hist
 const mediators = (await getCollection('inflammatoryMediators')).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const refIds = [...new Set([...mediators.flatMap((m) => m.data.refs.map((r) => r.id)), 'chiu2012', 'pinhoribeiro2017'])];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const link = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
+const link = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: refHref(r), title: r.data.title }; };
 
 // Geometry (viewBox 760 × 420)
 const SOURCES: Record<string, { x: number; y: number; label: string }> = {

@@ -1,7 +1,7 @@
 ---
 import { getEntries } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
-import { cite, url, type Reference } from '../../lib/data';
+import { cite, url, type Reference, refHref } from '../../lib/data';
 import { CERTAINTY, EFFECT_SIZES, RECOMMENDATIONS } from '../../data/treatments-taxonomy';
 import { CERTAINTY_ORDER } from '../../lib/treatments';
 import { getLang, tr, t as ui, vocab } from '../../i18n';
@@ -21,7 +21,7 @@ const demo = {
 
 const ids = ['guyatt2008', 'finnerup2015', 'soliman2025', 'lunn2014', 'williams2020'];
 const refs = new Map(((await getEntries(ids.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`) }; };
+const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: refHref(r) }; };
 const A = (id: string) => `<a href="${L(id).href}">${L(id).label}</a>`;
 const toc = [['nnt', T('Number needed to treat', 'Nombre de sujets à traiter')], ['size', T('Effect sizes', 'Tailles d’effet')], ['grade', T('Certainty (GRADE)', 'Certitude (GRADE)')], ['recs', T('Recommendations', 'Recommandations')], ['bias', T('Why effects look bigger or smaller', 'Pourquoi les effets semblent plus grands ou plus petits')]];
 ---

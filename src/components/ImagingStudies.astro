@@ -5,7 +5,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { getCollection, getEntries } from '../lib/content';
-import { cite, citeHtml, url, type Reference } from '../lib/data';
+import { cite, citeHtml, url, type Reference, refHref } from '../lib/data';
 import { getLang, tr, vocab } from '../i18n';
 import { FINDING_EVIDENCE_FR, FINDING_KINDS_FR } from '../i18n/vocab/biology';
 interface Props { list: CollectionEntry<'imagingFindings'>[] }
@@ -18,7 +18,7 @@ const theories = new Map((await getCollection('theories')).map((t) => [t.id, t.d
 const conditions = new Map((await getCollection('conditions')).map((c) => [c.id, c.data.title]));
 const refIds = [...new Set(list.flatMap((f) => f.data.refs.map((r) => r.id)))];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
+const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: refHref(r), title: r.data.title }; };
 const EVIDENCE = vocab(lang, { robust: { label: 'Replicated' }, debated: { label: 'Debated' }, 'single-study': { label: 'Single study' } }, FINDING_EVIDENCE_FR);
 // English shows the kind key itself; French gets a label.
 const kindLabel = (k: string) => (lang === 'fr' ? FINDING_KINDS_FR[k]?.label ?? k : k);

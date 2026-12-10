@@ -2,7 +2,7 @@
 import { getEntries, render, localize } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
-import { url, cite, formatReference, resolveRefs, type Mechanism, type Theory } from '../../lib/data';
+import { url, cite, formatReference, resolveRefs, type Mechanism, type Theory, refHref } from '../../lib/data';
 import { getTreatments, treatmentUrl, GROUP_ORDER, REC_ORDER, type Treatment } from '../../lib/treatments';
 import { MODALITIES, TARGETS, GROUPS, EFFECT_SIZES, CERTAINTY, RECOMMENDATIONS, GUIDELINES } from '../../data/treatments-taxonomy';
 import { getLang, tr, t as ui, vocab } from '../../i18n';
@@ -20,7 +20,7 @@ const { Content } = await render(treatment);
 const refIds = [...new Set([...d.mechanism.refs, ...d.evidence.flatMap((e) => e.refs), ...(d.harms?.refs ?? []), ...d.references, ...d.guidelines.map((g) => ({ id: GUIDELINES[g.guideline].ref }))].map((r) => r.id))];
 const refs = await resolveRefs(refIds.map((id) => ({ id, collection: 'references' })));
 const byId = new Map(refs.map((r) => [r.id, r]));
-const links = (rs: { id: string }[]) => rs.map((r) => byId.get(r.id)!).map((r) => ({ label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : r.data.url ?? url(`references/#${r.id}`), title: r.data.title }));
+const links = (rs: { id: string }[]) => rs.map((r) => byId.get(r.id)!).map((r) => ({ label: cite(r), href: refHref(r), title: r.data.title }));
 const sortedRefs = [...refs].sort((a, b) => a.data.authors[0].localeCompare(b.data.authors[0]) || a.data.year - b.data.year);
 const evidence = [...d.evidence].sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
 const guidelines = [...d.guidelines].sort((a, b) => REC_ORDER.indexOf(a.recommendation) - REC_ORDER.indexOf(b.recommendation));

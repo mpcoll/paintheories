@@ -2,7 +2,7 @@
 import { getCollection, render } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
-import { getTheories, getReferences, cite, url } from '../../lib/data';
+import { getTheories, getReferences, cite, url, refHref } from '../../lib/data';
 import { DOMAINS, DOMAIN_STYLE, QUESTIONS, PAIN_TYPES } from '../../data/taxonomy';
 import { localizer } from '../../lib/translate';
 import { getLang, tr, vocab } from '../../i18n';
@@ -99,7 +99,7 @@ const name = (id: string) => byId.get(id)?.data.shortTitle ?? byId.get(id)?.data
         <a class="btn" href={url(`theories/compare/?ids=${g.data.predictions.slice(0, 4).map((p) => p.theory.id).join(',')}`)}>{T('Compare these theories', 'Comparer ces théories')}</a>
         <span class="muted gap-refs">{T('Key papers:', 'Articles clés :')} {g.data.references.map((r, j) => {
           const ref = refs.get(r.id)!;
-          return <>{j > 0 && ' · '}<a href={ref.data.doi ? `https://doi.org/${ref.data.doi}` : url(`references/#${r.id}`)} title={ref.data.title}>{cite(ref)}</a></>;
+          return <>{j > 0 && ' · '}<a href={refHref(ref)} title={ref.data.title}>{cite(ref)}</a></>;
         })}</span>
       </p>
     </section>

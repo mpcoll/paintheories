@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import LepFigure from '../../components/LepFigure.astro';
-import { url, cite, citeHtml, resolveRefs } from '../../lib/data';
+import { url, cite, citeHtml, resolveRefs, refHref } from '../../lib/data';
 import { instrumentUrl } from '../../lib/assessment';
 import { getLang, tr, t } from '../../i18n';
 
@@ -13,7 +13,7 @@ const d2 = (n: number) => (fr ? n.toFixed(2).replace('.', ',') : n.toFixed(2));
 
 const ids = ['inui2002', 'iannetti2008', 'hu2014', 'valentini2012', 'garcialarrea2003', 'mouraux2009', 'legrain2011', 'granovsky2016', 'granovsky2005', 'chen2001', 'mouraux2010', 'gross2007', 'zhang2012', 'hu2019', 'peng2014', 'schulz2015', 'nickel2017b', 'may2018', 'furman2018', 'furman2020', 'furman2019', 'chowdhury2025', 'may2025', 'valentini2022', 'mazaheri2022', 'huber2025', 'ploner2017', 'schulz2011', 'huang2013', 'bai2016', 'tu2015', 'vijayakumar2017', 'mari2022'];
 const refs = await resolveRefs(ids.map((id) => ({ id, collection: 'references' })));
-const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 const C = (...ks: string[]) => ks.map((k) => rl.get(k)!);
 const refMap = new Map(refs.map((x) => [x.id, x]));
 

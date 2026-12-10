@@ -6,7 +6,7 @@
  */
 import { getCollection, getEntries } from '../lib/content';
 import type { CollectionEntry } from 'astro:content';
-import { cite, url, imagingFindingUrl, type Reference } from '../lib/data';
+import { cite, url, imagingFindingUrl, type Reference, refHref } from '../lib/data';
 import { planumLink, planumTourLink } from '../lib/planum';
 import { getLang, tr, vocab } from '../i18n';
 import { CIRCUIT_BANDS_FR, PATHWAY_KINDS_FR, PATHWAY_LEGEND_FR } from '../i18n/vocab/biology';
@@ -23,7 +23,7 @@ const allRefIds = [...new Set([...stations.flatMap((s) => s.data.refs), ...pathw
 const refs = new Map(((await getEntries(allRefIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
 const refLink = (id: string) => {
   const r = refs.get(id)!;
-  return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title };
+  return { label: cite(r), href: refHref(r), title: r.data.title };
 };
 
 // ---- Layout of the schematic (presentation only) ----

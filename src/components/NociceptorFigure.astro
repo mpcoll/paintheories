@@ -4,7 +4,7 @@
  * ganglion to their dorsal horn laminae (data: src/data/fibre-types.yaml).
  */
 import { getCollection, getEntries } from '../lib/content';
-import { cite, url, type Reference } from '../lib/data';
+import { cite, url, type Reference, refHref } from '../lib/data';
 import { getLang, tr, fmtNum } from '../i18n';
 import { LAMINAE_FR } from '../i18n/vocab/biology';
 
@@ -43,7 +43,7 @@ const central = (id: string, lam: string, i: number, n: number) => {
 };
 const payload = Object.fromEntries(fibres.map((f) => [f.id, {
   ...f.data,
-  refs: f.data.refs.map((r) => { const ref = refs.get(r.id)!; return { label: cite(ref), href: ref.data.doi ? `https://doi.org/${ref.data.doi}` : url(`references/#${r.id}`), title: ref.data.title }; }),
+  refs: f.data.refs.map((r) => { const ref = refs.get(r.id)!; return { label: cite(ref), href: refHref(ref), title: ref.data.title }; }),
   theories: f.data.theories.map((t) => ({ name: theories.get(t.id), href: url(`theories/${t.id}/`) })),
   laminaeLabel: f.data.laminae.map((l) => LAMINAE.find((x) => x.id === l)!.label).join(', '),
   travelMs: Math.round(1000 / f.data.velocityMid),

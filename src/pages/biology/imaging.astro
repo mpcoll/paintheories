@@ -7,7 +7,7 @@ import ReverseInference from '../../components/ReverseInference.astro';
 import KeyStudies from '../../components/KeyStudies.astro';
 import ImagingStudies from '../../components/ImagingStudies.astro';
 import LepFigure from '../../components/LepFigure.astro';
-import { cite, url, type Reference } from '../../lib/data';
+import { cite, url, type Reference, refHref } from '../../lib/data';
 import { getLang, tr, vocab } from '../../i18n';
 import { SIGNATURE_AVAILABILITY_FR } from '../../i18n/vocab/biology';
 
@@ -21,7 +21,7 @@ const methods = new Map((await getCollection('imagingMethods')).map((m) => [m.id
 const extra = ['poldrack2006', 'yarkoni2011', 'lieberman2015', 'wager2016', 'morton2016'];
 const refIds = [...new Set([...acute.flatMap((f) => f.data.refs.map((r) => r.id)), ...signatures.flatMap((s) => s.data.refs.map((r) => r.id)), ...extra])];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
+const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: refHref(r), title: r.data.title }; };
 const AVAIL = vocab(lang, { open: { label: 'Openly available' }, 'on-request': { label: 'Available on request' }, 'not-shared': { label: 'Not shared' } }, SIGNATURE_AVAILABILITY_FR);
 const byKind = (...kinds: string[]) => acute.filter((f) => kinds.includes(f.data.kind));
 const toc = [['methods', T('Methods', 'Méthodes')], ['where', T('Where', 'Où')], ['meaning', T('What it means', 'Ce que cela signifie')], ['timing', T('Timing', 'Décours temporel')], ['signatures', T('Signatures', 'Signatures')], ['modulation', T('Modulation', 'Modulation')], ['chronic', T('Chronic pain', 'Douleur chronique')], ['timeline', T('Timeline', 'Chronologie')]];

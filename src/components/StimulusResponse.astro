@@ -6,7 +6,7 @@
  * are illustrative and normalised to each fibre type's maximum.
  */
 import { getEntries } from '../lib/content';
-import { cite, url, type Reference } from '../lib/data';
+import { cite, type Reference, refHref } from '../lib/data';
 import { getLang, tr } from '../i18n';
 
 const lang = getLang(Astro);
@@ -47,7 +47,7 @@ const colour = (c: Curve) => (c.slot === 'muted' ? 'var(--ink-3)' : `var(--d${c.
 
 const refIds = ['lamotte1978', 'treede1995', 'slugg2000', 'ranade2014'];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const R_ = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
+const R_ = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: refHref(r), title: r.data.title }; };
 const table = [
   { fibre: Tr('Warm fibres (C)', 'Fibres du chaud (C)'), stim: Tr('Heat', 'Chaleur'), thr: Tr('Less than 1 °C above skin temperature', 'Moins de 1 °C au-dessus de la température cutanée'), pattern: Tr('Increases up to about 43 °C; at 45 °C and above a short burst, then silence. Signals warmth, not pain.', 'Augmente jusqu’à environ 43 °C; à 45 °C et plus, une brève salve, puis le silence. Signale la tiédeur, pas la douleur.'), ref: 'lamotte1978' },
   { fibre: Tr('C nociceptors (CMH)', 'Nocicepteurs C (CMH)'), stim: Tr('Heat', 'Chaleur'), thr: Tr('About 41–44 °C', 'Environ 41–44 °C'), pattern: Tr('Increases monotonically across 45–50 °C, the range that humans rate as increasingly painful.', 'Augmente de façon monotone entre 45 et 50 °C, la plage que les humains jugent de plus en plus douloureuse.'), ref: 'lamotte1978' },

@@ -3,7 +3,7 @@
 import '../styles/diagram.css';
 import { getEntries } from '../lib/content';
 import type { Theory, Reference } from '../lib/data';
-import { cite } from '../lib/data';
+import { cite, refHref } from '../lib/data';
 import { getLang, tr } from '../i18n';
 
 interface Props { theory: Theory }
@@ -26,7 +26,7 @@ const after = d?.after.length ? ((await getEntries(d.after)) as Reference[]) : [
     <div class="dg-wrap" set:html={svg} />
     <figcaption>
       {d.caption}
-      {after.length > 0 && <> {T('Based on', 'D’après')} {after.map((r, i) => <>{i > 0 && '; '}<a href={r.data.doi ? `https://doi.org/${r.data.doi}` : undefined}>{cite(r)}</a></>)}.</>}
+      {after.length > 0 && <> {T('Based on', 'D’après')} {after.map((r, i) => <>{i > 0 && '; '}<a href={refHref(r)}>{cite(r)}</a></>)}.</>}
       <span class="muted"> {T('Schematic drawn for this site.', 'Schéma conçu pour ce site.')}</span>
     </figcaption>
   </figure>

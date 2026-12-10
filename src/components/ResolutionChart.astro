@@ -5,7 +5,7 @@
  * Methods with identical ranges share one box. Selecting a box shows its card.
  */
 import { getCollection, getEntries } from '../lib/content';
-import { cite, url, type Reference } from '../lib/data';
+import { cite, type Reference, refHref } from '../lib/data';
 import { getLang, tr, vocab, fmtNum } from '../i18n';
 import { IMAGING_FAMILIES_FR } from '../i18n/vocab/biology';
 
@@ -50,7 +50,7 @@ const payload = Object.fromEntries(methods.map((m) => [m.id, {
   res: fr
     ? `${fmtNum(lang, m.data.spatial[0])}–${fmtNum(lang, m.data.spatial[1])} mm · ${fmtT(m.data.temporal[0])}–${fmtT(m.data.temporal[1])}`
     : `${m.data.spatial[0]}–${m.data.spatial[1]} mm · ${fmtT(m.data.temporal[0])}–${fmtT(m.data.temporal[1])}`,
-  refs: m.data.refs.map((r) => { const x = refs.get(r.id)!; return { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${r.id}`) }; }),
+  refs: m.data.refs.map((r) => { const x = refs.get(r.id)!; return { label: cite(x), href: refHref(x) }; }),
 }]));
 function fmtT(s: number) {
   if (fr) return fmtTFr(s);

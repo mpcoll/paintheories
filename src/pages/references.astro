@@ -23,7 +23,7 @@ const citedBy = (id: string) =>
       const users = citedBy(r.id);
       return (
         <li class="ref-entry" id={r.id}>
-          {f.text} {f.doiUrl && <a href={f.doiUrl}>https://doi.org/{r.data.doi}</a>}
+          {f.text} {f.doiUrl && <a href={f.doiUrl}>https://doi.org/{r.data.doi}</a>}{f.url && <a href={f.url}>{f.url}</a>}
           {r.data.note && <span class="muted"> {r.data.note}</span>}
           {users.length > 0 && <div class="muted" style="font-size:.82rem">{T('Cited for:', 'Citée pour :')} {users.map((t, i) => <>{i > 0 && ', '}<a href={url(`theories/${t.id}/`)}>{t.data.shortTitle ?? t.data.title}</a></>)}</div>}
           <div class="muted" style="font-size:.75rem"><code>{r.id}</code>{r.data.source === 'manual' && T(' · entered manually', ' · saisie à la main')}</div>

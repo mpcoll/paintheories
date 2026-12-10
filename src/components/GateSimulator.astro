@@ -5,7 +5,7 @@
  * Scenario outputs are qualitative (0 = no pain signal, 3 = strong), for teaching.
  */
 import { getEntries } from '../lib/content';
-import { cite, url, type Reference } from '../lib/data';
+import { cite, url, type Reference, refHref } from '../lib/data';
 import { getLang, tr, vocab } from '../i18n';
 import { GATE_SCENARIOS_FR } from '../i18n/vocab/biology';
 
@@ -45,7 +45,7 @@ const refIds = [...new Set(scenarios.flatMap((s) => s.refs))];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
 const payload = scenarios.map((s) => ({
   ...SC(s.id),
-  refs: s.refs.map((id) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; }),
+  refs: s.refs.map((id) => { const r = refs.get(id)!; return { label: cite(r), href: refHref(r), title: r.data.title }; }),
 }));
 
 // Geometry (viewBox 720 × 380)

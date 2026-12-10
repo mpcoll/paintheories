@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { url, cite, resolveRefs } from '../../lib/data';
+import { cite, resolveRefs, refHref } from '../../lib/data';
 import { getDebates, getPhilCases, debateUrl, casesFor } from '../../lib/philosophy';
 import { CASE_KINDS, FITS } from '../../data/philosophy-taxonomy';
 import { getLang, tr, vocab } from '../../i18n';
@@ -17,7 +17,7 @@ const debates = await getDebates();
 const cases = await getPhilCases();
 const withCases = debates.filter((d) => casesFor(cases, d.id).length > 0);
 const refs = await resolveRefs([...new Set(cases.flatMap((c) => [...c.data.refs, ...c.data.verdicts.flatMap((v) => v.refs)].map((r) => r.id)))].map((id) => ({ id, collection: 'references' })));
-const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 const L = (rs: { id: string }[]) => rs.map((r) => rl.get(r.id)!).filter(Boolean);
 const dTitle = new Map(debates.map((d) => [d.id, d.data.title]));
 const pName = (did: string, pid: string) => debates.find((d) => d.id === did)?.data.positions.find((p) => p.id === pid)?.name ?? pid;

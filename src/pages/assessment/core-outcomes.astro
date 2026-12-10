@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { url, cite, resolveRefs } from '../../lib/data';
+import { url, cite, resolveRefs, refHref } from '../../lib/data';
 import { getInstruments, instrumentUrl, DOMAIN_ORDER } from '../../lib/assessment';
 import { IMMPACT_DOMAINS } from '../../data/assessment-taxonomy';
 import { getLang, tr, t, vocab } from '../../i18n';
@@ -13,7 +13,7 @@ const DOM = vocab(lang, IMMPACT_DOMAINS, IMMPACT_DOMAINS_FR);
 const instruments = await getInstruments();
 const has = new Set(instruments.map((i) => i.id));
 const refs = await resolveRefs(['turk2003', 'dworkin2005', 'dworkin2008'].map((id) => ({ id, collection: 'references' as const })));
-const r = Object.fromEntries(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const r = Object.fromEntries(refs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 
 /** Measures named for the four core domains in the abstract of Dworkin et al. 2008. */
 const named: Record<string, { name: string; id?: string }[]> = {

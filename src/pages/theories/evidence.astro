@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import DomainBadge from '../../components/DomainBadge.astro';
-import { getTheories, getReferences, cite, url } from '../../lib/data';
+import { getTheories, getReferences, cite, url, refHref } from '../../lib/data';
 import { EVIDENCE_METHODS, EVIDENCE_DIRECTIONS } from '../../data/taxonomy';
 import { getLang, tr, vocab } from '../../i18n';
 import { EVIDENCE_METHODS_FR, EVIDENCE_DIRECTIONS_FR } from '../../i18n/vocab/theories';
@@ -93,7 +93,7 @@ const usedMethods = [...new Set(findings.map((f) => f.e.method).filter(Boolean))
           <p class="ev-refs">
             {e.refs.map((r) => {
               const ref = refs.get(r.id)!;
-              return <a href={ref.data.doi ? `https://doi.org/${ref.data.doi}` : url(`references/#${r.id}`)} title={ref.data.title}>{cite(ref)}{ref.data.doi && ' ↗'}</a>;
+              return <a href={refHref(ref)} title={ref.data.title}>{cite(ref)}{ref.data.doi && ' ↗'}</a>;
             })}
           </p>
         </div>

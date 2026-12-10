@@ -5,7 +5,7 @@
  */
 import { getEntries } from '../lib/content';
 import type { Theory, Reference } from '../lib/data';
-import { cite, url } from '../lib/data';
+import { cite, refHref } from '../lib/data';
 import { EVIDENCE_METHODS } from '../data/taxonomy';
 import { getLang, tr, vocab } from '../i18n';
 import { EVIDENCE_METHODS_FR } from '../i18n/vocab/theories';
@@ -51,7 +51,7 @@ const groups = order
                 {e.method && <span class="tag">{M(e.method).label}</span>}
                 {e.refs.map((r) => {
                   const ref = refById.get(r.id)!;
-                  const href = ref.data.doi ? `https://doi.org/${ref.data.doi}` : url(`references/#${r.id}`);
+                  const href = refHref(ref);
                   return <a class="ev-ref" href={href} title={ref.data.title}>{cite(ref)}{ref.data.doi && <span aria-hidden="true"> ↗</span>}</a>;
                 })}
               </p>

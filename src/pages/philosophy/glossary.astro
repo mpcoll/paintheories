@@ -1,7 +1,7 @@
 ---
 import { getCollection } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
-import { url, cite, resolveRefs } from '../../lib/data';
+import { cite, resolveRefs, refHref } from '../../lib/data';
 import { getDebates, debateUrl } from '../../lib/philosophy';
 import { getLang, tr } from '../../i18n';
 
@@ -12,7 +12,7 @@ const terms = (await getCollection('glossary')).sort((a, b) => a.data.term.local
 const debates = new Map((await getDebates()).map((d) => [d.id, d.data.title]));
 const termName = new Map(terms.map((t) => [t.id, t.data.term]));
 const refs = await resolveRefs([...new Set(terms.flatMap((t) => t.data.refs.map((r) => r.id)))].map((id) => ({ id, collection: 'references' })));
-const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : x.data.url ?? url(`references/#${x.id}`), title: x.data.title }]));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 const letters = [...new Set(terms.map((t) => t.data.term[0].toUpperCase()))];
 ---
 

@@ -1,7 +1,7 @@
 ---
 import { getCollection, getEntries } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
-import { url, cite, resolveRefs } from '../../lib/data';
+import { url, cite, resolveRefs, refHref } from '../../lib/data';
 import { getPeople, fmtYear } from '../../lib/history';
 import { getLang, tr } from '../../i18n';
 
@@ -12,7 +12,7 @@ const fy = (y: number, approx = false) => fmtYear(y, approx, lang);
 const people = await getPeople();
 const events = await getCollection('historyEvents');
 const refs = await resolveRefs([...new Set(people.flatMap((p) => p.data.contributions.flatMap((c) => c.refs.map((r) => r.id))))].map((id) => ({ id, collection: 'references' })));
-const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : x.data.url ?? url(`references/#${x.id}`), title: x.data.title }]));
+const rl = new Map(refs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 const thIds = [...new Set(people.flatMap((p) => p.data.theories.map((t) => t.id)))];
 const thName = new Map(thIds.length ? ((await getEntries(thIds.map((id) => ({ collection: 'theories' as const, id })))) as any[]).map((t) => [t.id, t.data.shortTitle ?? t.data.title]) : []);
 const evFor = (pid: string) => events.filter((e) => e.data.people.some((p) => p.id === pid)).sort((a, b) => a.data.year - b.data.year);

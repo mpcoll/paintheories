@@ -5,7 +5,7 @@
  * stroking (≈38 cm²) and heat hyperalgesia (≈2 cm²). Radii are scaled to √area.
  */
 import { getEntries } from '../lib/content';
-import { cite, url, type Reference } from '../lib/data';
+import { cite, type Reference, refHref } from '../lib/data';
 import { getLang, tr, vocab } from '../i18n';
 import { HZ_PROBES_FR } from '../i18n/vocab/biology';
 
@@ -28,7 +28,7 @@ const probes = [
 const PR = vocab(lang, Object.fromEntries(probes.map((p) => [p.id, p])), HZ_PROBES_FR);
 const refIds = [...new Set(probes.flatMap((p) => p.refs))];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const payload = probes.map((p) => ({ ...p, text: PR(p.id).text, refs: p.refs.map((id) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; }) }));
+const payload = probes.map((p) => ({ ...p, text: PR(p.id).text, refs: p.refs.map((id) => { const r = refs.get(id)!; return { label: cite(r), href: refHref(r), title: r.data.title }; }) }));
 ---
 <div class="hz card" id="hz">
   <div class="hz-buttons" role="group" aria-label={T('Test stimulus', 'Stimulus de test')}>

@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { url, cite, resolveRefs } from '../../lib/data';
+import { url, cite, resolveRefs, refHref } from '../../lib/data';
 import { getInstruments, instrumentUrl } from '../../lib/assessment';
 import { PROPERTY_KINDS } from '../../data/assessment-taxonomy';
 import { getLang, tr, t, vocab, fmtNum } from '../../i18n';
@@ -15,10 +15,10 @@ const pc = (n: number | string) => (lang === 'fr' ? `${n}\u00a0%` : `${n}%`);
 const d1 = (n: number) => (lang === 'fr' ? n.toFixed(1).replace('.', ',') : n.toFixed(1));
 
 const refs = await resolveRefs(['farrar2001', 'moore2010', 'dworkin2008'].map((id) => ({ id, collection: 'references' as const })));
-const r = Object.fromEntries(refs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const r = Object.fromEntries(refs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 const withMic = (await getInstruments()).filter((i) => i.data.properties.some((p) => p.kind === 'mic'));
 const micRefs = await resolveRefs([...new Set(withMic.flatMap((i) => i.data.properties.filter((p) => p.kind === 'mic').flatMap((p) => p.refs.map((x) => x.id))))].map((id) => ({ id, collection: 'references' as const })));
-const micCite = new Map(micRefs.map((x) => [x.id, { label: cite(x), href: x.data.doi ? `https://doi.org/${x.data.doi}` : url(`references/#${x.id}`), title: x.data.title }]));
+const micCite = new Map(micRefs.map((x) => [x.id, { label: cite(x), href: refHref(x), title: x.data.title }]));
 
 /** Moore et al. 2010 responder levels (percentage reduction from baseline). */
 const tiers = [

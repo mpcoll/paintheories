@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import NociceptorFigure from '../../components/NociceptorFigure.astro';
 import GateSimulator from '../../components/GateSimulator.astro';
 import StimulusResponse from '../../components/StimulusResponse.astro';
-import { cite, url, type Reference } from '../../lib/data';
+import { cite, url, type Reference, refHref } from '../../lib/data';
 import { planumLink } from '../../lib/planum';
 import { getLang, tr, vocab } from '../../i18n';
 import { MODALITIES_FR } from '../../i18n/vocab/biology';
@@ -22,7 +22,7 @@ const MODALITIES = [
 const MOD = vocab(lang, Object.fromEntries(MODALITIES.map((m) => [m.id, m])), MODALITIES_FR);
 const ids = [...new Set([...transducers.flatMap((t) => t.data.refs.map((r) => r.id)), 'woolf2007', 'basbaum2009'])];
 const refs = new Map(((await getEntries(ids.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const link = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
+const link = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: refHref(r), title: r.data.title }; };
 const dorsalHorn3d = planumLink({ region: 'pam50:left:dorsal-horn', view: 'posterior', cortex: false });
 ---
 <Base title={T('Nociceptors and the spinal gate', 'Les nocicepteurs et le portillon spinal')} description={T('Interactive overview of nociceptor classes and their dorsal horn terminations, a gate-control simulator, stimulus–response functions and transduction by modality.', 'Survol interactif des classes de nocicepteurs et de leurs terminaisons dans la corne dorsale, simulateur du portillon, fonctions stimulus-réponse et transduction selon la modalité.')} translated={lang === 'fr'}>

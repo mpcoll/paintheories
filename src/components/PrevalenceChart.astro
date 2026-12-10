@@ -8,7 +8,7 @@
  * bar = range or confidence interval; bar without dot = range only.
  */
 import { getEntries } from '../lib/content';
-import { cite, url, type Reference } from '../lib/data';
+import { cite, type Reference, refHref } from '../lib/data';
 import { conditionUrl, type Condition } from '../lib/conditions';
 import { getLang, tr } from '../i18n';
 
@@ -20,7 +20,7 @@ const T = tr(lang);
 const charted = conditions.filter((c) => c.data.prevalence?.chart);
 const refIds = [...new Set(charted.flatMap((c) => c.data.prevalence!.refs.map((r) => r.id)))];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
-const src = (c: Condition) => c.data.prevalence!.refs.map((r) => refs.get(r.id)!).map((r) => ({ label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${r.id}`) }));
+const src = (c: Condition) => c.data.prevalence!.refs.map((r) => refs.get(r.id)!).map((r) => ({ label: cite(r), href: refHref(r) }));
 
 const fmt0 = (v: number) => (v >= 10 ? v.toFixed(0) : v >= 1 ? (+v.toFixed(1)).toString() : v >= 0.1 ? (+v.toFixed(2)).toString() : (+v.toFixed(3)).toString());
 // French: decimal comma, non-breaking space before %
