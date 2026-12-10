@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "0b3793b1d9f5"
 data:
   title: Douleur après une lésion médullaire
   aliases: [Douleur liée à une lésion médullaire, Douleur après LM, Douleur neuropathique centrale après une lésion médullaire, Douleur au niveau et sous le niveau de la lésion]

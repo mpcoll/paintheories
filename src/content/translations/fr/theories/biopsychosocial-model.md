@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "f55560f3aaa0"
 data:
   title: Modèle biopsychosocial
   aliases: [Modèle BPS]

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "aec847fa7858"
 data:
   title: Évaluations continues de la douleur
   short: Évaluations continues

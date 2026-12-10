@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "7790e2ad60ef"
 data:
   title: "Intéroception"
   summary: "Détection, représentation et régulation de l’état physiologique du corps (température, douleur, démangeaison, état viscéral et musculaire), dont la représentation corticale est centrée sur l’insula."

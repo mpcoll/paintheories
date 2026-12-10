@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "730ceaff4391"
 data:
   title: Endométriose
   aliases: [Douleur associée à l’endométriose, Douleur pelvienne associée à l’endométriose]

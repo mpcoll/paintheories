@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "9e65c2bc0fa8"
 data:
   title: Sensibilisation centrale
   aliases: [Amplification centrale]

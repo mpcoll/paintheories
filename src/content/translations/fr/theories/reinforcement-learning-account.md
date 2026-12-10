@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "d566185ec8c6"
 data:
   title: Modèle de la douleur fondé sur l’apprentissage par renforcement
   shortTitle: Apprentissage par renforcement

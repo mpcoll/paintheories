@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "620664ad0107"
 data:
   title: Douleur centrale post-AVC
   aliases: [CPSP, Syndrome douloureux thalamique]

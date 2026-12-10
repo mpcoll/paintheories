@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "18f1e46596ec"
 data:
   title: Modèle de la modulation endogène de la douleur
   shortTitle: Modulation endogène

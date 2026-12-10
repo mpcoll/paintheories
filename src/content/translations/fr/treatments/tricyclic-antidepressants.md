@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "c1fcd1a9de6a"
 data:
   title: Antidépresseurs tricycliques (ATC)
   aliases: ["ATC", "Amitriptyline", "Nortriptyline", "Imipramine", "Clomipramine"]

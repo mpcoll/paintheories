@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "b68b050e3bce"
 data:
   title: Modèles du traitement prédictif de la douleur
   shortTitle: Traitement prédictif

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "b5ccaa75ff71"
 data:
   title: Théorie de l’intensité
   aliases: [Théorie de la sommation]

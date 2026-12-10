@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "0a8bdb61f660"
 data:
   title: Inhibiteurs du recaptage de la sérotonine et de la noradrénaline (IRSN)
   aliases: ["Duloxétine", "Venlafaxine", "Milnacipran"]

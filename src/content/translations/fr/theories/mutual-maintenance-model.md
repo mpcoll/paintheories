@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "25559ba7860c"
 data:
   title: Modèle du maintien mutuel de la douleur chronique et du TSPT
   shortTitle: Maintien mutuel

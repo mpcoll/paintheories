@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "004b71e55837"
 data:
   title: Hypothèse de l’imprécision de la douleur chronique
   shortTitle: Hypothèse de l’imprécision

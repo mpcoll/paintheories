@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "9bfe798158b3"
 data:
   title: Toxine botulique de type A
   summary: "Neurotoxine injectée dans la peau douloureuse ou sous celle-ci pour la douleur neuropathique périphérique, ou autour de la tête et du cou pour prévenir la migraine chronique. NeuPSIG la recommande en troisième intention pour la douleur neuropathique périphérique (effet important provenant de petits essais, certitude modérée); dans la migraine chronique, elle prévient environ 2 jours de migraine par mois. La façon dont elle soulage la douleur n’est pas entièrement comprise."

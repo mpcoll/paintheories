@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "05ec6714ea02"
 data:
   title: Neurostimulation électrique transcutanée (TENS)
   summary: "Courants électriques pulsés délivrés par des électrodes cutanées sur la région douloureuse ou à proximité, habituellement à l’aide d’un petit appareil portatif. Une vaste méta-analyse trouve une douleur plus faible pendant la stimulation ou juste après qu’avec le placebo, mais les revues Cochrane sur la douleur chronique jugent toutes les données probantes de très faible qualité, et NICE déconseille la TENS."

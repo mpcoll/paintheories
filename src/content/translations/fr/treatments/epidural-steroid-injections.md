@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "b36106da2e42"
 data:
   title: Injections épidurales de corticostéroïdes
   aliases: ["Injections épidurales de stéroïdes", "Injections épidurales", "Injection épidurale transforaminale", "Injection épidurale caudale"]

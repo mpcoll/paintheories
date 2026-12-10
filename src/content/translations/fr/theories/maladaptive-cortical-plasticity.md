@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "324ba0bda44d"
 data:
   title: Modèle de la plasticité corticale inadaptée
   shortTitle: Plasticité inadaptée

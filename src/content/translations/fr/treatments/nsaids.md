@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "e2ac0f5360cb"
 data:
   title: Anti-inflammatoires non stéroïdiens (AINS)
   aliases: ["AINS", "Ibuprofène", "Naproxène", "Diclofénac", "Célécoxib", "Étoricoxib", "AINS topiques", "Inhibiteurs de la COX-2"]

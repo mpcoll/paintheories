@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "31880fd1163d"
 data:
   summary: Une question unique dans laquelle les personnes participantes évaluent leur changement global depuis le début du traitement sur une échelle en 7 points allant de « very much improved » à « very much worse », en passant par « no change ». C’est la mesure essentielle d’IMMPACT pour l’amélioration globale dans les essais sur la douleur chronique, et un ancrage courant pour juger quel changement sur d’autres mesures est cliniquement important.
   format:

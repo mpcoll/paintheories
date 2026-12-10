@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "f1ada1780ad8"
 data:
   title: Théorie de la neuromatrice
   aliases: [Neuromatrice du soi corporel, Neuromatrice de la douleur]

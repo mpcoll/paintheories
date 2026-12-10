@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "6ce958635df8"
 data:
   title: Vulvodynie
   aliases: [Vestibulodynie, Vestibulodynie provoquée, Syndrome de vestibulite vulvaire, Syndrome de dysesthésie vulvaire]

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "306f8bade2e0"
 data:
   title: Douleur de la drépanocytose
   aliases: [Douleur chronique de la drépanocytose, Douleur drépanocytaire, Douleur vaso-occlusive]

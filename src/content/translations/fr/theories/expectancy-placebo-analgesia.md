@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "5bdb14ef81c6"
 data:
   title: Théorie des attentes de l’analgésie placebo
   shortTitle: Attentes et placebo

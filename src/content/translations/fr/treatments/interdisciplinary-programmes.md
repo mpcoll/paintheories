@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "fa1b9bdca13f"
 data:
   title: Programmes interdisciplinaires de traitement de la douleur
   aliases: ["Réadaptation biopsychosociale multidisciplinaire", "Programmes de gestion de la douleur", "Réadaptation multimodale", "Réadaptation interdisciplinaire de la douleur"]

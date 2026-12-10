@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "3ffde1f64e28"
 data:
   title: Interventions fondées sur la pleine conscience
   aliases: ["Réduction du stress basée sur la pleine conscience", "MBSR", "Méditation de pleine conscience", "Thérapie cognitive basée sur la pleine conscience", "MBCT"]

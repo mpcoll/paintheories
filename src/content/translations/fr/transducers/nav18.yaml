@@ -1,5 +1,6 @@
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "127b5213601d"
 data:
   kind: Canal sodique dépendant du voltage (SCN10A)
   detects: Porte le potentiel d’action

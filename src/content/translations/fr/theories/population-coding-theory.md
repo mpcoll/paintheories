@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "1281659f307d"
 data:
   title: Théorie du codage populationnel de la sensibilité somatique
   shortTitle: Codage populationnel

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "23827ea34b2d"
 data:
   title: Capsaïcine topique
   aliases: ["Timbre de capsaïcine à 8 %", "Capsaïcine à haute concentration", "Crème de capsaïcine"]

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-01
+sourceHash: "481f4eea767d"
 data:
   title: "Que devons-nous aux personnes qui ont mal?"
   short: "Ce que nous devons"

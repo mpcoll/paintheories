@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "440cf4471fdb"
 data:
   title: Théorie des fibres rapides et lentes (interaction sensorielle)
   shortTitle: Fibres rapides et lentes

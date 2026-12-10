@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "f0acccbc73e6"
 data:
   title: Théorie de l’apprentissage corticolimbique de la douleur chronique
   shortTitle: Apprentissage corticolimbique

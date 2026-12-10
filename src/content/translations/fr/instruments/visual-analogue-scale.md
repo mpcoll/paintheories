@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "4d096a0c0a77"
 data:
   title: Échelle visuelle analogique d’intensité de la douleur
   short: EVA

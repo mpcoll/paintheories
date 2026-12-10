@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "f2aa827917cb"
 data:
   title: Douleur dans la sclérose en plaques
   aliases: [Douleur liée à la SP, Douleur neuropathique centrale dans la sclérose en plaques]

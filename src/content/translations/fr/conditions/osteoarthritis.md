@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "5dab1fbee562"
 data:
   title: Arthrose
   aliases: [Douleur arthrosique, Maladie articulaire dégénérative]

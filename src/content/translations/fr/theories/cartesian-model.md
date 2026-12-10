@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "861c0ebd94cf"
 data:
   title: Modèle cartésien de la douleur
   shortTitle: Modèle cartésien

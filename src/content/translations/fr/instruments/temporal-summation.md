@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "57c69b5c55a3"
 data:
   title: Sommation temporelle de la douleur
   aliases: [~, Sommation temporelle de la seconde douleur, Rapport de wind-up]

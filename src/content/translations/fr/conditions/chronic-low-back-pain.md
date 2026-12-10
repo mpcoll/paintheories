@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "744e42087150"
 data:
   title: Lombalgie chronique
   aliases: [Lombalgie non spécifique, Lombalgie chronique primaire]

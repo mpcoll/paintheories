@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "b9a5980b77b7"
 data:
   title: Théorie de la spécificité
   aliases: [Théorie de von Frey]

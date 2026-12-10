@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-01
+sourceHash: "4fcb382d4122"
 data:
   title: "La douleur sociale est-elle vraiment de la douleur?"
   short: "Douleur sociale"

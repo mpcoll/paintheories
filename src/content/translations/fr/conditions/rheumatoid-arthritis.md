@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "78a91fa71130"
 data:
   title: Polyarthrite rhumatoïde
   aliases: [PR, Douleur de la polyarthrite rhumatoïde]

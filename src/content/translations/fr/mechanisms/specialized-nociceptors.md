@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "71628e7dabb8"
 data:
   title: "Nocicepteurs spécialisés"
   summary: "Neurones afférents primaires qui répondent sélectivement aux stimuli qui endommagent les tissus ou menacent de les endommager (thermiques, mécaniques, chimiques)."

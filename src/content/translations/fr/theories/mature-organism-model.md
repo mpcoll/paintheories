@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "49b6cafb0cc8"
 data:
   title: Modèle de l’organisme mature
   summary: La personne est un organisme mature qui échantillonne continuellement ses tissus et son environnement, évalue ces influx dans le système nerveux central à la lumière de son expérience passée, de ses croyances et du contexte, et y répond par des sorties coordonnées (douleur, réponses motrices, autonomes, neuroendocriniennes et immunitaires) dont le but est la protection et la récupération.

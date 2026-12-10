@@ -1,5 +1,6 @@
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "cd323f575b2d"
 data:
   kind: Canal sodique dépendant du voltage (SCN9A)
   detects: Fixe le seuil de décharge

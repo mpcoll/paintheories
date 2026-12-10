@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "c73e8d8d1798"
 data:
   title: Échelle numérique d’intensité de la douleur
   short: EN

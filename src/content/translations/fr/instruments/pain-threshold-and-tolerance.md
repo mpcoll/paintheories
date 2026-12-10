@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "e17150dc8c27"
 data:
   title: Seuil de douleur et tolérance à la douleur
   short: Seuil et tolérance

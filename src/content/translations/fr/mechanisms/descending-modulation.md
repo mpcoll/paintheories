@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "b0a1ab5ebc37"
 data:
   title: "Modulation descendante"
   summary: "Facilitation et inhibition de la transmission nociceptive spinale par des circuits du tronc cérébral et du cerveau antérieur (p. ex. substance grise périaqueducale, bulbe rostral ventromédian)."

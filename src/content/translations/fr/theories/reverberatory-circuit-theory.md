@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "f835f7c20872"
 data:
   title: Théorie des circuits réverbérants (sommation centrale)
   shortTitle: Circuits réverbérants

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "6efac28e6e23"
 data:
   title: Troubles temporomandibulaires
   aliases: [TTM, Trouble temporomandibulaire douloureux, Troubles de l’articulation temporomandibulaire]

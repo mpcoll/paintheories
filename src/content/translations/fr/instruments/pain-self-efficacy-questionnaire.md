@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "b2e815263fd8"
 data:
   summary: Un questionnaire de 10 items sur la confiance des personnes en leur capacité à accomplir diverses activités malgré leur douleur. Conçu avec des personnes ayant une lombalgie chronique et largement utilisé dans les programmes de gestion de la douleur et dans la recherche sur les troubles musculosquelettiques.
   format:

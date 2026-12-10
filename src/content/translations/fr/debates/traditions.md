@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-01
+sourceHash: "291443dcb671"
 data:
   title: "Comment les traditions ont-elles compris la douleur et la souffrance?"
   short: "Traditions"

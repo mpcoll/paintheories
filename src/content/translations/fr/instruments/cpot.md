@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "53263332486e"
 data:
   summary: Une échelle d’observation pour les adultes en état critique qui ne peuvent pas déclarer leur douleur, y compris les personnes intubées et inconscientes. Une personne qui observe cote l’expression faciale, les mouvements du corps, la tension musculaire et l’adaptation au ventilateur ou, après l’extubation, la vocalisation; le total va de 0 à 8.
   format:

@@ -11,6 +11,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/data';
 import { getLang, tr, fmtNum } from '../i18n';
+import { englishFingerprint } from '../lib/translation-source.mjs';
 import { essayUrl, personUrl } from '../lib/history';
 import { debateUrl, caseUrl } from '../lib/philosophy';
 import { conditionUrl } from '../lib/conditions';
@@ -59,7 +60,9 @@ const groups = await Promise.all(
       .map((e) => {
         const t = translations.get(`fr/${g.col}/${e.id}`.toLowerCase());
         const upd: Date | undefined = e.data?.updated;
-        const stale = !!(t && upd && t.data.sourceUpdated && upd.getTime() > t.data.sourceUpdated.getTime());
+        const stale =
+          !!(t && upd && t.data.sourceUpdated && upd.getTime() > t.data.sourceUpdated.getTime()) ||
+          !!(t?.data.sourceHash && t.data.sourceHash !== englishFingerprint(g.col, e.id));
         const status: Status = !t ? 'missing' : stale ? 'stale' : t.data.review === 'reviewed' ? 'reviewed' : 'draft';
         return {
           id: e.id,

@@ -1,5 +1,6 @@
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "b3ff5d83c067"
 data:
   title: Méta-analyse de 140 études de neuro-imagerie sur la douleur expérimentale
   finding: "Une méta-analyse par estimation de la probabilité d’activation (ALE) de 140 études de TEP et d’IRMf portant sur des stimulus nocifs chez des volontaires en bonne santé a trouvé la plus forte probabilité d’activation dans le thalamus gauche, le cortex cingulaire antérieur droit, les deux insulas antérieures et l’insula postérieure dorsale gauche. Le froid nocif, les stimulus musculaires et le choix de la condition témoin modifiaient le patron."

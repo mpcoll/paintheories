@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "9bf2b8ba34f5"
 data:
   title: Tests sensoriels quantitatifs (protocole du DFNS)
   aliases: [Protocole QST du DFNS, Tests sensoriels quantitatifs standardisés]

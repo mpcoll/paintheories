@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "9481666b133f"
 data:
   title: Réflexe nociceptif de flexion
   aliases: [Réflexe RIII, Réflexe de flexion du membre inférieur, Réflexe nociceptif de retrait]

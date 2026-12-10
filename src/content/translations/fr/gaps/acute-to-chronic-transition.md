@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "80be95bd9e3f"
 data:
   title: "Qu’est-ce qui détermine la transition de la douleur aiguë à la douleur chronique?"
   summary: "La plupart des théories de la douleur chronique désignent un moteur différent de la chronicisation : amplification spinale, prédisposition corticolimbique, peur et évitement, apprentissage surgénéralisé, signalisation immunitaire ou croyances mal calibrées sur la blessure. Elles sont rarement mises à l’épreuve les unes contre les autres chez les mêmes personnes, de sorte que leurs contributions relatives et leur ordre causal restent inconnus."

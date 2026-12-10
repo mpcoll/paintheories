@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "b6c5a14327ac"
 data:
   title: Théories perceptuelles et représentationnalistes de la douleur
   shortTitle: Perceptualisme

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "b4c4f8f7690a"
 data:
   title: Théorie des patrons
   summary: La douleur et les autres sensations cutanées sont codées par le patron spatial et temporel de l’activité de fibres nerveuses non spécifiques, et non par des récepteurs dédiés.

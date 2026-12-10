@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "8b506b6ec4f5"
 data:
   summary: Une forme abrégée de 10 items du questionnaire Örebro de 25 items, qui dépiste, chez les personnes ayant une douleur musculosquelettique, le risque psychosocial d’incapacité de longue durée et d’arrêt de travail pour maladie. Les items portent sur la durée et l’intensité de la douleur, le fonctionnement, la détresse, les attentes de rétablissement et les croyances de peur-évitement.
   format:

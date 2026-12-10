@@ -9,6 +9,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n';
 import { frTypo } from '../i18n';
+import { englishFingerprint } from './translation-source.mjs';
 
 type TrEntry = CollectionEntry<'translations'>;
 let cache: Map<string, TrEntry> | undefined;
@@ -46,7 +47,10 @@ export async function localizer(lang: Lang) {
     const tr = map.get(`${lang}/${entry.collection}/${entry.id}`.toLowerCase());
     if (!tr) return { ...entry, translated: false, stale: false };
     const upd: Date | undefined = entry.data?.updated;
-    const stale = !!(upd && tr.data.sourceUpdated && upd.getTime() > tr.data.sourceUpdated.getTime());
+    // out of date: English `updated` is newer, or the English entry changed since the translation was stamped
+    const stale =
+      !!(upd && tr.data.sourceUpdated && upd.getTime() > tr.data.sourceUpdated.getTime()) ||
+      !!(tr.data.sourceHash && tr.data.sourceHash !== englishFingerprint(entry.collection, entry.id));
     return { ...entry, data: overlay(entry.data, tr.data.data, frTypo), tr, translated: true, stale };
   };
 }

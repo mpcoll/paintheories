@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "31d3d6dea7b0"
 data:
   title: Fibromyalgie
   aliases: [Douleur chronique généralisée, Syndrome fibromyalgique]

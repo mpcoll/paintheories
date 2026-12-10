@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "ac59f53108f0"
 data:
   title: Maladie inflammatoire de l’intestin
   aliases: [MII, Maladie de Crohn, Maladie de Crohn, Colite ulcéreuse]

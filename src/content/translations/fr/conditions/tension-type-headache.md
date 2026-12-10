@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "3ea513782e9b"
 data:
   title: Céphalée de tension
   aliases: [Céphalée de tension chronique, TTH]

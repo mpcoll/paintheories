@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "2c6bb7f1f63f"
 data:
   title: Modèle neurocognitif de l’attention portée à la douleur
   shortTitle: Modèle attentionnel neurocognitif

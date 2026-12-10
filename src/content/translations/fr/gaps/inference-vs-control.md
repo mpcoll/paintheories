@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "a0263a15669d"
 data:
   title: "La douleur est-elle une inférence perceptive, un signal de contrôle ou une décision?"
   summary: "Le traitement prédictif considère la douleur comme une inférence sur l’état du corps; l’apprentissage par renforcement, comme un signal de contrôle pour l’apprentissage et l’action; le modèle motivation-décision considère sa modulation comme une décision fondée sur la valeur. Tous expliquent les effets des attentes et du contexte, mais ils divergent sur ce qui devrait moduler la douleur lorsque l’inférence, l’action et la valeur sont dissociées."

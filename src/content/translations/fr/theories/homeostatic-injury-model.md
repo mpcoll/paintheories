@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "ecddbbe3ba59"
 data:
   title: Modèle de contrôle homéostatique de la douleur après une lésion
   shortTitle: Contrôle homéostatique post-lésionnel

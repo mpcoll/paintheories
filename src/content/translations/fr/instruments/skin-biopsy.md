@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "b21a95b3b29a"
 data:
   title: Biopsie cutanée pour la densité des fibres nerveuses intraépidermiques
   aliases: [Biopsie cutanée à l’emporte-pièce, Densité des fibres nerveuses intraépidermiques]

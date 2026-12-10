@@ -15,7 +15,8 @@
     "planum:check": "node scripts/check-planum.mjs",
     "citations:fetch": "node scripts/fetch-citations.mjs",
     "icd:check": "node scripts/check-icd.mjs",
-    "tr:check": "node scripts/check-translations.mjs"
+    "tr:check": "node scripts/check-translations.mjs",
+    "tr:stamp": "node scripts/check-translations.mjs --stamp"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",

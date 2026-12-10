@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "f9c91579e1d3"
 data:
   title: Modèle motivation-décision de la douleur
   shortTitle: Motivation-décision

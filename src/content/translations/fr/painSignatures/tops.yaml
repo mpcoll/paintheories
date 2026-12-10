@@ -1,5 +1,6 @@
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "f93a3a96d8ca"
 data:
   target: "Intensité d’une douleur soutenue (tonique) sur plusieurs minutes, dans une perspective de douleur clinique."
   development: "Modèle prédictif fondé sur la connectivité fonctionnelle dynamique du cerveau entier, entraîné sur des données d’IRMf recueillies pendant que les personnes participantes avaient sur la langue une sauce piquante riche en capsaïcine (douleur orofaciale tonique; étude d’entraînement de 19 personnes participantes), et choisi parmi des modèles candidats à l’aide de jeux de données d’entraînement et de validation."

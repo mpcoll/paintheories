@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "7c4549185eba"
 data:
   title: Modèle multidimensionnel de la douleur
   shortTitle: Trois dimensions de la douleur

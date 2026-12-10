@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "904cd32aac4b"
 data:
   title: Connectome dynamique de la douleur
   shortTitle: Connectome dynamique de la douleur

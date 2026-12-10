@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "b559a9d1cc3a"
 data:
   summary: Une échelle d’observation conçue pour la douleur postopératoire chez les jeunes enfants. Une personne qui observe cote cinq catégories de comportement (visage, jambes, activité, pleurs, consolabilité) de 0 à 2, pour un total de 0 à 10. Elle a depuis été testée chez des adultes et des enfants en état critique qui ne peuvent pas s’autoévaluer.
   format:

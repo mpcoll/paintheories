@@ -1,5 +1,6 @@
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "5a8ab431f294"
 data:
   title: Les oscillations gamma au-dessus de S1 suivent la perception de la douleur
   finding: "Des stimulus nociceptifs ont induit des oscillations gamma (de 60 à 95 Hz) dans le cortex somatosensoriel primaire. Leur amplitude variait avec l’intensité du stimulus et de la douleur et, près du seuil de douleur, les stimulus perçus produisaient des oscillations gamma plus fortes que des stimulus non perçus d’intensité égale. En EEG, les oscillations gamma au-dessus de S1 prédisaient encore l’intensité de la douleur lorsque la saillance était réduite par la répétition du stimulus."

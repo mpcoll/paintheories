@@ -592,6 +592,8 @@ const translations = defineCollection({
     review: z.enum(['draft', 'reviewed']).default('draft'),
     // the English entry's `updated` date (or the date of the English text) that was translated
     sourceUpdated: z.coerce.date().optional(),
+    // fingerprint of the English entry that was translated (npm run tr:stamp); tr:check reports a mismatch as stale
+    sourceHash: z.string().optional(),
     data: z.record(z.string(), z.any()).default({}),
   }),
 });

@@ -5,59 +5,28 @@
  *  - the English entry exists;
  *  - every translated field exists in the English data with the same type; arrays are not longer;
  *  - the body cites exactly the same keys ([@key]) as the English body, and has as many headings;
- *  - sourceUpdated is set, and reports translations older than the English entry's `updated`.
+ *  - sourceUpdated is set, and reports translations older than the English entry's `updated`;
+ *  - reports translations whose sourceHash differs from the English entry's current fingerprint
+ *    (any change to the English entry since the translation was stamped), or that have no sourceHash.
+ * Stale translations are reported (as GitHub warnings in CI) but do not fail the check.
  * Usage: node scripts/check-translations.mjs [lang] [collection]
+ *        node scripts/check-translations.mjs --stamp lang collection [id ...]
+ *          writes the current fingerprint into the given translations (after updating them).
  */
-import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { english, fingerprint, split } from '../src/lib/translation-source.mjs';
 import { parse } from 'yaml';
 const yaml = { load: (s) => parse(s) };
 
 const ROOT = 'src/content/translations';
-// collection name -> English source (directory of .md/.yaml files, or a single YAML list file)
-const SOURCES = {
-  theories: 'src/content/theories',
-  mechanisms: 'src/content/mechanisms',
-  gaps: 'src/content/gaps',
-  conditions: 'src/content/conditions',
-  treatments: 'src/content/treatments',
-  instruments: 'src/content/instruments',
-  debates: 'src/content/debates',
-  philCases: 'src/content/phil-cases',
-  historyEvents: 'src/content/history-events',
-  historyPeople: 'src/content/history-people',
-  historyEssays: 'src/content/history-essays',
-  glossary: 'src/data/phil-glossary.yaml',
-  painModels: 'src/data/pain-models.yaml',
-  painParadigms: 'src/data/pain-paradigms.yaml',
-  circuitStations: 'src/data/circuit-stations.yaml',
-  circuitPathways: 'src/data/circuit-pathways.yaml',
-  fibreTypes: 'src/data/fibre-types.yaml',
-  transducers: 'src/data/transducers.yaml',
-  inflammatoryMediators: 'src/data/inflammatory-mediators.yaml',
-  imagingMethods: 'src/data/imaging-methods.yaml',
-  imagingFindings: 'src/data/imaging-findings.yaml',
-  painSignatures: 'src/data/pain-signatures.yaml',
-};
 
-const [langArg, colArg] = process.argv.slice(2);
-const split = (s) => {
-  const m = s.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  return m ? { data: yaml.load(m[1]) ?? {}, body: m[2] } : { data: yaml.load(s) ?? {}, body: '' };
-};
-function english(col, id) {
-  const src = SOURCES[col];
-  if (!src) return undefined;
-  if (src.endsWith('.yaml')) {
-    const list = yaml.load(readFileSync(src, 'utf8'));
-    const e = Array.isArray(list) ? list.find((x) => x.id === id) : list?.[id];
-    return e ? { data: e, body: '' } : undefined;
-  }
-  for (const ext of ['.md', '.yaml']) {
-    const p = join(src, id + ext);
-    if (existsSync(p)) return split(readFileSync(p, 'utf8'));
-  }
-}
+const args = process.argv.slice(2);
+const stamp = args[0] === '--stamp';
+if (stamp) args.shift();
+const [langArg, colArg, ...idArgs] = args;
+if (stamp && (!langArg || !colArg)) { console.error('Usage: --stamp lang collection [id ...]'); process.exit(2); }
+const CI = !!process.env.GITHUB_ACTIONS;
 const cites = (s) => [...s.matchAll(/@([A-Za-z0-9_:-]+)/g)].map((m) => m[1]).filter((k) => !/^\d/.test(k)).sort();
 const headings = (s) => (s.match(/^#{2,6} /gm) ?? []).length;
 const type = (v) => (Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v);
@@ -78,12 +47,26 @@ function compare(en, fr, path, errs) {
 }
 
 let n = 0, bad = 0, stale = 0;
+function report(name, file, why) {
+  stale++;
+  console.log(CI ? `::warning file=${file}::French translation out of date: ${why}` : `stale  ${name}: ${why}`);
+}
 for (const lang of readdirSync(ROOT).filter((d) => !langArg || d === langArg)) {
   for (const col of readdirSync(join(ROOT, lang)).filter((d) => !colArg || d === colArg)) {
     const dir = join(ROOT, lang, col);
     if (!statSync(dir).isDirectory()) continue;
     for (const f of readdirSync(dir)) {
       const id = f.replace(/\.(md|yaml)$/, '');
+      if (stamp) {
+        if (idArgs.length && !idArgs.includes(id)) continue;
+        const en = english(col, id);
+        if (!en) { console.log(`skip   ${lang}/${col}/${id}: no English entry`); continue; }
+        const p = join(dir, f), src = readFileSync(p, 'utf8'), h = fingerprint(en);
+        const out = /^sourceHash: .*$/m.test(src) ? src.replace(/^sourceHash: .*$/m, `sourceHash: "${h}"`) : src.replace(/^(sourceUpdated: .*)$/m, `$1\nsourceHash: "${h}"`);
+        if (!/^sourceHash: /m.test(out)) { console.log(`ERROR  ${lang}/${col}/${id}: no sourceUpdated line to stamp after`); continue; }
+        if (out !== src) { writeFileSync(p, out); n++; }
+        continue;
+      }
       const errs = [];
       n++;
       const tr = split(readFileSync(join(dir, f), 'utf8'));
@@ -91,7 +74,9 @@ for (const lang of readdirSync(ROOT).filter((d) => !langArg || d === langArg)) {
       if (!en) errs.push(`no English entry ${col}/${id}`);
       else {
         if (!tr.data.sourceUpdated) errs.push('sourceUpdated missing');
-        else if (en.data.updated && new Date(en.data.updated) > new Date(tr.data.sourceUpdated)) { stale++; console.log(`stale  ${lang}/${col}/${id}: English updated ${new Date(en.data.updated).toISOString().slice(0, 10)}`); }
+        else if (en.data.updated && new Date(en.data.updated) > new Date(tr.data.sourceUpdated)) report(`${lang}/${col}/${id}`, join(dir, f), `English updated ${new Date(en.data.updated).toISOString().slice(0, 10)}`);
+        else if (!tr.data.sourceHash) report(`${lang}/${col}/${id}`, join(dir, f), 'no sourceHash (run npm run tr:stamp after checking it)');
+        else if (tr.data.sourceHash !== fingerprint(en)) report(`${lang}/${col}/${id}`, join(dir, f), 'English entry changed since the translation was stamped');
         if (!['draft', 'reviewed', undefined].includes(tr.data.review)) errs.push(`review: ${tr.data.review}`);
         compare(en.data, tr.data.data ?? {}, 'data', errs);
         if (tr.body.trim()) {
@@ -104,5 +89,6 @@ for (const lang of readdirSync(ROOT).filter((d) => !langArg || d === langArg)) {
     }
   }
 }
+if (stamp) { console.log(`${n} translations stamped`); process.exit(0); }
 console.log(`${n} translations checked, ${bad} with errors, ${stale} stale`);
 process.exit(bad ? 1 : 0);

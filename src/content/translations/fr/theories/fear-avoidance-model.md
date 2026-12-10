@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "14d1e3623bb2"
 data:
   title: Modèle peur-évitement
   aliases: [Modèle peur-évitement de la douleur chronique]

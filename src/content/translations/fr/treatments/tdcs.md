@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "0f69f3319486"
 data:
   title: Stimulation transcrânienne à courant continu (tDCS)
   aliases: [null, "tDCS anodique"]

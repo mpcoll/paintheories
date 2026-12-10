@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "252c2bf06051"
 data:
   title: Approches socioculturelles et bioculturelles de la douleur
   shortTitle: Modèle socioculturel

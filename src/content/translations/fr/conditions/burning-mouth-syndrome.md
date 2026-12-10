@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "dd7264ecc98c"
 data:
   title: Syndrome de la bouche brûlante
   aliases: [Syndrome de la bouche brûlante primaire, Douleur buccale chronique de type brûlure, Glossodynie]

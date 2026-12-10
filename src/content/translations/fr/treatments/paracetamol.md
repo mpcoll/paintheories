@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "5e5560d1643d"
 data:
   title: Acétaminophène
   aliases: ["Paracétamol"]

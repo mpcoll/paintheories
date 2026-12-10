@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "3f5b563959c1"
 data:
   summary: Un questionnaire sur la peur du mouvement et de se (re)blesser. L’original compte 17 items; il existe des versions plus courtes (TSK-13, TSK-11, TSK-4) et une version pour les troubles temporomandibulaires. C’est la mesure habituelle de la peur liée à la douleur dans les tests du modèle peur-évitement.
   format:

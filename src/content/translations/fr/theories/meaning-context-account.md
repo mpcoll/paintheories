@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "b4b9b05a054c"
 data:
   title: Explication de la douleur par la signification et le contexte
   shortTitle: Signification et contexte

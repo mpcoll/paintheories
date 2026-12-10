@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "ee3a8eb6ee23"
 data:
   title: "Représentation corporelle"
   summary: "Représentations corticales multisensorielles du corps et de l’espace qui l’entoure (schéma corporel, image corporelle, sentiment d’appartenance corporelle) qui intègrent le toucher, la proprioception, la vision et les signaux moteurs, et dont la perturbation est associée à une perception corporelle modifiée dans certaines conditions douloureuses chroniques."

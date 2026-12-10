@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "7fa0668ec3bb"
 data:
   title: Potentiels évoqués par laser
   short: PEL

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "8a598204d7f3"
 data:
   title: Radiculopathie douloureuse
   aliases: [Sciatique, Douleur radiculaire, Radiculopathie lombaire, Radiculopathie cervicale, Brachialgie]

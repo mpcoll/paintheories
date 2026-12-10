@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "5d9ba88b085d"
 data:
   title: Syndrome douloureux régional complexe
   aliases: [SDRC, SDRC de type I, SDRC de type II, Dystrophie sympathique réflexe, Causalgie]

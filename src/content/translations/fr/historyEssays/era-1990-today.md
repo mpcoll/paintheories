@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "7b4406ea983d"
 data:
   title: "De 1990 à aujourd’hui : molécules, mesures et crise des opioïdes"
   summary: >-

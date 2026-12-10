@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "39a649079033"
 data:
   title: "Sensibilité à l’anxiété"
   summary: "Peur dispositionnelle des sensations corporelles liées à l’anxiété, fondée sur la croyance qu’elles ont des conséquences physiques, psychologiques ou sociales néfastes; proposée comme facteur de vulnérabilité à la fois pour la peur liée à la douleur et pour les troubles anxieux."

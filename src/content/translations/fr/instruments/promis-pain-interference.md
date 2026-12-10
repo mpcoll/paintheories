@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "c0ab8bf13163"
 data:
   summary: Une banque d’items du Patient-Reported Outcomes Measurement Information System (PROMIS) des NIH sur la mesure dans laquelle la douleur nuit à la vie quotidienne. Calibrée selon la théorie de la réponse aux items dans de grands échantillons communautaires et cliniques, elle est administrée sous forme de test adaptatif informatisé ou de formes abrégées fixes, et cotée selon une métrique en scores T.
   format:

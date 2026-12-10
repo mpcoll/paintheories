@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "244f7d70e736"
 data:
   summary: Évalue la gravité de la douleur (la pire, la plus faible, la moyenne et l’actuelle) et à quel point la douleur nuit à sept domaines de la vie quotidienne, chacun sur une échelle de 0 à 10. Conçu pour la douleur cancéreuse et validé depuis pour la douleur chronique non cancéreuse; IMMPACT recommande ses items d’interférence comme mesure essentielle du fonctionnement physique dans les essais sur la douleur chronique.
   format:

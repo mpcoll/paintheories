@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "736582bd2cee"
 data:
   title: "Qu’est-ce qui entretient la douleur nociplastique : amplification centrale ou moteurs périphériques?"
   summary: "La douleur nociplastique se définit par une nociception altérée sans lésion évidente des tissus ou des nerfs, et est souvent attribuée à la sensibilisation centrale. Or, une pathologie des petites fibres, des autoanticorps et des influx périphériques continus ont été observés dans des sous-groupes, ce qui soulève la question de savoir si l’état « central » s’autoentretient ou s’il est entretenu à partir de la périphérie."

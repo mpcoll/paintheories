@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "76b1d202b05e"
 data:
   summary: Une liste de 24 énoncés sur les activités quotidiennes limitées par le mal de dos; la personne coche ceux qui s’appliquent à elle et le score correspond au nombre d’énoncés cochés (0 à 24). Court, largement utilisé dans les essais et la pratique en lombalgie, et du domaine public.
   format:

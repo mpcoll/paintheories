@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "df067e02b70b"
 data:
   title: Modèle de la résolution de problèmes mal orientée appliqué à l’inquiétude dans la douleur chronique
   shortTitle: Résolution de problèmes mal orientée

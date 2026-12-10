@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-01
+sourceHash: "30fe96891a25"
 data:
   title: "Où est la douleur?"
   short: "Où est la douleur?"

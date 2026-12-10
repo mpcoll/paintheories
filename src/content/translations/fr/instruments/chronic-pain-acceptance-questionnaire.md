@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "986411578bc7"
 data:
   summary: "Un questionnaire sur l’acceptation de la douleur chronique, comportant deux sous-échelles : l’engagement dans les activités (faire des choses qui comptent à ses yeux tout en ayant de la douleur) et la disposition à ressentir la douleur (renoncer aux tentatives inefficaces d’éviter ou de contrôler la douleur). Utilisé en version révisée de 20 items et en forme abrégée de 8 items; il mesure un processus central du modèle de la flexibilité psychologique."
   format:

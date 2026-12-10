@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "27d431c6f8df"
 data:
   title: Modèle de la fonction interruptive de la douleur
   shortTitle: Fonction interruptive

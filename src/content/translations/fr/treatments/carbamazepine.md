@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "36caa6d70949"
 data:
   title: Carbamazépine et oxcarbazépine
   aliases: ["Carbamazépine", "Oxcarbazépine", null, null, "Bloqueurs des canaux sodiques pour la névralgie du trijumeau"]

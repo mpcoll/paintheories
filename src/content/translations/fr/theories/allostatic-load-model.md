@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "4487efc79b58"
 data:
   title: Modèle de la charge allostatique de la douleur chronique
   shortTitle: Charge allostatique

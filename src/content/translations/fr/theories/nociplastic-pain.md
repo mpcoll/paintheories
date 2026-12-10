@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "287d335452f9"
 data:
   title: Douleur nociplastique
   shortTitle: Douleur nociplastique

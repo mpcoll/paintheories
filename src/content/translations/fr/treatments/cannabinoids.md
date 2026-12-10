@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "a62f972ab18b"
 data:
   title: Cannabinoïdes et cannabis à des fins médicales
   aliases: ["Cannabis à des fins médicales", "Médicaments à base de cannabis"]

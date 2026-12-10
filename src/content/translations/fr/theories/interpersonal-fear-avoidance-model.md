@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "1e8cf773999b"
 data:
   title: Modèle interpersonnel peur-évitement de la douleur
   shortTitle: Peur-évitement interpersonnel

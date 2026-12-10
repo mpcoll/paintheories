@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "59295e5606f8"
 data:
   title: Théorie du chevauchement entre douleur sociale et douleur physique
   shortTitle: Douleur sociale et physique

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-01
+sourceHash: "3ffb123ecbc6"
 data:
   title: "La douleur est-elle nécessairement mauvaise?"
   short: "La douleur est-elle mauvaise?"

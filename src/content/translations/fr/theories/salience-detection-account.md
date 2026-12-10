@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "a602c93c5e1b"
 data:
   title: Explication de la « matrice de la douleur » par la détection de la saillance
   shortTitle: Détection de la saillance

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "62c880dccf6c"
 data:
   title: Modèle d’adaptation interpersonnelle de la dramatisation de la douleur
   shortTitle: Adaptation interpersonnelle

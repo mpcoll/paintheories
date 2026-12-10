@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "8463963c4b94"
 data:
   title: Expression faciale de la douleur (FACS)
   short: Expression faciale

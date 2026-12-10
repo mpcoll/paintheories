@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "c620614faa2c"
 data:
   title: L’époque moderne
   summary: >-

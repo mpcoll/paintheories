@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "32192501c8eb"
 data:
   title: "Attention à la douleur (capture et contrôle)"
   summary: "Les stimuli nociceptifs et ceux qui signalent la douleur captent involontairement l’attention et interrompent l’activité en cours (traitement ascendant), tandis que les buts actuels, la mémoire de travail et la disposition attentionnelle peuvent limiter cette capture (traitement descendant); l’hypervigilance et la distraction sont les deux extrémités de cette interaction."

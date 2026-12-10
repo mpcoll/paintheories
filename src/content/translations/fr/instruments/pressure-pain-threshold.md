@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "46b212b84772"
 data:
   title: Seuil de douleur à la pression
   aliases: [Algométrie de pression, Seuil de détection de la douleur à la pression]

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "50719e22cbaa"
 data:
   title: Modèle cognitivo-comportemental de la douleur chronique
   shortTitle: Modèle cognitivo-comportemental

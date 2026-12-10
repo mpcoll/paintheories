@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "a2f4f8c597b4"
 data:
   title: Théorie évaluativiste du caractère désagréable de la douleur
   shortTitle: Évaluativisme

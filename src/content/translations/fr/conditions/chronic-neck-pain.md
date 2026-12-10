@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "0befaa93d8ba"
 data:
   title: Cervicalgie chronique
   aliases: [Cervicalgie chronique primaire, Cervicalgie non spécifique, Cervicalgie]

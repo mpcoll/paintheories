@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "bf92cf8da7bd"
 data:
   summary: Un questionnaire de 10 sections sur la façon dont le mal de dos limite les activités quotidiennes, coté en pourcentage de 0 (aucune incapacité) à 100. Avec le questionnaire de Roland-Morris, l’une des deux mesures les plus recommandées pour le fonctionnement physique dans la lombalgie; aucune des deux n’a des propriétés de mesure nettement meilleures.
   format:

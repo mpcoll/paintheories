@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "3f021b47140a"
 data:
   title: Analgésie de décrément
   aliases: [Paradigme d’analgésie de décrément, Accentuation du contraste temporel de la douleur]

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "10bfd94d5728"
 data:
   title: Névralgie du trijumeau
   aliases: [Tic douloureux, Névralgie du trijumeau classique]

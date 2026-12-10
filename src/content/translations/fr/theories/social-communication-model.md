@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "38146132781a"
 data:
   title: Modèle de la communication sociale de la douleur
   shortTitle: Communication sociale

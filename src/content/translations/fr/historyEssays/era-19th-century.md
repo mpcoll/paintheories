@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "3f412c149797"
 data:
   title: Le XIXe siècle
   summary: >-

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "844fc5cdcffc"
 data:
   summary: Le premier outil de dépistage de la douleur neuropathique, comportant cinq items sur les symptômes et deux items d’examen au chevet, conçu pour repérer une douleur d’origine principalement neuropathique. Une version autoadministrée sans examen (S-LANSS) a été validée pour la recherche clinique et les enquêtes postales.
   format:

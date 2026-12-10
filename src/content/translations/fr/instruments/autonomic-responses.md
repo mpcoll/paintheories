@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "e52393492be6"
 data:
   title: Réponses autonomes aux stimulus douloureux
   short: Réponses autonomes

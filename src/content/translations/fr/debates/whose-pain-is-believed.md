@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-01
+sourceHash: "4ba205c0688b"
 data:
   title: "La douleur de qui est-on prêt à croire?"
   short: "La douleur de qui est crue"

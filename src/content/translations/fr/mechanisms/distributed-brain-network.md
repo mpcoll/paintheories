@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "0af0c995d894"
 data:
   title: "Réseau cérébral distribué"
   summary: "Activité liée à la douleur répartie dans de nombreuses régions corticales et sous-corticales (somatosensorielles, insulaires, cingulaires, préfrontales, thalamiques) plutôt que dans un seul « centre de la douleur »."

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "77186aed92c9"
 data:
   title: Spondylarthrite axiale
   aliases: [axSpA, Spondylarthrite ankylosante, Spondylarthrite axiale radiographique, Spondylarthrite axiale non radiographique]

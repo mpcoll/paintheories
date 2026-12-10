@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "81c51feb0c1c"
 data:
   summary: Un questionnaire de 13 items sur les pensées catastrophistes à l’égard de la douleur, comportant trois dimensions liées (rumination, amplification et impuissance). L’une des mesures les plus utilisées d’un facteur de risque psychologique de douleur et d’incapacité.
   format:

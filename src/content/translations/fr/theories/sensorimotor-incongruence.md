@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "c25347cfc437"
 data:
   title: Théorie de l’incongruence sensorimotrice
   shortTitle: Incongruence sensorimotrice

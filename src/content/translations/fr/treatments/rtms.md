@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "34edd01a68b5"
 data:
   title: Stimulation magnétique transcrânienne répétitive (SMTr)
   aliases: [null, "Stimulation magnétique transcrânienne", "SMTr du cortex moteur"]

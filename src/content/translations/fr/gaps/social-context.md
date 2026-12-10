@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "a506b9c14944"
 data:
   title: "Comment les autres façonnent-ils la douleur : renforcement, recherche de soutien ou communication?"
   summary: "Les modèles sociaux font des affirmations différentes sur la manière dont les réponses d’autrui influent sur la douleur. La théorie opérante voit dans les réponses des partenaires un renforcement; le modèle d’adaptation interpersonnelle (communal coping) voit dans la dramatisation une demande de soutien; la théorie de la communication sociale porte sur la façon dont la douleur est exprimée et décodée; le modèle interpersonnel de peur-évitement porte sur la peur des proches aidants. Ces modèles prédisent des séquences temporelles différentes dans les interactions quotidiennes."

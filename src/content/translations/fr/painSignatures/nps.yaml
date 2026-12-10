@@ -1,5 +1,6 @@
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "5ca8ff7b2ebb"
 data:
   target: "Intensité de la douleur évoquée par une chaleur nocive, chez des personnes prises individuellement."
   development: "Patron issu de l’apprentissage automatique entraîné sur des réponses IRMf à une chaleur douloureuse; poids dans le thalamus, l’insula postérieure et antérieure, le cortex somatosensoriel secondaire, le cortex cingulaire antérieur, la substance grise périaqueducale et d’autres régions."

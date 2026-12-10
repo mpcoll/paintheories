@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "03602c63f44e"
 data:
   summary: Un questionnaire de dépistage autoadministré de 9 items visant une composante neuropathique de la douleur, conçu en Allemagne pour la lombalgie chronique. Sept items évaluent des symptômes sensoriels comme la brûlure et l’allodynie; deux portent sur l’évolution et l’irradiation de la douleur. Les scores se répartissent en trois tranches (composante neuropathique peu probable, incertaine ou probable).
   format:

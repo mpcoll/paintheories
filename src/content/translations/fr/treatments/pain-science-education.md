@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "f89cdd7de538"
 data:
   title: Éducation en science de la douleur
   aliases: ["Éducation en neurosciences de la douleur", null, null, "Éducation thérapeutique en neurosciences de la douleur"]

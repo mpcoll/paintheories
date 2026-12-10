@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "3de72fd2f855"
 data:
   title: Syndrome douloureux vésical
   aliases: [Cystite interstitielle, CI/SDV, Syndrome de la vessie douloureuse, Syndrome douloureux vésical primaire chronique]

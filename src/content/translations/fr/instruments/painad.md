@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "3d782f9640bc"
 data:
   summary: Une échelle d’observation de cinq items pour les personnes atteintes de démence avancée qui ne peuvent pas déclarer leur douleur. Une personne qui observe cote la respiration, les vocalisations négatives, l’expression faciale, le langage corporel et la consolabilité, pour un total de 0 à 10.
   format:

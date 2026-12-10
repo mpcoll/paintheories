@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "4978bebc0f8b"
 data:
   title: Thérapie de retraitement de la douleur (PRT)
   summary: "Traitement psychologique bref qui apprend aux personnes ayant une douleur dorsale chronique primaire à réévaluer leur douleur comme une activité cérébrale non dangereuse plutôt que comme une lésion tissulaire, en combinant des techniques cognitives, somatiques et fondées sur l’exposition. Un essai randomisé a trouvé des effets importants, toujours présents à 5 ans; il n’a pas encore été reproduit."

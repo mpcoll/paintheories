@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "df86548468b5"
 data:
   title: Céphalée par surconsommation de médicaments
   aliases: [MOH, Céphalée par abus médicamenteux, Céphalée de rebond aux analgésiques]

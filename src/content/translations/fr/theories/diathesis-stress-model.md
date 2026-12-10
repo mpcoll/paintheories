@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "3ad31f8ff7b3"
 data:
   title: Modèle diathèse-stress de la douleur chronique
   shortTitle: Diathèse-stress

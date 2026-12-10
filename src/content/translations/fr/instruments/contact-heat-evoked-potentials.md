@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "ee55d6b3d809"
 data:
   title: Potentiels évoqués par chaleur de contact
   summary: Réponses EEG à de brèves impulsions de chaleur délivrées par une thermode de contact à chauffage rapide (montée d’environ 70 °C/s). Ils testent le fonctionnement des voies nociceptives Aδ, disposent de valeurs de référence multicentriques pour la latence et l’amplitude à plusieurs sites du corps, et sont apparentés aux potentiels évoqués par laser.

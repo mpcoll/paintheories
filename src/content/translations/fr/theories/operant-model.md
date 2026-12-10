@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "51b4001d4746"
 data:
   title: Modèle opérant de la douleur chronique
   shortTitle: Modèle opérant

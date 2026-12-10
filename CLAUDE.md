@@ -20,6 +20,6 @@ Astro 7 static site on GitHub Pages with custom domain https://painknowledge.com
 - New or substantially changed entries get `review: draft`; only the owner sets `reviewed`.
 - Cite in body text with `[@key]` (remark plugin `src/scripts/remark-citations.mjs`; unknown keys fail the build).
 - Internal links must go through `url()` from `src/lib/data.ts` (base path).
-- Before committing: `npm run check && npm run build`.
+- Before committing: `npm run check && npm run tr:check && npm run build` (CI runs tr:check too). When you change an English entry that has a French translation (`src/content/translations/fr/<collection>/<id>.*`), update the French text in the same commit and run `npm run tr:stamp -- fr <collection> <id>`; if you cannot, leave it unstamped so tr:check keeps reporting it as out of date. New French files get `npm run tr:stamp` once written.
 - Map colours: 5 domain slots validated for CVD in light and dark; domain shape is the
   secondary channel. Don't add a sixth domain without revisiting this.

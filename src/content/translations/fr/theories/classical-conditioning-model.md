@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "8ab7c51ee8aa"
 data:
   title: Modèle du conditionnement classique de la douleur chronique
   shortTitle: Conditionnement classique

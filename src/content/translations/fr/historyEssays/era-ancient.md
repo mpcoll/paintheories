@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "82ff7e411957"
 data:
   title: L’Antiquité et le monde médiéval
   summary: >-

@@ -1,5 +1,6 @@
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "04a917a24791"
 data:
   target: "Variation d’un essai à l’autre des cotes de douleur thermique au-delà de ce qu’expliquent l’intensité du stimulus nocif et la réponse de la NPS, c’est-à-dire les contributions cérébrales à la douleur au-delà de la nociception."
   development: "Réponses IRMf essai par essai à une chaleur nocive provenant de quatre études (137 personnes participantes, 6 740 images), après retrait des effets de l’intensité du stimulus et de la réponse de la NPS; régression sur composantes principales. Les poids positifs comprennent des cibles nociceptives (insula, cortex cingulaire, thalamus) et des régions comme le cortex préfrontal dorsomédian, le noyau caudé et le cortex préfrontal ventrolatéral; les poids négatifs comprennent le cortex préfrontal ventromédian, le noyau accumbens, le cortex parahippocampique et le cortex préfrontal dorsolatéral postérieur."

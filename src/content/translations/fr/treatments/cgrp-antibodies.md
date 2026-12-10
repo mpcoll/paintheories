@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "6a621b93e6eb"
 data:
   title: Anticorps monoclonaux anti-CGRP
   aliases: ["Anticorps anti-CGRP", "AcM anti-CGRP", "Érénumab", "Frémanezumab", "Galcanézumab", "Eptinézumab"]

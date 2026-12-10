@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "f173fd201707"
 data:
   title: Approche énactive de la douleur
   shortTitle: Approche énactive

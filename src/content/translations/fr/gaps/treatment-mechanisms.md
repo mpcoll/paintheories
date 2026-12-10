@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "2e00ae9f7bde"
 data:
   title: "Les traitements psychologiques agissent-ils par les mécanismes que proposent leurs théories?"
   summary: "Chaque modèle psychologique implique un traitement et un mécanisme de changement : réduction de la peur, modification des évaluations cognitives, flexibilité psychologique, modification des contingences ou reconceptualisation de la douleur. Les effets sont faibles en moyenne et semblables d’une approche à l’autre, ce qui soulève la question de savoir si les traitements agissent par leurs mécanismes spécifiques ou par des mécanismes communs."

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "e342a20ad92d"
 data:
   summary: Un questionnaire de 16 items sur les croyances relatives à l’effet de l’activité physique et du travail sur le mal de dos d’une personne, comprenant une sous-échelle sur le travail et une sous-échelle sur l’activité physique. Conçu dans la lombalgie, où les croyances de peur-évitement liées au travail étaient fortement associées aux arrêts de travail.
   format:

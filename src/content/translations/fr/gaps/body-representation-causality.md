@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "ac85c32701b0"
 data:
   title: "Les altérations des représentations corporelles sont-elles une cause ou une conséquence de la douleur?"
   summary: "Plusieurs théories soutiennent que des cartes corporelles déformées ou un conflit sensorimoteur génèrent ou entretiennent la douleur, et des traitements comme la thérapie miroir et l’imagerie motrice graduée en découlent. Mais les données probantes sont surtout corrélationnelles et en partie contradictoires, et le sens de la causalité n’est pas clair."

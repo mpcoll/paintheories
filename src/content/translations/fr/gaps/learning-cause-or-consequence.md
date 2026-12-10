@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "a8d328fde326"
 data:
   title: "Les différences d’apprentissage sont-elles une cause ou une conséquence de la douleur chronique?"
   summary: "Les théories de l’apprentissage proposent que la douleur chronique soit entretenue par un apprentissage inadapté : peur surgénéralisée, apprentissage de la sécurité altéré, ou apprentissage de la récompense et du soulagement modifié. Les personnes ayant une douleur chronique présentent effectivement des différences d’apprentissage, mais presque toutes les études sont transversales, de sorte que ces différences pourraient être des conséquences du fait de vivre avec la douleur plutôt que des causes."

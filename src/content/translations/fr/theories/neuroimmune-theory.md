@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "b1a8f0385c7c"
 data:
   title: Théorie neuro-immunitaire (gliale) de la douleur chronique
   shortTitle: Théorie neuro-immunitaire

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "957840f0c39e"
 data:
   title: Migraine
   aliases: [Migraine chronique, Migraine avec aura, Migraine sans aura]

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "7f09a3919e69"
 data:
   title: Névralgie postherpétique
   aliases: [NPH, Névralgie post-zostérienne]

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "ed5c4b39ae50"
 data:
   title: Stimulation médullaire
   aliases: [null, "Stimulation des cordons postérieurs", "Neuromodulation médullaire implantée"]

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "6386945a6807"
 data:
   title: Dénervation par radiofréquence
   aliases: ["Ablation par radiofréquence", null, "Neurotomie par radiofréquence", "Dénervation des articulations facettaires", "Radiofréquence de la branche médiale"]

@@ -107,6 +107,10 @@ Translations of collection entries live in `src/content/translations/<lang>/<col
   can be `{}` or omitted at the end when it has nothing to translate).
 - `sourceUpdated` = the English entry's `updated` date that was translated (or today for entries
   without `updated`). `npm run tr:check` reports a translation as stale when the English entry is newer.
+- `sourceHash` = fingerprint of the English entry that was translated, written by
+  `npm run tr:stamp -- fr <collection> [id ...]`. `tr:check` (also run in CI, as warnings) reports any
+  translation whose English entry changed since it was stamped. After updating a translation, stamp it
+  again; never stamp without checking the French against the current English.
 - The body keeps every citation `[@key]` exactly (same keys, same number of headings). Translate,
   never summarise or add; keep hedges ("suggests", "in rats", "small sample").
 - Proper names, titles of works and quoted official texts stay as published (see above).

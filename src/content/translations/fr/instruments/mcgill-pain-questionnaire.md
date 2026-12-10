@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "753e6740812e"
 data:
   summary: Décrit ce que la douleur fait ressentir au moyen de descripteurs verbaux répartis en classes sensorielle, affective et évaluative. Le MPQ original (1975) a été abrégé en SF-MPQ de 15 descripteurs (1987), puis élargi en SF-MPQ-2 (2009), qui ajoute des descripteurs neuropathiques et cote chacun de 0 à 10.
   format:

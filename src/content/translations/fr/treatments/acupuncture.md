@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "936b53d30551"
 data:
   title: Acupuncture
   aliases: ["Puncture sèche", "Électroacupuncture"]

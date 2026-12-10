@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "72ffbf5dcaf2"
 data:
   title: Douleur du membre fantôme
   aliases: [Douleur fantôme, Douleur post-amputation, Syndrome du membre fantôme]

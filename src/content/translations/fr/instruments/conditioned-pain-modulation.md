@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "d53dc9d5a0a9"
 data:
   title: Modulation conditionnée de la douleur
   aliases: [Effet de type CIDN, Effet de type contrôles inhibiteurs diffus induits par stimulations nociceptives]

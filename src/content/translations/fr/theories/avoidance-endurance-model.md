@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "9e003b215675"
 data:
   title: Modèle évitement-endurance
   shortTitle: Évitement-endurance

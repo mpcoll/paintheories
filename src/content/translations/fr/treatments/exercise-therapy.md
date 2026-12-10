@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "02df9e15d2c5"
 data:
   title: Thérapie par l’exercice
   aliases: ["Exercice", "Exercice thérapeutique", "Programmes d’activité physique", "Exercice supervisé en groupe"]

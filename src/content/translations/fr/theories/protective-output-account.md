@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "9a475cc3952b"
 data:
   title: La douleur comme réponse protectrice du cerveau
   shortTitle: Réponse protectrice

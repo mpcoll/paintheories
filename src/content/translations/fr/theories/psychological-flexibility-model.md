@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "ea86791cd689"
 data:
   title: Modèle de la flexibilité psychologique de la douleur chronique
   shortTitle: Flexibilité psychologique

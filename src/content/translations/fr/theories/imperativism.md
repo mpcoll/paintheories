@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "99491b9b5d5a"
 data:
   title: Théorie impérative de la douleur
   shortTitle: Impérativisme

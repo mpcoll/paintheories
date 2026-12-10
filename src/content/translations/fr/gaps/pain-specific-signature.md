@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "75580761fb5b"
 data:
   title: "Existe-t-il une activité cérébrale propre à la douleur?"
   summary: "Les réponses cérébrales distribuées aux stimuli nocifs ont longtemps été considérées comme une « matrice de la douleur ». Les modèles de la saillance soutiennent que la majeure partie de cette activité reflète la détection d’événements saillants, quelle que soit la modalité. La question de savoir si un patron quelconque est propre à la douleur est centrale pour les théories neuronales de la douleur et pour l’utilisation de mesures cérébrales comme biomarqueurs de la douleur."

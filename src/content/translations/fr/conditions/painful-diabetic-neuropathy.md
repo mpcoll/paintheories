@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "404c13049169"
 data:
   title: Neuropathie diabétique douloureuse
   aliases: [Polyneuropathie diabétique douloureuse, Neuropathie périphérique diabétique douloureuse, Douleur neuropathique diabétique]

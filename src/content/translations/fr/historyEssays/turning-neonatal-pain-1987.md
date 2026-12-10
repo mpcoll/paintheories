@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "8d721095cd22"
 data:
   title: La douleur du nouveau-né reconnue (1987)
   summary: >-

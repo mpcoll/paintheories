@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "63ed9919f96a"
 data:
   title: Approches évolutionnistes de la douleur
   shortTitle: Approche évolutionniste

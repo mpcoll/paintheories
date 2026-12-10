@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "4a7fbb46b7d3"
 data:
   title: Lidocaïne topique
   aliases: ["Emplâtre de lidocaïne à 5 %", "Timbre de lidocaïne", "Emplâtre de lignocaïne", "Anesthésique local topique"]

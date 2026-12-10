@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "dd3e8f3771c1"
 data:
   title: Céphalée posttraumatique
   aliases: [Céphalée posttraumatique persistante, Céphalée persistante attribuée à une lésion traumatique de la tête, PTH]

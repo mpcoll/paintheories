@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "776df79b2bc5"
 data:
   title: Pancréatite chronique
   aliases: [Pancréatite chronique douloureuse, Douleur de la pancréatite chronique]

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "5700f0787ea7"
 data:
   title: Modèle en oignon de Loeser
   shortTitle: Modèle en oignon

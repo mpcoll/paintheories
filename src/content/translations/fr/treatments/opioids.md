@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "73c9262e48b2"
 data:
   title: Opioïdes
   aliases: ["Analgésiques opioïdes", "Morphine", "Oxycodone", "Buprénorphine", "Codéine", "Tramadol", "Tapentadol"]

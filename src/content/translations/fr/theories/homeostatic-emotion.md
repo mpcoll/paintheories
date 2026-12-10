@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "74cc7dd3f7e9"
 data:
   title: La douleur comme émotion homéostatique
   shortTitle: Émotion homéostatique

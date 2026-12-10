@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "8e95a8dfbc11"
 data:
   title: Troubles associés au coup de fouet cervical
   aliases: [Troubles associés à l’entorse cervicale (TAEC), Coup de fouet cervical chronique, Blessure par coup de fouet cervical, Douleur chronique associée à une blessure par coup de fouet cervical]

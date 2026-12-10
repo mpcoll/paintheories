@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "792723b959d9"
 data:
   title: Exposition graduelle in vivo
   aliases: ["Exposition in vivo", "Exposition graduelle", "Thérapie d’exposition pour la peur liée à la douleur"]

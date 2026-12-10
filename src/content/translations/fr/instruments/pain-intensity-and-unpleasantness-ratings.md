@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "28de2d376cab"
 data:
   title: Évaluations de l’intensité et du désagrément de la douleur
   short: Intensité et désagrément

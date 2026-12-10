@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "c92c696e997e"
 data:
   title: Thérapie cognitivo-comportementale pour la douleur
   aliases: ["TCC", "TCC pour la douleur"]

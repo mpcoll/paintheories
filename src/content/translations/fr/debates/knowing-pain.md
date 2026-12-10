@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-01
+sourceHash: "c3a95dcd0954"
 data:
   title: "La douleur peut-elle être connue de l’extérieur?"
   short: "Connaître la douleur de l’extérieur"

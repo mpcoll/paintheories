@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "f3207cc188e9"
 data:
   title: Thérapie d’acceptation et d’engagement (ACT)
   aliases: ["ACT", "Thérapie d’acceptation et d’engagement pour la douleur"]

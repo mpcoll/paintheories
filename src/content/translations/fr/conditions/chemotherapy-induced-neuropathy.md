@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "b742057b0355"
 data:
   title: Neuropathie périphérique induite par la chimiothérapie
   aliases: [NPIC, Polyneuropathie douloureuse induite par la chimiothérapie, Douleur neuropathique induite par la chimiothérapie]

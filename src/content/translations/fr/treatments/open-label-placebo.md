@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "4c89fedca194"
 data:
   title: Placebo administré ouvertement
   aliases: [null, "Placebo sans tromperie", "Placebo honnête"]

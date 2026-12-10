@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-26
+sourceHash: "e4ea52754b32"
 data:
   title: Théorie du portillon
   shortTitle: Portillon

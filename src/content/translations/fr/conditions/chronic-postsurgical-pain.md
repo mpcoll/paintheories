@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "becc7e80ed05"
 data:
   title: Douleur postchirurgicale chronique
   aliases: [Douleur postchirurgicale persistante, Douleur post-mastectomie, Douleur post-thoracotomie]

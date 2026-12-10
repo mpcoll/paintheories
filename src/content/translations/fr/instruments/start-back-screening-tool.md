@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "aca5fca81fef"
 data:
   summary: Un questionnaire de dépistage de 9 items pour les personnes qui consultent en soins primaires pour un mal de dos. Il les classe selon un risque faible, moyen ou élevé d’évolution défavorable afin d’adapter le traitement au risque (soins stratifiés); dans l’essai STarT Back, cette approche a amélioré l’incapacité et permis des économies.
   format:

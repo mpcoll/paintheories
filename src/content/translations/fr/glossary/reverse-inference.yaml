@@ -1,5 +1,6 @@
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "cf26a0b00596"
 data:
   term: "Inférence inverse"
   definition: "Le fait d’inférer qu’un processus mental, comme la douleur, est en jeu à partir de l’activation d’une région cérébrale particulière. De telles inférences ne sont pas valides sur le plan déductif, mais peuvent fournir certaines données; leur poids dépend de la sélectivité avec laquelle la région répond à ce processus. Poldrack recommandait la prudence lorsque la sélectivité ne peut pas être établie ou qu’elle est connue pour être faible."

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "41c7fe386406"
 data:
   summary: Les enfants choisissent, parmi six visages ordonnés de la douleur la plus faible à la plus forte, celui qui montre l’intensité de leur douleur; les visages sont cotés de 0 à 10, de sorte que les résultats partagent la métrique des autres échelles de 0 à 10. Validée par rapport aux échelles visuelles analogiques pour la douleur aiguë à partir d’environ 4 ou 5 ans, et recommandée pour la recherche parmi les échelles de visages.
   format:

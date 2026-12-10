@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "618eb39ad6a1"
 data:
   title: Syndrome de l’intestin irritable
   aliases: [SII, Trouble de l’interaction intestin-cerveau]

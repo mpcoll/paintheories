@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "94e142796dd8"
 data:
   summary: Un questionnaire de 25 items sur des symptômes somatiques et émotionnels que l’équipe qui l’a conçu associe à la sensibilisation centrale et à des « syndromes de sensibilité centrale » comme la fibromyalgie. Il mesure le fardeau des symptômes autodéclarés; la question de savoir s’il reflète une sensibilisation centrale des neurones nociceptifs est débattue.
   format:

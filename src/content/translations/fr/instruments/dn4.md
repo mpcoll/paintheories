@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "0b3ecb4ee52c"
 data:
   summary: Un outil de dépistage de la douleur neuropathique de 10 items, conçu par le French Neuropathic Pain Group. Sept items portent sur les qualités de la douleur et les sensations associées; trois sont des constatations de l’examen au chevet. Un score de 4 ou plus sur 10 évoque une douleur neuropathique. Les sept items d’entretien peuvent être utilisés seuls comme outil de dépistage autoadministré.
   format:

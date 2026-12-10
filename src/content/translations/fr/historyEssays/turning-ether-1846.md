@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "ff9eb188d014"
 data:
   title: L’éther, 1846
   summary: >-

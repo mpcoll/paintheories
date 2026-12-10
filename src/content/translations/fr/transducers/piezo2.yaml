@@ -1,5 +1,6 @@
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "38d19ac43a2e"
 data:
   kind: Canal ionique activé mécaniquement
   detects: "Toucher léger, vibration, étirement"

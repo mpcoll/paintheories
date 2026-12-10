@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "cd8a9e74ae05"
 data:
   title: Manipulation et mobilisation vertébrales
   aliases: ["Thérapie par manipulation vertébrale", null, "Mobilisation vertébrale", "Thérapie manuelle"]

@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "e4b2a6f0c667"
 data:
   title: Gabapentinoïdes (ligands α2δ)
   aliases: ["Prégabaline", "Gabapentine", "Mirogabaline", "Ligands α2δ", "Ligands alpha-2-delta"]

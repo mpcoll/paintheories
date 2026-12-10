@@ -1,5 +1,6 @@
 review: draft
 sourceUpdated: 2026-12-02
+sourceHash: "a38ab8f8f593"
 data:
   name: Magnétoencéphalographie (MEG)
   measures: Champs magnétiques produits par les mêmes courants neuronaux que ceux qu’enregistre l’EEG.

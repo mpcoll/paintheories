@@ -1,6 +1,7 @@
 ---
 review: draft
 sourceUpdated: 2026-11-27
+sourceHash: "78a0774d3f22"
 data:
   title: Douleur cancéreuse
   aliases: [Douleur chronique liée au cancer, Douleur chronique après traitement du cancer]
