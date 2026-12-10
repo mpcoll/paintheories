@@ -35,7 +35,7 @@ const payload = {
   theories, mechanisms, refs, refUrl: url('references/'),
   vocab: {
     kind: loc(KINDS, FR.KINDS_FR), domain: loc(DOMAINS, FR.DOMAINS_FR), levels: loc(LEVELS, FR.LEVELS_FR), questions: loc(QUESTIONS, FR.QUESTIONS_FR),
-    painTypes: loc(PAIN_TYPES, FR.PAIN_TYPES_FR), status: loc(STATUSES, FR.STATUSES_FR), relations: loc(RELATIONS, FR.RELATIONS_FR),
+    painTypes: loc(PAIN_TYPES, FR.PAIN_TYPES_FR), status: loc(STATUSES, FR.STATUSES_FR), statusM: getLang(Astro) === 'fr' ? FR.STATUSES_FR_M : null, relations: loc(RELATIONS, FR.RELATIONS_FR),
   },
   i18n,
 };
@@ -105,7 +105,7 @@ const payload = {
         [R.summary, (t) => esc(t.summary)],
         [R.kind, (t) => esc(D.vocab.kind[t.kind].label)],
         [R.domain, (t) => esc(D.vocab.domain[t.domain].label)],
-        [R.status, (t) => esc(D.vocab.status[t.status].label)],
+        [R.status, (t) => esc(t.kind !== 'theory' && D.vocab.statusM ? D.vocab.statusM[t.status] : D.vocab.status[t.status].label)],
         [R.levels, (t) => vocabList('levels', t.levels, shared('levels'))],
         [R.questions, (t) => vocabList('questions', t.questions, shared('questions'))],
         [R.painTypes, (t) => vocabList('painTypes', t.painTypes, shared('painTypes'))],

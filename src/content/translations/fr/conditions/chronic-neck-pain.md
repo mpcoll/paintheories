@@ -4,7 +4,7 @@ sourceUpdated: 2026-11-27
 data:
   title: Cervicalgie chronique
   aliases: [Cervicalgie chronique primaire, Cervicalgie non spécifique, Cervicalgie]
-  summary: "Douleur persistante au cou, l’une des affections douloureuses chroniques les plus fréquentes et une cause majeure d’années vécues avec une incapacité. Souvent, aucune cause structurelle n’est trouvée, et la CIM-11 la classe comme une douleur musculosquelettique primaire chronique; parmi les sources identifiables figurent l’arthropathie des articulations facettaires et la radiculopathie cervicale."
+  summary: "Douleur persistante au cou, l’une des conditions douloureuses chroniques les plus fréquentes et une cause majeure d’années vécues avec une incapacité. Souvent, aucune cause structurelle n’est trouvée, et la CIM-11 la classe comme une douleur musculosquelettique primaire chronique; parmi les sources identifiables figurent l’arthropathie des articulations facettaires et la radiculopathie cervicale."
   icd:
     pain:
       - title: Douleur musculosquelettique primaire chronique

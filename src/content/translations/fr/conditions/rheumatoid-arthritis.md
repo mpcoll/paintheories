@@ -15,7 +15,7 @@ data:
         when: "Peut être codée en plus en présence d’une fibromyalgie concomitante (douleur généralisée que l’inflammation articulaire n’explique pas)."
     condition:
       - title: Polyarthrite rhumatoïde
-    note: "La CIM-11 demande que l’affection causale (FA20) soit codée avec le code de douleur musculosquelettique secondaire. L’inflammation persistante est la catégorie par défaut. La CIM-11 ne donne aucune règle précise pour la douleur qui persiste une fois l’inflammation maîtrisée; la coder comme douleur primaire relève du jugement clinique."
+    note: "La CIM-11 demande que la condition causale (FA20) soit codée avec le code de douleur musculosquelettique secondaire. L’inflammation persistante est la catégorie par défaut. La CIM-11 ne donne aucune règle précise pour la douleur qui persiste une fois l’inflammation maîtrisée; la coder comme douleur primaire relève du jugement clinique."
   descriptors:
     - note: "L’inflammation synoviale active et sensibilise les nocicepteurs articulaires, et la gravité de la douleur suit les marqueurs de l’inflammation; avec la progression de la maladie, les dommages structurels articulaires ajoutent une autre source nociceptive."
     - note: "La douleur persiste souvent chez les personnes en rémission selon la définition du DAS28; elle va alors de pair avec la fatigue, un mauvais sommeil et un faible sentiment d’efficacité personnelle plutôt qu’avec l’inflammation, et environ une personne atteinte sur cinq répond aux critères de la fibromyalgie (21 % en données combinées). Dans la maladie active, les indices de sensibilisation centrale issus des tests sensoriels quantitatifs apportent peu au-delà de l’inflammation; l’ampleur de cette contribution fait donc débat."

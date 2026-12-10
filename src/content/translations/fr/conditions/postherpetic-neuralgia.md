@@ -26,7 +26,7 @@ Après une varicelle, le virus varicelle-zona demeure à l’état latent dans l
 
 ## Classification
 
-La CIM-11 la place sous la **douleur neuropathique périphérique chronique**, tandis que l’affection elle-même porte le code du zona 1E91.5 [@who2026; @scholz2019]. C’est l’un des exemples les plus nets où la catégorie de la CIM-11 et le descripteur mécanistique de l’IASP coïncident.
+La CIM-11 la place sous la **douleur neuropathique périphérique chronique**, tandis que la condition elle-même porte le code du zona 1E91.5 [@who2026; @scholz2019]. C’est l’un des exemples les plus nets où la catégorie de la CIM-11 et le descripteur mécanistique de l’IASP coïncident.
 
 ## Mécanismes
 

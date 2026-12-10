@@ -30,7 +30,7 @@ data:
         - text: "Dans un échantillon de 125 personnes ayant des membres manquants, des membres fantômes ont été rapportés par au moins 20 % des personnes nées avec une absence de membre, et ils étaient douloureux chez 20 % des personnes de ce groupe qui avaient des membres fantômes."
         - text: "La douleur fantôme a été associée à des changements plastiques à plusieurs niveaux du système nerveux, en particulier dans le cortex."
       against:
-        - text: "Chez 31 personnes amputées, un anesthésique local appliqué aux ganglions de la racine dorsale a aboli rapidement et de façon réversible la douleur du membre fantôme, ce qui suggère que le cas classique de génération centrale est entraîné par des influx ectopiques provenant de neurones sensoriels lésés."
+        - text: "Chez 31 personnes amputées, un anesthésique local appliqué aux ganglions spinaux (de la racine dorsale) a aboli rapidement et de façon réversible la douleur du membre fantôme, ce qui suggère que le cas classique de génération centrale est entraîné par des influx ectopiques provenant de neurones sensoriels lésés."
         - text: "Hyman énumère la longue lignée de philosophes, matérialistes compris, qui ont nié que les douleurs soient là où nous le disons, et argumente contre eux."
     - name: "Dans le corps tel que le cerveau le représente"
       claim: "La douleur est localisée grâce à des cartes du corps organisées spatialement, qui intègrent la nociception au toucher, à la proprioception et à la vision. Sa localisation ressentie, et même son intensité, dépendent de la façon dont le corps est représenté, et pas seulement de l’endroit où se trouve le stimulus."
@@ -47,7 +47,7 @@ data:
       against:
         - text: "Hyman soutient que les sensations se trouvent généralement là où nous disons qu’elles sont, de sorte que les énoncés de localisation devraient être pris au sens littéral."
   tests:
-    - text: "La douleur du membre fantôme a-t-elle besoin d’influx provenant de la périphérie? Des blocs des ganglions de la racine dorsale l’ont abolie dans une étude, tandis que dans d’autres elle est associée à des changements corticaux : une réorganisation dans certaines études, une représentation préservée de la main manquante dans d’autres; le résultat qui se généralisera éclairera les conceptions corporelle et centrale."
+    - text: "La douleur du membre fantôme a-t-elle besoin d’influx provenant de la périphérie? Des blocs des ganglions spinaux l’ont abolie dans une étude, tandis que dans d’autres elle est associée à des changements corticaux : une réorganisation dans certaines études, une représentation préservée de la main manquante dans d’autres; le résultat qui se généralisera éclairera les conceptions corporelle et centrale."
     - text: "Changer la façon dont le corps est vu, sans changer le stimulus, change la douleur; cartographier l’endroit où la douleur est ressentie après de tels changements mettrait à l’épreuve la conception des cartes du corps."
     - text: "La douleur projetée peut être produite et cartographiée en laboratoire au moyen de solution saline hypertonique injectée dans un muscle, de sorte que l’écart entre le site du stimulus et la localisation ressentie peut être mesuré directement."
     - text: "Des études translinguistiques et de philosophie expérimentale vérifient si les énoncés de localisation reflètent un concept corporel de la douleur ou des particularités de certaines langues."

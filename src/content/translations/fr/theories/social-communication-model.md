@@ -51,7 +51,7 @@ Le modèle est issu de décennies de travaux sur l’expression faciale de la do
 
 ## Héritage
 
-Le modèle de la communication sociale est le principal cadre de la recherche sur l’expression de la douleur, le jugement des observateurs et le comportement des personnes soignantes. Il sous-tend les outils d’évaluation de la douleur par observation destinés aux populations non verbales ainsi que les travaux sur la sous-estimation de la douleur et les biais des professionnelles et professionnels de la santé. Il sert aussi d’ancrage à la littérature sur la dimension interpersonnelle de la douleur, y compris les modèles dyadiques et familiaux comme le modèle d’adaptation communautaire et le modèle interpersonnel de la peur-évitement.
+Le modèle de la communication sociale est le principal cadre de la recherche sur l’expression de la douleur, le jugement des observateurs et le comportement des personnes soignantes. Il sous-tend les outils d’évaluation de la douleur par observation destinés aux populations non verbales ainsi que les travaux sur la sous-estimation de la douleur et les biais des professionnelles et professionnels de la santé. Il sert aussi d’ancrage à la littérature sur la dimension interpersonnelle de la douleur, y compris les modèles dyadiques et familiaux comme le modèle d’adaptation interpersonnelle (communal coping) et le modèle interpersonnel de la peur-évitement.
 
 ## Notes pédagogiques
 

@@ -49,7 +49,7 @@ const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.dra
 <Base title={d.title} description={d.summary} translated={condition.translated} translationReview={condition.tr?.data.review} translationStale={condition.stale}>
   <p class="crumbs"><a href={url('conditions/')}>{ui(lang, 'mod.conditions')}</a> / {F(d.family).label}</p>
   <header class="cond-head">
-    <p class="eyebrow">{T('Chronic pain condition', 'Affection douloureuse chronique')} · {F(d.family).label}</p>
+    <p class="eyebrow">{T('Chronic pain condition', 'Condition douloureuse chronique')} · {F(d.family).label}</p>
     <h1>{d.title}</h1>
     {d.aliases.length > 0 && <p class="aka">{T('Also known as', 'Aussi appelée')} {d.aliases.join('; ')}</p>}
     <p class="lede">{d.summary}</p>
@@ -79,7 +79,7 @@ const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.dra
         })}
       </ul>
       {d.icd.condition.length > 0 && <>
-        <p class="lens-h2">{T('Code also the condition', 'Coder aussi l’affection')}</p>
+        <p class="lens-h2">{T('Code also the condition', 'Coder aussi la condition')}</p>
         <ul class="icd-list small">{d.icd.condition.map((c) => <li><a class="code" href={icdBrowser(c.code)}>{c.code}</a> {c.title}</li>)}</ul>
       </>}
       {d.icd.note && <p class="lens-note">{d.icd.note}</p>}
@@ -150,7 +150,7 @@ const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.dra
       )}
       {related.length > 0 && (
         <section class="card">
-          <h2>{T('Related conditions', 'Affections apparentées')}</h2>
+          <h2>{T('Related conditions', 'Conditions apparentées')}</h2>
           <ul>{related.map((c) => <li><a href={conditionUrl(c.id)}>{c.data.title}</a></li>)}</ul>
         </section>
       )}

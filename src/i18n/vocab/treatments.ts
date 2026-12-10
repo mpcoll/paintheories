@@ -33,7 +33,7 @@ export const GROUPS_FR: FR<typeof GROUPS> = {
   fibromyalgia: { label: 'Fibromyalgie', description: 'Fibromyalgie et douleur chronique généralisée.' },
   osteoarthritis: { label: 'Arthrose', description: 'Douleur liée à l’arthrose du genou et de la hanche.' },
   'chronic-primary': { label: 'Douleur chronique primaire', description: 'Populations mixtes atteintes de douleur chronique primaire, comme dans la ligne directrice NICE NG193.' },
-  'chronic-pain': { label: 'Douleur chronique (mixte)', description: 'Essais ou revues qui regroupent plusieurs affections douloureuses chroniques.' },
+  'chronic-pain': { label: 'Douleur chronique (mixte)', description: 'Essais ou revues qui regroupent plusieurs conditions douloureuses chroniques.' },
   migraine: { label: 'Migraine', description: 'Migraine épisodique et chronique.' },
   cancer: { label: 'Douleur cancéreuse', description: 'Douleur causée par le cancer ou par son traitement.' },
 };

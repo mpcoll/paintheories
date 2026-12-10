@@ -4,12 +4,11 @@ import DomainBadge from '../../components/DomainBadge.astro';
 import { getTheories, url } from '../../lib/data';
 import { KINDS, DOMAINS, LEVELS, QUESTIONS, STATUSES, PAIN_TYPES } from '../../data/taxonomy';
 import { getLang, tr, vocab } from '../../i18n';
-import { KINDS_FR, DOMAINS_FR, LEVELS_FR, QUESTIONS_FR, STATUSES_FR, PAIN_TYPES_FR } from '../../i18n/vocab/theories';
+import { KINDS_FR, DOMAINS_FR, LEVELS_FR, QUESTIONS_FR, STATUSES_FR, PAIN_TYPES_FR, statusLabel } from '../../i18n/vocab/theories';
 
 const lang = getLang(Astro);
 const T = tr(lang);
 const K = vocab(lang, KINDS, KINDS_FR);
-const S = vocab(lang, STATUSES, STATUSES_FR);
 const theories = await getTheories(getLang(Astro));
 type Opt = { label: string };
 const opts = <V extends Record<string, Opt>>(en: V, fr: Partial<Record<keyof V, Opt>>) => {
@@ -77,7 +76,7 @@ const filters = [
             <td>{t.data.year}</td>
             <td><DomainBadge domain={t.data.domain} /></td>
             <td>{K(t.data.kind).label}</td>
-            <td>{S(t.data.status).label}</td>
+            <td>{statusLabel(lang, t.data.status, t.data.kind)}</td>
             <td style="min-width:280px">{t.data.summary}</td>
           </tr>
         ))}

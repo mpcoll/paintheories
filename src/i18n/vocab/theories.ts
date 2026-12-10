@@ -3,7 +3,9 @@
  * Keys mirror the English maps; read with vocab(lang, DOMAINS, DOMAINS_FR).
  * Status and relation labels agree with « théorie », the generic word for entries on the map.
  */
-import type { KINDS, DOMAINS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS, EVIDENCE_DIRECTIONS, EVIDENCE_METHODS } from '../../data/taxonomy';
+import type { KINDS, DOMAINS, LEVELS, QUESTIONS, PAIN_TYPES, RELATIONS, EVIDENCE_DIRECTIONS, EVIDENCE_METHODS } from '../../data/taxonomy';
+import { STATUSES } from '../../data/taxonomy';
+import type { Lang } from '../index';
 
 type FR<V> = Partial<Record<keyof V, { label: string; description?: string; inverse?: string }>>;
 
@@ -79,12 +81,21 @@ export const PAIN_TYPES_FR: FR<typeof PAIN_TYPES> = {
 };
 
 export const STATUSES_FR: FR<typeof STATUSES> = {
-  historical: { label: 'Historique', description: 'Surtout d’intérêt historique; fondatrice, mais plus défendue sous sa forme d’origine.' },
-  superseded: { label: 'Supplantée', description: 'Largement remplacée par une théorie qui lui a succédé, même si certains éléments subsistent.' },
-  active: { label: 'Active', description: 'Largement utilisée et activement étudiée.' },
-  contested: { label: 'Contestée', description: 'Activement étudiée, mais sa validité ou sa portée font l’objet d’un important débat.' },
+  historical: { label: 'Historique', description: 'Intérêt surtout historique; a joué un rôle fondateur, mais sa forme d’origine n’est plus défendue.' },
+  superseded: { label: 'Supplantée', description: 'Une proposition ultérieure en a pris la place pour l’essentiel, même si certains éléments subsistent.' },
+  active: { label: 'Active', description: 'Fait l’objet d’un large usage et de recherches actives.' },
+  contested: { label: 'Contestée', description: 'Fait l’objet de recherches actives, mais sa validité ou sa portée sont vivement débattues.' },
   emerging: { label: 'Émergente', description: 'Proposition récente dont les données probantes sont croissantes mais encore limitées.' },
 };
+
+/** Masculine status labels, for entries whose kind is masculine in French (modèle, cadre). */
+export const STATUSES_FR_M: Record<keyof typeof STATUSES, string> = {
+  historical: 'Historique', superseded: 'Supplanté', active: 'Actif', contested: 'Contesté', emerging: 'Émergent',
+};
+
+/** Status label agreeing with the entry's kind in French (« théorie active », « modèle actif »). */
+export const statusLabel = (lang: Lang, status: keyof typeof STATUSES, kind: string) =>
+  lang === 'fr' ? (kind === 'theory' ? STATUSES_FR[status]!.label : STATUSES_FR_M[status]) : STATUSES[status].label;
 
 export const RELATIONS_FR: FR<typeof RELATIONS> = {
   'builds-on': { label: 's’appuie sur', inverse: 'sert d’appui à', description: 'Reprend et développe des idées centrales de la cible.' },

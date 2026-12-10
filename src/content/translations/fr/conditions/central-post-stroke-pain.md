@@ -11,7 +11,7 @@ data:
     condition:
       - title: Effets tardifs d'infarctus cérébral
       - title: Effets tardifs d'hémorragie intracérébrale
-    note: "Le groupe de travail de l’IASP classe la douleur centrale post-AVC chronique parmi les formes de douleur neuropathique centrale chronique; le diagnostic exige des antécédents d’AVC et une douleur dans la région du corps représentée par la zone cérébrale endommagée. Coder aussi l’affection causale; les codes d’effets tardifs indiqués sont des exemples, et le code approprié dépend du type d’AVC."
+    note: "Le groupe de travail de l’IASP classe la douleur centrale post-AVC chronique parmi les formes de douleur neuropathique centrale chronique; le diagnostic exige des antécédents d’AVC et une douleur dans la région du corps représentée par la zone cérébrale endommagée. Coder aussi la condition causale; les codes d’effets tardifs indiqués sont des exemples, et le code approprié dépend du type d’AVC."
   descriptors:
     - note: "Syndrome de douleur neuropathique causé par une lésion cérébrovasculaire du cerveau ou du tronc cérébral, avec une douleur et des anomalies sensorielles dans les parties du corps qui correspondent au territoire lésé."
   prevalence:

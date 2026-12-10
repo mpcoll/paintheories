@@ -13,10 +13,10 @@ data:
         when: "La douleur est associée à une inflammation persistante (par exemple une infection, un dépôt de cristaux ou une maladie auto-immune), à un changement structurel comme l’arthrose, à une blessure ou à une maladie du système nerveux."
     condition:
       - title: Affections de l'articulation temporomandibulaire
-    note: "DA0E.8, dans le chapitre dentaire, est un code générique pour la douleur aiguë ou chronique des muscles de la mâchoire et l’inflammation articulaire. Pour la douleur chronique, la CIM-11 suit la distinction entre primaire et secondaire; MG30.63 demande de coder aussi l’affection causale, et sa définition recommande les codes de douleur primaire lorsque la cause est vague."
+    note: "DA0E.8, dans le chapitre dentaire, est un code générique pour la douleur aiguë ou chronique des muscles de la mâchoire et l’inflammation articulaire. Pour la douleur chronique, la CIM-11 suit la distinction entre primaire et secondaire; MG30.63 demande de coder aussi la condition causale, et sa définition recommande les codes de douleur primaire lorsque la cause est vague."
   descriptors:
     - note: "La douleur des muscles masticateurs et de l’articulation (myalgie, arthralgie) est le tableau habituel, et une maladie articulaire inflammatoire ou dégénérative fournit une source nociceptive claire dans les TTM secondaires. Les personnes atteintes de TTM vont d’une douleur principalement générée en périphérie à une douleur centralisée."
-    - note: "Beaucoup de personnes atteintes présentent des signes de douleur centralisée, avec une douleur disproportionnée par rapport aux constats périphériques, d’autres affections douloureuses chroniques et des symptômes somatiques; on propose que des mécanismes nociplastiques y contribuent, souvent en association avec des mécanismes nociceptifs."
+    - note: "Beaucoup de personnes atteintes présentent des signes de douleur centralisée, avec une douleur disproportionnée par rapport aux constats périphériques, d’autres conditions douloureuses chroniques et des symptômes somatiques; on propose que des mécanismes nociplastiques y contribuent, souvent en association avec des mécanismes nociceptifs."
   prevalence:
     value: Environ 29,5 % (tout diagnostic de TTM)
     population: "Population générale, méta-analyse de 27 études (20 971 personnes) utilisant les RDC/TMD ou les DC/TMD; inclut des diagnostics non douloureux comme les bruits articulaires; plus élevée chez les femmes (36,7 %) que chez les hommes (26,7 %)"

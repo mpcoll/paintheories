@@ -14,7 +14,7 @@ data:
     note: "DA0F.0 se trouve dans le chapitre dentaire (troubles sensoriels affectant le complexe orofacial) et figure aussi sous les névralgies crâniennes ou faciales (8A85) et les syndromes douloureux cutanéomuqueux (EC92). Sa définition dans la CIM-11 reprend celle de la douleur chronique primaire : douleur de type brûlure pendant plus de 2 heures par jour, la moitié des jours, pendant plus de 3 mois, avec détresse ou interférence avec la fonction buccale, et sans lésion causale évidente."
   descriptors:
     - note: "À l’aide des tests sensoriels quantitatifs, de la neurophysiologie trigéminale et des blocs nerveux, on peut classer la plupart des patientes et patients comme ayant une douleur neuropathique périphérique ou centrale, même si l’examen clinique de routine ne montre aucun signe neuropathique net."
-    - note: "Comme les signes neuropathiques et les facteurs psychologiques, tels que l’anxiété et la dépression, coexistent dans des proportions variables et ne peuvent être séparés, une revue systématique a conclu que l’affection pourrait être considérée comme une douleur nociplastique. Sa classification fait débat."
+    - note: "Comme les signes neuropathiques et les facteurs psychologiques, tels que l’anxiété et la dépression, coexistent dans des proportions variables et ne peuvent être séparés, une revue systématique a conclu que la condition pourrait être considérée comme une douleur nociplastique. Sa classification fait débat."
   prevalence:
     value: Environ 1,7 % dans la population générale
     population: "Données combinées d’études populationnelles (n = 26 632), méta-analyse de 18 études; plus élevée chez les femmes et chez les personnes de plus de 50 ans"
@@ -28,7 +28,7 @@ Le syndrome de la bouche brûlante est une douleur chronique de type brûlure ou
 
 ## Classification
 
-Le diagnostic exige une muqueuse buccale d’apparence normale et un examen clinique normal, y compris les tests sensoriels, sans autre diagnostic qui explique mieux la douleur [@ihs2018]. La CIM-11 le place parmi les céphalées ou douleurs orofaciales primaires chroniques : une douleur considérée comme une affection à part entière, avec une détresse ou une interférence avec la capacité de manger, de parler et d’autres fonctions buccales, plutôt que comme le symptôme d’une autre maladie [@who2026; @nicholas2019].
+Le diagnostic exige une muqueuse buccale d’apparence normale et un examen clinique normal, y compris les tests sensoriels, sans autre diagnostic qui explique mieux la douleur [@ihs2018]. La CIM-11 le place parmi les céphalées ou douleurs orofaciales primaires chroniques : une douleur considérée comme une condition à part entière, avec une détresse ou une interférence avec la capacité de manger, de parler et d’autres fonctions buccales, plutôt que comme le symptôme d’une autre maladie [@who2026; @nicholas2019].
 
 ## Mécanismes
 

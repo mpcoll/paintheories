@@ -18,7 +18,7 @@ data:
   relations:
     - note: Applique l’apprentissage pavlovien et la généralisation à la douleur elle-même, et non seulement à la peur.
     - note: Coproposée par un auteur du modèle de la peur-évitement; étend la peur surgénéralisée à la douleur surgénéralisée.
-    - note: Partage la conception de la douleur comme une sortie de protection qui peut se découpler de l’état des tissus.
+    - note: Partage la conception de la douleur comme une réponse protectrice qui peut se découpler de l’état des tissus.
     - note: Les deux traitent la douleur chronique comme un problème de prédictions imprécises ou mal mises à jour.
     - note: Offre un mécanisme d’apprentissage pour une douleur sans moteur nociceptif clair.
   evidence:

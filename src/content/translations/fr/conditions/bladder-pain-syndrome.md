@@ -30,7 +30,7 @@ data:
 
 ## Survol
 
-L’European Society for the Study of Interstitial Cystitis a renommé l’affection syndrome douloureux vésical, parce que l’expression « cystite interstitielle » en était venue à désigner des choses différentes selon les centres [@vandemerwe2008]. Dans une enquête populationnelle aux États-Unis, de 2,7 % à 6,5 % des femmes adultes répondaient aux critères symptomatiques, mais peu avaient reçu un diagnostic [@berry2011]. La ligne directrice de l’American Urological Association la décrit comme un syndrome hétérogène comportant des sous-groupes, dont celui des patientes et patients présentant des lésions de Hunner est le plus net [@clemens2022].
+L’European Society for the Study of Interstitial Cystitis a renommé la condition syndrome douloureux vésical, parce que l’expression « cystite interstitielle » en était venue à désigner des choses différentes selon les centres [@vandemerwe2008]. Dans une enquête populationnelle aux États-Unis, de 2,7 % à 6,5 % des femmes adultes répondaient aux critères symptomatiques, mais peu avaient reçu un diagnostic [@berry2011]. La ligne directrice de l’American Urological Association la décrit comme un syndrome hétérogène comportant des sous-groupes, dont celui des patientes et patients présentant des lésions de Hunner est le plus net [@clemens2022].
 
 ## Classification
 

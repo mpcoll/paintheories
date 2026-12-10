@@ -48,7 +48,7 @@ Sherrington a introduit le concept de nocicepteur et a décrit la douleur comme 
 
 ## Héritage
 
-Le raisonnement évolutionniste sous-tend l’idée répandue selon laquelle la douleur aiguë est protectrice, idée centrale dans le modèle de la fonction d’interruption, le modèle peur-évitement et la conception de la douleur comme sortie protectrice. Les tests expérimentaux de la valeur adaptative de la sensibilisation et les études comparatives des mécanismes nociceptifs constituent un domaine de recherche actif, et la médecine évolutionniste offre un vocabulaire (compromis, fausses alertes, décalage) pour discuter de la douleur chronique.
+Le raisonnement évolutionniste sous-tend l’idée répandue selon laquelle la douleur aiguë est protectrice, idée centrale dans le modèle de la fonction d’interruption, le modèle peur-évitement et la conception de la douleur comme réponse protectrice. Les tests expérimentaux de la valeur adaptative de la sensibilisation et les études comparatives des mécanismes nociceptifs constituent un domaine de recherche actif, et la médecine évolutionniste offre un vocabulaire (compromis, fausses alertes, décalage) pour discuter de la douleur chronique.
 
 ## Notes pédagogiques
 

@@ -14,7 +14,7 @@ data:
       effect: "DMS 0,39 (IC à 95 % 0,003 à 0,78) en faveur de l’exposition graduelle; 2 études, 105 personnes"
     - comparator: Autres interventions ou liste d’attente
       outcome: Intensité de la douleur (douleur musculosquelettique chronique)
-      effect: "Inconstant selon les instruments : aucune différence sur l’EVA (DM -0,52, IC à 95 % -1,74 à 0,70) ni sur l’EN (DM 0,24, IC à 95 % -0,67 à 1,16), réductions sur deux échelles propres à une affection; 8 ECR, 554 personnes; certitude de très faible à modérée selon l’instrument"
+      effect: "Inconstant selon les instruments : aucune différence sur l’EVA (DM -0,52, IC à 95 % -1,74 à 0,70) ni sur l’EN (DM 0,24, IC à 95 % -0,67 à 1,16), réductions sur deux échelles propres à une condition; 8 ECR, 554 personnes; certitude de très faible à modérée selon l’instrument"
     - comparator: Autres interventions ou liste d’attente
       outcome: Incapacité selon l’Oswestry Disability Index (0 à 100)
       effect: "DM -9,99 (IC à 95 % -13,58 à -6,40); forte hétérogénéité (I² 95 %)"

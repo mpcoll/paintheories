@@ -12,7 +12,7 @@ data:
     - Le contenu évaluatif explique, par son lien avec les raisons, pourquoi les douleurs désagréables motivent.
   predictions:
     - Il devrait être possible de modifier le caractère désagréable sans modifier le contenu sensoriel, et inversement.
-    - Il devrait exister des affections qui suppriment le caractère désagréable tout en laissant intacte la discrimination sensorielle.
+    - Il devrait exister des conditions qui suppriment le caractère désagréable tout en laissant intacte la discrimination sensorielle.
   relations:
     - note: Conserve la conception représentationnelle de la douleur et y ajoute un contenu évaluatif pour expliquer le caractère désagréable.
     - note: Bain soutient que c’est un contenu évaluatif, et non impératif, qui explique le caractère désagréable.

@@ -48,10 +48,10 @@ traduite"). Links inside `/fr/` pages are rewritten to `/fr/...` after the build
 |---|---|
 | pain | douleur |
 | chronic pain / chronic primary pain | douleur chronique / douleur chronique primaire |
-| condition (pain condition) | affection (affection douloureuse) |
+| condition (pain condition) | condition (condition douloureuse); owner's choice, not « affection » (WHO official titles keep their wording) |
 | evidence | données probantes |
 | guideline | ligne directrice |
-| outcome / core outcome | résultat / résultat essentiel |
+| outcome / core outcomes | critère de jugement / critères de jugement essentiels |
 | effect size / certainty | taille d'effet / certitude |
 | theory / model / framework | théorie / modèle / cadre |
 | gate control theory | théorie du portillon |
@@ -73,9 +73,26 @@ traduite"). Links inside `/fr/` pages are rewritten to `/fr/...` after the build
 | rating scale | échelle d'évaluation |
 | evoked potential | potentiel évoqué |
 | low back pain | lombalgie |
+| meaningful change | changement cliniquement important (never « significatif ») |
+| protective output | réponse protectrice |
+| self-efficacy | sentiment d'efficacité personnelle |
+| communal coping model | modèle d'adaptation interpersonnelle (communal coping) |
+| cold pressor test | test d'immersion dans l'eau froide (cold pressor) |
+| offset analgesia | analgésie de décrément (offset analgesia) |
+| dorsal root ganglion | ganglion spinal (de la racine dorsale) |
+| rostral ventromedial medulla (RVM) | bulbe rostral ventromédian (RVM) |
+| PAG / ACC / aMCC / pgACC / dlPFC / vmPFC | SGPA / CCA / CCMa / CCAp / CPFDL / CPFVM (spelled out at first use) |
+| fMRI / PET / NRS / VAS / VRS / LEP / ICC | IRMf / TEP / EN / EVA / EVS / PEL / CCI |
+| whiplash-associated disorders | troubles associés à l'entorse cervicale |
+| salience / sentience / total pain | saillance / sentience / douleur totale |
+| participants | personnes participantes |
 | draft / reviewed | version préliminaire / révisé |
 | overview | survol |
 | open question / gap | question ouverte / lacune |
+
+Terminology approved by the owner in December 2026. English names in parentheses are added at the
+first use in each entry. Theory status labels agree with the entry's kind (« théorie active »,
+« modèle actif »: `statusLabel` in `src/i18n/vocab/theories.ts`).
 
 ## Entry content (waves)
 

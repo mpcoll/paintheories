@@ -25,4 +25,4 @@ Le sentiment d’efficacité personnelle est la confiance d’une personne en sa
 
 ## En recherche et en pratique
 
-Le sentiment d’efficacité personnelle est un processus central des modèles cognitivocomportementaux de la douleur chronique, et le PSEQ peut servir à évaluer les personnes avant et après un traitement [@nicholas2007]. Une revue fondée sur COSMIN a constaté une bonne fidélité et une bonne sensibilité au changement, des valeurs de changement significatif n’étant rapportées que pour la lombalgie chronique, et a appelé à mener des études de sensibilité au changement dans d’autres groupes [@dube2021].
+Le sentiment d’efficacité personnelle est un processus central des modèles cognitivocomportementaux de la douleur chronique, et le PSEQ peut servir à évaluer les personnes avant et après un traitement [@nicholas2007]. Une revue fondée sur COSMIN a constaté une bonne fidélité et une bonne sensibilité au changement, des valeurs de changement cliniquement important n’étant rapportées que pour la lombalgie chronique, et a appelé à mener des études de sensibilité au changement dans d’autres groupes [@dube2021].

@@ -13,11 +13,11 @@ data:
         when: "La douleur est attribuable à un changement structurel, comme une néoformation osseuse ou une fusion vertébrale, plutôt qu’à une inflammation active."
     condition:
       - title: Spondylarthrite axiale
-    note: "FA92.0 inclut la spondylarthrite ankylosante et comporte des sous-codes pour l’enthésopathie spinale (FA92.00) et la sacro-iliite (FA92.01). La CIM-11 demande de coder l’affection causale en plus du code de douleur musculosquelettique secondaire. Contrairement à la douleur chronique au dos non spécifique, qui relève habituellement de la douleur chronique primaire, la douleur inflammatoire au dos due à la spondylarthrite axiale est une douleur secondaire."
+    note: "FA92.0 inclut la spondylarthrite ankylosante et comporte des sous-codes pour l’enthésopathie spinale (FA92.00) et la sacro-iliite (FA92.01). La CIM-11 demande de coder la condition causale en plus du code de douleur musculosquelettique secondaire. Contrairement à la douleur chronique au dos non spécifique, qui relève habituellement de la douleur chronique primaire, la douleur inflammatoire au dos due à la spondylarthrite axiale est une douleur secondaire."
   descriptors:
     - note: "Inflammation des articulations sacro-iliaques, de la colonne vertébrale et des enthèses, à laquelle participent le facteur de nécrose tumorale et l’interleukine-17; les anti-inflammatoires et les inhibiteurs du TNF sont des traitements efficaces."
     - note: "Dans une méta-analyse, la prévalence combinée d’une fibromyalgie concomitante dans la spondylarthrite ankylosante était de 13 %, et elle était associée à des scores plus élevés d’activité de la maladie autodéclarée (BASDAI)."
-    - note: "Dans une petite étude, 11 des 17 patientes et patients ayant une douleur au dos liée à la spondylarthrite ankylosante avaient des scores painDETECT supérieurs à 12, accompagnés de changements de la matière grise dans le cortex somatosensoriel, insulaire et cingulaire; les auteurs décrivent cette douleur au dos comme une affection douloureuse mixte. Les scores de dépistage n’établissent pas l’existence d’une lésion nerveuse."
+    - note: "Dans une petite étude, 11 des 17 patientes et patients ayant une douleur au dos liée à la spondylarthrite ankylosante avaient des scores painDETECT supérieurs à 12, accompagnés de changements de la matière grise dans le cortex somatosensoriel, insulaire et cingulaire; les auteurs décrivent cette douleur au dos comme une condition douloureuse mixte. Les scores de dépistage n’établissent pas l’existence d’une lésion nerveuse."
   prevalence:
     value: Environ 0,24 % en Europe et 0,32 % en Amérique du Nord
     population: "Prévalence moyenne de la spondylarthrite ankylosante (forme radiographique seulement) par continent, revue systématique de 36 études"
@@ -34,7 +34,7 @@ La spondylarthrite axiale englobe à la fois la maladie non radiographique et la
 
 ## Classification
 
-La CIM-11 code la douleur comme une douleur musculosquelettique secondaire chronique due à une inflammation persistante (MG30.30), avec la spondylarthrite axiale (FA92.0) comme affection causale [@perrot2019]. Cela la distingue de la douleur chronique au dos non spécifique. Les critères ASAS permettent la classification avant que des dommages soient visibles à la radiographie : dans la cohorte de validation, 70 % des personnes ayant reçu un diagnostic de spondylarthrite axiale ne remplissaient pas les anciens critères radiographiques [@rudwaleit2009].
+La CIM-11 code la douleur comme une douleur musculosquelettique secondaire chronique due à une inflammation persistante (MG30.30), avec la spondylarthrite axiale (FA92.0) comme condition causale [@perrot2019]. Cela la distingue de la douleur chronique au dos non spécifique. Les critères ASAS permettent la classification avant que des dommages soient visibles à la radiographie : dans la cohorte de validation, 70 % des personnes ayant reçu un diagnostic de spondylarthrite axiale ne remplissaient pas les anciens critères radiographiques [@rudwaleit2009].
 
 ## Mécanismes
 

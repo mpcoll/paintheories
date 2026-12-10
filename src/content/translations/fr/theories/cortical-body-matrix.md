@@ -5,12 +5,12 @@ data:
   title: Matrice corporelle corticale
   shortTitle: Matrice corporelle
   aliases: [Matrice corporelle]
-  summary: Une représentation corticale multisensorielle du corps et de l’espace qui l’entoure (la matrice corporelle) relie la perception du corps, le sentiment d’appartenance et l’attention spatiale à la régulation homéostatique, comme la température des membres. Sa perturbation pourrait expliquer les caractéristiques perceptives, autonomes et douloureuses d’affections comme le syndrome douloureux régional complexe.
+  summary: Une représentation corticale multisensorielle du corps et de l’espace qui l’entoure (la matrice corporelle) relie la perception du corps, le sentiment d’appartenance et l’attention spatiale à la régulation homéostatique, comme la température des membres. Sa perturbation pourrait expliquer les caractéristiques perceptives, autonomes et douloureuses de conditions comme le syndrome douloureux régional complexe.
   coreClaims:
     - Le cerveau maintient une représentation multisensorielle et centrée sur le corps, du corps et de l’espace péripersonnel (la matrice corporelle), qui intègre des informations somatotopiques, spatiales et homéostatiques.
     - La matrice corporelle sert à la régulation et à la protection du corps; elle est donc couplée au contrôle autonome et homéostatique (p. ex., la thermorégulation des membres) ainsi qu’au sentiment d’appartenance.
     - Des changements de l’appartenance perçue ou de la localisation perçue d’une partie du corps devraient donc modifier sa régulation physiologique, et inversement.
-    - Dans le syndrome douloureux régional complexe et d’autres affections de douleur chronique, la matrice corporelle est perturbée d’une manière définie par l’espace centré sur le corps plutôt que par le membre lui-même, ce qui contribue à la douleur, à une perception altérée du corps et aux signes autonomes.
+    - Dans le syndrome douloureux régional complexe et d’autres conditions de douleur chronique, la matrice corporelle est perturbée d’une manière définie par l’espace centré sur le corps plutôt que par le membre lui-même, ce qui contribue à la douleur, à une perception altérée du corps et aux signes autonomes.
   predictions:
     - Induire un sentiment d’appartenance à l’égard d’un membre artificiel devrait modifier la régulation physiologique (p. ex., la température) du membre réel.
     - Dans le SDRC unilatéral, les déficits du traitement tactile et de la température du membre devraient dépendre de l’emplacement du membre dans l’espace par rapport à la ligne médiane du corps, et de l’emplacement où il est perçu.
@@ -37,7 +37,7 @@ data:
 
 Moseley, Gallace et Spence ont introduit la « matrice corporelle corticale » pour réunir des résultats issus des illusions corporelles chez des personnes en bonne santé et des troubles cliniques de la perception du corps [@moseley2012]. La matrice corporelle est une représentation multisensorielle du corps et de l’espace qui l’entoure immédiatement, maintenue dans un cadre de référence centré sur le corps. Elle intègre le toucher, la proprioception et la vision, et elle est couplée aux systèmes qui régulent et protègent le corps, y compris la thermorégulation. On pense donc que le sentiment d’appartenance, la localisation perçue et la régulation physiologique d’une partie du corps dépendent les uns des autres.
 
-Appliqué à la douleur, le modèle propose que, dans des affections comme le syndrome douloureux régional complexe (SDRC), la matrice corporelle soit perturbée. Les déficits perceptifs, la perception altérée du corps, les signes autonomes et la douleur auraient alors une source corticale commune. Une prédiction clé est que certaines caractéristiques du SDRC dépendent de l’*espace* qu’occupe le membre atteint par rapport à la ligne médiane du corps, et pas seulement de l’anatomie du membre [@moseley2009; @moseley2012b].
+Appliqué à la douleur, le modèle propose que, dans des conditions comme le syndrome douloureux régional complexe (SDRC), la matrice corporelle soit perturbée. Les déficits perceptifs, la perception altérée du corps, les signes autonomes et la douleur auraient alors une source corticale commune. Une prédiction clé est que certaines caractéristiques du SDRC dépendent de l’*espace* qu’occupe le membre atteint par rapport à la ligne médiane du corps, et pas seulement de l’anatomie du membre [@moseley2009; @moseley2012b].
 
 ## Contexte historique
 
@@ -58,4 +58,4 @@ Le concept est influent dans la recherche en réadaptation et a inspiré des int
 
 - Opposer une carte somatotopique (l’« homoncule » de S1) à une représentation spatiale centrée sur le corps : les expériences avec les mains croisées sont conçues pour les distinguer.
 - Discuter des raisons pour lesquelles l’échec d’une reproduction chez des volontaires en bonne santé (refroidissement induit par la main en caoutchouc) a ou n’a pas de portée sur les résultats cliniques dans le SDRC.
-- Faire le lien avec la conception de la douleur comme sortie protectrice, qui partage des partisanes et partisans et de nombreux présupposés.
+- Faire le lien avec la conception de la douleur comme réponse protectrice, qui partage des partisanes et partisans et de nombreux présupposés.

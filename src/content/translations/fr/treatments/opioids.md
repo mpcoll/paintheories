@@ -7,7 +7,7 @@ data:
   summary: "Médicaments qui agissent sur les récepteurs opioïdes, principalement le récepteur μ, dans le tronc cérébral, le cerveau et la moelle épinière. Dans la douleur chronique non cancéreuse, ils procurent de petites améliorations de la douleur et de la fonction par rapport au placebo et aucun avantage net par rapport aux médicaments non opioïdes, au prix de vomissements, de dépendance, de surdoses et de décès. La plupart des lignes directrices les déconseillent ou les réservent en dernier recours."
   class: Agoniste des récepteurs opioïdes
   mechanism:
-    summary: "Les opioïdes imitent les opioïdes endogènes. Un site d’action clé est le circuit descendant de modulation de la douleur qui va de la substance grise périaqueducale à la corne dorsale en passant par la moelle rostroventrale, dont la sortie peut inhiber ou faciliter la transmission nociceptive; les systèmes μ-opioïdes cérébraux régulent aussi les dimensions sensorielle et affective de la douleur. Les attentes influent fortement sur l’efficacité d’un opioïde."
+    summary: "Les opioïdes imitent les opioïdes endogènes. Un site d’action clé est le circuit descendant de modulation de la douleur qui va de la substance grise périaqueducale à la corne dorsale en passant par le bulbe rostral ventromédian, dont la sortie peut inhiber ou faciliter la transmission nociceptive; les systèmes μ-opioïdes cérébraux régulent aussi les dimensions sensorielle et affective de la douleur. Les attentes influent fortement sur l’efficacité d’un opioïde."
   evidence:
     - comparator: Placebo
       outcome: Intensité de la douleur (échelle visuelle analogique de 0 à 10 cm) dans la douleur chronique non cancéreuse

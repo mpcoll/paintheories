@@ -7,7 +7,7 @@ data:
   summary: Une légère baisse de la température d’un stimulus thermique nocif produit une baisse disproportionnée de la douleur, plus grande que l’augmentation produite par une hausse égale. Mesurée par des évaluations continues, elle constitue un test de l’inhibition endogène de la douleur et est réduite dans certains groupes de personnes ayant de la douleur chronique.
   format:
     time: Moins d’une minute par essai; une séance comprend plusieurs essais et des stimulus témoins
-    scale: Évaluations continues de la douleur pendant un stimulus thermique comportant un petit palier de température; l’analgésie de décrément correspond à la baisse de l’évaluation après une diminution de 1 °C, par rapport à l’évaluation maximale, souvent comparée à une condition témoin à température constante
+    scale: Évaluations continues de la douleur pendant un stimulus thermique comportant un petit palier de température; l’analgésie de décrément (offset analgesia) correspond à la baisse de l’évaluation après une diminution de 1 °C, par rapport à l’évaluation maximale, souvent comparée à une condition témoin à température constante
   properties:
     - value: De petites diminutions (1 à 3 °C) de températures nocives (47 à 50 °C) modifiaient l’intensité perçue de la douleur jusqu’à 271 % de plus que des augmentations égales. Les diminutions étaient indiscernables de celles qui suivaient une baisse de 15 °C jusqu’à des niveaux nettement inoffensifs, et plus grandes que pendant l’adaptation à des températures constantes.
       population: Volontaires en bonne santé, chaleur de contact

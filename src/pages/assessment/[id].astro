@@ -74,7 +74,7 @@ const psych = d.category === 'psychophysical';
       {d.immpact && <>
         <h2 id="immpact">{T('In clinical trials', 'Dans les essais cliniques')}</h2>
         <p><span class="dom">{`IMMPACT${lang === 'fr' ? '\u00a0:' : ':'} ${DOM(d.immpact.domain).label}`}</span> {d.immpact.note} <span class="refl">{links(d.immpact.refs).map((l, i) => <>{i > 0 && '; '}<a href={l.href} title={l.title}>{l.label}</a></>)}</span></p>
-        <p class="fn"><a href={url('assessment/core-outcomes/')}>{T('All core outcome domains →', 'Tous les domaines de résultats essentiels →')}</a></p>
+        <p class="fn"><a href={url('assessment/core-outcomes/')}>{T('All core outcome domains →', 'Tous les domaines essentiels de critères de jugement →')}</a></p>
       </>}
 
       <h2 id="references">{t(lang, 'nav.references')}</h2>

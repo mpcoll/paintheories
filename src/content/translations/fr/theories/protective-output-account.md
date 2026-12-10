@@ -2,10 +2,10 @@
 review: draft
 sourceUpdated: 2026-11-26
 data:
-  title: La douleur comme sortie protectrice du cerveau
-  shortTitle: Sortie protectrice
+  title: La douleur comme réponse protectrice du cerveau
+  shortTitle: Réponse protectrice
   aliases: [Éducation aux neurosciences de la douleur]
-  summary: La douleur est une sortie consciente du cerveau qui survient lorsque le cerveau juge que des tissus du corps sont en danger et qu’une protection est nécessaire, plutôt qu’une lecture de l’état des tissus; la douleur persistante reflète un système surprotecteur, et l’expliquer aux patientes et patients devrait réduire la douleur et l’incapacité.
+  summary: La douleur est une réponse consciente du cerveau qui survient lorsque le cerveau juge que des tissus du corps sont en danger et qu’une protection est nécessaire, plutôt qu’une lecture de l’état des tissus; la douleur persistante reflète un système surprotecteur, et l’expliquer aux patientes et patients devrait réduire la douleur et l’incapacité.
   coreClaims:
     - La douleur est une sortie du cerveau, produite lorsque le cerveau conclut, de façon implicite, que des tissus du corps sont en danger et qu’une action est nécessaire. Elle n’est pas une entrée provenant des tissus.
     - La nociception n’est ni suffisante ni nécessaire à la douleur; tout indice crédible de danger (sensoriel, cognitif, contextuel, social) peut augmenter la douleur, et tout indice crédible de sécurité peut la réduire.
@@ -18,7 +18,7 @@ data:
   relations:
     - note: Le point de départ a été l’application clinique précoce de la neuromatrice par Moseley.
     - note: Présentée par ses auteurs comme une application pragmatique du modèle biopsychosocial.
-    - note: Partage la formulation entrée–évaluation–sortie protectrice élaborée en physiothérapie au Royaume-Uni et en Australie.
+    - note: Partage la formulation entrée–évaluation–réponse protectrice élaborée en physiothérapie au Royaume-Uni et en Australie.
     - note: Des versions ultérieures décrivent l’évaluation du danger par le cerveau en termes inférentiels, bayésiens.
     - {}
   evidence:
@@ -31,12 +31,12 @@ data:
     - finding: Dans la lombalgie chronique, l’éducation aux neurosciences de la douleur seule ne réduisait pas significativement la douleur à court terme, alors que son ajout à la physiothérapie améliorait la douleur et l’incapacité à court terme; il n’y avait aucune donnée indiquant un bénéfice à long terme.
     - finding: Chez 202 personnes ayant une lombalgie aiguë et un risque élevé de chronicisation, deux heures d’éducation sur la douleur et ses facteurs biopsychosociaux, ajoutées aux soins de première intention, n’ont pas réduit la douleur à 3 mois par rapport à une éducation placebo; de faibles effets sur l’incapacité n’ont été observés qu’à 1 semaine et à 3 mois.
   diagram:
-    caption: "Les indices de danger, dont la nociception n’est qu’une source, alimentent le jugement implicite du cerveau quant au danger que courent les tissus, tandis que les indices de sécurité l’abaissent. La douleur est la sortie protectrice de ce jugement. L’éducation sur la douleur, qui la présente comme un besoin de protection, en abaisse la valeur de menace."
+    caption: "Les indices de danger, dont la nociception n’est qu’une source, alimentent le jugement implicite du cerveau quant au danger que courent les tissus, tandis que les indices de sécurité l’abaissent. La douleur est la réponse protectrice de ce jugement. L’éducation sur la douleur, qui la présente comme un besoin de protection, en abaisse la valeur de menace."
 ---
 
 ## Survol
 
-Cette conception résume la manière dont un groupe de clinicien-chercheuses et clinicien-chercheurs, en particulier Moseley et Butler, a enseigné les sciences modernes de la douleur au personnel clinique et aux patientes et patients. La douleur y est décrite comme une sortie consciente du cerveau. Elle est produite lorsque le cerveau, en s’appuyant sur toute l’information disponible, juge que des tissus du corps sont en danger et qu’une action protectrice est nécessaire [@moseley2007]. La nociception est l’une des entrées de ce jugement, mais elle n’est ni nécessaire ni suffisante. Les croyances, le contexte, l’expérience antérieure et les indices visuels ou provenant de l’environnement social peuvent aussi amener le cerveau à juger qu’un danger est présent.
+Cette conception résume la manière dont un groupe de clinicien-chercheuses et clinicien-chercheurs, en particulier Moseley et Butler, a enseigné les sciences modernes de la douleur au personnel clinique et aux patientes et patients. La douleur y est décrite comme une réponse consciente du cerveau. Elle est produite lorsque le cerveau, en s’appuyant sur toute l’information disponible, juge que des tissus du corps sont en danger et qu’une action protectrice est nécessaire [@moseley2007]. La nociception est l’une des entrées de ce jugement, mais elle n’est ni nécessaire ni suffisante. Les croyances, le contexte, l’expérience antérieure et les indices visuels ou provenant de l’environnement social peuvent aussi amener le cerveau à juger qu’un danger est présent.
 
 Deux conséquences cliniques en découlent. Premièrement, la douleur est un mauvais guide de l’état des tissus, surtout lorsqu’elle persiste, car le système de protection peut se sensibiliser et protéger plus que nécessaire. Deuxièmement, une éducation qui modifie la manière dont la personne comprend la douleur (« Explain Pain », ou éducation aux neurosciences de la douleur) devrait abaisser la valeur de menace de la douleur et ainsi réduire la douleur elle-même. Moseley et Butler décrivent le but de cette éducation comme le fait de faire passer l’idée qu’une personne se fait de la douleur d’un indicateur de lésion tissulaire à un indicateur du besoin perçu de protéger les tissus du corps, à l’aide de méthodes de changement conceptuel issues de la psychologie de l’éducation [@butler2003; @moseley2015b].
 

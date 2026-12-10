@@ -1,10 +1,10 @@
 review: draft
 sourceUpdated: 2026-12-02
 data:
-  name: Test du presseur au froid
+  name: Test d’immersion dans l’eau froide (cold pressor)
   aliases:
   - CPT
-  - Tâche du presseur au froid
+  - ~
   - Immersion en eau froide
   summary: "La main ou l’avant-bras est maintenu dans l’eau froide, ce qui produit une douleur qui monte lentement et à laquelle la personne met fin en retirant le membre. Le début de la douleur, son intensité et le temps de tolérance sont notés; c’est aussi un stimulus conditionnant courant pour la modulation conditionnée de la douleur."
   durationNote: "La douleur dure jusqu’à ce que la personne retire le membre; la durée est donc égale au temps de tolérance, qui dépend fortement de la température de l’eau et de la personne. Placé entre quelques dizaines de secondes et quelques minutes comme ordre de grandeur, et non comme une valeur rapportée par les sources citées."

@@ -15,7 +15,7 @@ data:
   relations:
     - note: Les deux traitent la douleur comme l’une de plusieurs sorties d’un système central d’évaluation.
     - note: Une façon, orientée vers la physiothérapie, de réunir les facteurs biologiques et psychosociaux dans un même modèle clinique.
-    - note: La conception ultérieure de la douleur comme sortie protectrice, issue d’Explain Pain, couvre en grande partie le même terrain.
+    - note: La conception ultérieure de la douleur comme réponse protectrice, issue d’Explain Pain, couvre en grande partie le même terrain.
   evidence:
     - finding: Chez des personnes volontaires en bonne santé, une lombalgie provoquée expérimentalement (injection de solution saline hypertonique dans les muscles du dos) a modifié l’activité posturale anticipatrice des muscles du tronc pendant des mouvements du bras, l’activité du muscle transverse de l’abdomen étant systématiquement réduite ou retardée.
     - finding: Chez des personnes volontaires en bonne santé, un même stimulus froid faisait plus mal et était plus désagréable lorsqu’il était associé à un signal annonçant de la chaleur (plus dommageable) qu’à un signal annonçant du froid, ce qui montre que l’évaluation des influx modifie la douleur.
@@ -38,11 +38,11 @@ Le modèle a été élaboré dans la physiothérapie britannique des années 199
 
 - Le modèle est une heuristique pour le raisonnement clinique plutôt qu’une théorie qui formule des prédictions précises. Peu d’études l’ont vérifié directement, et les données présentées ici concordent avec lui plutôt qu’elles n’ont été conçues pour le mettre à l’épreuve.
 - Traiter chaque sortie comme une partie d’une même réponse protectrice peut exagérer le degré de coordination de ces réponses. Les réponses motrices à la douleur expérimentale, par exemple, varient considérablement d’un muscle à l’autre et d’une personne à l’autre [@hodges2003].
-- Ses idées principales ont ensuite été intégrées à des cadres plus larges (la neuromatrice, la conception de la douleur comme sortie protectrice); il présente donc aujourd’hui surtout un intérêt historique et pédagogique.
+- Ses idées principales ont ensuite été intégrées à des cadres plus larges (la neuromatrice, la conception de la douleur comme réponse protectrice); il présente donc aujourd’hui surtout un intérêt historique et pédagogique.
 
 ## Héritage
 
-La formulation entrée–traitement–sortie du modèle et l’accent qu’il met sur la fonction protectrice de la douleur subsistent dans la formation en physiothérapie et dans la conception de la « douleur comme sortie protectrice ». Les écrits de Gifford lui-même sont surtout cités en physiothérapie plutôt que dans la recherche expérimentale sur la douleur.
+La formulation entrée–traitement–sortie du modèle et l’accent qu’il met sur la fonction protectrice de la douleur subsistent dans la formation en physiothérapie et dans la conception de la « douleur comme réponse protectrice ». Les écrits de Gifford lui-même sont surtout cités en physiothérapie plutôt que dans la recherche expérimentale sur la douleur.
 
 ## Notes pédagogiques
 

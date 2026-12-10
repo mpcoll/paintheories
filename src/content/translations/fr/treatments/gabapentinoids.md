@@ -40,7 +40,7 @@ La gabapentine et la prégabaline ont été mises au point comme antiépileptiqu
 
 ## Données probantes
 
-Pour l’ensemble de la douleur neuropathique, NeuPSIG estime qu’il faut traiter environ 9 personnes pour qu’une de plus réponde qu’avec le placebo [@soliman2025]. Les revues Cochrane montrent le bénéfice le plus net dans la névralgie post-zostérienne et la neuropathie diabétique douloureuse, où environ 3 ou 4 personnes sur 10 sous gabapentine obtiennent un soulagement d’au moins 50 %, contre 1 ou 2 sur 10 sous placebo [@wiffen2017]; la prégabaline se montre efficace dans les mêmes affections, mais pas dans la neuropathie liée au VIH [@derry2019]. Dans un essai contrôlé par placebo mené auprès de 209 personnes ayant une sciatique aiguë ou chronique, la prégabaline n’a pas réduit la douleur à la jambe à 8 ou à 52 semaines et a causé davantage d’événements indésirables [@mathieson2017].
+Pour l’ensemble de la douleur neuropathique, NeuPSIG estime qu’il faut traiter environ 9 personnes pour qu’une de plus réponde qu’avec le placebo [@soliman2025]. Les revues Cochrane montrent le bénéfice le plus net dans la névralgie post-zostérienne et la neuropathie diabétique douloureuse, où environ 3 ou 4 personnes sur 10 sous gabapentine obtiennent un soulagement d’au moins 50 %, contre 1 ou 2 sur 10 sous placebo [@wiffen2017]; la prégabaline se montre efficace dans les mêmes conditions, mais pas dans la neuropathie liée au VIH [@derry2019]. Dans un essai contrôlé par placebo mené auprès de 209 personnes ayant une sciatique aiguë ou chronique, la prégabaline n’a pas réduit la douleur à la jambe à 8 ou à 52 semaines et a causé davantage d’événements indésirables [@mathieson2017].
 
 ## En pratique
 

@@ -5,7 +5,7 @@ data:
   title: Évaluations continues de la douleur
   short: Évaluations continues
   aliases: [Évaluations de la douleur en temps réel, Évaluations de la douleur en ligne, Évaluations temps-intensité, Évaluations dynamiques de la douleur]
-  summary: Les personnes participantes déplacent un curseur ou un cadran tout au long d’un stimulus afin que leur évaluation suive la douleur d’instant en instant. L’enregistrement montre comment la douleur s’installe, s’adapte, se somme et s’estompe, ce que des évaluations uniques faites après le stimulus ne peuvent pas montrer, et il est utilisé dans les études sur la douleur tonique et sur l’analgésie de décrément.
+  summary: Les personnes participantes déplacent un curseur ou un cadran tout au long d’un stimulus afin que leur évaluation suive la douleur d’instant en instant. L’enregistrement montre comment la douleur s’installe, s’adapte, se somme et s’estompe, ce que des évaluations uniques faites après le stimulus ne peuvent pas montrer, et il est utilisé dans les études sur la douleur tonique et sur l’analgésie de décrément (offset analgesia).
   format:
     time: La durée du stimulus, de quelques secondes à plusieurs dizaines de minutes
     scale: Une série chronologique d’évaluations sur une échelle visuelle analogique ou numérique électronique, résumée par le pic, la moyenne, l’aire sous la courbe ou le décours temporel

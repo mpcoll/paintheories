@@ -21,7 +21,7 @@ data:
 
 ## Survol
 
-La douleur persistante après une chirurgie est fréquente : 10–50 % des personnes en font état après des opérations comme une cure de hernie inguinale, une chirurgie mammaire ou thoracique, une amputation de la jambe et un pontage aortocoronarien, et elle est intense chez environ 2–10 % [@kehlet2006]. Comme elle fait suite à une lésion contrôlée et planifiée, c’est l’une des rares affections douloureuses chroniques dont le début peut être étudié de façon prospective et pour lesquelles on peut tenter la prévention.
+La douleur persistante après une chirurgie est fréquente : 10–50 % des personnes en font état après des opérations comme une cure de hernie inguinale, une chirurgie mammaire ou thoracique, une amputation de la jambe et un pontage aortocoronarien, et elle est intense chez environ 2–10 % [@kehlet2006]. Comme elle fait suite à une lésion contrôlée et planifiée, c’est l’une des rares conditions douloureuses chroniques dont le début peut être étudié de façon prospective et pour lesquelles on peut tenter la prévention.
 
 ## Classification
 

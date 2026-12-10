@@ -26,7 +26,7 @@ data:
 
 ## Survol
 
-La vulvodynie est une affection douloureuse génitale fréquente et aux répercussions importantes [@pukall2016]. Dans deux échantillons populationnels des États-Unis, 7 à 8 % des femmes rapportaient une douleur compatible avec la vulvodynie avant l’âge de 40 ans; beaucoup n’avaient jamais consulté, et plus de la moitié de celles qui l’avaient fait n’avaient reçu aucun diagnostic [@harlow2014].
+La vulvodynie est une condition douloureuse génitale fréquente et aux répercussions importantes [@pukall2016]. Dans deux échantillons populationnels des États-Unis, 7 à 8 % des femmes rapportaient une douleur compatible avec la vulvodynie avant l’âge de 40 ans; beaucoup n’avaient jamais consulté, et plus de la moitié de celles qui l’avaient fait n’avaient reçu aucun diagnostic [@harlow2014].
 
 ## Classification
 

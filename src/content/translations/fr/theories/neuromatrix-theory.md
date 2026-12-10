@@ -22,7 +22,7 @@ data:
     - finding: Un patron multivarié distribué d’IRMf couvrant le thalamus, l’insula, le cortex somatosensoriel secondaire, le cortex cingulaire antérieur et la substance grise périaqueducale prédisait la douleur thermique chez une même personne, la distinguait de la chaleur non douloureuse, de l’anticipation et du rappel de la douleur, et était réduit par le rémifentanil.
     - finding: La douleur du membre fantôme après une amputation du bras était fortement corrélée à l’ampleur de la réorganisation du cortex somatosensoriel primaire dans une étude, mais était associée à une structure et à une fonction préservées de l’ancienne aire de la main dans une étude ultérieure.
     - finding: La plus grande partie de la réponse en IRMf à de brefs stimuli nociceptifs était aussi évoquée par des stimuli somatosensoriels non nociceptifs, auditifs et visuels tout aussi saillants; la réponse distribuée de la « matrice de la douleur » n’est donc en grande partie pas propre à la douleur.
-    - finding: Chez 31 personnes amputées, la lidocaïne administrée par voie intrathécale ou au niveau des ganglions de la racine dorsale a aboli rapidement et de façon réversible la douleur du membre fantôme et les sensations fantômes non douloureuses, contrairement aux injections témoins, ce qui met en cause un influx périphérique ectopique.
+    - finding: Chez 31 personnes amputées, la lidocaïne administrée par voie intrathécale ou au niveau des ganglions spinaux (de la racine dorsale) a aboli rapidement et de façon réversible la douleur du membre fantôme et les sensations fantômes non douloureuses, contrairement aux injections témoins, ce qui met en cause un influx périphérique ectopique.
   diagram:
     caption: "Une neuromatrice du soi corporel distribuée, génétiquement déterminée et façonnée par l’expérience, génère des neurosignatures qui produisent la perception de la douleur, des programmes d’action et la régulation du stress. Les influx sensoriels et les processus cognitifs et émotionnels peuvent la déclencher ou la moduler, mais les influx sensoriels ne sont pas nécessaires."
 ---
@@ -39,7 +39,7 @@ Issue des travaux de Melzack sur les membres fantômes et exposée dans un artic
 
 ## Héritage
 
-Le modèle a eu une grande influence dans l’éducation clinique et la réadaptation [@moseley2003]. La neuromatrice a déplacé le centre de l’explication de la moelle épinière vers le cerveau et de l’entrée vers la sortie, un changement repris par les explications ultérieures en réseau, prédictives et de la « douleur comme sortie de protection ».
+Le modèle a eu une grande influence dans l’éducation clinique et la réadaptation [@moseley2003]. La neuromatrice a déplacé le centre de l’explication de la moelle épinière vers le cerveau et de l’entrée vers la sortie, un changement repris par les explications ultérieures en réseau, prédictives et de la « douleur comme réponse protectrice ».
 
 ## Notes pédagogiques
 

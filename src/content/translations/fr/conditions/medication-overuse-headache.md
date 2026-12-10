@@ -15,10 +15,10 @@ data:
       - title: Autres céphalée secondaire
     note: "Dans la CIM-11, la céphalée par surconsommation de médicaments est codée 8A84.Y (Autres céphalée secondaire). MG30.67, céphalée chronique associée à une substance ou à son sevrage, l’exclut explicitement et renvoie à 8A84.Y; MG30.67 ne devrait donc pas être utilisé. L’ICHD-3 demande de diagnostiquer à la fois la céphalée préexistante et la céphalée par surconsommation de médicaments, ce qui explique que ce soit habituellement le code de céphalée primaire chronique qui porte la classification de la douleur chronique."
   descriptors:
-    - note: "Aucune atteinte tissulaire ni lésion nerveuse n’explique la douleur. Les mécanismes proposés, soit une modulation descendante de la douleur altérée et une sensibilisation centrale, conjuguées à des facteurs biocomportementaux, sont ceux qui sont associés à la douleur nociplastique; l’étiquette « nociplastique » est notre inférence et elle est rarement appliquée explicitement à cette affection."
+    - note: "Aucune atteinte tissulaire ni lésion nerveuse n’explique la douleur. Les mécanismes proposés, soit une modulation descendante de la douleur altérée et une sensibilisation centrale, conjuguées à des facteurs biocomportementaux, sont ceux qui sont associés à la douleur nociplastique; l’étiquette « nociplastique » est notre inférence et elle est rarement appliquée explicitement à cette condition."
   prevalence:
     value: De 1 % à 2 % (prévalence sur 1 an)
-    population: "Population générale; plus fréquente chez les femmes et chez les personnes ayant une dépression, de l’anxiété ou d’autres affections douloureuses chroniques"
+    population: "Population générale; plus fréquente chez les femmes et chez les personnes ayant une dépression, de l’anxiété ou d’autres conditions douloureuses chroniques"
     chart:
       note: prévalence sur 1 an
   criteria:
@@ -27,7 +27,7 @@ data:
 
 ## Survol
 
-La céphalée par surconsommation de médicaments est une céphalée secondaire causée par la surconsommation de médicaments de crise contre la céphalée chez une personne qui a déjà un trouble céphalalgique, habituellement une migraine ou une céphalée de tension [@ashina2023]. L’usage régulier ou fréquent d’analgésiques et de médicaments antimigraineux de crise peut augmenter la fréquence des céphalées et favoriser le passage d’une céphalée épisodique à une céphalée chronique [@diener2019]. Sa prévalence sur 1 an dans la population générale se situe entre 1 % et 2 %, et elle est plus fréquente chez les femmes et chez les personnes ayant une dépression, de l’anxiété et d’autres affections douloureuses chroniques [@diener2019]. Elle est souvent méconnue, bien qu’elle soit à la fois évitable et traitable [@ashina2023].
+La céphalée par surconsommation de médicaments est une céphalée secondaire causée par la surconsommation de médicaments de crise contre la céphalée chez une personne qui a déjà un trouble céphalalgique, habituellement une migraine ou une céphalée de tension [@ashina2023]. L’usage régulier ou fréquent d’analgésiques et de médicaments antimigraineux de crise peut augmenter la fréquence des céphalées et favoriser le passage d’une céphalée épisodique à une céphalée chronique [@diener2019]. Sa prévalence sur 1 an dans la population générale se situe entre 1 % et 2 %, et elle est plus fréquente chez les femmes et chez les personnes ayant une dépression, de l’anxiété et d’autres conditions douloureuses chroniques [@diener2019]. Elle est souvent méconnue, bien qu’elle soit à la fois évitable et traitable [@ashina2023].
 
 ## Classification
 

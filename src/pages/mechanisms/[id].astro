@@ -31,7 +31,7 @@ const conds = (await getCollection('conditions')).filter((c) => c.data.mechanism
   <h2>{T('Theories that invoke this mechanism', 'Théories qui invoquent ce mécanisme')}</h2>
   {users.length ? <ul>{users.map((t) => <li><a href={url(`theories/${t.id}/`)}>{t.data.title}</a> ({t.data.year})</li>)}</ul> : <p class="muted">{T('None yet.', 'Aucune pour l’instant.')}</p>}
   {conds.length > 0 && <>
-    <h2>{T('Conditions where it is implicated', 'Affections où il est en cause')}</h2>
+    <h2>{T('Conditions where it is implicated', 'Conditions où il est en cause')}</h2>
     <ul>{conds.map((c) => <li><a href={url(`conditions/${c.id}/`)}>{c.data.title}</a></li>)}</ul>
   </>}
   {treats.length > 0 && <>

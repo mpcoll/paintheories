@@ -44,12 +44,12 @@ const byDescriptor = DESC_ORDER.map((t) => ({
 }));
 ---
 
-<Base title={T('Pain conditions', 'Affections douloureuses')} description={T('Chronic pain conditions seen through three lenses: traditional clinical families, the ICD-11 chronic pain classification and the IASP mechanistic descriptors (nociceptive, neuropathic, nociplastic).', 'Les affections douloureuses chroniques sous trois angles : les familles cliniques traditionnelles, la classification de la douleur chronique de la CIM-11 et les descripteurs mécanistiques de l’IASP (nociceptive, neuropathique, nociplastique).')} translated={lang === 'fr'}>
+<Base title={T('Pain conditions', 'Conditions douloureuses')} description={T('Chronic pain conditions seen through three lenses: traditional clinical families, the ICD-11 chronic pain classification and the IASP mechanistic descriptors (nociceptive, neuropathic, nociplastic).', 'Les conditions douloureuses chroniques sous trois angles : les familles cliniques traditionnelles, la classification de la douleur chronique de la CIM-11 et les descripteurs mécanistiques de l’IASP (nociceptive, neuropathique, nociplastique).')} translated={lang === 'fr'}>
   <header class="page-head">
     <p class="eyebrow">{t(lang, 'mod.conditions')}</p>
-    <h1>{T('Chronic pain conditions', 'Affections douloureuses chroniques')}</h1>
+    <h1>{T('Chronic pain conditions', 'Conditions douloureuses chroniques')}</h1>
     {lang === 'fr'
-      ? <p class="lede">{conditions.length} affections douloureuses chroniques, chacune classée de trois façons. Choisissez un angle pour les regrouper, ou filtrez-les par région du corps et par mécanisme. Pour comparer leur fréquence, consultez la page <a href={url('conditions/prevalence/')}>Prévalence</a>.</p>
+      ? <p class="lede">{conditions.length} conditions douloureuses chroniques, chacune classée de trois façons. Choisissez un angle pour les regrouper, ou filtrez-les par région du corps et par mécanisme. Pour comparer leur fréquence, consultez la page <a href={url('conditions/prevalence/')}>Prévalence</a>.</p>
       : <p class="lede">{conditions.length} chronic pain conditions, each classified three ways. Pick a lens to regroup them, or filter by body region and mechanism. To compare how common they are, see <a href={url('conditions/prevalence/')}>Prevalence</a>.</p>}
   </header>
 
@@ -138,7 +138,7 @@ const byDescriptor = DESC_ORDER.map((t) => ({
                         </a></li>
                       ))}
                     </ul>
-                  ) : <span class="none">{T('No condition on this site yet', 'Aucune affection sur le site pour l’instant')}</span>}
+                  ) : <span class="none">{T('No condition on this site yet', 'Aucune condition sur le site pour l’instant')}</span>}
                 </div>
               ))}
             </div>
@@ -174,7 +174,7 @@ const byDescriptor = DESC_ORDER.map((t) => ({
         </div>
         <p class="more"><a href={url('conditions/descriptors/')}>{T('Nociceptive, neuropathic, nociplastic →', 'Nociceptive, neuropathique, nociplastique →')}</a> · <a href={url('conditions/crosswalk/')}>{T('All three lenses side by side →', 'Les trois angles côte à côte →')}</a></p>
       </section>
-      <p class="cx-empty" hidden>{T('No condition matches these filters.', 'Aucune affection ne correspond à ces filtres.')}</p>
+      <p class="cx-empty" hidden>{T('No condition matches these filters.', 'Aucune condition ne correspond à ces filtres.')}</p>
     </div>
   </div>
 

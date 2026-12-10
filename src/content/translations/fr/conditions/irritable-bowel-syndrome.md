@@ -10,7 +10,7 @@ data:
       - title: Douleur viscérale primaire chronique
     condition:
       - title: Syndrome de l'intestin irritable
-    note: "Le syndrome de l’intestin irritable possède son propre code dans le chapitre de l’appareil digestif (DD91.0), que la CIM-11 inscrit comme « codé ailleurs » sous la douleur viscérale primaire chronique. Sur le plan conceptuel, il s’agit donc d’une affection de douleur chronique primaire, codée dans le chapitre digestif."
+    note: "Le syndrome de l’intestin irritable possède son propre code dans le chapitre de l’appareil digestif (DD91.0), que la CIM-11 inscrit comme « codé ailleurs » sous la douleur viscérale primaire chronique. Sur le plan conceptuel, il s’agit donc d’une condition de douleur chronique primaire, codée dans le chapitre digestif."
   descriptors:
     - note: "On a proposé que des mécanismes nociplastiques contribuent au syndrome de l’intestin irritable, souvent en association avec des composantes nociceptives."
     - note: "On pense que des influx nociceptifs provenant de l’intestin contribuent à la douleur en association avec des mécanismes nociplastiques chez certaines personnes; le poids relatif des mécanismes périphériques et centraux fait débat."
@@ -38,4 +38,4 @@ Parmi les mécanismes proposés figurent une communication intestin-cerveau alt�
 ## Questions ouvertes
 
 - Si l’hypersensibilité viscérale est avant tout un phénomène périphérique ou central, et si cela diffère selon les sous-groupes.
-- Pourquoi le syndrome de l’intestin irritable coexiste si souvent avec d’autres affections de douleur chronique primaire comme la fibromyalgie.
+- Pourquoi le syndrome de l’intestin irritable coexiste si souvent avec d’autres conditions de douleur chronique primaire comme la fibromyalgie.

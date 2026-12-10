@@ -21,7 +21,7 @@ Les années 1990 ont commencé par une campagne contre le sous-traitement de la 
 
 ## Mesurer et classer la douleur chronique
 
-Les essais cliniques se sont dotés de résultats communs : IMMPACT a recommandé six domaines essentiels en 2003 et des mesures précises en 2005 [@turk2003; @dworkin2005]. L’Assemblée mondiale de la Santé a adopté la CIM-11 en 2019, avec des codes de douleur chronique élaborés par un groupe de travail de l’IASP, dont la « douleur chronique primaire » comme affection à part entière [@who2019; @treede2019]. En 2016, Kosek et ses collègues ont soutenu qu’un troisième descripteur mécanistique était nécessaire, aux côtés de la douleur nociceptive et de la douleur neuropathique, ce qui a mené au terme de douleur nociplastique [@kosek2016]. En 2020, l’IASP a révisé sa définition de la douleur, en précisant que l’incapacité de communiquer n’exclut pas la possibilité d’une douleur [@raja2020].
+Les essais cliniques se sont dotés de résultats communs : IMMPACT a recommandé six domaines essentiels en 2003 et des mesures précises en 2005 [@turk2003; @dworkin2005]. L’Assemblée mondiale de la Santé a adopté la CIM-11 en 2019, avec des codes de douleur chronique élaborés par un groupe de travail de l’IASP, dont la « douleur chronique primaire » comme condition à part entière [@who2019; @treede2019]. En 2016, Kosek et ses collègues ont soutenu qu’un troisième descripteur mécanistique était nécessaire, aux côtés de la douleur nociceptive et de la douleur neuropathique, ce qui a mené au terme de douleur nociplastique [@kosek2016]. En 2020, l’IASP a révisé sa définition de la douleur, en précisant que l’incapacité de communiquer n’exclut pas la possibilité d’une douleur [@raja2020].
 
 ## Les droits, les biais et les confins de la douleur
 

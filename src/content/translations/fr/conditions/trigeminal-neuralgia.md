@@ -4,7 +4,7 @@ sourceUpdated: 2026-11-27
 data:
   title: Névralgie du trijumeau
   aliases: [Tic douloureux, Névralgie du trijumeau classique]
-  summary: "Crises récurrentes et soudaines de douleur faciale semblable à une décharge électrique, dans une ou plusieurs branches du nerf trijumeau, typiquement déclenchées par un toucher léger, le fait de manger ou de parler. Une affection modèle de douleur neuropathique, habituellement liée à une démyélinisation focale de la racine du nerf trijumeau à l’endroit où un vaisseau sanguin la comprime."
+  summary: "Crises récurrentes et soudaines de douleur faciale semblable à une décharge électrique, dans une ou plusieurs branches du nerf trijumeau, typiquement déclenchées par un toucher léger, le fait de manger ou de parler. Une condition modèle de douleur neuropathique, habituellement liée à une démyélinisation focale de la racine du nerf trijumeau à l’endroit où un vaisseau sanguin la comprime."
   icd:
     pain:
       - title: Douleur chronique neuropahique orofaciale
@@ -13,7 +13,7 @@ data:
         when: "Le code général de douleur neuropathique, sous lequel le groupe de travail de l’IASP classe la névralgie du trijumeau; MG30.62 est la sous-catégorie orofaciale qui y figure aussi et constitue le choix le plus précis lorsque son critère de fréquence est rempli."
     condition:
       - title: Névralgie du trijumeau
-    note: "La CIM-11 code la maladie elle-même dans le chapitre de neurologie (8B82.0, qui figure aussi sous les névralgies crâniennes ou faciales, 8A85). Dans le chapitre sur la douleur chronique, la douleur chronique neuropathique orofaciale (MG30.62) se trouve sous la céphalée ou douleur orofaciale secondaire chronique et figure comme « codé ailleurs » (Coded Elsewhere) sous la douleur neuropathique chronique (MG30.5); MG30.62 demande de coder aussi l’affection causale. La névralgie du trijumeau post-zostérienne a son propre code (1E91.5)."
+    note: "La CIM-11 code la maladie elle-même dans le chapitre de neurologie (8B82.0, qui figure aussi sous les névralgies crâniennes ou faciales, 8A85). Dans le chapitre sur la douleur chronique, la douleur chronique neuropathique orofaciale (MG30.62) se trouve sous la céphalée ou douleur orofaciale secondaire chronique et figure comme « codé ailleurs » (Coded Elsewhere) sous la douleur neuropathique chronique (MG30.5); MG30.62 demande de coder aussi la condition causale. La névralgie du trijumeau post-zostérienne a son propre code (1E91.5)."
   descriptors:
     - note: "Une douleur faciale neuropathique exemplaire. Dans la plupart des cas, la douleur est attribuée à une démyélinisation focale des fibres sensorielles trigéminales dans la partie proximale de la racine nerveuse, habituellement due à une compression par une artère ou une veine, ou à la sclérose en plaques; cela favorise la génération d’influx ectopiques et leur propagation entre axones voisins."
   prevalence:
@@ -30,7 +30,7 @@ La névralgie du trijumeau cause des crises de douleur faciale intenses, brèves
 
 ## Classification
 
-La classification de 2016, aussi adoptée par l’ICHD-3, distingue la névralgie du trijumeau classique (avec des changements morphologiques de la racine nerveuse dus à une compression vasculaire), la névralgie du trijumeau secondaire (causée par une maladie neurologique identifiable comme une tumeur ou la sclérose en plaques) et la névralgie du trijumeau idiopathique (aucune cause trouvée) [@cruccu2016; @ihs2018]. Elle gradue aussi le degré de certitude du diagnostic neuropathique, de possible à certain. La CIM-11 code la maladie 8B82.0; en tant qu’affection douloureuse chronique, elle relève de la douleur chronique neuropathique orofaciale (MG30.62), et le groupe de travail de l’IASP la classe parmi les formes les plus fréquentes de douleur neuropathique périphérique chronique [@who2026; @scholz2019; @benoliel2019].
+La classification de 2016, aussi adoptée par l’ICHD-3, distingue la névralgie du trijumeau classique (avec des changements morphologiques de la racine nerveuse dus à une compression vasculaire), la névralgie du trijumeau secondaire (causée par une maladie neurologique identifiable comme une tumeur ou la sclérose en plaques) et la névralgie du trijumeau idiopathique (aucune cause trouvée) [@cruccu2016; @ihs2018]. Elle gradue aussi le degré de certitude du diagnostic neuropathique, de possible à certain. La CIM-11 code la maladie 8B82.0; en tant que condition douloureuse chronique, elle relève de la douleur chronique neuropathique orofaciale (MG30.62), et le groupe de travail de l’IASP la classe parmi les formes les plus fréquentes de douleur neuropathique périphérique chronique [@who2026; @scholz2019; @benoliel2019].
 
 ## Mécanismes
 

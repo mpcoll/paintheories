@@ -99,6 +99,6 @@ export const CHANGES_FR = [
   },
   {
     phrase: 'Notes réécrites en six points, avec l’étymologie',
-    why: 'Prémisses convenues par le groupe de travail : la définition devrait s’appliquer à la douleur aiguë et chronique et à toutes les affections, quelle qu’en soit la physiopathologie; elle devrait s’appliquer aux êtres humains et aux animaux non humains; et la douleur devrait être définie, chaque fois que possible, du point de vue de la personne qui la vit plutôt que d’un point de vue extérieur.',
+    why: 'Prémisses convenues par le groupe de travail : la définition devrait s’appliquer à la douleur aiguë et chronique et à toutes les conditions, quelle qu’en soit la physiopathologie; elle devrait s’appliquer aux êtres humains et aux animaux non humains; et la douleur devrait être définie, chaque fois que possible, du point de vue de la personne qui la vit plutôt que d’un point de vue extérieur.',
   },
 ];

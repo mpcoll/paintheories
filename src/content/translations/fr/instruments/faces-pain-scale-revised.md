@@ -10,7 +10,7 @@ data:
     - value: Corrélation avec une échelle visuelle analogique r = 0,93 (N = 76).
       population: Enfants de 5 à 12 ans évaluant la douleur d’un perçage d’oreille
     - value: Corrélation avec une EVA r = 0,92 et avec la Coloured Analogue Scale r = 0,84 (N = 45); aucune différence significative entre les scores moyens à la FPS-R et à l’une ou l’autre des échelles analogiques.
-      population: Enfants hospitalisés de 4 à 12 ans ayant des affections douloureuses chirurgicales ou non chirurgicales
+      population: Enfants hospitalisés de 4 à 12 ans ayant des conditions douloureuses chirurgicales ou non chirurgicales
     - value: Revue systématique de 127 études portant sur les quatre échelles de visages les plus testées (FPS, FPS-R, Oucher, Wong-Baker). Les quatre étaient adéquatement soutenues par des données psychométriques; la FPS-R était recommandée pour la recherche en raison de son utilité et de ses caractéristiques psychométriques.
       population: Enfants; les données étaient rares avant l’âge de 5 ans
   availability:

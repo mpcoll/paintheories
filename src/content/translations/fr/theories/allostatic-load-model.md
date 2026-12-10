@@ -38,7 +38,7 @@ Le modèle applique à la douleur le concept de charge allostatique de McEwen. L
 
 ## Contexte historique
 
-L’idée relie deux traditions : la physiologie du stress (Selye; l’allostasie de McEwen) et l’imagerie cérébrale de la douleur chronique. Elle s’appuie aussi sur des observations plus anciennes d’une altération du fonctionnement de l’axe hypothalamo-hypophyso-surrénalien (HHS) dans la fibromyalgie et les affections apparentées, ainsi que sur des modèles psychosociaux dans lesquels le stress précipite la douleur.
+L’idée relie deux traditions : la physiologie du stress (Selye; l’allostasie de McEwen) et l’imagerie cérébrale de la douleur chronique. Elle s’appuie aussi sur des observations plus anciennes d’une altération du fonctionnement de l’axe hypothalamo-hypophyso-surrénalien (HHS) dans la fibromyalgie et les conditions apparentées, ainsi que sur des modèles psychosociaux dans lesquels le stress précipite la douleur.
 
 ## Critiques
 

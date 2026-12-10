@@ -7,7 +7,7 @@ data:
     time: Quelques minutes; test adaptatif informatisé ou formes abrégées de 4, 6 ou 8 items
     scale: Banque calibrée de 41 items; scores exprimés en scores T (moyenne de 50, écart-type de 10 dans la population de référence), un score plus élevé indiquant davantage d’interférence
   properties:
-    - value: Les items s’ajustaient bien au modèle de TRI (CFI et NNFI/TLI de 0,974 à 0,997) et étaient fortement unidimensionnels (rapport de 35 entre la première et la deuxième valeur propre). Les scores distinguaient les personnes selon le nombre d’affections chroniques, les affections invalidantes, le niveau de santé autodéclaré et l’intensité de la douleur (p < 0,0001).
+    - value: Les items s’ajustaient bien au modèle de TRI (CFI et NNFI/TLI de 0,974 à 0,997) et étaient fortement unidimensionnels (rapport de 35 entre la première et la deuxième valeur propre). Les scores distinguaient les personnes selon le nombre de conditions chroniques, les conditions invalidantes, le niveau de santé autodéclaré et l’intensité de la douleur (p < 0,0001).
       population: 14 848 personnes participantes issues d’échantillons communautaires et cliniques
     - value: Fidélité équivalente à 0,96 à 0,99 pour des scores T de 50 à 80.
       population: 14 848 personnes participantes issues d’échantillons communautaires et cliniques

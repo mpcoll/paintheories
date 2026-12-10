@@ -44,7 +44,7 @@ L’ACT est issue de l’analyse du comportement et est liée à la théorie des
 
 ## Critiques
 
-- Il n’a pas été démontré que l’ACT surpasse la TCC traditionnelle. Toutes affections confondues, son avantage sur les traitements cognitifs ou comportementaux était petit et non significatif [@ost2014], et les interventions fondées sur l’acceptation et la pleine conscience pour la douleur ne se sont pas révélées supérieures à la TCC [@veehof2016].
+- Il n’a pas été démontré que l’ACT surpasse la TCC traditionnelle. Toutes conditions confondues, son avantage sur les traitements cognitifs ou comportementaux était petit et non significatif [@ost2014], et les interventions fondées sur l’acceptation et la pleine conscience pour la douleur ne se sont pas révélées supérieures à la TCC [@veehof2016].
 - Les processus de flexibilité se recoupent entre eux et avec des constructions d’autres modèles comme la dramatisation et le sentiment d’efficacité personnelle; on ne sait donc pas clairement s’il s’agit de mécanismes distincts [@turner2016].
 - De nombreuses mesures de processus ressemblent à des mesures de résultats, par exemple des questionnaires sur l’engagement dans des activités malgré la douleur, ce qui comporte un risque de circularité dans les analyses de médiation.
 - Une grande partie des données issues d’essais provient d’études de petite taille et de faible qualité méthodologique [@hughes2017; @williams2020].

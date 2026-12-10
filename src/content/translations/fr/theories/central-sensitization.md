@@ -8,7 +8,7 @@ data:
   coreClaims:
     - Un influx nociceptif intense ou soutenu déclenche une plasticité qui augmente la réactivité des neurones nociceptifs centraux à des influx normaux ou infraliminaires.
     - Cette amplification produit de l’hyperalgésie, de l’allodynie, une extension de la douleur au-delà du site de la lésion et une sommation temporelle.
-    - Une fois installée, la sensibilisation peut persister avec peu ou pas d’influx périphérique et contribuer à de nombreuses affections douloureuses chroniques.
+    - Une fois installée, la sensibilisation peut persister avec peu ou pas d’influx périphérique et contribuer à de nombreuses conditions douloureuses chroniques.
   predictions:
     - L’hypersensibilité douloureuse devrait s’étendre au-delà de la zone lésée (hyperalgésie secondaire).
     - Le blocage de mécanismes centraux (p. ex. les récepteurs NMDA) devrait réduire l’hypersensibilité.
@@ -39,7 +39,7 @@ Woolf a montré chez le rat que l’excitabilité accrue du réflexe de flexion 
 
 ## Héritage
 
-La sensibilisation centrale est un concept central dans le passage d’une vision de la douleur chronique comme symptôme d’une lésion tissulaire à sa vision comme état du système nerveux. On a proposé qu’elle contribue à un large éventail d’affections douloureuses chroniques, dont la fibromyalgie, l’arthrose, les troubles temporomandibulaires et les céphalées [@woolf2011].
+La sensibilisation centrale est un concept central dans le passage d’une vision de la douleur chronique comme symptôme d’une lésion tissulaire à sa vision comme état du système nerveux. On a proposé qu’elle contribue à un large éventail de conditions douloureuses chroniques, dont la fibromyalgie, l’arthrose, les troubles temporomandibulaires et les céphalées [@woolf2011].
 
 ## Notes pédagogiques
 

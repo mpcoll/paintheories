@@ -33,7 +33,7 @@ data:
 
 ## Survol
 
-Kucyi et Davis ont proposé que la douleur se comprend le mieux par la dynamique d’un « connectome de la douleur » : un ensemble de grands réseaux cérébraux dont les interactions changent d’un instant à l’autre [@kucyi2015]. Le système nociceptif ascendant et sensorimoteur signale les influx nocifs. Le réseau de la saillance (insula antérieure, cortex cingulaire moyen) oriente l’attention vers eux. Le RMD soutient la pensée dirigée vers l’intérieur et le vagabondage de l’esprit. Le système de modulation descendante (cortex préfrontal, substance grise périaqueducale, moelle allongée rostroventromédiane) ajuste la transmission nociceptive. La douleur, à tout moment, reflète la façon dont ces systèmes communiquent.
+Kucyi et Davis ont proposé que la douleur se comprend le mieux par la dynamique d’un « connectome de la douleur » : un ensemble de grands réseaux cérébraux dont les interactions changent d’un instant à l’autre [@kucyi2015]. Le système nociceptif ascendant et sensorimoteur signale les influx nocifs. Le réseau de la saillance (insula antérieure, cortex cingulaire moyen) oriente l’attention vers eux. Le RMD soutient la pensée dirigée vers l’intérieur et le vagabondage de l’esprit. Le système de modulation descendante (cortex préfrontal, substance grise périaqueducale, bulbe rostral ventromédian) ajuste la transmission nociceptive. La douleur, à tout moment, reflète la façon dont ces systèmes communiquent.
 
 Une idée centrale est que l’attention portée à la douleur est intrinsèquement variable. Les personnes diffèrent quant à l’attention qu’elles portent spontanément à la douleur, et l’attention s’éloigne de la douleur même sans distraction. Ce vagabondage de l’esprit s’accompagne de changements de l’activité du RMD et du couplage entre le RMD et la substance grise périaqueducale [@kucyi2013]. Le modèle met l’accent sur la connectivité variable dans le temps et sur les oscillations à de multiples échelles temporelles, du neurone isolé aux réseaux, comme code neuronal de la douleur [@kucyi2016].
 
@@ -45,7 +45,7 @@ Le modèle est issu des neurosciences de l’état de repos et des réseaux de l
 
 - Les étiquettes de réseaux comme « mode par défaut » et « saillance » sont larges, et différentes études les définissent différemment, ce qui rend les résultats difficiles à comparer.
 - Les mesures de connectivité fonctionnelle dynamique sont sensibles aux mouvements de la tête, au bruit physiologique et aux choix d’analyse, et leur fiabilité reste à établir.
-- La plupart des études auprès de patientes et patients sont petites, transversales et propres à une affection. Des travaux multicentriques plus vastes trouvent une exactitude de classification modeste et des changements de réseaux qui ne correspondent pas toujours au tableau centré sur le RMD [@mano2018].
+- La plupart des études auprès de patientes et patients sont petites, transversales et propres à une condition. Des travaux multicentriques plus vastes trouvent une exactitude de classification modeste et des changements de réseaux qui ne correspondent pas toujours au tableau centré sur le RMD [@mano2018].
 - Le modèle décrit quels réseaux sont en jeu plus qu’il n’explique comment leur interaction produit la douleur, ce qui limite les prédictions précises.
 
 ## Héritage

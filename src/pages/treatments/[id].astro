@@ -43,7 +43,7 @@ const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.dra
 const nGroups = new Set(d.evidence.map((e) => e.group)).size;
 const evCount = T(
   `${d.evidence.length} record${d.evidence.length === 1 ? '' : 's'} in ${nGroups} condition group${nGroups === 1 ? '' : 's'}`,
-  `${d.evidence.length} fiche${d.evidence.length > 1 ? 's' : ''} dans ${nGroups} groupe${nGroups > 1 ? 's' : ''} d’affections`,
+  `${d.evidence.length} fiche${d.evidence.length > 1 ? 's' : ''} dans ${nGroups} groupe${nGroups > 1 ? 's' : ''} de conditions`,
 );
 ---
 

@@ -139,7 +139,7 @@ const verdict = (c: (typeof cases)[number], pid: string) => c.data.verdicts.find
             {mechanisms.map((m) => <li><a href={url(`mechanisms/${m.id}/`)}>{m.data.title}</a> <span class="muted">{T('mechanism', 'mécanisme')}</span></li>)}
             {paradigms.map((p) => <li><a href={url(`assessment/paradigms/#p-${p.id}`)}>{p.data.name}</a> <span class="muted">{T('paradigm', 'paradigme')}</span></li>)}
             {instruments.map((i) => <li><a href={instrumentUrl(i.id)}>{i.data.title}</a> <span class="muted">{T('measure', 'mesure')}</span></li>)}
-            {conditions.map((c) => <li><a href={url(`conditions/${c.id}/`)}>{c.data.title}</a> <span class="muted">{T('condition', 'affection')}</span></li>)}
+            {conditions.map((c) => <li><a href={url(`conditions/${c.id}/`)}>{c.data.title}</a> <span class="muted">{T('condition', 'condition')}</span></li>)}
             {d.pages.map((p) => <li><a href={url(p.path)}>{p.label}</a></li>)}
           </ul>
         </section>

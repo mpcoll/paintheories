@@ -71,7 +71,7 @@ const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.dra
     <div class="tags">
       <DomainBadge domain={d.domain} />
       <span class="tag">{K(d.kind).label}</span>
-      <span class="tag" title={ST(d.status).description}>{T('Status:', 'Statut :')} {ST(d.status).label}</span>
+      <span class="tag" title={ST(d.status).description}>{T('Status:', 'Statut :')} {FR.statusLabel(lang, d.status, d.kind)}</span>
     </div>
   </header>
   <TheoryDiagram theory={theory} />
@@ -185,7 +185,7 @@ const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.dra
       )}
       {conditions.length > 0 && (
         <section class="card">
-          <h2>{T('Conditions it addresses', 'Affections qu’elle aborde')}</h2>
+          <h2>{T('Conditions it addresses', 'Conditions qu’elle aborde')}</h2>
           <ul>{conditions.map((c) => <li><a href={url(`conditions/${c.id}/`)}>{c.data.title}</a></li>)}</ul>
         </section>
       )}

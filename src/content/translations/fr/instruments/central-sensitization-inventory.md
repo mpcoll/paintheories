@@ -23,7 +23,7 @@ data:
 
 ## Survol
 
-Mayer et ses collègues ont conçu le CSI pour quantifier des symptômes communs à un groupe d’affections que cette équipe a appelées syndromes de sensibilité centrale, et pour lesquelles la sensibilisation centrale avait été proposée comme mécanisme commun [@mayer2011]. Un score de 40 a ensuite été proposé pour repérer ces syndromes dans une population de clinique de la douleur [@neblett2013].
+Mayer et ses collègues ont conçu le CSI pour quantifier des symptômes communs à un groupe de conditions que cette équipe a appelées syndromes de sensibilité centrale, et pour lesquelles la sensibilisation centrale avait été proposée comme mécanisme commun [@mayer2011]. Un score de 40 a ensuite été proposé pour repérer ces syndromes dans une population de clinique de la douleur [@neblett2013].
 
 ## Forces et limites
 

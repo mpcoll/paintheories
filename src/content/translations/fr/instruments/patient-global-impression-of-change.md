@@ -14,7 +14,7 @@ data:
     - value: Repères provisoires, fondés sur un ancrage, pour interpréter les évaluations. « Minimally improved » correspond à une amélioration minimalement importante, « much improved » à une amélioration modérément importante et « very much improved » à une amélioration substantielle.
       population: Essais cliniques sur la douleur chronique
   immpact:
-    note: IMMPACT recommande la PGIC comme mesure de résultat essentielle de l’amélioration globale des personnes participantes avec le traitement dans les essais sur la douleur chronique.
+    note: IMMPACT recommande la PGIC comme critère de jugement essentiel de l’amélioration globale des personnes participantes avec le traitement dans les essais sur la douleur chronique.
   availability:
     note: Conditions non confirmées. IMMPACT attribue l’échelle au manuel d’évaluation ECDEU de Guy (1976), une publication du gouvernement des États-Unis; aucune page de concepteur ou de titulaire de licence n’a été trouvée, et le catalogue ePROVIDE du Mapi Research Trust était hors ligne pour maintenance lors de la vérification (27 novembre 2026).
 ---

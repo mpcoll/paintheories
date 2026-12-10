@@ -33,4 +33,4 @@ Une méta-analyse de 2015 portant sur des essais contrôlés par placebo a trouv
 
 ## En pratique
 
-NICE ne recommande plus de commencer l’acétaminophène pour la douleur chronique primaire [@nice2021], et déconseille l’acétaminophène seul pour la lombalgie [@nice2016] ainsi que son usage systématique dans l’arthrose [@nice2022]. Beaucoup de personnes en prennent encore, et les données probantes suggèrent que son bénéfice dans ces affections est au mieux petit.
+NICE ne recommande plus de commencer l’acétaminophène pour la douleur chronique primaire [@nice2021], et déconseille l’acétaminophène seul pour la lombalgie [@nice2016] ainsi que son usage systématique dans l’arthrose [@nice2022]. Beaucoup de personnes en prennent encore, et les données probantes suggèrent que son bénéfice dans ces conditions est au mieux petit.

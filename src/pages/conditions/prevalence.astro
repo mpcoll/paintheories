@@ -11,14 +11,14 @@ const T = tr(lang);
 const conditions = await getConditions();
 ---
 
-<Base title={T('How common are chronic pain conditions?', 'Quelle est la fréquence des affections douloureuses chroniques?')} description={T('Estimated prevalence of chronic pain conditions, ranked: in the general population and among people with an underlying condition, with sources and caveats.', 'Prévalence estimée des affections douloureuses chroniques, par ordre décroissant : dans la population générale et chez les personnes atteintes d’une affection sous-jacente, avec sources et réserves.')} translated={lang === 'fr'}>
+<Base title={T('How common are chronic pain conditions?', 'Quelle est la fréquence des conditions douloureuses chroniques?')} description={T('Estimated prevalence of chronic pain conditions, ranked: in the general population and among people with an underlying condition, with sources and caveats.', 'Prévalence estimée des conditions douloureuses chroniques, par ordre décroissant : dans la population générale et chez les personnes atteintes d’une condition sous-jacente, avec sources et réserves.')} translated={lang === 'fr'}>
   <header class="page-head">
     <p class="eyebrow">{t(lang, 'mod.conditions')} · {T('prevalence', 'prévalence')}</p>
     <h1>{T('How common are they?', 'Quelle est leur fréquence?')}</h1>
-    <p class="lede">{T('Estimated prevalence of each condition, ranked. Figures with different denominators are kept apart: the general population on the left, people who already have an underlying disease, injury or treatment on the right. Select a row for the condition page.', 'Prévalence estimée de chaque affection, par ordre décroissant. Les chiffres dont les dénominateurs diffèrent sont présentés séparément : la population générale à gauche, les personnes qui ont déjà une maladie, une blessure ou un traitement sous-jacents à droite. Choisissez une ligne pour ouvrir la page de l’affection.')}</p>
+    <p class="lede">{T('Estimated prevalence of each condition, ranked. Figures with different denominators are kept apart: the general population on the left, people who already have an underlying disease, injury or treatment on the right. Select a row for the condition page.', 'Prévalence estimée de chaque condition, par ordre décroissant. Les chiffres dont les dénominateurs diffèrent sont présentés séparément : la population générale à gauche, les personnes qui ont déjà une maladie, une blessure ou un traitement sous-jacents à droite. Choisissez une ligne pour ouvrir la page de la condition.')}</p>
   </header>
   <PrevalenceChart conditions={conditions} />
-  <p class="muted back"><a href={url('conditions/')}>{T('← All conditions', '← Toutes les affections')}</a></p>
+  <p class="muted back"><a href={url('conditions/')}>{T('← All conditions', '← Toutes les conditions')}</a></p>
   <style>
     .back { font-size: .9rem; }
     .back a { text-decoration: none; }

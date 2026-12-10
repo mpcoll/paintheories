@@ -29,7 +29,7 @@ data:
     - finding: Dans une cohorte indépendante de 50 personnes ayant un mal de dos subaigu suivies pendant 6 mois, les signaux d’erreur de prédiction de la récompense dans le noyau accumbens prédisaient le passage au mal de dos chronique.
     - finding: Dans deux modèles murins de douleur chronique, la baisse de la motivation nécessitait une dépression à long terme, déclenchée par les récepteurs de la galanine, des synapses excitatrices des neurones de la voie indirecte du noyau accumbens.
     - finding: Dans un essai de placebo dans le mal de dos chronique, la réponse aux comprimés placebo était prédite par l’asymétrie du volume limbique sous-cortical, l’épaisseur du cortex sensorimoteur et le couplage fonctionnel des régions préfrontales, cingulaires antérieures et de la substance grise périaqueducale, mesurés avant le traitement.
-    - finding: Chez plus de 523 000 participantes et participants de la UK Biobank, des biomarqueurs issus de l’imagerie cérébrale, du sang et de la génétique prédisaient les affections médicales associées à la douleur, mais prédisaient mal la douleur chronique autodéclarée (AUC de 0,50–0,62), sauf lorsqu’ils étaient combinés à des facteurs psychosociaux.
+    - finding: Chez plus de 523 000 participantes et participants de la UK Biobank, des biomarqueurs issus de l’imagerie cérébrale, du sang et de la génétique prédisaient les conditions médicales associées à la douleur, mais prédisaient mal la douleur chronique autodéclarée (AUC de 0,50–0,62), sauf lorsqu’ils étaient combinés à des facteurs psychosociaux.
   diagram:
     caption: "Après une lésion, la nociception sollicite des circuits corticolimbiques dont les propriétés préexistantes sont des facteurs de risque. Soit les souvenirs de douleur s’éteignent, soit un apprentissage continu les maintient renforcés, et la douleur chronique en vient à être représentée dans des circuits émotionnels et limbiques."
 ---
@@ -49,7 +49,7 @@ La théorie est issue des travaux d’imagerie cérébrale sur le mal de dos chr
 - Les principales études d’imagerie prospectives proviennent en grande partie d’un seul programme de recherche et ont utilisé des échantillons modestes. Les tailles d’effet des petites études d’association à l’échelle du cerveau entier ont tendance à être surestimées; de grandes réplications indépendantes sont donc nécessaires.
 - De vastes données populationnelles suggèrent que les marqueurs cérébraux et autres marqueurs biologiques prédisent mal à eux seuls la douleur chronique autodéclarée, et que les facteurs psychosociaux portent une grande part de l’information prédictive [@fillingim2025].
 - Le terme « apprentissage » est employé au sens large. La théorie ne précise pas toujours quel processus d’apprentissage (pavlovien, instrumental, échec de l’extinction) est altéré ni comment il serait mesuré sur le plan comportemental.
-- La plupart des données humaines proviennent du mal de dos chronique; leur généralisation à d’autres affections est donc incertaine.
+- La plupart des données humaines proviennent du mal de dos chronique; leur généralisation à d’autres conditions est donc incertaine.
 
 ## Héritage
 

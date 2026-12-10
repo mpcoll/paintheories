@@ -33,7 +33,7 @@ La lombalgie est la première cause d’années vécues avec une incapacité dan
 
 ## Classification
 
-Comme une cause précise est habituellement absente, la CIM-11 considère la plupart des lombalgies chroniques comme une **douleur musculosquelettique primaire chronique**, une affection à part entière [@treede2019; @perrot2019]. Lorsque la douleur peut être attribuée à une maladie déterminée, ce sont plutôt les codes de douleur musculosquelettique secondaire ou de douleur neuropathique qui s’appliquent. Une même personne peut donc passer d’une catégorie à l’autre à mesure que le tableau diagnostique évolue.
+Comme une cause précise est habituellement absente, la CIM-11 considère la plupart des lombalgies chroniques comme une **douleur musculosquelettique primaire chronique**, une condition à part entière [@treede2019; @perrot2019]. Lorsque la douleur peut être attribuée à une maladie déterminée, ce sont plutôt les codes de douleur musculosquelettique secondaire ou de douleur neuropathique qui s’appliquent. Une même personne peut donc passer d’une catégorie à l’autre à mesure que le tableau diagnostique évolue.
 
 ## Mécanismes
 

@@ -7,9 +7,9 @@ data:
   summary: Après un traumatisme, la douleur chronique et le trouble de stress post-traumatique (TSPT) se maintiennent et s’aggravent mutuellement par des processus cognitifs, émotionnels et comportementaux communs, comme l’attention à la menace, la sensibilité à l’anxiété, la douleur agissant comme rappel du traumatisme, l’évitement, ainsi que la dépression accompagnée d’inactivité.
   coreClaims:
     - La douleur chronique et le TSPT découlent souvent du même événement traumatique et, une fois présents tous deux, chacun maintient l’autre.
-    - Plusieurs voies les relient, notamment le biais attentionnel envers la menace, la sensibilité à l’anxiété, la douleur agissant comme rappel du traumatisme, l’adaptation par l’évitement, la dépression accompagnée d’une activité réduite, l’anxiété générale et les exigences cognitives liées à la gestion des deux affections.
-    - L’interaction fait croître les symptômes et la détresse au-delà de ce que chaque affection causerait seule.
-    - Un traitement efficace devrait donc porter sur les deux affections, et non sur l’une isolément.
+    - Plusieurs voies les relient, notamment le biais attentionnel envers la menace, la sensibilité à l’anxiété, la douleur agissant comme rappel du traumatisme, l’adaptation par l’évitement, la dépression accompagnée d’une activité réduite, l’anxiété générale et les exigences cognitives liées à la gestion des deux conditions.
+    - L’interaction fait croître les symptômes et la détresse au-delà de ce que chaque condition causerait seule.
+    - Un traitement efficace devrait donc porter sur les deux conditions, et non sur l’une isolément.
   predictions:
     - Dans les études longitudinales après un traumatisme, la douleur devrait prédire les symptômes ultérieurs de TSPT, et les symptômes de TSPT devraient prédire la douleur ultérieure (effets croisés décalés bidirectionnels).
     - Les variables situées sur les voies proposées (p. ex. la dramatisation, la peur-évitement, l’hyperactivation) devraient médier les effets croisés décalés.
@@ -33,13 +33,13 @@ data:
 
 ## Survol
 
-Sharp et Harvey ont passé en revue les théories psychologiques de la douleur chronique et du TSPT. Ils ont conclu que les deux affections, qui découlent souvent du même événement traumatique, se maintiennent mutuellement [@sharp2001]. Une fois présentes toutes deux, les caractéristiques de chacune entretiennent l’autre et l’aggravent.
+Sharp et Harvey ont passé en revue les théories psychologiques de la douleur chronique et du TSPT. Ils ont conclu que les deux conditions, qui découlent souvent du même événement traumatique, se maintiennent mutuellement [@sharp2001]. Une fois présentes toutes deux, les caractéristiques de chacune entretiennent l’autre et l’aggravent.
 
-Ils ont décrit plusieurs voies à cet égard. L’attention est biaisée envers la menace, y compris les sensations corporelles et les indices du traumatisme. La sensibilité à l’anxiété amplifie la peur de l’activation physiologique et de la douleur. La douleur agit comme rappel du traumatisme. Les deux affections reposent sur l’évitement comme style d’adaptation. La dépression et la réduction de l’activité sont communes aux deux. La gestion de deux affections impose aussi de lourdes exigences cognitives, ce qui laisse moins de ressources pour une adaptation efficace. Asmundson et ses collègues ont présenté le maintien mutuel, aux côtés du modèle de la vulnérabilité partagée, comme les deux principales explications de cette comorbidité [@asmundson2002].
+Ils ont décrit plusieurs voies à cet égard. L’attention est biaisée envers la menace, y compris les sensations corporelles et les indices du traumatisme. La sensibilité à l’anxiété amplifie la peur de l’activation physiologique et de la douleur. La douleur agit comme rappel du traumatisme. Les deux conditions reposent sur l’évitement comme style d’adaptation. La dépression et la réduction de l’activité sont communes aux deux. La gestion de deux conditions impose aussi de lourdes exigences cognitives, ce qui laisse moins de ressources pour une adaptation efficace. Asmundson et ses collègues ont présenté le maintien mutuel, aux côtés du modèle de la vulnérabilité partagée, comme les deux principales explications de cette comorbidité [@asmundson2002].
 
 ## Contexte historique
 
-Le modèle est issu de la recherche cognitivo-comportementale sur le traumatisme, à une époque où le TSPT et la douleur chronique étaient étudiés par des communautés de recherche et cliniques distinctes. Il s’appuyait sur les modèles cognitifs du TSPT et sur les modèles de la peur-évitement et cognitivo-comportementaux de la douleur chronique, et soutenait que ce chevauchement était sous-reconnu en clinique [@sharp2001]. Des traitements intégrés combinant la thérapie du traitement cognitif pour le TSPT et la thérapie cognitivo-comportementale pour la douleur ont ensuite été mis au point pour les personnes atteintes des deux affections [@otis2009].
+Le modèle est issu de la recherche cognitivo-comportementale sur le traumatisme, à une époque où le TSPT et la douleur chronique étaient étudiés par des communautés de recherche et cliniques distinctes. Il s’appuyait sur les modèles cognitifs du TSPT et sur les modèles de la peur-évitement et cognitivo-comportementaux de la douleur chronique, et soutenait que ce chevauchement était sous-reconnu en clinique [@sharp2001]. Des traitements intégrés combinant la thérapie du traitement cognitif pour le TSPT et la thérapie cognitivo-comportementale pour la douleur ont ensuite été mis au point pour les personnes atteintes des deux conditions [@otis2009].
 
 ## Critiques
 

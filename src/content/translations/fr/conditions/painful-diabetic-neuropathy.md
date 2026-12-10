@@ -10,9 +10,9 @@ data:
       - title: Douleur neuropathique périphérique chronique
     condition:
       - title: Polyneuropathie diabétique
-    note: "La douleur est codée comme une douleur neuropathique périphérique chronique, et la CIM-11 demande que l’affection causale soit aussi codée; 8C03.0 exige à son tour un code supplémentaire pour le type de diabète. Le groupe de travail de l’IASP classe la polyneuropathie douloureuse parmi les principales formes de douleur neuropathique périphérique chronique."
+    note: "La douleur est codée comme une douleur neuropathique périphérique chronique, et la CIM-11 demande que la condition causale soit aussi codée; 8C03.0 exige à son tour un code supplémentaire pour le type de diabète. Le groupe de travail de l’IASP classe la polyneuropathie douloureuse parmi les principales formes de douleur neuropathique périphérique chronique."
   descriptors:
-    - note: "La douleur provient d’une maladie du système nerveux somatosensoriel périphérique (une polyneuropathie longueur-dépendante); la polyneuropathie douloureuse est l’une des affections inscrites sous la douleur neuropathique périphérique chronique."
+    - note: "La douleur provient d’une maladie du système nerveux somatosensoriel périphérique (une polyneuropathie longueur-dépendante); la polyneuropathie douloureuse est l’une des conditions inscrites sous la douleur neuropathique périphérique chronique."
   prevalence:
     value: "21 % avaient une neuropathie diabétique douloureuse; 34 % avaient des symptômes neuropathiques douloureux"
     population: "15 692 personnes diabétiques recevant des soins communautaires dans le nord-ouest de l’Angleterre"

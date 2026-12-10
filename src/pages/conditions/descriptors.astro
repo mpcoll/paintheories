@@ -52,10 +52,10 @@ const flows = {
     note: T('Simplified from the published criteria, which apply to pain affecting the musculoskeletal system; see the original paper for exact wording. Nociplastic pain can coexist with nociceptive or neuropathic pain.', 'Version simplifiée des critères publiés, qui s’appliquent à la douleur touchant l’appareil musculosquelettique; consulter l’article original pour la formulation exacte. La douleur nociplastique peut coexister avec une douleur nociceptive ou neuropathique.'),
   },
 };
-const toc = [['three', T('Three descriptors', 'Trois descripteurs')], ['grading', T('Grading', 'Gradation')], ['mixed', T('Mixed pain', 'Douleur mixte')], ['matrix', T('Conditions', 'Affections')], ['debate', T('Debates', 'Débats')]];
+const toc = [['three', T('Three descriptors', 'Trois descripteurs')], ['grading', T('Grading', 'Gradation')], ['mixed', T('Mixed pain', 'Douleur mixte')], ['matrix', T('Conditions', 'Conditions')], ['debate', T('Debates', 'Débats')]];
 ---
 
-<Base title={T('Nociceptive, neuropathic, nociplastic', 'Nociceptive, neuropathique, nociplastique')} description={T('The IASP mechanistic descriptors of pain: definitions, the grading systems for neuropathic and nociplastic pain, mixed pain, how common conditions map onto them, and open debates.', 'Les descripteurs mécanistiques de la douleur de l’IASP : définitions, systèmes de gradation de la douleur neuropathique et nociplastique, douleur mixte, correspondance avec les affections courantes et débats en cours.')} translated={lang === 'fr'}>
+<Base title={T('Nociceptive, neuropathic, nociplastic', 'Nociceptive, neuropathique, nociplastique')} description={T('The IASP mechanistic descriptors of pain: definitions, the grading systems for neuropathic and nociplastic pain, mixed pain, how common conditions map onto them, and open debates.', 'Les descripteurs mécanistiques de la douleur de l’IASP : définitions, systèmes de gradation de la douleur neuropathique et nociplastique, douleur mixte, correspondance avec les conditions courantes et débats en cours.')} translated={lang === 'fr'}>
   <header class="page-head">
     <p class="eyebrow">{ui(lang, 'mod.conditions')} · {T('mechanisms', 'mécanismes')}</p>
     <h1>{T('Nociceptive, neuropathic, nociplastic', 'Nociceptive, neuropathique, nociplastique')}</h1>
@@ -117,16 +117,16 @@ const toc = [['three', T('Three descriptors', 'Trois descripteurs')], ['grading'
   <section id="mixed" class="prose">
     <h2>{T('Mixed pain', 'Douleur mixte')}</h2>
     {lang === 'fr'
-      ? <p>De nombreuses affections courantes, comme la lombalgie chronique, la douleur cancéreuse et l’arthrose, ne correspondent pas nettement à un seul descripteur (<Fragment set:html={A('freynhagen2019')} />). En 2026, un consensus international a défini la <strong>douleur mixte</strong> comme une douleur associée à une lésion, à une maladie ou à un trouble qui entraîne un chevauchement d’au moins deux descripteurs mécanistiques (<Fragment set:html={A('freynhagen2026')} />). Cette définition a suscité des commentaires publiés (<Fragment set:html={A('attal2026')} />). Sur ce site, {mixed.length} des {conditions.length} affections ont au moins deux descripteurs jugés déterminants ou fréquents.</p>
+      ? <p>De nombreuses conditions courantes, comme la lombalgie chronique, la douleur cancéreuse et l’arthrose, ne correspondent pas nettement à un seul descripteur (<Fragment set:html={A('freynhagen2019')} />). En 2026, un consensus international a défini la <strong>douleur mixte</strong> comme une douleur associée à une lésion, à une maladie ou à un trouble qui entraîne un chevauchement d’au moins deux descripteurs mécanistiques (<Fragment set:html={A('freynhagen2026')} />). Cette définition a suscité des commentaires publiés (<Fragment set:html={A('attal2026')} />). Sur ce site, {mixed.length} des {conditions.length} conditions ont au moins deux descripteurs jugés déterminants ou fréquents.</p>
       : <p>Many common conditions, such as chronic low back pain, cancer pain and osteoarthritis, do not fit neatly into one descriptor (<Fragment set:html={A('freynhagen2019')} />). A 2026 international consensus defined <strong>mixed pain</strong> as pain associated with a lesion, disease or disorder that results in an overlap of at least two mechanistic descriptors (<Fragment set:html={A('freynhagen2026')} />). The definition has prompted published commentary (<Fragment set:html={A('attal2026')} />). On this site, {mixed.length} of {conditions.length} conditions have at least two descriptors marked as defining or common.</p>}
   </section>
 
   <section id="matrix">
-    <h2>{T('How the conditions map', 'Correspondance avec les affections')}</h2>
-    <p class="muted intro">{T('Each condition\'s descriptors, with the ICD-11 category beside them. Note that chronic primary pain and nociplastic pain overlap but are not the same thing.', 'Les descripteurs de chaque affection, avec la catégorie de la CIM-11 à côté. Notez que la douleur chronique primaire et la douleur nociplastique se chevauchent, mais ne sont pas la même chose.')}</p>
+    <h2>{T('How the conditions map', 'Correspondance avec les conditions')}</h2>
+    <p class="muted intro">{T('Each condition\'s descriptors, with the ICD-11 category beside them. Note that chronic primary pain and nociplastic pain overlap but are not the same thing.', 'Les descripteurs de chaque condition, avec la catégorie de la CIM-11 à côté. Notez que la douleur chronique primaire et la douleur nociplastique se chevauchent, mais ne sont pas la même chose.')}</p>
     <div class="mx-wrap">
       <table class="mx">
-        <thead><tr><th scope="col">{T('Condition', 'Affection')}</th>{DESC_ORDER.map((t) => <th scope="col" class={`desc-${t}`}><span class="dsw" aria-hidden="true"></span>{D(t).label}</th>)}<th scope="col">{T('ICD-11', 'CIM-11')}</th></tr></thead>
+        <thead><tr><th scope="col">{T('Condition', 'Condition')}</th>{DESC_ORDER.map((t) => <th scope="col" class={`desc-${t}`}><span class="dsw" aria-hidden="true"></span>{D(t).label}</th>)}<th scope="col">{T('ICD-11', 'CIM-11')}</th></tr></thead>
         <tbody>
           {profiles.map(({ c, p }) => (
             <tr>
@@ -139,7 +139,7 @@ const toc = [['three', T('Three descriptors', 'Trois descripteurs')], ['grading'
       </table>
     </div>
     {lang === 'fr'
-      ? <p class="muted foot">Rôles : <strong>déterminant</strong>, l’affection est définie par ce mécanisme ou l’implique presque toujours; <strong>fréquent</strong>, il intervient chez de nombreuses personnes atteintes, voire la plupart; <strong>dans un sous-groupe</strong>, chez certaines personnes ou rôle débattu. <a href={url('conditions/crosswalk/')}>Voir les trois angles côte à côte →</a></p>
+      ? <p class="muted foot">Rôles : <strong>déterminant</strong>, la condition est définie par ce mécanisme ou l’implique presque toujours; <strong>fréquent</strong>, il intervient chez de nombreuses personnes atteintes, voire la plupart; <strong>dans un sous-groupe</strong>, chez certaines personnes ou rôle débattu. <a href={url('conditions/crosswalk/')}>Voir les trois angles côte à côte →</a></p>
       : <p class="muted foot">Roles: <strong>defining</strong>, the condition is defined by or almost always involves the mechanism; <strong>common</strong>, it contributes in many or most patients; <strong>in a subset</strong>, in some patients or debated. <a href={url('conditions/crosswalk/')}>See all three lenses side by side →</a></p>}
   </section>
 

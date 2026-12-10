@@ -10,7 +10,7 @@ data:
     - prediction: "Une inhibition descendante altérée (p. ex. une modulation conditionnée de la douleur réduite) devrait prédire la gravité et la réponse aux médicaments qui renforcent l’inhibition."
     - prediction: "Le construit est neutre quant au mécanisme; il prédit donc une hétérogénéité — des sous-groupes distincts ayant des mécanismes dominants différents — plutôt qu’un mécanisme unique commun."
   test:
-    design: "Dans la fibromyalgie et les affections apparentées, stratifier les patientes et patients selon la pathologie des petites fibres et les marqueurs immunitaires, puis comparer à l’insu un blocage périphérique à une intervention simulée, à l’aide de tests sensoriels quantitatifs à distance et de la modulation conditionnée de la douleur, et répliquer de façon indépendante et à l’insu les expériences de transfert d’IgG."
+    design: "Dans la fibromyalgie et les conditions apparentées, stratifier les patientes et patients selon la pathologie des petites fibres et les marqueurs immunitaires, puis comparer à l’insu un blocage périphérique à une intervention simulée, à l’aide de tests sensoriels quantitatifs à distance et de la modulation conditionnée de la douleur, et répliquer de façon indépendante et à l’insu les expériences de transfert d’IgG."
     decisive: "Si le blocage périphérique normalise l’hypersensibilité à distance, la sensibilisation centrale est entretenue à partir de la périphérie plutôt qu’autoentretenue. Des effets propres à certains sous-groupes appuieraient une classification hétérogène fondée sur les mécanismes."
 ---
 

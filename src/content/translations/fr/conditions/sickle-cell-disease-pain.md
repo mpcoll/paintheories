@@ -14,7 +14,7 @@ data:
     condition:
       - title: Drépanocytose sans crise
       - title: Drépanocytose avec crise
-    note: "La CIM-11 n’offre pas de correspondance nette. Les crises vaso-occlusives aiguës sont codées avec la maladie (3A51.2), et non comme une douleur chronique, et aucune catégorie MG30 ne mentionne la drépanocytose. Les catégories secondaires exigent un mécanisme hautement probable, ce qui convient aux dommages osseux (MG30.31), mais non à la douleur sans source évidente qu’ont la plupart des personnes ayant une douleur chronique. MG30.41 (mécanismes vasculaires, que la CIM-11 étend aux affections vasculaires causant une douleur ailleurs) pourrait se défendre pour la vaso-occlusion, mais n’est pas nommé à cet égard. Les formes hétérozygotes composites comme l’hémoglobinose SC ont leurs propres codes (3A51.3, 3A51.4)."
+    note: "La CIM-11 n’offre pas de correspondance nette. Les crises vaso-occlusives aiguës sont codées avec la maladie (3A51.2), et non comme une douleur chronique, et aucune catégorie MG30 ne mentionne la drépanocytose. Les catégories secondaires exigent un mécanisme hautement probable, ce qui convient aux dommages osseux (MG30.31), mais non à la douleur sans source évidente qu’ont la plupart des personnes ayant une douleur chronique. MG30.41 (mécanismes vasculaires, que la CIM-11 étend aux conditions vasculaires causant une douleur ailleurs) pourrait se défendre pour la vaso-occlusion, mais n’est pas nommé à cet égard. Les formes hétérozygotes composites comme l’hémoglobinose SC ont leurs propres codes (3A51.3, 3A51.4)."
   descriptors:
     - note: "L’occlusion microvasculaire provoque des lésions d’ischémie-reperfusion, une inflammation, un stress oxydatif et un dysfonctionnement endothélial; les infarctus osseux, la nécrose avasculaire et les ulcères de jambe sont des sources tissulaires de douleur chronique."
     - note: "Selon le questionnaire de dépistage painDETECT, 37 % de 56 jeunes patientes et patients présentaient des signes de douleur neuropathique, proportion qui augmentait avec l’âge; environ 30 % des adultes obtiennent un résultat positif aux questionnaires de dépistage de la douleur neuropathique."
@@ -24,7 +24,7 @@ data:
     population: "Adultes (16 ans et plus) atteints de drépanocytose tenant un journal quotidien de la douleur pendant un maximum de 6 mois, Virginie, États-Unis (232 patientes et patients)"
   criteria:
     name: Critères diagnostiques AAPT de la douleur chronique de la drépanocytose (2017)
-    summary: "Une seule affection, la douleur chronique de la drépanocytose, définie chez les personnes ayant une drépanocytose confirmée par une douleur continue la plupart des jours au cours des 6 derniers mois, dans une ou plusieurs régions, avec trois modificateurs qui consignent des caractéristiques cliniques, par exemple si des complications de la maladie (comme une nécrose avasculaire ou des ulcères de jambe) contribuent à la douleur."
+    summary: "Une seule condition, la douleur chronique de la drépanocytose, définie chez les personnes ayant une drépanocytose confirmée par une douleur continue la plupart des jours au cours des 6 derniers mois, dans une ou plusieurs régions, avec trois modificateurs qui consignent des caractéristiques cliniques, par exemple si des complications de la maladie (comme une nécrose avasculaire ou des ulcères de jambe) contribuent à la douleur."
 ---
 
 ## Survol
@@ -33,7 +33,7 @@ La drépanocytose est un groupe de troubles héréditaires causés par des mutat
 
 ## Classification
 
-La taxonomie AAPT définit une seule affection, la douleur chronique de la drépanocytose, avec des modificateurs pour ses caractéristiques cliniques [@dampier2017]. La CIM-11 ne lui réserve pas de place précise : la douleur due à des dommages osseux comme la nécrose avasculaire correspond à la douleur musculosquelettique secondaire chronique, mais la plupart des personnes ayant une douleur chronique n’ont aucune source anatomique évidente [@brandow2017], et la question de savoir si les codes de douleur chronique primaire devraient être utilisés en plus de la maladie n’est pas abordée. Nous la plaçons dans la famille de la douleur généralisée parce que la douleur chronique de la drépanocytose touche souvent plusieurs sites [@brandow2017].
+La taxonomie AAPT définit une seule condition, la douleur chronique de la drépanocytose, avec des modificateurs pour ses caractéristiques cliniques [@dampier2017]. La CIM-11 ne lui réserve pas de place précise : la douleur due à des dommages osseux comme la nécrose avasculaire correspond à la douleur musculosquelettique secondaire chronique, mais la plupart des personnes ayant une douleur chronique n’ont aucune source anatomique évidente [@brandow2017], et la question de savoir si les codes de douleur chronique primaire devraient être utilisés en plus de la maladie n’est pas abordée. Nous la plaçons dans la famille de la douleur généralisée parce que la douleur chronique de la drépanocytose touche souvent plusieurs sites [@brandow2017].
 
 ## Mécanismes
 

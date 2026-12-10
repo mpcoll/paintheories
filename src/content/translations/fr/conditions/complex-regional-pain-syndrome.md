@@ -23,7 +23,7 @@ data:
 
 ## Survol
 
-Le syndrome douloureux régional complexe (SDRC) est une affection douloureuse, touchant habituellement un seul membre, qui apparaît après une blessure ou parfois sans blessure [@demos2007; @birklein2018]. En plus d’une douleur intense, il comporte des signes sensoriels, vasomoteurs, sudoraux, d’enflure, moteurs et trophiques anormaux, et il peut être déclenché par une blessure mineure [@marinus2011; @mangnus2023]. Dans une étude populationnelle néerlandaise, l’incidence était d’environ 26 pour 100 000 années-personnes; les femmes, surtout après la ménopause, étaient les plus souvent touchées, le bras plus souvent que la jambe, et une fracture était le déclencheur le plus fréquent (44 %) [@demos2007].
+Le syndrome douloureux régional complexe (SDRC) est une condition douloureuse, touchant habituellement un seul membre, qui apparaît après une blessure ou parfois sans blessure [@demos2007; @birklein2018]. En plus d’une douleur intense, il comporte des signes sensoriels, vasomoteurs, sudoraux, d’enflure, moteurs et trophiques anormaux, et il peut être déclenché par une blessure mineure [@marinus2011; @mangnus2023]. Dans une étude populationnelle néerlandaise, l’incidence était d’environ 26 pour 100 000 années-personnes; les femmes, surtout après la ménopause, étaient les plus souvent touchées, le bras plus souvent que la jambe, et une fracture était le déclencheur le plus fréquent (44 %) [@demos2007].
 
 ## Classification
 
@@ -35,5 +35,5 @@ Le SDRC est considéré comme multifactoriel : une inflammation anormale, un dys
 
 ## Questions ouvertes
 
-- Le SDRC de type I est-il une lésion nerveuse minime (et donc neuropathique), une affection nociplastique ou un mélange qui change avec le temps [@oaklander2006; @mangnus2023]?
+- Le SDRC de type I est-il une lésion nerveuse minime (et donc neuropathique), une condition nociplastique ou un mélange qui change avec le temps [@oaklander2006; @mangnus2023]?
 - Aucun biomarqueur unique n’a été trouvé; on étudie si un ensemble de marqueurs peut appuyer le diagnostic et prédire l’évolution [@birklein2018].

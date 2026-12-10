@@ -12,7 +12,7 @@ data:
       - title: Arthrose du genou
       - title: Arthrose de la hanche
       - title: Arthrose du poignet ou de la main
-    note: "Le code de douleur est utilisé avec le code d’arthrose propre au site (« code also the causing condition » : coder aussi l’affection causale). La CIM-11 exige que le changement structurel soit déduit de l’examen ou de l’imagerie, avec une enflure ou une allodynie au niveau de l’articulation."
+    note: "Le code de douleur est utilisé avec le code d’arthrose propre au site (« code also the causing condition » : coder aussi la condition causale). La CIM-11 exige que le changement structurel soit déduit de l’examen ou de l’imagerie, avec une enflure ou une allodynie au niveau de l’articulation."
   descriptors:
     - note: "Classée comme une douleur musculosquelettique secondaire découlant d’une nociception persistante dans l’articulation et ses structures."
     - note: "Une revue systématique a conclu que, bien que des mécanismes périphériques soient en cause, l’hypersensibilité du système nerveux central joue un rôle important dans un sous-groupe de personnes ayant une douleur arthrosique."

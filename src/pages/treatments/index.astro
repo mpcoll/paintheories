@@ -27,7 +27,7 @@ const groupsPresent = GROUP_ORDER.filter((g) => treatments.some((t) => t.data.ev
 const evAttr = (t: Treatment) => Object.fromEntries(groupsPresent.map((g) => { const e = bestEvidence(t, g); return [`data-g-${g}`, e ? `${e.size}|${e.certainty}` : '']; }));
 ---
 
-<Base title={T('Pain treatments', 'Traitements de la douleur')} description={T('Treatments for pain (medicines, psychological, physical, interventional and other approaches) with where they act, the evidence by condition, and what guidelines recommend.', 'Traitements de la douleur (médicaments, approches psychologiques, physiques, interventionnelles et autres) : où ils agissent, les données probantes selon l’affection et ce que recommandent les lignes directrices.')} translated={lang === 'fr'}>
+<Base title={T('Pain treatments', 'Traitements de la douleur')} description={T('Treatments for pain (medicines, psychological, physical, interventional and other approaches) with where they act, the evidence by condition, and what guidelines recommend.', 'Traitements de la douleur (médicaments, approches psychologiques, physiques, interventionnelles et autres) : où ils agissent, les données probantes selon la condition et ce que recommandent les lignes directrices.')} translated={lang === 'fr'}>
   <header class="page-head">
     <p class="eyebrow">{ui(lang, 'mod.treatments')}</p>
     <h1>{T('Treatments for pain', 'Traitements de la douleur')}</h1>
@@ -44,7 +44,7 @@ const evAttr = (t: Treatment) => Object.fromEntries(groupsPresent.map((g) => { c
       <h2>{T('All treatments', 'Tous les traitements')}</h2>
       <label class="tl-pick">{T('Show evidence for', 'Afficher les données probantes pour')}
         <select id="tl-g">
-          <option value="">{T('choose a condition group', 'choisir un groupe d’affections')}</option>
+          <option value="">{T('choose a condition group', 'choisir un groupe de conditions')}</option>
           {groupsPresent.map((g) => <option value={g}>{G(g).label}</option>)}
         </select>
       </label>

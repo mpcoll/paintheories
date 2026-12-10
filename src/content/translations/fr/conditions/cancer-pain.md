@@ -11,7 +11,7 @@ data:
         when: La douleur est causée par la tumeur primitive ou par des métastases.
       - title: Douleur chronique posttraitement du cancer
         when: "La douleur est causée par le traitement du cancer, par exemple une polyneuropathie induite par la chimiothérapie ou une douleur après radiothérapie."
-    note: "La CIM-11 demande de coder aussi l’affection causale (le cancer). La douleur due à une maladie concomitante est codée séparément; si la cause est imprécise, on envisage plutôt les codes de douleur chronique primaire."
+    note: "La CIM-11 demande de coder aussi la condition causale (le cancer). La douleur due à une maladie concomitante est codée séparément; si la cause est imprécise, on envisage plutôt les codes de douleur chronique primaire."
   descriptors:
     - note: "La croissance tumorale dans l’os, les tissus mous et les viscères active les nocicepteurs; la plupart des douleurs cancéreuses ne sont pas principalement neuropathiques."
     - note: "Une revue systématique a estimé la présence d’une douleur neuropathique chez environ 19 % des personnes ayant une douleur cancéreuse, proportion qui atteint 39 % lorsqu’on inclut la douleur mixte; la douleur neuropathique était plus souvent causée par le traitement."

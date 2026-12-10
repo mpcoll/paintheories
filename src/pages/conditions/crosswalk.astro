@@ -59,18 +59,18 @@ const uniq = (key: string, f: (s: Strand) => string) => new Set(strands.filter((
 const cell = (cat: string, t: string) => conditions.filter((c) => descriptorsUnder(c, cat as any).includes(t as any));
 ---
 
-<Base title={T('Crosswalk: three ways to classify pain', 'Correspondances : trois façons de classer la douleur')} description={T('How traditional pain families, ICD-11 chronic pain categories and the IASP mechanistic descriptors line up across chronic pain conditions.', 'Comment les familles traditionnelles de la douleur, les catégories de douleur chronique de la CIM-11 et les descripteurs mécanistiques de l’IASP se recoupent dans les affections douloureuses chroniques.')} translated={lang === 'fr'}>
+<Base title={T('Crosswalk: three ways to classify pain', 'Correspondances : trois façons de classer la douleur')} description={T('How traditional pain families, ICD-11 chronic pain categories and the IASP mechanistic descriptors line up across chronic pain conditions.', 'Comment les familles traditionnelles de la douleur, les catégories de douleur chronique de la CIM-11 et les descripteurs mécanistiques de l’IASP se recoupent dans les conditions douloureuses chroniques.')} translated={lang === 'fr'}>
   <header class="page-head">
     <p class="eyebrow">{ui(lang, 'mod.conditions')} · {T('crosswalk', 'correspondances')}</p>
     <h1>{T('Three ways to classify the same pain', 'Trois façons de classer la même douleur')}</h1>
-    <p class="lede">{T('Each strand is one condition, followed from its traditional family to the ICD-11 category it can be coded under and on to each mechanistic descriptor that applies. Where strands fan out, the systems disagree about what belongs together.', 'Chaque brin représente une affection, suivie de sa famille traditionnelle jusqu’à la catégorie de la CIM-11 sous laquelle elle peut être codée, puis jusqu’à chaque descripteur mécanistique qui s’applique. Là où les brins se dispersent, les systèmes ne s’entendent pas sur ce qui va ensemble.')}</p>
+    <p class="lede">{T('Each strand is one condition, followed from its traditional family to the ICD-11 category it can be coded under and on to each mechanistic descriptor that applies. Where strands fan out, the systems disagree about what belongs together.', 'Chaque brin représente une condition, suivie de sa famille traditionnelle jusqu’à la catégorie de la CIM-11 sous laquelle elle peut être codée, puis jusqu’à chaque descripteur mécanistique qui s’applique. Là où les brins se dispersent, les systèmes ne s’entendent pas sur ce qui va ensemble.')}</p>
   </header>
 
   <div class="card cw" id="cw">
     <div class="cw-tools" data-pagefind-ignore>
-      <label>{T('Highlight a condition', 'Mettre en évidence une affection')}
+      <label>{T('Highlight a condition', 'Mettre en évidence une condition')}
         <select id="cw-pick">
-          <option value="">{T('All conditions', 'Toutes les affections')}</option>
+          <option value="">{T('All conditions', 'Toutes les conditions')}</option>
           {conditions.map((c) => <option value={c.id}>{c.data.title}</option>)}
         </select>
       </label>
@@ -80,7 +80,7 @@ const cell = (cat: string, t: string) => conditions.filter((c) => descriptorsUnd
     </div>
     <div class="cw-scroll">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="cw-t">
-        <title id="cw-t">{T('Alluvial diagram linking traditional families, ICD-11 chronic pain categories and IASP descriptors for each condition. The same information is in the table below.', 'Diagramme alluvial reliant, pour chaque affection, les familles traditionnelles, les catégories de douleur chronique de la CIM-11 et les descripteurs de l’IASP. Le tableau ci-dessous présente la même information.')}</title>
+        <title id="cw-t">{T('Alluvial diagram linking traditional families, ICD-11 chronic pain categories and IASP descriptors for each condition. The same information is in the table below.', 'Diagramme alluvial reliant, pour chaque condition, les familles traditionnelles, les catégories de douleur chronique de la CIM-11 et les descripteurs de l’IASP. Le tableau ci-dessous présente la même information.')}</title>
         <text class="colh" x={X[0]} y="20" text-anchor="end">{T('Traditional family', 'Famille traditionnelle')}</text>
         <text class="colh" x={X[1]} y="20" text-anchor="middle">{T('ICD-11 category', 'Catégorie de la CIM-11')}</text>
         <text class="colh" x={X[2]} y="20" text-anchor="start">{T('IASP descriptor', 'Descripteur de l’IASP')}</text>
@@ -116,12 +116,12 @@ const cell = (cat: string, t: string) => conditions.filter((c) => descriptorsUnd
         ))}
       </svg>
     </div>
-    <p class="cw-foot">{T('A condition with two possible ICD-11 codes or several descriptors contributes one strand per combination (where a code applies only to one mechanism, such as radicular pain coded as neuropathic, only that strand is drawn). Strand colour shows the descriptor; line style shows its role. Primary-pain category boxes are dark. Numbers count conditions.', 'Une affection qui a deux codes possibles dans la CIM-11 ou plusieurs descripteurs donne un brin par combinaison (lorsqu’un code ne s’applique qu’à un mécanisme, comme la douleur radiculaire codée comme neuropathique, seul ce brin est tracé). La couleur du brin indique le descripteur; le style de trait indique son rôle. Les cases des catégories de douleur primaire sont foncées. Les nombres comptent les affections.')}</p>
+    <p class="cw-foot">{T('A condition with two possible ICD-11 codes or several descriptors contributes one strand per combination (where a code applies only to one mechanism, such as radicular pain coded as neuropathic, only that strand is drawn). Strand colour shows the descriptor; line style shows its role. Primary-pain category boxes are dark. Numbers count conditions.', 'Une condition qui a deux codes possibles dans la CIM-11 ou plusieurs descripteurs donne un brin par combinaison (lorsqu’un code ne s’applique qu’à un mécanisme, comme la douleur radiculaire codée comme neuropathique, seul ce brin est tracé). La couleur du brin indique le descripteur; le style de trait indique son rôle. Les cases des catégories de douleur primaire sont foncées. Les nombres comptent les conditions.')}</p>
   </div>
 
   <section class="mxs">
     <h2>{T('ICD-11 category × mechanism', 'Catégorie de la CIM-11 × mécanisme')}</h2>
-    <p class="muted intro">{T('Which conditions fall in each cell. Chronic primary pain is mostly but not only nociplastic, and every secondary category contains conditions with more than one mechanism.', 'Les affections qui se trouvent dans chaque case. La douleur chronique primaire est surtout, mais pas uniquement, nociplastique, et chaque catégorie secondaire comprend des affections associées à plus d’un mécanisme.')}</p>
+    <p class="muted intro">{T('Which conditions fall in each cell. Chronic primary pain is mostly but not only nociplastic, and every secondary category contains conditions with more than one mechanism.', 'Les conditions qui se trouvent dans chaque case. La douleur chronique primaire est surtout, mais pas uniquement, nociplastique, et chaque catégorie secondaire comprend des conditions associées à plus d’un mécanisme.')}</p>
     <div class="mx-wrap">
       <table class="mx">
         <thead><tr><th scope="col">{T('ICD-11 category', 'Catégorie de la CIM-11')}</th>{DESC_ORDER.map((t) => <th scope="col" class={`desc-${t}`}><span class="dsw" aria-hidden="true"></span>{D(t).label}</th>)}</tr></thead>

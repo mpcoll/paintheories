@@ -4,7 +4,7 @@ sourceUpdated: 2026-11-27
 data:
   title: Fibromyalgie
   aliases: [Douleur chronique généralisée, Syndrome fibromyalgique]
-  summary: "Douleur généralisée accompagnée de fatigue, d’un sommeil non réparateur et de symptômes cognitifs, sans atteinte tissulaire qui l’expliquerait. L’affection douloureuse nociplastique type et, dans la CIM-11, une forme de douleur chronique généralisée."
+  summary: "Douleur généralisée accompagnée de fatigue, d’un sommeil non réparateur et de symptômes cognitifs, sans atteinte tissulaire qui l’expliquerait. La condition douloureuse nociplastique type et, dans la CIM-11, une forme de douleur chronique généralisée."
   icd:
     pain:
       - title: Douleur chronique généralisée
@@ -25,7 +25,7 @@ La fibromyalgie se définit par une douleur chronique généralisée accompagné
 
 ## Classification
 
-Dans la CIM-11, la fibromyalgie relève de la douleur chronique généralisée (MG30.01), un sous-type de douleur chronique primaire : une douleur considérée comme une affection à part entière plutôt que comme le symptôme d’une autre maladie [@treede2019; @nicholas2019]. Dans le cadre mécanistique de l’IASP, elle est l’exemple de référence de la douleur nociplastique [@fitzcharles2021].
+Dans la CIM-11, la fibromyalgie relève de la douleur chronique généralisée (MG30.01), un sous-type de douleur chronique primaire : une douleur considérée comme une condition à part entière plutôt que comme le symptôme d’une autre maladie [@treede2019; @nicholas2019]. Dans le cadre mécanistique de l’IASP, elle est l’exemple de référence de la douleur nociplastique [@fitzcharles2021].
 
 ## Mécanismes
 
@@ -33,5 +33,5 @@ Les explications actuelles mettent l’accent sur une amplification du traitemen
 
 ## Questions ouvertes
 
-- On débat de la mesure dans laquelle l’étiquette « nociplastique » explique l’affection, plutôt que de simplement la décrire [@cohen2022].
-- La fibromyalgie chevauche d’autres affections de douleur chronique primaire comme le syndrome de l’intestin irritable; une vulnérabilité commune est plausible, mais sa biologie n’est pas élucidée.
+- On débat de la mesure dans laquelle l’étiquette « nociplastique » explique la condition, plutôt que de simplement la décrire [@cohen2022].
+- La fibromyalgie chevauche d’autres conditions de douleur chronique primaire comme le syndrome de l’intestin irritable; une vulnérabilité commune est plausible, mais sa biologie n’est pas élucidée.

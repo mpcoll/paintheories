@@ -8,13 +8,13 @@ data:
   coreClaims:
     - Le cerveau surveille en continu la concordance entre les commandes motrices et la rétroaction sensorielle (proprioceptive, visuelle) qui accompagne le mouvement.
     - Une incongruence persistante entre la sortie motrice et les influx sensoriels peut elle-même produire de la douleur et d’autres sensations anormales, par analogie avec le mal des transports qui découle d’un conflit visuo-vestibulaire.
-    - L’incongruence pourrait être une source centrale de douleur dans des affections sans explication nociceptive périphérique adéquate, comme le syndrome douloureux régional complexe, la douleur du membre fantôme, les lésions attribuables au travail répétitif et la dystonie focale.
+    - L’incongruence pourrait être une source centrale de douleur dans des conditions sans explication nociceptive périphérique adéquate, comme le syndrome douloureux régional complexe, la douleur du membre fantôme, les lésions attribuables au travail répétitif et la dystonie focale.
     - Le rétablissement d’une rétroaction concordante (p. ex., au moyen d’un miroir) devrait réduire la douleur.
   predictions:
     - Un conflit visuomoteur induit expérimentalement devrait provoquer de la douleur ou des sensations anormales chez des personnes sans douleur.
-    - Les personnes atteintes d’affections de douleur chronique devraient être plus sensibles aux symptômes induits par l’incongruence que les témoins en bonne santé.
+    - Les personnes atteintes de conditions de douleur chronique devraient être plus sensibles aux symptômes induits par l’incongruence que les témoins en bonne santé.
     - La douleur provoquée par l’incongruence devrait être plus forte que dans des conditions concordantes appariées.
-    - Une rétroaction visuelle par miroir qui rétablit la concordance devrait réduire la douleur, surtout au début de l’évolution de l’affection.
+    - Une rétroaction visuelle par miroir qui rétablit la concordance devrait réduire la douleur, surtout au début de l’évolution de la condition.
   relations:
     - note: Les deux situent la production de la douleur pathologique dans les représentations corticales du corps plutôt que dans les influx périphériques.
     - note: L’incongruence est un décalage entre les conséquences sensorielles prédites et réelles du mouvement, un cas particulier d’erreur de prédiction.
@@ -50,7 +50,7 @@ La proposition est survenue quelques années après les études de la boîte à 
 
 ## Héritage
 
-L’incongruence est encore discutée comme facteur pouvant contribuer au SDRC et à d’autres affections comportant une perception altérée du corps, et elle a contribué à motiver la thérapie miroir et l’imagerie motrice graduée. Comme cause suffisante de la douleur, elle a toutefois mal résisté aux expériences contrôlées. Son idée centrale, selon laquelle les décalages entre la rétroaction sensorielle prédite et réelle comptent pour la douleur, a été reprise dans des modèles plus généraux de la représentation corporelle et du traitement prédictif.
+L’incongruence est encore discutée comme facteur pouvant contribuer au SDRC et à d’autres conditions comportant une perception altérée du corps, et elle a contribué à motiver la thérapie miroir et l’imagerie motrice graduée. Comme cause suffisante de la douleur, elle a toutefois mal résisté aux expériences contrôlées. Son idée centrale, selon laquelle les décalages entre la rétroaction sensorielle prédite et réelle comptent pour la douleur, a été reprise dans des modèles plus généraux de la représentation corporelle et du traitement prédictif.
 
 ## Notes pédagogiques
 

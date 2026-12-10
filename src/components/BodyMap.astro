@@ -17,7 +17,7 @@ const lang = getLang(Astro);
 const T = tr(lang);
 const R = vocab(lang, REGIONS, REGIONS_FR);
 const rl = (r: string) => R(r as keyof typeof REGIONS)?.label;
-const label = (r: string) => `${rl(r)}${counts[r] != null ? T(` (${counts[r]} conditions)`, ` (${fmtNum(lang, counts[r])} affection${counts[r] > 1 ? 's' : ''})`) : ''}`;
+const label = (r: string) => `${rl(r)}${counts[r] != null ? T(` (${counts[r]} conditions)`, ` (${fmtNum(lang, counts[r])} condition${counts[r] > 1 ? 's' : ''})`) : ''}`;
 
 // Figure geometry (one figure is 200 wide; back view offset by 220)
 const limbs = (dx: number) => [
@@ -50,7 +50,7 @@ const back: Shape[] = [
 ];
 ---
 <div class:list={['bm', { interactive }]} id={id} data-mode={mode}>
-  <svg viewBox="0 0 420 440" role={interactive ? 'group' : 'img'} aria-label={interactive ? T('Body map: select a region to filter conditions', 'Carte du corps : choisissez une région pour filtrer les affections') : T(`Body regions affected: ${regions.map(rl).join(', ')}`, `Régions du corps touchées : ${regions.map(rl).join(', ')}`)}>
+  <svg viewBox="0 0 420 440" role={interactive ? 'group' : 'img'} aria-label={interactive ? T('Body map: select a region to filter conditions', 'Carte du corps : choisissez une région pour filtrer les conditions') : T(`Body regions affected: ${regions.map(rl).join(', ')}`, `Régions du corps touchées : ${regions.map(rl).join(', ')}`)}>
     {[{ shapes: front, x: 100, label: T('Front', 'Face') }, { shapes: back, x: B + 100, label: T('Back', 'Dos') }].map((fig) => (
       <g>
         {fig.shapes.map((s) => (

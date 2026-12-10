@@ -37,7 +37,7 @@ L’approche s’appuie sur l’énactivisme en philosophie de l’esprit et sur
 
 ## Critiques
 
-- L’approche demeure pour l’instant un cadre philosophique et clinique. Elle a formulé peu de prédictions précises et vérifiables, et une grande partie des données invoquées en sa faveur concorde tout aussi bien avec d’autres conceptions sensibles au contexte, comme le traitement prédictif ou la conception de la douleur comme sortie protectrice.
+- L’approche demeure pour l’instant un cadre philosophique et clinique. Elle a formulé peu de prédictions précises et vérifiables, et une grande partie des données invoquées en sa faveur concorde tout aussi bien avec d’autres conceptions sensibles au contexte, comme le traitement prédictif ou la conception de la douleur comme réponse protectrice.
 - Des concepts comme la construction de sens et l’affordance sont difficiles à opérationnaliser et à mesurer dans la recherche sur la douleur.
 - Les personnes qui critiquent cette critique peuvent répondre que le modèle biopsychosocial a toujours visé à décrire des systèmes en interaction, de sorte que la différence entre les deux tiendrait davantage à l’accent mis qu’au fond.
 
@@ -47,5 +47,5 @@ Il s’agit d’un courant récent et grandissant de la philosophie de la douleu
 
 ## Notes pédagogiques
 
-- Opposer « le cerveau produit la douleur » (neuromatrice, sortie protectrice) à « l’organisme énacte la douleur dans son environnement ». Demander quelle observation permettrait de distinguer les deux.
+- Opposer « le cerveau produit la douleur » (neuromatrice, réponse protectrice) à « l’organisme énacte la douleur dans son environnement ». Demander quelle observation permettrait de distinguer les deux.
 - L’idée de champ d’affordances offre une manière concrète de discuter de l’incapacité : qu’est-ce que cette personne ne parvient plus à percevoir comme possible?

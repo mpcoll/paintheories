@@ -23,7 +23,7 @@ data:
 
 ## Survol
 
-Le BPI a été conçu par Cleeland et ses collègues pour la douleur cancéreuse [@tan2004; @keller2004] et a été traduit et utilisé dans le monde entier [@cleeland1994]. Sa qualité psychométrique a d’abord été établie pour la douleur cancéreuse, puis démontrée dans plusieurs affections douloureuses chroniques non cancéreuses [@dworkin2008]. L’équipe qui l’a conçu, au MD Anderson, recommande la forme abrégée, qui sert aussi de base aux traductions, et propose des versions pour la neuropathie diabétique périphérique et le zona.
+Le BPI a été conçu par Cleeland et ses collègues pour la douleur cancéreuse [@tan2004; @keller2004] et a été traduit et utilisé dans le monde entier [@cleeland1994]. Sa qualité psychométrique a d’abord été établie pour la douleur cancéreuse, puis démontrée dans plusieurs conditions douloureuses chroniques non cancéreuses [@dworkin2008]. L’équipe qui l’a conçu, au MD Anderson, recommande la forme abrégée, qui sert aussi de base aux traductions, et propose des versions pour la neuropathie diabétique périphérique et le zona.
 
 Les items d’interférence se répartissent en trois groupes : le fonctionnement physique (activité générale, capacité de marcher, travail habituel), le fonctionnement émotionnel (humeur, relations avec les autres, plaisir de vivre) et un seul item sur le sommeil [@dworkin2008].
 

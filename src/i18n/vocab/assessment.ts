@@ -61,7 +61,7 @@ export const PROPERTY_KINDS_FR: Fr<typeof PROPERTY_KINDS> = {
   reliability: { label: 'Fidélité', description: 'Constance : cohérence interne, fidélité test-retest, fidélité interjuges.' },
   validity: { label: 'Validité', description: 'Mesure-t-il ce qu’il doit mesurer : validité de contenu, structurelle, de construit et de critère.' },
   responsiveness: { label: 'Sensibilité au changement', description: 'Capacité à détecter un changement au fil du temps.' },
-  mic: { label: 'Changement significatif', description: 'Plus petit changement que les personnes jugent important (changement ou différence minimal importants).' },
+  mic: { label: 'Changement cliniquement important', description: 'Plus petit changement que les personnes jugent important (changement ou différence minimal importants).' },
   cutoff: { label: 'Valeur seuil', description: 'Score servant à classer, avec sa sensibilité et sa spécificité.' },
   norms: { label: 'Valeurs de référence', description: 'Données normatives ou de référence.' },
 };

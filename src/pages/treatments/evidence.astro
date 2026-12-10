@@ -20,11 +20,11 @@ const byModality = MODALITY_ORDER.map((m) => ({ key: m, items: treatments.filter
 const nRecords = treatments.reduce((n, t) => n + t.data.evidence.length, 0);
 ---
 
-<Base title={T('Evidence map: pain treatments', 'Carte des données probantes : traitements de la douleur')} description={T('Matrix of pain treatments by condition group: size of the best-supported effect and its GRADE certainty, with sources.', 'Matrice des traitements de la douleur par groupe d’affections : taille de l’effet le mieux étayé et sa certitude GRADE, avec les sources.')} translated={lang === 'fr'}>
+<Base title={T('Evidence map: pain treatments', 'Carte des données probantes : traitements de la douleur')} description={T('Matrix of pain treatments by condition group: size of the best-supported effect and its GRADE certainty, with sources.', 'Matrice des traitements de la douleur par groupe de conditions : taille de l’effet le mieux étayé et sa certitude GRADE, avec les sources.')} translated={lang === 'fr'}>
   <header class="page-head">
     <p class="eyebrow">{ui(lang, 'mod.treatments')} · {T('evidence map', 'carte des données probantes')}</p>
     <h1>{T('Evidence map', 'Carte des données probantes')}</h1>
-    <p class="lede">{T(`Each cell shows the best-supported result for a treatment in a condition group: the size of the effect and how certain the evidence is. Empty cells mean no evidence record on this site yet, not absence of evidence. ${nRecords} records from systematic reviews, meta-analyses and trials.`, `Chaque cellule présente le résultat le mieux étayé d’un traitement dans un groupe d’affections : la taille de l’effet et le degré de certitude des données probantes. Une cellule vide signifie qu’aucune fiche ne figure encore sur ce site, et non que les données probantes sont absentes. ${nRecords} fiches tirées de revues systématiques, de méta-analyses et d’essais.`)}</p>
+    <p class="lede">{T(`Each cell shows the best-supported result for a treatment in a condition group: the size of the effect and how certain the evidence is. Empty cells mean no evidence record on this site yet, not absence of evidence. ${nRecords} records from systematic reviews, meta-analyses and trials.`, `Chaque cellule présente le résultat le mieux étayé d’un traitement dans un groupe de conditions : la taille de l’effet et le degré de certitude des données probantes. Une cellule vide signifie qu’aucune fiche ne figure encore sur ce site, et non que les données probantes sont absentes. ${nRecords} fiches tirées de revues systématiques, de méta-analyses et d’essais.`)}</p>
   </header>
 
   <div class="em-key card" aria-hidden="true">

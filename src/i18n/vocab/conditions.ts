@@ -44,7 +44,7 @@ export const REGIONS_FR = {
 
 /** `label` = official WHO French title (2026-01); `short` and `description` are our wording. */
 export const ICD_CATEGORIES_FR = {
-  'MG30.0': { label: 'Douleur chronique primaire', short: 'Primaire', description: 'Douleur chronique qui constitue une affection à part entière : douleur dans une ou plusieurs régions, accompagnée d’une détresse émotionnelle ou d’une incapacité fonctionnelle importantes, et que n’explique pas mieux un autre diagnostic.' },
+  'MG30.0': { label: 'Douleur chronique primaire', short: 'Primaire', description: 'Douleur chronique qui constitue une condition à part entière : douleur dans une ou plusieurs régions, accompagnée d’une détresse émotionnelle ou d’une incapacité fonctionnelle importantes, et que n’explique pas mieux un autre diagnostic.' },
   'MG30.1': { label: 'Douleur chronique due à un cancer', short: 'Cancer', description: 'Douleur causée par un cancer ou ses métastases, ou par le traitement du cancer.' },
   'MG30.2': { label: 'Douleur postchirurgicale ou posttraumatique chronique', short: 'Postchirurgicale / posttraumatique', description: 'Douleur qui apparaît ou s’intensifie après une chirurgie ou une lésion tissulaire et qui persiste au-delà de la guérison, au moins 3 mois après l’événement.' },
   'MG30.3': { label: 'Douleurs musculosquelettiques secondaires chroniques', short: 'Musculosquelettique', description: 'Douleur due à une nociception persistante dans les os, les articulations, les muscles, la colonne vertébrale ou les tendons, liée à une inflammation, à des changements structurels ou à une maladie neurologique.' },
@@ -139,7 +139,7 @@ export const DESCRIPTORS_FR = {
 export const FREE_TRANSLATION = frTypo('Traduction libre, non officielle');
 
 export const DESCRIPTOR_ROLES_FR = {
-  defining: { label: 'Déterminant', description: 'L’affection est définie par ce mécanisme, ou l’implique presque toujours.' },
+  defining: { label: 'Déterminant', description: 'La condition est définie par ce mécanisme, ou l’implique presque toujours.' },
   common: { label: 'Fréquent', description: 'Ce mécanisme intervient chez de nombreuses personnes atteintes, voire la plupart.' },
   subset: { label: 'Dans un sous-groupe', description: 'Ce mécanisme se retrouve chez certaines personnes atteintes, ou son rôle est débattu.' },
 };
