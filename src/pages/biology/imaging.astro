@@ -18,7 +18,9 @@ const signatures = (await getCollection('painSignatures')).sort((a, b) => a.data
 const methods = new Map((await getCollection('imagingMethods')).map((m) => [m.id, m.data.short]));
 const stations = new Map((await getCollection('circuitStations')).map((s) => [s.id, s.data.short]));
 const theories = new Map((await getCollection('theories')).map((t) => [t.id, t.data.shortTitle ?? t.data.title]));
-const extra = ['poldrack2006', 'yarkoni2011', 'lieberman2015', 'wager2016', 'morton2016'];
+const conditions = new Map((await getCollection('conditions')).map((c) => [c.id, c.data.title]));
+// References cited only in the page text (the chronic pain paragraphs are written with [@key] and rendered by C()).
+const extra = ['poldrack2006', 'yarkoni2011', 'lieberman2015', 'wager2016', 'morton2016', 'smallwood2013', 'cauda2014', 'kregel2015', 'rodriguezraecke2009', 'gwilym2010', 'seminowicz2011', 'zorinalichtenwalter2026', 'baliki2012', 'mansour2013', 'vachonpresseau2016', 'makary2020', 'misic2024', 'gracely2002', 'xu2021', 'baliki2006', 'flutt2026', 'harris2007', 'bruun2026', 'loggia2015', 'torradocarvajal2021', 'owen2017', 'depicker2023', 'davis2017', 'vandermiesen2019', 'mano2018', 'lopezsola2017', 'tracey2019'];
 const refIds = [...new Set([...findings.flatMap((f) => f.data.refs.map((r) => r.id)), ...signatures.flatMap((s) => s.data.refs.map((r) => r.id)), ...extra])];
 const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
 const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
@@ -26,15 +28,20 @@ const EVIDENCE = vocab(lang, { robust: { label: 'Replicated' }, debated: { label
 const AVAIL = vocab(lang, { open: { label: 'Openly available' }, 'on-request': { label: 'Available on request' }, 'not-shared': { label: 'Not shared' } }, SIGNATURE_AVAILABILITY_FR);
 // English shows the kind key itself; French gets a label.
 const kindLabel = (k: string) => (lang === 'fr' ? FINDING_KINDS_FR[k]?.label ?? k : k);
-const byKind = (...kinds: string[]) => findings.filter((f) => kinds.includes(f.data.kind));
-const toc = [['methods', T('Methods', 'Méthodes')], ['where', T('Where', 'Où')], ['meaning', T('What it means', 'Ce que cela signifie')], ['timing', T('Timing', 'Décours temporel')], ['signatures', T('Signatures', 'Signatures')], ['modulation', T('Modulation', 'Modulation')], ['timeline', T('Timeline', 'Chronologie')]];
+// Sections above #chronic show acute pain in healthy volunteers only; #chronic shows studies in patients.
+const byKind = (...kinds: string[]) => findings.filter((f) => f.data.population === 'experimental' && kinds.includes(f.data.kind));
+const clinical = (...kinds: string[]) => findings.filter((f) => f.data.population === 'clinical' && kinds.includes(f.data.kind));
+const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+/** Renders [@a; @b] in page text as linked citations. */
+const C = (text: string) => esc(text).replace(/\[(@[^\]]+)\]/g, (_, keys: string) => '(' + keys.split(';').map((k) => { const l = L(k.trim().slice(1)); return `<a href="${esc(l.href)}" title="${esc(l.title)}">${esc(l.label)}</a>`; }).join('; ') + ')');
+const toc = [['methods', T('Methods', 'Méthodes')], ['where', T('Where', 'Où')], ['meaning', T('What it means', 'Ce que cela signifie')], ['timing', T('Timing', 'Décours temporel')], ['signatures', T('Signatures', 'Signatures')], ['modulation', T('Modulation', 'Modulation')], ['chronic', T('Chronic pain', 'Douleur chronique')], ['timeline', T('Timeline', 'Chronologie')]];
 ---
 
-<Base title={T('Neuroimaging of pain', 'Neuroimagerie de la douleur')} description={T('How brain imaging studies pain: methods, real meta-analytic brain maps, reverse inference, timing with EEG and MEG, brain signatures of pain, modulation, and a timeline of landmark studies.', 'Comment l’imagerie cérébrale étudie la douleur : méthodes, véritables cartes cérébrales méta-analytiques, inférence inverse, décours temporel en EEG et en MEG, signatures cérébrales de la douleur, modulation et chronologie des études marquantes.')} translated={lang === 'fr'}>
+<Base title={T('Neuroimaging of pain', 'Neuroimagerie de la douleur')} description={T('How brain imaging studies pain: methods, real meta-analytic brain maps, reverse inference, timing with EEG and MEG, brain signatures of pain, modulation, chronic pain, and a timeline of landmark studies.', 'Comment l’imagerie cérébrale étudie la douleur : méthodes, véritables cartes cérébrales méta-analytiques, inférence inverse, décours temporel en EEG et en MEG, signatures cérébrales de la douleur, modulation, douleur chronique et chronologie des études marquantes.')} translated={lang === 'fr'}>
   <header class="page-head">
     <p class="eyebrow">{T('Pain Biology · neuroimaging', 'Biologie de la douleur · neuroimagerie')}</p>
     <h1>{T('Imaging pain in the human brain', 'Imager la douleur dans le cerveau humain')}</h1>
-    <p class="lede">{T('What brain imaging shows about pain, and what it cannot show. This first part covers acute pain evoked in healthy volunteers; chronic pain comes next.', 'Ce que l’imagerie cérébrale montre de la douleur, et ce qu’elle ne peut pas montrer. Cette première partie porte sur la douleur aiguë provoquée chez des personnes volontaires en bonne santé; la douleur chronique suivra.')}</p>
+    <p class="lede">{T('What brain imaging shows about pain, and what it cannot show. It starts with acute pain evoked in healthy volunteers, then turns to people living with chronic pain.', 'Ce que l’imagerie cérébrale montre de la douleur, et ce qu’elle ne peut pas montrer. La page commence par la douleur aiguë provoquée chez des personnes volontaires en bonne santé, puis passe aux personnes qui vivent avec une douleur chronique.')}</p>
     <nav class="toc" aria-label={T('On this page', 'Sur cette page')}>{toc.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
   </header>
 
@@ -98,24 +105,55 @@ const toc = [['methods', T('Methods', 'Méthodes')], ['where', T('Where', 'Où')
     <KeyStudies list={byKind('modulation', 'molecular')} />
   </section>
 
+  <section id="chronic">
+    <h2>{T('Chronic pain: what changes in the brain?', 'Douleur chronique : qu’est-ce qui change dans le cerveau?')}</h2>
+    <p class="intro muted">{T('The sections above concern brief pain evoked in healthy volunteers. Studies of chronic pain ask a different question: how do people living with persistent pain differ from people without it, and do those differences explain, predict or follow the pain? Most compare groups at a single time point, so a difference alone cannot say whether it is a cause or a consequence of pain, and patients differ from controls in more than pain. Each study is listed in the timeline below with the conditions it concerns.', 'Les sections précédentes portent sur une douleur brève provoquée chez des personnes volontaires en bonne santé. Les études de la douleur chronique posent une autre question : en quoi les personnes qui vivent avec une douleur persistante diffèrent-elles des personnes qui n’en ont pas, et ces différences expliquent-elles la douleur, la prédisent-elles ou en découlent-elles? La plupart comparent des groupes à un seul moment, si bien qu’une différence ne dit pas à elle seule si elle est une cause ou une conséquence de la douleur, et les patients diffèrent des témoins par bien plus que la douleur. Chaque étude figure dans la chronologie ci-dessous avec les conditions qu’elle concerne.')}</p>
+
+    <h3 id="chronic-structure">{T('Brain structure', 'Structure cérébrale')}</h3>
+    <p class="intro" set:html={C(T('Meta-analyses find that grey matter in people with chronic pain differs from that of pain-free controls across many conditions, but the regions overlap only partly and both decreases and increases are reported [@smallwood2013; @cauda2014]. In chronic low back pain, a systematic review found conflicting evidence for global grey and white matter changes and moderate evidence for regional changes [@kregel2015]. Several small longitudinal studies found that grey matter differences partly reversed after effective treatment [@rodriguezraecke2009; @gwilym2010; @seminowicz2011], and in 35,052 UK Biobank participants most differences were absent in people whose chronic pain had resolved, except lower surface area in primary somatosensory cortex [@zorinalichtenwalter2026].', 'Des méta-analyses montrent que la matière grise des personnes ayant une douleur chronique diffère de celle de témoins sans douleur dans de nombreuses conditions, mais les régions ne se recoupent qu’en partie et l’on rapporte à la fois des diminutions et des augmentations [@smallwood2013; @cauda2014]. Dans la lombalgie chronique, une revue systématique a trouvé des données contradictoires pour des changements globaux de la matière grise et de la matière blanche, et des données modérées pour des changements régionaux [@kregel2015]. Plusieurs petites études longitudinales ont observé que les différences de matière grise s’inversaient en partie après un traitement efficace [@rodriguezraecke2009; @gwilym2010; @seminowicz2011] et, chez 35 052 participants de la UK Biobank, la plupart des différences étaient absentes chez les personnes dont la douleur chronique s’était résorbée, sauf une surface plus faible du cortex somatosensoriel primaire [@zorinalichtenwalter2026].'))} />
+    <KeyStudies list={clinical('structure')} />
+
+    <h3 id="chronic-activity">{T('Activity and connectivity', 'Activité et connectivité')}</h3>
+    <p class="intro" set:html={C(T('In fibromyalgia, pressure that was painful for patients produced more activation in patients than in controls given the same pressure [@gracely2002]. Across studies, however, a preregistered meta-analysis of 37 experiments found no significant whole-brain differences between patients and controls in responses to noxious stimuli; exploratory analyses restricted to the pain network suggested subtle, diffuse differences [@xu2021]. Ongoing back pain tracked medial prefrontal activity rather than the regions that respond to brief heat [@baliki2006]. At rest, connectivity findings are heterogeneous: a systematic review in fibromyalgia found contradictory default-mode, salience/insula and periaqueductal grey connectivity changes [@flutt2026].', 'Dans la fibromyalgie, une pression douloureuse pour les patients produisait chez eux plus d’activation que chez des témoins soumis à la même pression [@gracely2002]. D’une étude à l’autre, toutefois, une méta-analyse préenregistrée de 37 expériences n’a trouvé aucune différence significative à l’échelle du cerveau entier entre patients et témoins dans les réponses aux stimuli nociceptifs; des analyses exploratoires limitées au réseau de la douleur suggéraient des différences subtiles et diffuses [@xu2021]. La lombalgie en cours suivait l’activité préfrontale médiane plutôt que celle des régions qui répondent à une chaleur brève [@baliki2006]. Au repos, les résultats de connectivité sont hétérogènes : une revue systématique dans la fibromyalgie a trouvé des changements contradictoires de connectivité du réseau du mode par défaut, de la saillance et de l’insula, et de la substance grise périaqueducale [@flutt2026].'))} />
+    <KeyStudies list={clinical('mapping', 'connectivity').filter((f) => f.id !== 'hashmi2013')} />
+
+    <h3 id="chronic-transition">{T('From subacute to chronic back pain', 'De la lombalgie subaiguë à la lombalgie chronique')}</h3>
+    <p class="intro" set:html={C(T('Following people from a recent episode of back pain shows which brain features come before persistence. Prognostic markers in subacute back pain (accumbens–prefrontal connectivity, white matter tracts, limbic volumes) come mainly from small cohorts, and the predictive regions have differed between studies; a multisite validation reached areas under the curve of about 0.66–0.70 [@baliki2012; @mansour2013; @vachonpresseau2016; @makary2020; @misic2024]. Whether brain features predispose to chronic pain is debated: the Chicago cohort studies interpret corticolimbic anatomy as a pre-existing risk factor [@vachonpresseau2016], whereas the UK Biobank analysis found no region consistent with predisposition [@zorinalichtenwalter2026].', 'Suivre des personnes depuis un épisode récent de lombalgie montre quelles caractéristiques cérébrales précèdent la persistance de la douleur. Les marqueurs pronostiques de la lombalgie subaiguë (connectivité entre noyau accumbens et cortex préfrontal, faisceaux de matière blanche, volumes limbiques) proviennent surtout de petites cohortes, et les régions prédictives ont varié d’une étude à l’autre; une validation multisite a obtenu des aires sous la courbe d’environ 0,66 à 0,70 [@baliki2012; @mansour2013; @vachonpresseau2016; @makary2020; @misic2024]. La question de savoir si des caractéristiques cérébrales prédisposent à la douleur chronique est débattue : les études de la cohorte de Chicago interprètent l’anatomie corticolimbique comme un facteur de risque préexistant [@vachonpresseau2016], alors que l’analyse de la UK Biobank n’a trouvé aucune région compatible avec une prédisposition [@zorinalichtenwalter2026].'))} />
+    <KeyStudies list={[...clinical('prognosis'), ...findings.filter((f) => f.id === 'hashmi2013')].sort((a, b) => a.data.year - b.data.year)} />
+
+    <h3 id="chronic-chemistry">{T('Receptors and neuroinflammation', 'Récepteurs et neuro-inflammation')}</h3>
+    <p class="intro" set:html={C(T('PET can measure receptors and markers of glial cells in patients. In fibromyalgia, reduced mu-opioid receptor availability has been reported; a 2026 meta-analysis describes the PET findings as emerging and limited mainly by small samples and study methods [@harris2007; @bruun2026]. Higher signal of the translocator protein (TSPO), read as glial activation, was found in chronic low back pain and again in a new cohort from the same group [@loggia2015; @torradocarvajal2021]. Its meaning is still debated: in human microglia TSPO did not increase with pro-inflammatory activation and may reflect cell density rather than activation [@owen2017], and across 156 case–control TSPO studies the quantification method explained 25% of the variance between studies [@depicker2023].', 'La TEP permet de mesurer des récepteurs et des marqueurs des cellules gliales chez les patients. Dans la fibromyalgie, une disponibilité réduite des récepteurs opioïdes mu a été rapportée; une méta-analyse de 2026 qualifie ces résultats de TEP d’émergents et limités surtout par la petite taille des échantillons et les méthodes des études [@harris2007; @bruun2026]. Un signal plus élevé de la protéine translocatrice (TSPO), interprété comme une activation gliale, a été observé dans la lombalgie chronique, puis de nouveau dans une nouvelle cohorte du même groupe [@loggia2015; @torradocarvajal2021]. Sa signification reste débattue : dans des microglies humaines, la TSPO n’augmentait pas avec l’activation pro-inflammatoire et pourrait refléter la densité cellulaire plutôt que l’activation [@owen2017], et, sur 156 études cas-témoins en TEP de la TSPO, la méthode de quantification expliquait 25 % de la variance entre les études [@depicker2023].'))} />
+    <KeyStudies list={clinical('molecular')} />
+
+    <h3 id="chronic-biomarkers">{T('Biomarkers: what is and is not established', 'Biomarqueurs : ce qui est établi et ce qui ne l’est pas')}</h3>
+    <p class="intro" set:html={C(T('An IASP presidential task force concluded that “the use of brain imaging in this context is in a discovery phase” and that “the use of brain imaging findings to support or dispute a claim of chronic pain - effectively as a pain lie detector - is not warranted, but that imaging should be used to further our understanding of the mechanisms underlying pain” [@davis2017]. A later review judged that “the field is in the early stages of biomarker development”, with encouraging predictive models that “must be tested more extensively across laboratories and clinical populations” [@vandermiesen2019]. Results in independent data are more limited: a multicentre resting-state classifier of chronic back pain reached 63% accuracy in an independent open dataset [@mano2018], and the meta-analysis above found no significant whole-brain differences in responses to noxious stimuli [@xu2021]. Single-study classifiers report higher figures, such as 92% sensitivity and 94% specificity for fibromyalgia versus healthy controls, which the authors present as needing replication [@lopezsola2017]. Some authors argue that biomarkers of mechanisms, neural activity and susceptibility, “especially when used in combination”, could give objective pain-related indicators with the sensitivity and specificity needed for diagnosis [@tracey2019].', 'Un groupe de travail présidentiel de l’IASP a conclu que « the use of brain imaging in this context is in a discovery phase » et que « the use of brain imaging findings to support or dispute a claim of chronic pain - effectively as a pain lie detector - is not warranted, but that imaging should be used to further our understanding of the mechanisms underlying pain » [@davis2017] (autrement dit, l’imagerie en est à une phase de découverte et ne doit pas servir de détecteur de mensonge de la douleur; traduction libre, non officielle). Une revue ultérieure a jugé que le domaine en est aux premiers stades du développement de biomarqueurs, avec des modèles prédictifs encourageants qui doivent être testés plus largement entre laboratoires et populations cliniques [@vandermiesen2019]. Les résultats dans des données indépendantes sont plus limités : un classificateur multicentrique de la lombalgie chronique fondé sur l’IRMf au repos a atteint une exactitude de 63 % dans un jeu de données ouvert indépendant [@mano2018], et la méta-analyse citée plus haut n’a trouvé aucune différence significative à l’échelle du cerveau entier dans les réponses aux stimuli nociceptifs [@xu2021]. Des classificateurs issus d’une seule étude rapportent des chiffres plus élevés, comme une sensibilité de 92 % et une spécificité de 94 % pour distinguer la fibromyalgie de témoins en bonne santé, que les auteurs présentent comme devant être reproduits [@lopezsola2017]. Certains auteurs soutiennent que des biomarqueurs de mécanismes, d’activité neuronale et de vulnérabilité, surtout utilisés en combinaison, pourraient fournir des indicateurs objectifs de la douleur ayant la sensibilité et la spécificité nécessaires au diagnostic [@tracey2019].'))} />
+    <KeyStudies list={clinical('decoding')} />
+  </section>
+
   <section id="timeline">
     <h2>{T('Landmark studies', 'Études marquantes')}</h2>
     <div class="tl-filter" role="group" aria-label={T('Filter by method', 'Filtrer par méthode')} data-pagefind-ignore>
       <button type="button" class="chip" data-m="" aria-pressed="true">{T('All', 'Toutes')}</button>
       {[...new Set(findings.map((f) => f.data.method))].map((m) => <button type="button" class="chip" data-m={m} aria-pressed="false">{methods.get(m)}</button>)}
     </div>
+    <div class="tl-filter" role="group" aria-label={T('Filter by population', 'Filtrer par population')} data-pagefind-ignore>
+      <button type="button" class="chip" data-p="" aria-pressed="true">{T('All', 'Toutes')}</button>
+      <button type="button" class="chip" data-p="experimental" aria-pressed="false">{T('Healthy volunteers', 'Personnes en bonne santé')}</button>
+      <button type="button" class="chip" data-p="clinical" aria-pressed="false">{T('Chronic pain', 'Douleur chronique')}</button>
+    </div>
     <ol class="tl">
       {findings.map((f) => (
-        <li class="tl-item" id={`f-${f.id}`} data-m={f.data.method} data-kind={f.data.kind}>
+        <li class="tl-item" id={`f-${f.id}`} data-m={f.data.method} data-p={f.data.population} data-kind={f.data.kind}>
           <span class="tl-year">{f.data.year}</span>
           <div class="card tl-card">
             <h3>{f.data.title}</h3>
-            <p class="tl-meta"><span class="tag">{methods.get(f.data.method)}</span> <span class="tag">{kindLabel(f.data.kind)}</span> <span class={`tag ev-${f.data.evidence}`}>{EVIDENCE(f.data.evidence).label}</span></p>
+            <p class="tl-meta"><span class="tag">{methods.get(f.data.method)}</span> <span class="tag">{kindLabel(f.data.kind)}</span> <span class={`tag ev-${f.data.evidence}`}>{EVIDENCE(f.data.evidence).label}</span>{f.data.population === 'clinical' && <span class="tag">{T('chronic pain', 'douleur chronique')}</span>}</p>
             <p>{f.data.finding}</p>
             <p class="tl-sig"><strong>{T('Why it matters.', 'Pourquoi c’est important.')}</strong> {f.data.significance}</p>
             <p class="tl-links">
               {f.data.stations.map((s) => <a href={url(`biology/?station=${s.id}`)}>{stations.get(s.id)}</a>)}
               {f.data.theories.map((t) => <a class="th" href={url(`theories/${t.id}/`)}>{theories.get(t.id)}</a>)}
+              {f.data.conditions.map((c) => <a class="co" href={url(`conditions/${c.id}/`)}>{conditions.get(c.id)}</a>)}
             </p>
             <p class="refs">{f.data.refs.map((r, i) => { const l = L(r.id); return <>{i > 0 && ' · '}<a href={l.href} title={l.title}>{l.label}</a></>; })}</p>
           </div>
@@ -123,8 +161,6 @@ const toc = [['methods', T('Methods', 'Méthodes')], ['where', T('Where', 'Où')
       ))}
     </ol>
   </section>
-
-  <p class="next card">{T('Next:', 'À venir :')} <strong>{T('chronic pain', 'la douleur chronique')}</strong>{T('. Brain structure and connectivity, the transition from acute to chronic back pain, neuroinflammation and receptor PET, and what replicates.', '. Structure et connectivité cérébrales, passage de la lombalgie aiguë à la lombalgie chronique, neuro-inflammation et TEP des récepteurs, et ce qui se reproduit.')}</p>
 
   <style>
     section { margin-bottom: 2.8rem; scroll-margin-top: 130px; }
@@ -160,16 +196,19 @@ const toc = [['methods', T('Methods', 'Méthodes')], ['where', T('Where', 'Où')
     .tl-links { display: flex; flex-wrap: wrap; gap: .3rem .8rem; font-size: .82rem; }
     .tl-links a::before { content: '◆ '; color: var(--ink-3); font-size: .7em; }
     .tl-links a.th::before { content: '◇ '; }
+    .tl-links a.co::before { content: '● '; }
+    #chronic h3 { margin: 1.8rem 0 .4rem; font-size: 1.15rem; scroll-margin-top: 130px; }
     @media (max-width: 560px) { .tl-item { grid-template-columns: 1fr; gap: .2rem; } }
-    .next { font-size: .95rem; }
 
   </style>
 
   <script>
     const items = [...document.querySelectorAll<HTMLElement>('.tl-item')];
-    document.querySelectorAll<HTMLButtonElement>('.tl-filter .chip').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('.tl-filter .chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      items.forEach((i) => (i.hidden = !!b.dataset.m && i.dataset.m !== b.dataset.m));
-    }));
+    const sel = { m: '', p: '' };
+    document.querySelectorAll<HTMLElement>('.tl-filter').forEach((g) => g.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.addEventListener('click', () => {
+      g.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (b.dataset.m !== undefined) sel.m = b.dataset.m; else sel.p = b.dataset.p ?? '';
+      items.forEach((i) => (i.hidden = (!!sel.m && i.dataset.m !== sel.m) || (!!sel.p && i.dataset.p !== sel.p)));
+    })));
   </script>
 </Base>

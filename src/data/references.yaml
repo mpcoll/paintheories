@@ -19152,3 +19152,497 @@
   title: Cancer pain relief
   publisher: World Health Organization
   source: manual
+- id: apkarian2004
+  type: article
+  authors:
+    - Apkarian, A. V.
+    - Sosa, Y.
+    - Sonty, S.
+    - Levy, R. M.
+    - Harden, R. N.
+    - Parrish, T. B.
+    - Gitelman, D. R.
+  year: 2004
+  title: Chronic Back Pain Is Associated with Decreased Prefrontal and Thalamic Gray Matter Density
+  container: The Journal of Neuroscience
+  volume: "24"
+  issue: "46"
+  pages: 10410-10415
+  doi: 10.1523/jneurosci.2541-04.2004
+  source: crossref
+- id: rodriguezraecke2009
+  type: article
+  authors:
+    - Rodriguez-Raecke, R.
+    - Niemeier, A.
+    - Ihle, K.
+    - Ruether, W.
+    - May, A.
+  year: 2009
+  title: Brain Gray Matter Decrease in Chronic Pain Is the Consequence and Not the Cause of Pain
+  container: The Journal of Neuroscience
+  volume: "29"
+  issue: "44"
+  pages: 13746-13750
+  doi: 10.1523/jneurosci.3687-09.2009
+  source: crossref
+- id: gwilym2010
+  type: article
+  authors:
+    - Gwilym, S. E.
+    - Filippini, N.
+    - Douaud, G.
+    - Carr, A. J.
+    - Tracey, I.
+  year: 2010
+  title: "Thalamic atrophy associated with painful osteoarthritis of the hip is reversible after arthroplasty: A longitudinal voxel‐based morphometric study"
+  container: Arthritis &amp; Rheumatism
+  volume: "62"
+  issue: "10"
+  pages: 2930-2940
+  doi: 10.1002/art.27585
+  source: crossref
+- id: seminowicz2011
+  type: article
+  authors:
+    - Seminowicz, D. A.
+    - Wideman, T. H.
+    - Naso, L.
+    - Hatami-Khoroushahi, Z.
+    - Fallatah, S.
+    - Ware, M. A.
+    - Jarzem, P.
+    - Bushnell, M. C.
+    - Shir, Y.
+    - Ouellet, J. A.
+    - Stone, L. S.
+  year: 2011
+  title: Effective Treatment of Chronic Low Back Pain in Humans Reverses Abnormal Brain Anatomy and Function
+  container: The Journal of Neuroscience
+  volume: "31"
+  issue: "20"
+  pages: 7540-7550
+  doi: 10.1523/jneurosci.5280-10.2011
+  source: crossref
+- id: may2008
+  type: article
+  authors:
+    - May, A.
+  year: 2008
+  title: Chronic pain may change the structure of the brain
+  container: Pain
+  volume: "137"
+  issue: "1"
+  pages: 7-15
+  doi: 10.1016/j.pain.2008.02.034
+  source: crossref
+- id: smallwood2013
+  type: article
+  authors:
+    - Smallwood, R. F.
+    - Laird, A. R.
+    - Ramage, A. E.
+    - Parkinson, A. L.
+    - Lewis, J.
+    - Clauw, D. J.
+    - Williams, D. A.
+    - Schmidt-Wilcke, T.
+    - Farrell, M. J.
+    - Eickhoff, S. B.
+    - Robin, D. A.
+  year: 2013
+  title: "Structural Brain Anomalies and Chronic Pain: A Quantitative Meta-Analysis of Gray Matter Volume"
+  container: The Journal of Pain
+  volume: "14"
+  issue: "7"
+  pages: 663-675
+  doi: 10.1016/j.jpain.2013.03.001
+  source: crossref
+- id: cauda2014
+  type: article
+  authors:
+    - Cauda, F.
+    - Palermo, S.
+    - Costa, T.
+    - Torta, R.
+    - Duca, S.
+    - Vercelli, U.
+    - Geminiani, G.
+    - Torta, D. M. E.
+  year: 2014
+  title: "Gray matter alterations in chronic pain: A network-oriented meta-analytic approach"
+  container: "NeuroImage: Clinical"
+  volume: "4"
+  pages: 676-686
+  doi: 10.1016/j.nicl.2014.04.007
+  source: crossref
+- id: kregel2015
+  type: article
+  authors:
+    - Kregel, J.
+    - Meeus, M.
+    - Malfliet, A.
+    - Dolphens, M.
+    - Danneels, L.
+    - Nijs, J.
+    - Cagnie, B.
+  year: 2015
+  title: "Structural and functional brain abnormalities in chronic low back pain: A systematic review☆"
+  container: Seminars in Arthritis and Rheumatism
+  volume: "45"
+  issue: "2"
+  pages: 229-237
+  doi: 10.1016/j.semarthrit.2015.05.002
+  source: crossref
+- id: zorinalichtenwalter2026
+  type: article
+  authors:
+    - Zorina-Lichtenwalter, K.
+    - Bango, C. I.
+    - Petre, B.
+    - Rader, L.
+    - Čeko, M.
+    - Lindquist, M. A.
+    - Friedman, N. P.
+    - Wager, T. D.
+  year: 2026
+  title: "Brain gray matter changes across chronic pain trajectories: magnetic resonance imaging evidence from 35,000 individuals"
+  container: Pain
+  volume: "167"
+  issue: "12"
+  pages: 2821-2833
+  doi: 10.1097/j.pain.0000000000004125
+  source: crossref
+- id: tagliaferri2022
+  type: article
+  authors:
+    - Tagliaferri, S. D.
+    - Fitzgibbon, B. M.
+    - Owen, P. J.
+    - Miller, C. T.
+    - Bowe, S. J.
+    - Belavy, D. L.
+  year: 2022
+  title: "Brain structure, psychosocial, and physical health in acute and chronic back pain: a UK Biobank study"
+  container: Pain
+  volume: "163"
+  issue: "7"
+  pages: 1277-1290
+  doi: 10.1097/j.pain.0000000000002524
+  source: crossref
+- id: mansour2013
+  type: article
+  authors:
+    - Mansour, A. R.
+    - Baliki, M. N.
+    - Huang, L.
+    - Torbey, S.
+    - Herrmann, K. M.
+    - Schnitzer, T. J.
+    - Apkarian, V. A.
+  year: 2013
+  title: Brain white matter structural properties predict transition to chronic pain
+  container: Pain
+  volume: "154"
+  issue: "10"
+  pages: 2160-2168
+  doi: 10.1016/j.pain.2013.06.044
+  source: crossref
+- id: makary2020
+  type: article
+  authors:
+    - Makary, M. M.
+    - Polosecki, P.
+    - Cecchi, G. A.
+    - DeAraujo, I. E.
+    - Barron, D. S.
+    - Constable, T. R.
+    - Whang, P. G.
+    - Thomas, D. A.
+    - Mowafi, H.
+    - Small, D. M.
+    - Geha, P.
+  year: 2020
+  title: Loss of nucleus accumbens low-frequency fluctuations is a signature of chronic pain
+  container: Proceedings of the National Academy of Sciences
+  volume: "117"
+  issue: "18"
+  pages: 10015-10023
+  doi: 10.1073/pnas.1918682117
+  source: crossref
+- id: misic2024
+  type: article
+  authors:
+    - Mišić, M.
+    - Lee, N.
+    - Zidda, F.
+    - Sohn, K.
+    - Usai, K.
+    - Löffler, M.
+    - Uddin, M. N.
+    - Farooqi, A.
+    - Schifitto, G.
+    - Zhang, Z.
+    - Nees, F.
+    - Geha, P.
+    - Flor, H.
+  year: 2024
+  title: A multisite validation of brain white matter pathways of resilience to chronic back pain
+  container: eLife
+  volume: "13"
+  pages: RP96312
+  doi: 10.7554/elife.96312
+  source: crossref
+- id: baliki2006
+  type: article
+  authors:
+    - Baliki, M. N.
+    - Chialvo, D. R.
+    - Geha, P. Y.
+    - Levy, R. M.
+    - Harden, R. N.
+    - Parrish, T. B.
+    - Apkarian, A. V.
+  year: 2006
+  title: "Chronic Pain and the Emotional Brain: Specific Brain Activity Associated with Spontaneous Fluctuations of Intensity of Chronic Back Pain"
+  container: The Journal of Neuroscience
+  volume: "26"
+  issue: "47"
+  pages: 12165-12173
+  doi: 10.1523/jneurosci.3576-06.2006
+  source: crossref
+- id: napadow2010
+  type: article
+  authors:
+    - Napadow, V.
+    - LaCount, L.
+    - Park, K.
+    - As‐Sanie, S.
+    - Clauw, D. J.
+    - Harris, R. E.
+  year: 2010
+  title: Intrinsic brain connectivity in fibromyalgia is associated with chronic pain intensity
+  container: Arthritis &amp; Rheumatism
+  volume: "62"
+  issue: "8"
+  pages: 2545-2555
+  doi: 10.1002/art.27497
+  source: crossref
+- id: baliki2014
+  type: article
+  authors:
+    - Baliki, M. N.
+    - Mansour, A. R.
+    - Baria, A. T.
+    - Apkarian, A. V.
+  year: 2014
+  title: Functional Reorganization of the Default Mode Network across Chronic Pain Conditions
+  container: PLoS ONE
+  volume: "9"
+  issue: "9"
+  pages: e106133
+  doi: 10.1371/journal.pone.0106133
+  source: crossref
+- id: xu2021
+  type: article
+  authors:
+    - Xu, A.
+    - Larsen, B.
+    - Henn, A.
+    - Baller, E. B.
+    - Scott, J. C.
+    - Sharma, V.
+    - Adebimpe, A.
+    - Basbaum, A. I.
+    - Corder, G.
+    - Dworkin, R. H.
+    - Edwards, R. R.
+    - Woolf, C. J.
+    - Eickhoff, S. B.
+    - Eickhoff, C. R.
+    - Satterthwaite, T. D.
+  year: 2021
+  title: Brain Responses to Noxious Stimuli in Patients With Chronic Pain
+  container: JAMA Network Open
+  volume: "4"
+  issue: "1"
+  pages: e2032236
+  doi: 10.1001/jamanetworkopen.2020.32236
+  source: crossref
+- id: tanasescu2016
+  type: article
+  authors:
+    - Tanasescu, R.
+    - Cottam, W. J.
+    - Condon, L.
+    - Tench, C. R.
+    - Auer, D. P.
+  year: 2016
+  title: "Functional reorganisation in chronic pain and neural correlates of pain sensitisation: A coordinate based meta-analysis of 266 cutaneous pain fMRI studies"
+  container: Neuroscience &amp; Biobehavioral Reviews
+  volume: "68"
+  pages: 120-133
+  doi: 10.1016/j.neubiorev.2016.04.001
+  source: crossref
+- id: harris2007
+  type: article
+  authors:
+    - Harris, R. E.
+    - Clauw, D. J.
+    - Scott, D. J.
+    - McLean, S. A.
+    - Gracely, R. H.
+    - Zubieta, J. K.
+  year: 2007
+  title: Decreased Central μ-Opioid Receptor Availability in Fibromyalgia
+  container: The Journal of Neuroscience
+  volume: "27"
+  issue: "37"
+  pages: 10000-10006
+  doi: 10.1523/jneurosci.2849-07.2007
+  source: crossref
+- id: schrepf2016
+  type: article
+  authors:
+    - Schrepf, A.
+    - Harper, D. E.
+    - Harte, S. E.
+    - Wang, H.
+    - Ichesco, E.
+    - Hampson, J. P.
+    - Zubieta, J. K.
+    - Clauw, D. J.
+    - Harris, R. E.
+  year: 2016
+  title: "Endogenous opioidergic dysregulation of pain in fibromyalgia: a PET and fMRI study"
+  container: Pain
+  volume: "157"
+  issue: "10"
+  pages: 2217-2225
+  doi: 10.1097/j.pain.0000000000000633
+  source: crossref
+- id: bruun2026
+  type: article
+  authors:
+    - Bruun, K. D.
+    - Moerkeberg, M. C. R.
+    - Pedersen, J. R.
+    - Broholm, D.
+    - Blichfeldt‐Eckhardt, M. R.
+    - Abildgren, L.
+  year: 2026
+  title: A Systematic Review With Meta‐Analysis of Endogenous Opioid System Biomarkers in Patients With Chronic Axial Pain, Chronic Widespread Pain, and Fibromyalgia
+  container: European Journal of Pain
+  volume: "30"
+  issue: "1"
+  pages: e70192
+  doi: 10.1002/ejp.70192
+  source: crossref
+- id: torradocarvajal2021
+  type: article
+  authors:
+    - Torrado-Carvajal, A.
+    - Toschi, N.
+    - Albrecht, D. S.
+    - Chang, K.
+    - Akeju, O.
+    - Kim, M.
+    - Edwards, R. R.
+    - Zhang, Y.
+    - Hooker, J. M.
+    - Duggento, A.
+    - Kalpathy-Cramer, J.
+    - Napadow, V.
+    - Loggia, M. L.
+  year: 2021
+  title: Thalamic neuroinflammation as a reproducible and discriminating signature for chronic low back pain
+  container: Pain
+  volume: "162"
+  issue: "4"
+  pages: 1241-1249
+  doi: 10.1097/j.pain.0000000000002108
+  source: crossref
+- id: depicker2023
+  type: article
+  authors:
+    - De Picker, L. J.
+    - Morrens, M.
+    - Branchi, I.
+    - Haarman, B. C. M.
+    - Terada, T.
+    - Kang, M. S.
+    - Boche, D.
+    - Tremblay, M. E.
+    - Leroy, C.
+    - Bottlaender, M.
+    - Ottoy, J.
+  year: 2023
+  title: "TSPO PET brain inflammation imaging: A transdiagnostic systematic review and meta-analysis of 156 case-control studies"
+  container: Brain, Behavior, and Immunity
+  volume: "113"
+  pages: 415-431
+  doi: 10.1016/j.bbi.2023.07.023
+  source: crossref
+- id: flutt2026
+  type: article
+  authors:
+    - Flutt, F. A. D.
+    - de Melo Cortez, J. P.
+    - Ramos, L. R.
+    - Furlanetto, R. P. P.
+    - Corrêa, D. G.
+    - Villela, N. R.
+  year: 2026
+  title: "Structural and Functional Neuroimaging Findings in Fibromyalgia: A Systematic Review"
+  container: European Journal of Pain
+  volume: "30"
+  issue: "6"
+  pages: e70331
+  doi: 10.1002/ejp.70331
+  source: crossref
+- id: lopezsola2017
+  type: article
+  authors:
+    - López-Solà, M.
+    - Woo, C. W.
+    - Pujol, J.
+    - Deus, J.
+    - Harrison, B. J.
+    - Monfort, J.
+    - Wager, T. D.
+  year: 2017
+  title: Towards a neurophysiological signature for fibromyalgia
+  container: Pain
+  volume: "158"
+  issue: "1"
+  pages: 34-47
+  doi: 10.1097/j.pain.0000000000000707
+  source: crossref
+- id: vandermiesen2019
+  type: article
+  authors:
+    - van der Miesen, M. M.
+    - Lindquist, M. A.
+    - Wager, T. D.
+  year: 2019
+  title: "Neuroimaging-based biomarkers for pain: state of the field and current directions"
+  container: PAIN Reports
+  volume: "4"
+  issue: "4"
+  pages: e751
+  doi: 10.1097/pr9.0000000000000751
+  source: crossref
+- id: tracey2019
+  type: article
+  authors:
+    - Tracey, I.
+    - Woolf, C. J.
+    - Andrews, N. A.
+  year: 2019
+  title: Composite Pain Biomarker Signatures for Objective Assessment and Effective Treatment
+  container: Neuron
+  volume: "101"
+  issue: "5"
+  pages: 783-800
+  doi: 10.1016/j.neuron.2019.02.019
+  source: crossref

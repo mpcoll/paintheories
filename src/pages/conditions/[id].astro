@@ -1,5 +1,5 @@
 ---
-import { getEntries, render, localize } from '../../lib/content';
+import { getCollection, getEntries, render, localize } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
 import BodyMap from '../../components/BodyMap.astro';
@@ -36,6 +36,7 @@ const related = d.related.map((r) => all.find((c) => c.id === r.id)).filter(Bool
 const descriptors = [...d.descriptors].sort((a, b) => DESC_ORDER.indexOf(a.type) - DESC_ORDER.indexOf(b.type) || ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
 const instrumentsHere = instrumentsFor(await getInstruments(), 'conditions', condition.id);
 const treatmentsHere = treatmentsForCondition(await getTreatments(), condition.id);
+const imagingHere = (await getCollection('imagingFindings')).filter((f) => f.data.conditions.some((c) => c.id === condition.id)).sort((a, b) => a.data.year - b.data.year);
 const lang = getLang(Astro);
 const T = tr(lang);
 const F = vocab(lang, FAMILIES, FAMILIES_FR);
@@ -146,6 +147,13 @@ const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.dra
         <section class="card">
           <h2>{T('Mechanisms', 'Mécanismes')}</h2>
           <ul>{mechanisms.map((m) => <li><a href={url(`mechanisms/${m.id}/`)}>{m.data.title}</a></li>)}</ul>
+        </section>
+      )}
+      {imagingHere.length > 0 && (
+        <section class="card">
+          <h2>{T('Brain imaging', 'Imagerie cérébrale')}</h2>
+          <ul>{imagingHere.map((f) => <li><a href={url(`biology/imaging/#f-${f.id}`)}>{f.data.year} · {f.data.title}</a></li>)}</ul>
+          <a class="more" href={url('biology/imaging/#chronic')}>{T('Imaging chronic pain →', 'Imagerie de la douleur chronique →')}</a>
         </section>
       )}
       {related.length > 0 && (

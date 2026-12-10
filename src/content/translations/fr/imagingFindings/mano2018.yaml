@@ -1,0 +1,7 @@
+review: draft
+sourceUpdated: 2026-12-10
+sourceHash: "b82173a2aee9"
+data:
+  title: "Un classificateur multicentrique de la lombalgie chronique fondé sur l’état de repos atteint une exactitude de 63 %"
+  finding: "L’IRMf au repos de patients ayant une lombalgie chronique et de témoins au Royaume-Uni et au Japon (41 patients, 56 témoins), plus des données ouvertes des États-Unis, a servi à classer les patients à partir de la connectivité des réseaux par apprentissage automatique et apprentissage profond. L’exactitude était de 63 % dans un troisième jeu de données ouvert et indépendant, et de 68 % en validation croisée sur l’ensemble des données. Les changements de réseau étaient centrés sur le cortex sensorimoteur, qui montrait une connectivité accrue avec le CCA prégénual."
+  significance: "Le chiffre de 63 % provient d’un jeu de données indépendant d’un autre pays plutôt que d’une validation croisée au sein de l’échantillon. Un groupe de travail de l’IASP a conclu que l’utilisation de l’imagerie cérébrale pour appuyer ou contester une déclaration de douleur chronique n’est pas justifiée et que l’imagerie en est, à cette fin, à une phase de découverte."

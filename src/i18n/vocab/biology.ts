@@ -22,6 +22,8 @@ export const FINDING_KINDS_FR: Record<string, Fr> = {
   timing: { label: 'décours temporel' },
   molecular: { label: 'moléculaire' },
   connectivity: { label: 'connectivité' },
+  structure: { label: 'structure' },
+  prognosis: { label: 'pronostic' },
 };
 
 /** Pain signatures: availability as the developers state it. */

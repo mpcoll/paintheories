@@ -231,8 +231,8 @@ const imagingFindings = defineCollection({
     title: z.string(),
     year: z.number().int(),
     method: z.enum(IMAGING_METHODS),
-    kind: z.enum(['mapping', 'specificity', 'decoding', 'modulation', 'timing', 'molecular', 'connectivity']),
-    population: z.enum(['experimental', 'clinical']), // acute experimental pain in healthy people vs patients
+    kind: z.enum(['mapping', 'specificity', 'decoding', 'modulation', 'timing', 'molecular', 'connectivity', 'structure', 'prognosis']),
+    population: z.enum(['experimental', 'clinical']), // acute experimental pain in healthy people vs patients (clinical = chronic pain section)
     finding: z.string().max(500),
     significance: z.string().max(400),
     evidence: z.enum(['robust', 'debated', 'single-study']),

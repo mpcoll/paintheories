@@ -241,3 +241,302 @@
   stations: [pgacc, dlpfc, nucleus-accumbens]
   theories: [endogenous-modulation-model, expectancy-placebo-analgesia]
   refs: [zubieta2001, zubieta2005]
+
+# ---------- Chronic pain (population: clinical) ----------
+- id: apkarian2004
+  title: Less prefrontal and thalamic grey matter in chronic back pain
+  year: 2004
+  method: structural
+  kind: structure
+  population: clinical
+  finding: "MRI of 26 people with chronic back pain was compared with matched controls. Patients had 5–11% less neocortical grey matter volume, and the decrease was related to pain duration (1.3 cm³ per year of chronic pain in this sample). Voxel-based morphometry in 17 patients showed lower grey matter density in bilateral dorsolateral prefrontal cortex and right thalamus, related to pain characteristics in a pattern that differed between neuropathic and non-neuropathic back pain."
+  significance: "An early, influential report that chronic pain is accompanied by structural brain differences. It is small and cross-sectional, so it cannot show whether pain caused them. A later systematic review of chronic low back pain found conflicting evidence on global grey matter (both increases and decreases reported) and moderate evidence for regional changes."
+  evidence: debated
+  theories: []
+  conditions: [chronic-low-back-pain]
+  stations: [dlpfc]
+  refs: [apkarian2004, kregel2015]
+
+- id: smallwood2013
+  title: Meta-analyses find grey matter differences in chronic pain, beyond pain regions
+  year: 2013
+  method: structural
+  kind: structure
+  population: clinical
+  finding: "A coordinate-based meta-analysis of voxel-based morphometry studies found 12 clusters of lower grey matter volume in chronic pain patients than in controls, in regions linked to pain perception and in many that are not; right hippocampus and parahippocampal gyrus were the only regions with higher volume. A network-based meta-analysis found shared and condition-specific changes, the shared ones in prefrontal cortex, anterior insula, cingulate, basal ganglia, thalamus and PAG."
+  significance: "Pooled studies show that grey matter differences recur across conditions but overlap only partly, and both decreases and increases occur. Smallwood et al. propose that many regions relate to comorbidities such as fatigue and cognitive and emotional impairment; Cauda et al. note continuing controversy over the direction of change and the role of psychiatric comorbidity."
+  evidence: debated
+  theories: []
+  conditions: []
+  stations: [anterior-insula, cingulate, pag]
+  refs: [smallwood2013, cauda2014, may2008]
+
+- id: rodriguezraecke2009
+  title: Grey matter loss in painful hip osteoarthritis partly reverses after hip replacement
+  year: 2009
+  method: structural
+  kind: structure
+  population: clinical
+  finding: "32 patients with painful hip osteoarthritis had less grey matter than controls in anterior cingulate, right insula and operculum, dorsolateral prefrontal cortex, amygdala and brainstem. In 10 patients rescanned 6 weeks and 4 months after total hip replacement, all pain free, grey matter increased in dorsolateral prefrontal cortex, anterior cingulate, amygdala and brainstem. An Oxford study (16 patients) found thalamic grey matter reductions that had reversed 9 months after arthroplasty."
+  significance: "Suggests that at least part of the grey matter difference is a consequence of ongoing pain rather than fixed damage, as May had proposed. Samples were small, the regions differ between the two studies, and the design cannot separate pain relief from other effects of surgery and recovery."
+  evidence: robust
+  theories: []
+  conditions: [osteoarthritis]
+  stations: [dlpfc, cingulate, amygdala, operculum]
+  refs: [rodriguezraecke2009, gwilym2010, may2008]
+
+- id: seminowicz2011
+  title: Thinner left dlPFC in chronic low back pain normalises after effective treatment
+  year: 2011
+  method: structural
+  kind: structure
+  population: clinical
+  finding: "People with chronic low back pain were scanned before (n = 18) and 6 months after (n = 14) spine surgery or facet joint injections, with 16 healthy controls. Left dorsolateral prefrontal cortex, thinner than in controls before treatment, became thicker afterwards, and the increase correlated with reductions in pain and physical disability. Left dlPFC activity during an attention-demanding task was abnormal before treatment and normalised after it."
+  significance: "Extends reversibility to a second condition and ties the change to clinical improvement. The sample is small, patients were compared with healthy controls rather than untreated patients, and the dlPFC thickness result has not been tested in an independent cohort."
+  evidence: single-study
+  theories: []
+  conditions: [chronic-low-back-pain]
+  stations: [dlpfc, anterior-insula]
+  refs: [seminowicz2011]
+
+- id: zorinalichtenwalter2026
+  title: In 35,052 UK Biobank adults, brain changes track chronic pain and mostly recover
+  year: 2026
+  method: structural
+  kind: structure
+  population: clinical
+  finding: "Participants reported chronic pain (3 months or more, 8 body sites) twice, about 9 years apart; MRI came from the second visit. Versus pain-free controls, new chronic pain was associated with lower cortical surface area in sensorimotor, temporo-parietal and prefrontal cortices; persistent pain with larger, more widespread reductions and mixed thickness and subcortical changes. Resolved pain showed most changes reversed, except lower S1 surface area."
+  significance: "Much larger than earlier studies. No region showed effects consistent with a predisposition, and the authors read the changes as adaptive, mostly reversible plasticity. With MRI at one time point, trajectories are compared between people, not within them. An earlier UK Biobank analysis (11,106 people) also found lower S1 volume in chronic back pain."
+  evidence: single-study
+  theories: []
+  conditions: []
+  stations: [s1]
+  refs: [zorinalichtenwalter2026, tagliaferri2022]
+
+- id: baliki2012
+  title: Accumbens–prefrontal connectivity predicted which subacute back pain persisted
+  year: 2012
+  method: fmri
+  kind: prognosis
+  population: clinical
+  finding: "People with subacute back pain (no back pain in the previous year) were scanned four times over a year: 19 whose pain persisted and 20 who recovered (20% change criterion). Only the persisting group lost grey matter density (striatum including nucleus accumbens, insula, S1/M1). Stronger accumbens–medial prefrontal functional connectivity at entry discriminated the groups at one year (area under the ROC curve 0.83), with similar discrimination in a validation group of 13."
+  significance: "The first longitudinal imaging study of back pain chronification and a basis of the corticolimbic learning account. Groups were small and the validation group came from the same study; a predictive association does not by itself show that the circuit causes chronification. Another group later found that accumbens reward prediction-error signals predicted transition."
+  evidence: single-study
+  theories: [corticolimbic-learning-theory, reinforcement-learning-account]
+  conditions: [chronic-low-back-pain]
+  stations: [nucleus-accumbens, vmpfc]
+  refs: [baliki2012, apkarian2009, loffler2022]
+
+- id: hashmi2013
+  title: As back pain persists, its brain activity shifts from acute-pain to emotion regions
+  year: 2013
+  method: fmri
+  kind: mapping
+  population: clinical
+  finding: "Brain activity for fluctuations of spontaneous back pain was compared between subacute (about 2 months, n = 94) and chronic back pain (over 10 years, n = 59), and followed for a year in subacute patients who recovered (n = 19) or whose pain persisted (n = 20). Activity was limited to acute-pain regions in the subacute group and confined to emotion-related circuitry in the chronic group. With persistence, it decreased in acute-pain regions and increased in emotion-related circuitry."
+  significance: "Suggests that the brain correlates of the same reported pain change as it becomes chronic. Regions were labelled by overlap with Neurosynth meta-analytic maps for pain, emotion and reward, an interpretive step, and the longitudinal groups had about 20 people each."
+  evidence: single-study
+  theories: [corticolimbic-learning-theory]
+  conditions: [chronic-low-back-pain]
+  stations: []
+  refs: [hashmi2013]
+
+- id: mansour2013
+  title: White matter properties at the subacute stage predicted persistence of back pain
+  year: 2013
+  method: structural
+  kind: prognosis
+  population: clinical
+  finding: "In subacute back pain followed for more than a year, diffusion tensor imaging at entry showed fractional anisotropy differences between patients whose pain persisted (n = 12) and those who recovered (n = 12). These differences predicted persistence, were validated in a second cohort (11 and 11) and did not change over the year. Tractography linked them to differential connectivity with medial vs lateral prefrontal cortex."
+  significance: "Because the differences were present early and stable, the authors propose that they predate the back pain and predispose to chronification. Samples were small and from one centre; a later multisite study found a right-hemisphere predictor, whereas the predictive tracts reported here were on the left."
+  evidence: debated
+  theories: [corticolimbic-learning-theory]
+  conditions: [chronic-low-back-pain]
+  stations: [vmpfc, dlpfc]
+  refs: [mansour2013, misic2024]
+
+- id: vachonpresseau2016
+  title: Corticolimbic anatomy at the subacute stage predicted chronic back pain
+  year: 2016
+  method: structural
+  kind: prognosis
+  population: clinical
+  finding: "Subacute back pain patients were followed for 3 years as they recovered or developed chronic pain. Corticolimbic, but not pain-related, white matter connections predisposed to chronic pain. More white matter and functional connections within a dorsal medial prefrontal–amygdala–accumbens circuit and smaller amygdala volume were independent risk factors, together accounting for 60% of the variance in persistence; hippocampal volume was also reported as a risk factor."
+  significance: "Supports the idea that pre-existing brain properties confer risk; negative mood and opioid gene variants acted indirectly through them. The cohort is from one centre. A UK Biobank analysis found no region consistent with predisposition, and another cohort found no amygdala or hippocampal volume difference between back pain patients and controls."
+  evidence: debated
+  theories: [corticolimbic-learning-theory]
+  conditions: [chronic-low-back-pain]
+  stations: [amygdala, nucleus-accumbens]
+  refs: [vachonpresseau2016, zorinalichtenwalter2026, makary2020]
+
+- id: makary2020
+  title: Smaller nucleus accumbens in subacute back pain that later persisted
+  year: 2020
+  method: structural
+  kind: prognosis
+  population: clinical
+  finding: "Left nucleus accumbens volume was smaller in subacute and chronic low back pain than in healthy controls (Cohen's d = 0.70). Among 35 subacute patients followed for a median of 59.5 weeks, it was already smaller at entry in the 16 whose pain persisted and did not change at follow-up. Amygdala and hippocampal volumes did not differ from controls. Loss of slow-5 power in accumbens resting activity appeared only in the chronic phase."
+  significance: "Support from an independent group for limbic anatomy as a risk factor, but for the accumbens rather than the amygdala or hippocampus. The volume effect depended on the segmentation method: with FreeSurfer the overall group effect was not significant."
+  evidence: debated
+  theories: [corticolimbic-learning-theory]
+  conditions: [chronic-low-back-pain]
+  stations: [nucleus-accumbens]
+  refs: [makary2020]
+
+- id: misic2024
+  title: "Multisite test: right SLF white matter separated recovery from persisting back pain"
+  year: 2024
+  method: structural
+  kind: prognosis
+  population: clinical
+  finding: "Diffusion MRI in subacute back pain (New Haven: 16 recovered, 12 persistent) showed higher fractional anisotropy in the right superior longitudinal fasciculus in those who recovered. This cluster classified patients in Mannheim (area under the curve 0.66; 0.53 with a 30% recovery criterion) and Chicago OpenPain data (0.70 at baseline). A structural connectivity model reached 67% validation accuracy."
+  significance: "One of few multisite validations of a prognostic brain marker. Accuracy was modest and depended on the recovery criterion, the predictive tract differed from earlier left-sided findings, and part of the Chicago data had been analysed before. The authors note heterogeneous samples, pain measures and scanners."
+  evidence: single-study
+  theories: []
+  conditions: [chronic-low-back-pain]
+  stations: []
+  refs: [misic2024, mansour2013]
+
+- id: gracely2002
+  title: In fibromyalgia, less pressure evokes the brain activity of more pressure in controls
+  year: 2002
+  method: fmri
+  kind: mapping
+  population: clinical
+  finding: Painful pressure was applied to the thumbnail of 16 people with fibromyalgia and 16 matched controls during fMRI. Pressures that produced similar pain in both groups activated similar regions (7 regions common to both groups). The same pressure that was painful for patients produced only 2 regions of increased signal in controls, and a direct comparison at similar pressures showed 13 regions of greater activation in patients.
+  significance: Early imaging support for augmented central pain processing in fibromyalgia. A 2026 systematic review of fibromyalgia neuroimaging found task-based fMRI the clearest support for central sensitization, but evoked-response differences across chronic pain conditions in general are less consistent (see the meta-analyses below).
+  evidence: robust
+  theories: [central-sensitization, nociplastic-pain]
+  conditions: [fibromyalgia]
+  stations: []
+  refs: [gracely2002, flutt2026]
+- id: xu2021
+  title: Meta-analyses find no consistent whole-brain difference in evoked pain responses
+  year: 2021
+  method: fmri
+  kind: mapping
+  population: clinical
+  finding: A preregistered meta-analysis of 37 fMRI experiments (29 articles; 511 patients, 433 controls) found no significant whole-brain differences between people with chronic pain and controls in responses to noxious stimuli; exploratory analyses limited to the pain network suggested subtle, spatially diffuse differences. An earlier meta-analysis of 266 studies found a similar activation pattern in chronic pain and controls.
+  significance: Single studies report heterogeneous results, and their reported differences did not converge at the preregistered threshold. The earlier meta-analysis found only focal differences when the most painful body site was stimulated (left putamen, left frontal gyrus, right insula). Conditions and stimuli varied across the pooled studies.
+  evidence: debated
+  theories: [central-sensitization]
+  conditions: []
+  stations: []
+  refs: [xu2021, tanasescu2016]
+- id: baliki2006
+  title: Spontaneous back pain tracks medial prefrontal activity, evoked heat pain the insula
+  year: 2006
+  method: fmri
+  kind: mapping
+  population: clinical
+  finding: People with chronic back pain (two groups, n = 13 and n = 11) rated fluctuations of their spontaneous pain continuously during fMRI. Periods of sustained high pain increased activity in medial prefrontal cortex (including rostral anterior cingulate), which was strongly related to pain intensity; rising pain transiently activated regions typical of acute pain, such as the insula. Compared with thermal pain (n = 11 per group), mPFC tracked only spontaneous pain and insula only thermal pain.
+  significance: Suggests that ongoing clinical pain engages regions linked to emotion and self-related evaluation more than the regions that dominate acute experimental pain. Small samples from one group; the result is correlational and does not show that the mPFC generates the pain.
+  evidence: single-study
+  theories: [corticolimbic-learning-theory]
+  conditions: [chronic-low-back-pain]
+  stations: [vmpfc, pgacc]
+  refs: [baliki2006]
+- id: baliki2008
+  title: Chronic back pain reduces deactivation of the default mode network
+  year: 2008
+  method: fmri
+  kind: connectivity
+  population: clinical
+  finding: People with chronic back pain and healthy controls performed a simple visual attention task during fMRI. Patients performed the task as well as controls but showed reduced deactivation in several key regions of the default mode network.
+  significance: The authors suggested that chronic pain alters brain function beyond pain processing and that default mode disruption may underlie the cognitive and behavioural difficulties that accompany it; that link was proposed, not tested. Sample sizes are not given in the abstract.
+  evidence: single-study
+  theories: [dynamic-pain-connectome]
+  conditions: [chronic-low-back-pain]
+  stations: []
+  refs: [baliki2008]
+- id: napadow2010
+  title: Default mode network connectivity with the insula rises with spontaneous pain
+  year: 2010
+  method: fmri
+  kind: connectivity
+  population: clinical
+  finding: Resting-state fMRI in 18 people with fibromyalgia and 18 controls showed greater connectivity within the default mode and right executive attention networks, and between the default mode network and insula, in patients; greater spontaneous pain correlated with greater insula connectivity to both networks. A later study in chronic back pain, CRPS and knee osteoarthritis found increased mPFC–insula connectivity in proportion to pain intensity.
+  significance: Links ongoing clinical pain to how intrinsic networks interact rather than to one region. Samples were small and the design correlational, and a 2026 systematic review describes resting-state findings in fibromyalgia as highly heterogeneous, with contradictory default mode and insula connectivity changes.
+  evidence: debated
+  theories: [dynamic-pain-connectome]
+  conditions: [fibromyalgia, chronic-low-back-pain, complex-regional-pain-syndrome, osteoarthritis]
+  stations: [vmpfc]
+  refs: [napadow2010, baliki2014, flutt2026]
+- id: kucyi2014
+  title: Medial prefrontal–default mode connectivity relates to pain rumination
+  year: 2014
+  method: fmri
+  kind: connectivity
+  population: clinical
+  finding: Resting-state fMRI in 17 people with temporomandibular disorder and 17 matched controls showed enhanced connectivity of the mPFC with other default mode regions (posterior cingulate/precuneus, retrosplenial cortex) in patients. In patients only, pain rumination correlated positively with mPFC connectivity to these regions and to the medial thalamus and periaqueductal/periventricular grey.
+  significance: Ties a default mode hub to a psychological feature of chronic pain and to descending modulatory regions. The direction is not consistent across studies; another group found decreased mPFC connectivity with posterior default mode regions in back pain, CRPS and knee osteoarthritis.
+  evidence: debated
+  theories: [dynamic-pain-connectome]
+  conditions: [temporomandibular-disorders]
+  stations: [vmpfc, medial-thalamus, pag]
+  refs: [kucyi2014, baliki2014]
+- id: harris2007
+  title: Reduced mu-opioid receptor availability in fibromyalgia
+  year: 2007
+  method: pet
+  kind: molecular
+  population: clinical
+  finding: Mu-opioid receptor PET in 17 people with fibromyalgia and 17 age- and sex-matched controls showed reduced binding potential in patients in regions involved in pain modulation, including the nucleus accumbens, amygdala and dorsal cingulate. Lower binding in the accumbens was associated with higher affective pain ratings.
+  significance: Suggests altered endogenous opioid function and, as the authors propose, a reason why opioid drugs appear less effective in fibromyalgia. A follow-up by the same group linked lower availability to lower pain-evoked activity. A 2026 systematic review calls the PET evidence emerging and limited by small samples and methods.
+  evidence: single-study
+  theories: [endogenous-modulation-model]
+  conditions: [fibromyalgia]
+  stations: [nucleus-accumbens, amygdala, cingulate]
+  refs: [harris2007, schrepf2016, bruun2026]
+- id: loggia2015
+  title: TSPO PET suggests glial activation in the thalamus in chronic low back pain
+  year: 2015
+  method: pet
+  kind: molecular
+  population: clinical
+  finding: PET-MRI with [11C]PBR28, which binds the glial marker TSPO, in 9 patients with chronic low back pain and 9 controls matched for TSPO genotype, age and sex showed higher signal in patients in thalamus and putative S1 representations of the lumbar spine and leg. Thalamic TSPO correlated negatively with clinical pain and IL-6. The thalamic elevation was replicated by the same group in a new cohort (15 patients, 18 controls).
+  significance: In vivo evidence consistent with glial activation in human chronic pain. Its meaning is debated. Human microglia do not raise TSPO when activated in vitro, so it may reflect cell density, and across disorders reference-region methods (like the ratio here) give larger effects than V_T. Samples are small.
+  evidence: debated
+  theories: [neuroimmune-theory]
+  conditions: [chronic-low-back-pain]
+  stations: [s1]
+  refs: [loggia2015, torradocarvajal2021, owen2017, depicker2023]
+- id: albrecht2019
+  title: Widespread cortical TSPO elevation in fibromyalgia across two sites
+  year: 2019
+  method: pet
+  kind: molecular
+  population: clinical
+  finding: Data from two institutions were combined. [11C]PBR28 PET in 31 people with fibromyalgia and 27 controls showed widespread cortical elevations, and no decreases, in patients, most pronounced in the medial and lateral walls of the frontal and parietal lobes, for both V_T and SUVR. An astrocyte-weighted tracer ([11C]-L-deprenyl-D2; 11 patients, 11 controls) showed no group differences.
+  significance: The authors read the pattern as pointing to microglia rather than astrocytes, but the astrocyte sample was small, and TSPO signal in humans may reflect immune cell density rather than activation. Apart from an exploratory link with fatigue, signal was not associated with clinical variables.
+  evidence: single-study
+  theories: [neuroimmune-theory]
+  conditions: [fibromyalgia]
+  stations: []
+  refs: [albrecht2019, owen2017]
+- id: lopezsola2017
+  title: A combined fMRI signature separates fibromyalgia from controls in one study
+  year: 2017
+  method: fmri
+  kind: decoding
+  population: clinical
+  finding: fMRI responses to painful pressure and to non-painful multisensory stimulation were recorded in 37 people with fibromyalgia and 35 matched controls. Patients had greater Neurologic Pain Signature responses to the same pressure. Combined activity in the NPS and two new patterns (FM-pain, multisensory) classified patients versus controls with 92% sensitivity and 94% specificity in out-of-sample individuals.
+  significance: Brain patterns carried information that separated patients from healthy controls, which is not the clinical question of telling fibromyalgia from other conditions. The authors say the features need replication; associations with symptoms were uncorrected (p < 0.05).
+  evidence: single-study
+  theories: [central-sensitization]
+  conditions: [fibromyalgia]
+  stations: [operculum]
+  refs: [lopezsola2017, wager2013]
+- id: mano2018
+  title: Multicentre resting-state classifier of chronic back pain reaches 63% accuracy
+  year: 2018
+  method: fmri
+  kind: decoding
+  population: clinical
+  finding: Resting-state fMRI from chronic back pain patients and controls in the UK and Japan (41 patients, 56 controls), plus open data from the USA, was used to classify patients from network connectivity with machine and deep learning. Accuracy was 63% in a third, independent open dataset and 68% in cross-validation of all data. Network changes centred on sensorimotor cortex, which showed increased connectivity with pregenual ACC.
+  significance: The 63% figure comes from an independent dataset from another country rather than from within-sample cross-validation. An IASP task force concluded that using brain imaging to support or dispute a claim of chronic pain is not warranted and that imaging is in a discovery phase for this purpose.
+  evidence: single-study
+  theories: [dynamic-pain-connectome]
+  conditions: [chronic-low-back-pain]
+  stations: [s1, pgacc]
+  refs: [mano2018, davis2017]
