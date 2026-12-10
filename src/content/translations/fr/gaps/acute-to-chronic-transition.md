@@ -1,7 +1,7 @@
 ---
 review: draft
-sourceUpdated: 2026-11-26
-sourceHash: "80be95bd9e3f"
+sourceUpdated: 2026-12-10
+sourceHash: "e802ba90d89c"
 data:
   title: "Qu’est-ce qui détermine la transition de la douleur aiguë à la douleur chronique?"
   summary: "La plupart des théories de la douleur chronique désignent un moteur différent de la chronicisation : amplification spinale, prédisposition corticolimbique, peur et évitement, apprentissage surgénéralisé, signalisation immunitaire ou croyances mal calibrées sur la blessure. Elles sont rarement mises à l’épreuve les unes contre les autres chez les mêmes personnes, de sorte que leurs contributions relatives et leur ordre causal restent inconnus."
@@ -19,4 +19,4 @@ data:
 
 ## Données probantes actuelles
 
-Des études prospectives appuient plusieurs candidats, mais surtout de manière isolée. La connectivité cortico-striatale a prédit la persistance d’une douleur au dos subaiguë [@baliki2012], et l’anatomie corticolimbique expliquait une grande partie de la variance de la persistance sur trois ans [@vachonpresseau2016]. La dramatisation et la kinésiophobie ont prédit une douleur au dos chronique et invalidante dans une cohorte populationnelle [@picavet2002], alors que les revues systématiques trouvent des données plus constantes pour la détresse et l’humeur dépressive que pour la dramatisation [@pincus2002], et que les croyances de peur-évitement prédisent l’évolution surtout pendant la phase subaiguë [@wertli2014]. Des différences de conditionnement et de généralisation ont été observées chez des personnes qui ont déjà une douleur chronique, de sorte qu’on ignore si elles la précèdent [@harvie2017].
+Des études prospectives appuient plusieurs candidats, mais surtout de manière isolée. La connectivité cortico-striatale a prédit la persistance d’une douleur au dos subaiguë [@baliki2012], et l’anatomie corticolimbique expliquait une grande partie de la variance de la persistance sur trois ans [@vachonpresseau2016]. Des cohortes ultérieures ont rapporté d’autres prédicteurs cérébraux précoces, mais les échantillons étaient petits, les régions prédictives ont varié d’une étude à l’autre, une validation multisite a obtenu des aires sous la courbe d’environ 0,66 à 0,70 [@mansour2013; @makary2020; @misic2024], et une analyse de la UK Biobank portant sur 35 052 personnes n’a trouvé aucune région cérébrale compatible avec une prédisposition [@zorinalichtenwalter2026]. La dramatisation et la kinésiophobie ont prédit une douleur au dos chronique et invalidante dans une cohorte populationnelle [@picavet2002], alors que les revues systématiques trouvent des données plus constantes pour la détresse et l’humeur dépressive que pour la dramatisation [@pincus2002], et que les croyances de peur-évitement prédisent l’évolution surtout pendant la phase subaiguë [@wertli2014]. Des différences de conditionnement et de généralisation ont été observées chez des personnes qui ont déjà une douleur chronique, de sorte qu’on ignore si elles la précèdent [@harvie2017].
