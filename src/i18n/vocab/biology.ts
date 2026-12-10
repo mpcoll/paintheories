@@ -23,7 +23,7 @@ export const FINDING_KINDS_FR: Record<string, Fr> = {
   molecular: { label: 'moléculaire' },
   connectivity: { label: 'connectivité' },
   structure: { label: 'structure' },
-  prognosis: { label: 'pronostic' },
+  prognosis: { label: 'pronostic' }, rhythm: { label: 'rythme' },
 };
 
 /** Pain signatures: availability as the developers state it. */
