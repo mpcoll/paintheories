@@ -1,7 +1,7 @@
 review: draft
-sourceUpdated: 2026-12-02
-sourceHash: "aa758355fc3a"
+sourceUpdated: 2026-12-10
+sourceHash: "1300ece19f17"
 data:
   title: Une réponse de la « matrice de la douleur » chez des personnes qui ne peuvent pas ressentir la douleur
-  finding: "Deux personnes atteintes d’insensibilité congénitale à la douleur (mutations perte de fonction de SCN9A) et quatre témoins ont reçu les mêmes stimulus mécaniques nocifs. Les deux personnes ne ressentaient aucune douleur, mais évaluaient la sensation comme les témoins, et leurs réponses IRMf ne différaient pas de celles des témoins dans l’ensemble de la matrice de la douleur ni dans le thalamus, le CCA, S2 et l’insula."
+  finding: "Deux personnes atteintes d’insensibilité congénitale à la douleur (mutations perte de fonction de SCN9A) et quatre témoins appariés pour l’âge ont reçu les mêmes stimulus mécaniques nocifs. Les deux personnes ne ressentaient aucune douleur, mais évaluaient la sensation comme les témoins, et leurs réponses IRMf ne différaient pas significativement de celles des témoins dans l’ensemble de la matrice de la douleur ni dans le thalamus, le CCA, S2 et l’insula."
   significance: "Montre que des réponses IRMf typiques évoquées par la douleur peuvent survenir sans aucune douleur, ce qui va à l’encontre de leur lecture comme biomarqueur de la douleur."

@@ -1,8 +1,8 @@
 review: draft
-sourceUpdated: 2026-12-02
-sourceHash: "f6600dbb0c7c"
+sourceUpdated: 2026-12-10
+sourceHash: "60b82c24b03a"
 data:
   title: Les réponses EEG évoquées par laser suivent la saillance plus que la douleur
   finding: "Des trains de trois impulsions laser identiques à intervalle constant ont réduit les ondes N1, N2 et P2 évoquées par laser et la synchronisation liée à l’événement induite par le laser, et ont rompu la relation habituelle entre leur amplitude et l’intensité de la douleur perçue."
   significance: "Suggère que les potentiels évoqués par laser dépendent surtout de la saillance du stimulus, c’est-à-dire de sa capacité à capter l’attention; ils sont donc une lecture indirecte de la nociception plutôt qu’une mesure de la douleur."
-  evidenceNote: "Ce résultat implique que les réponses évoquées par laser mesurent mal la douleur; des travaux ultérieurs ont trouvé que la synchronisation dans la bande gamma suivait la sensibilité à la douleur entre les personnes, mais pas les réponses à des stimuli non douloureux tout aussi saillants [@hu2019]."
+  evidenceNote: "La question de savoir si les réponses évoquées par laser reflètent la douleur ou la saillance est débattue; le même groupe a ensuite montré qu’une caractéristique EEG, la synchronisation dans la bande gamma, suivait la sensibilité à la douleur entre les personnes, mais ne suivait pas les évaluations, entre les personnes, de stimuli non douloureux tout aussi saillants [@hu2019]."

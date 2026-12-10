@@ -1,8 +1,8 @@
 review: draft
-sourceUpdated: 2026-12-02
-sourceHash: "b49ca2447524"
+sourceUpdated: 2026-12-10
+sourceHash: "63936611a690"
 data:
   title: La majeure partie de la réponse IRMf de la « matrice de la douleur » est multimodale
   finding: "De brefs stimulus nociceptifs, somatosensoriels non nociceptifs, auditifs et visuels ont été présentés dans le même contexte attentionnel. La réponse IRMf aux stimulus nociceptifs s’expliquait en grande partie par une activité commune à toutes les modalités, qui variait avec la saillance perçue, à laquelle s’ajoutait une activité somatosensorielle non spécifique de la nociception."
   significance: Une mise à l’épreuve directe de l’hypothèse de spécificité qui sous-tend la « matrice de la douleur ». Elle appuie l’idée qu’une grande partie de la réponse à la douleur phasique reflète la détection d’événements saillants.
-  evidenceNote: "Ce résultat remet en question la « matrice de la douleur » comme marqueur de la douleur; une signature IRMf multivariée a ensuite distingué la chaleur douloureuse de la tiédeur, de l’anticipation et du rappel [@wager2013], mais elle n’a pas été testée contre des stimuli non douloureux de saillance égale."
+  evidenceNote: "Ce résultat remet en question la « matrice de la douleur » comme marqueur de la douleur; les auteurs d’une signature IRMf multivariée ultérieure, qui distinguait la chaleur douloureuse de la tiédeur, de l’anticipation et du rappel, soutiennent qu’elle se distingue d’un signal général de saillance parce qu’elle comprend des régions somatosensorielles [@wager2013]."

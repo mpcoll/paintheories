@@ -80,7 +80,7 @@
   method: meg
   kind: timing
   population: experimental
-  finding: Nociceptive stimuli induced gamma oscillations (60 to 95 Hz) in primary somatosensory cortex. Their amplitude varied with stimulus and pain intensity, and near pain threshold perceived stimuli gave stronger gamma than unperceived stimuli of equal intensity. With EEG, gamma over S1 still predicted pain intensity when saliency was reduced by stimulus repetition.
+  finding: Nociceptive stimuli induced gamma oscillations (60 to 95 Hz) in primary somatosensory cortex. Their amplitude varied with stimulus and pain intensity, and near pain threshold perceived stimuli gave stronger gamma than unperceived stimuli of equal intensity. A later EEG study (Zhang and colleagues, 2012) found that gamma over S1 still predicted pain intensity when saliency was reduced by stimulus repetition.
   significance: Gamma oscillations follow the percept rather than only the stimulus, and unlike the large evoked potentials they kept tracking pain when saliency was reduced.
   evidence: robust
   stations: [s1]
@@ -95,7 +95,7 @@
   finding: Trains of three identical laser pulses at a constant interval reduced the laser-evoked N1, N2 and P2 waves and the laser-induced event-related synchronization, and disrupted the usual relation between their size and the intensity of pain perception.
   significance: Suggests that laser-evoked potentials are mainly driven by stimulus saliency, the ability to capture attention, so they are an indirect readout of nociception rather than a measure of pain.
   evidence: debated
-  evidenceNote: "It implies that laser-evoked responses are a poor index of pain; later work found that gamma-band synchronisation tracked pain sensitivity between people but not responses to equally salient non-painful stimuli [@hu2019]."
+  evidenceNote: "Whether laser-evoked responses index pain or saliency is contested; the same group later found that one EEG feature, gamma-band synchronisation, tracked pain sensitivity between people but did not track between-person ratings of equally salient non-painful stimuli [@hu2019]."
   stations: []
   theories: [salience-detection-account]
   refs: [iannetti2008, hu2019]
@@ -108,7 +108,7 @@
   finding: Brief nociceptive, non-nociceptive somatosensory, auditory and visual stimuli were presented in the same attentional context. The fMRI response to nociceptive stimuli was largely explained by activity common to all modalities, which scaled with perceived saliency, plus somatosensory activity that was not specific to nociception.
   significance: A direct test of the specificity assumption behind the "pain matrix". It supports the view that much of the phasic pain response reflects detection of salient events.
   evidence: debated
-  evidenceNote: "It questions the “pain matrix” as a marker of pain; a multivariate fMRI signature later separated painful heat from warmth, anticipation and recall [@wager2013], though it was not tested against salience-matched non-painful stimuli."
+  evidenceNote: "It questions the “pain matrix” as a marker of pain; the authors of a later multivariate fMRI signature, which separated painful heat from warmth, anticipation and recall, argue that it is distinct from a general salience signal because it includes somatosensory regions [@wager2013]."
   stations: []
   theories: [salience-detection-account, specificity-theory]
   refs: [mouraux2011, wager2013]
@@ -144,7 +144,7 @@
   method: fmri
   kind: specificity
   population: experimental
-  finding: Two people with congenital insensitivity to pain (loss-of-function SCN9A mutations) and four controls received the same noxious mechanical stimuli. The two felt no pain but rated sensation like controls, and their fMRI responses did not differ from controls across the pain matrix or in thalamus, ACC, S2 and insula.
+  finding: Two people with congenital insensitivity to pain (loss-of-function SCN9A mutations) and four age-matched controls received the same noxious mechanical stimuli. The two felt no pain but rated sensation like controls, and their fMRI responses did not differ significantly from controls across the pain matrix or in thalamus, ACC, S2 and insula.
   significance: Shows that typical pain-evoked fMRI responses can occur without any pain, which argues against reading them as a pain biomarker.
   evidence: single-study
   stations: [cingulate, operculum]
@@ -240,7 +240,7 @@
   method: pet
   kind: molecular
   population: experimental
-  finding: PET of mu-opioid receptors showed that sustained pain released endogenous opioids in several cortical and subcortical regions, and this was associated with lower sensory and affective pain ratings. In a later study, a placebo increased mu-opioid neurotransmission in pregenual and subgenual rostral ACC, dorsolateral prefrontal cortex, insula and nucleus accumbens.
+  finding: PET of mu-opioid receptors showed that sustained pain released endogenous opioids in several cortical and subcortical regions, and this was associated with lower sensory and affective pain ratings. In a later study by the same group (Zubieta and colleagues, 2005), a placebo increased mu-opioid neurotransmission in pregenual and subgenual rostral ACC, dorsolateral prefrontal cortex, insula and nucleus accumbens.
   significance: Molecular evidence that the brain's own opioids regulate pain and contribute to placebo analgesia in humans.
   evidence: robust
   stations: [pgacc, dlpfc, nucleus-accumbens]
@@ -259,7 +259,7 @@
   evidence: debated
   evidenceNote: "Later studies disagree on global grey matter loss: a systematic review of chronic low back pain found conflicting evidence, with both increases and decreases reported [@kregel2015]."
   theories: []
-  conditions: [chronic-low-back-pain]
+  conditions: [chronic-low-back-pain, radiculopathy]
   stations: [dlpfc]
   refs: [apkarian2004, kregel2015]
 
@@ -269,7 +269,7 @@
   method: structural
   kind: structure
   population: clinical
-  finding: "A coordinate-based meta-analysis of voxel-based morphometry studies found 12 clusters of lower grey matter volume in chronic pain patients than in controls, in regions linked to pain perception and in many that are not; right hippocampus and parahippocampal gyrus were the only regions with higher volume. A network-based meta-analysis found shared and condition-specific changes, the shared ones in prefrontal cortex, anterior insula, cingulate, basal ganglia, thalamus and PAG."
+  finding: "A coordinate-based meta-analysis of voxel-based morphometry studies found 12 clusters of lower grey matter volume in chronic pain patients than in controls, in regions linked to pain perception and in many that are not; right hippocampus and parahippocampal gyrus were the only regions with higher volume. A network-based meta-analysis found shared and condition-specific changes, the shared ones including prefrontal cortex, anterior insula, cingulate, basal ganglia, thalamus and PAG."
   significance: "Shows that grey matter differences recur across many chronic pain conditions, with some changes shared and others specific to a condition."
   evidence: debated
   evidenceNote: "The pooled regions overlap only partly, both decreases and increases occur, and whether the changes reflect pain or comorbidities such as mood, fatigue and psychiatric conditions is unresolved [@smallwood2013; @cauda2014]."
@@ -372,7 +372,7 @@
   finding: "Subacute back pain patients were followed for 3 years as they recovered or developed chronic pain. Corticolimbic, but not pain-related, white matter connections predisposed to chronic pain. More white matter and functional connections within a dorsal medial prefrontal–amygdala–accumbens circuit and smaller amygdala volume were independent risk factors, together accounting for 60% of the variance in persistence; hippocampal volume was also reported as a risk factor."
   significance: "Supports the idea that pre-existing brain properties confer risk; negative mood and opioid gene variants acted indirectly through them. The cohort is from one centre."
   evidence: debated
-  evidenceNote: "The predisposition reading is contested: a UK Biobank analysis found no region consistent with predisposition [@zorinalichtenwalter2026], and another cohort found no amygdala or hippocampal volume difference [@makary2020]."
+  evidenceNote: "The predisposition reading is contested: a UK Biobank analysis found no region consistent with predisposition [@zorinalichtenwalter2026], and the regions differ between cohorts: another found a smaller nucleus accumbens but no amygdala or hippocampal volume difference in patients whose pain persisted [@makary2020]."
   theories: [corticolimbic-learning-theory]
   conditions: [chronic-low-back-pain]
   stations: [amygdala, nucleus-accumbens]
@@ -448,7 +448,7 @@
   stations: [vmpfc, pgacc]
   refs: [baliki2006]
 - id: baliki2008
-  title: Chronic back pain reduces deactivation of the default mode network
+  title: Less default mode network deactivation in chronic back pain
   year: 2008
   method: fmri
   kind: connectivity
@@ -461,7 +461,7 @@
   stations: []
   refs: [baliki2008]
 - id: napadow2010
-  title: Default mode network connectivity with the insula rises with spontaneous pain
+  title: Default mode network connectivity with the insula is greater with more spontaneous pain
   year: 2010
   method: fmri
   kind: connectivity
@@ -600,7 +600,7 @@
   finding: "Magnetoencephalography in 12 patients mapped digits 1 and 5 relative to the lower lip. The S1 hand representation was smaller on the CRPS-affected side and its centre shifted towards the lip; this reorganisation correlated with CRPS pain (r = 0.792) and mechanical hyperalgesia (r = 0.860). In 10 patients followed for a year or more, the reorganisation reversed as they improved, and pain reduction correlated with its recovery."
   significance: "Long accepted as evidence of S1 reorganisation in CRPS and a rationale for treatments that aim to restore body maps. Across 15 studies, a systematic review found no difference in activation, disinhibition or latency."
   evidence: debated
-  evidenceNote: "A systematic review found a smaller hand map in only a few studies, with high risk of bias [@dipietro2013], and high-resolution fMRI later found the map largely preserved [@mancini2019]."
+  evidenceNote: "A systematic review concluded that the affected hand’s map is smaller, but on evidence from only a few studies with high risk of bias [@dipietro2013], and high-resolution fMRI later found the map largely preserved [@mancini2019]."
   theories: [maladaptive-cortical-plasticity]
   conditions: [complex-regional-pain-syndrome]
   stations: [s1]
@@ -643,7 +643,7 @@
   kind: connectivity
   population: clinical
   finding: "26 people with diabetic polyneuropathy, with or without neuropathic pain and matched on most sensory tests, had resting fMRI and arterial spin labelling during tonic heat (44 °C) to the feet. Ventrolateral PAG connectivity with regions including thalamus, amygdala and rostral ACC tracked spontaneous pain more strongly in those with pain. In them, PAG–rostral ACC connectivity correlated with heat pain (r = 0.531) and with heat-evoked perfusion in insula and S2."
-  significance: "The authors read this as brain-based facilitation of pain through the descending modulatory system, contributing to why some patients have pain. It is a small cross-sectional study. In 277 people with diabetes, thinner S1 and motor cortex and smaller ventrobasal thalamic nuclei were found in both painful and painless neuropathy."
+  significance: "The authors read this as brain-based facilitation of pain through the descending modulatory system, contributing to why some patients have pain. It is a small cross-sectional study. In 211 people with diabetes and 66 healthy volunteers, thinner S1 and motor cortex and smaller ventrobasal thalamic nuclei were found in both painful and painless neuropathy."
   evidence: single-study
   theories: [endogenous-modulation-model]
   conditions: [painful-diabetic-neuropathy]
@@ -675,7 +675,7 @@
   finding: "fMRI mapped S1 during light brushing of the little finger, thumb and lip in 20 people with complete spinal cord injury (10 with neuropathic pain) and 21 controls. The little-finger representation had moved medially, towards the region that normally represents the legs, and the amount of reorganisation correlated with ongoing pain intensity. A later fMRI study (31 controls) found lateral shifts in S1 and M1 after injury; among those with pain, the M1 shift was smaller the more intense the pain."
   significance: "Wrigley et al. extended the phantom limb model to central neuropathic pain and proposed reversing reorganisation as a treatment target. Both samples were small."
   evidence: debated
-  evidenceNote: "Another fMRI study found reorganisation only in people without neuropathic pain and judged the influence of pain on plasticity controversial [@jutzeler2015]."
+  evidenceNote: "Another fMRI study found motor cortex reorganisation only in people without neuropathic pain and judged the influence of pain on plasticity controversial [@jutzeler2015]."
   theories: [maladaptive-cortical-plasticity]
   conditions: [spinal-cord-injury-pain]
   stations: [s1]
@@ -838,7 +838,7 @@
   method: eeg
   kind: rhythm
   population: experimental
-  finding: "Sensorimotor peak alpha frequency (PAF), recorded at rest before capsaicin-heat pain, correlated with later pain: slower PAF went with more pain. The decrease in PAF from the pain-free to the prolonged-pain state also correlated with pain; together the two uncorrelated measures accounted for 50% of the variability. A follow-up (61 people, 46 retested about 8 weeks later) found the relation for phasic heat and capsaicin-heat pain at both visits."
+  finding: "Sensorimotor peak alpha frequency (PAF), recorded at rest before capsaicin-heat pain, correlated with later pain: slower PAF went with more pain. The decrease in PAF from the pain-free to the prolonged-pain state also correlated with pain; together the two uncorrelated measures accounted for 50% of the variability. A follow-up by the same group (Furman and colleagues, 2020; 61 people, 46 retested about 8 weeks later) found the relation for phasic heat and capsaicin-heat pain at both visits."
   significance: "Proposes a pain-free trait that might flag people who will hurt more after injury, and so perhaps people at risk of chronic pain. The follow-up identified the most pain-sensitive people in a separate, independent dataset. Both studies come from one group and used laboratory pain models in healthy volunteers."
   evidence: debated
   evidenceNote: "In 159 people PAF did not consistently predict pain from brief laser stimuli [@may2025], and slowing during tonic pain was not specific to pain [@valentini2022]; the original authors reply that slowing during pain differs from a slow pain-free PAF [@mazaheri2022]."
@@ -921,7 +921,7 @@
   method: eeg
   kind: rhythm
   population: clinical
-  finding: "Resting EEG in 16 patients with persistent abdominal pain from chronic pancreatitis and healthy controls matched for age, sex and education. Average PAF was lower in patients (P = 0.049; the abstract gives means of 9.9 and 9.5 Hz), particularly over parietal and occipital regions in exploratory analysis, and the shift in PAF was larger with longer pain duration. Peak alpha power did not differ between groups."
+  finding: "Resting EEG in 16 patients with persistent abdominal pain from chronic pancreatitis and healthy controls matched for age, sex and education. Average PAF was lower in patients than in controls (9.5 vs 9.9 Hz; P = 0.049), particularly over parietal and occipital regions in exploratory analysis, and the shift in PAF was larger with longer pain duration. Peak alpha power did not differ between groups."
   significance: "Extends reports of PAF slowing from neuropathic to visceral pain. The group difference was small and the sample modest, and because the design is cross-sectional the link with pain duration cannot show whether slowing follows pain or precedes it."
   evidence: single-study
   theories: []
@@ -953,7 +953,7 @@
   finding: "Resting EEG in 101 patients with chronic pain (47 back pain, 30 widespread pain, the rest joint or neuropathic pain) and 84 age- and sex-matched controls. Global and local measures of brain activity did not differ: peak frequency was 9.8 ± 1.2 Hz in patients and 10.0 ± 1.4 Hz in controls (P = 0.20), and other peak estimation methods agreed. Patients had more frontal theta and gamma connectivity; a classifier separated the groups with 57% accuracy."
   significance: "A large, data-driven analysis that, in the authors' words, does not directly support the thalamocortical dysrhythmia model. The sample mixed diagnoses, and medication other than benzodiazepines was not restricted."
   evidence: debated
-  evidenceNote: "Smaller studies reported slowing in neurogenic and spinal cord injury pain [@sarnthein2006; @boord2008] and chronic pancreatitis [@devries2013]; a reanalysis of another sample suggests that PAF differs by diagnosis [@mclain2025]."
+  evidenceNote: "Smaller studies reported slowing in neurogenic and spinal cord injury pain [@sarnthein2006; @boord2008] and chronic pancreatitis [@devries2013]; a reanalysis of a resting EEG dataset that had shown no PAF difference, separated by diagnosis, found faster PAF in widespread than in back pain [@mclain2025]."
   theories: []
   conditions: []
   stations: []
