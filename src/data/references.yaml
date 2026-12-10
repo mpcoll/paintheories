@@ -19646,3 +19646,332 @@
   pages: 783-800
   doi: 10.1016/j.neuron.2019.02.019
   source: crossref
+- id: weiller1995
+  type: article
+  authors:
+    - Weiller, C.
+    - May, A.
+    - Limmroth, V.
+    - Jüptner, M.
+    - Kaube, H.
+    - Schayck, R. V.
+    - Coenen, H. H.
+    - Dlener, H. C.
+  year: 1995
+  title: Brain stem activation in spontaneous human migraine attacks
+  container: Nature Medicine
+  volume: "1"
+  issue: "7"
+  pages: 658-660
+  doi: 10.1038/nm0795-658
+  source: crossref
+- id: afridi2005
+  type: article
+  authors:
+    - Afridi, S. K.
+  year: 2005
+  title: A PET study exploring the laterality of brainstem activation in migraine using glyceryl trinitrate
+  container: Brain
+  volume: "128"
+  issue: "4"
+  pages: 932-939
+  doi: 10.1093/brain/awh416
+  source: crossref
+- id: maniyar2014
+  type: article
+  authors:
+    - Maniyar, F. H.
+    - Sprenger, T.
+    - Monteith, T.
+    - Schankin, C.
+    - Goadsby, P. J.
+  year: 2014
+  title: Brain activations in the premonitory phase of nitroglycerin-triggered migraine attacks
+  container: Brain
+  volume: "137"
+  issue: "1"
+  pages: 232-241
+  doi: 10.1093/brain/awt320
+  source: crossref
+- id: schulte2016
+  type: article
+  authors:
+    - Schulte, L. H.
+    - May, A.
+  year: 2016
+  title: "The migraine generator revisited: continuous scanning of the migraine cycle over 30 days and three spontaneous attacks"
+  container: Brain
+  volume: "139"
+  issue: "7"
+  pages: 1987-1993
+  doi: 10.1093/brain/aww097
+  source: crossref
+- id: schulte2020
+  type: article
+  authors:
+    - Schulte, L. H.
+    - Mehnert, J.
+    - May, A.
+  year: 2020
+  title: "Longitudinal Neuroimaging over 30 Days: Temporal Characteristics of Migraine"
+  container: Annals of Neurology
+  volume: "87"
+  issue: "4"
+  pages: 646-651
+  doi: 10.1002/ana.25697
+  source: crossref
+- id: masson2021
+  type: article
+  authors:
+    - Masson, R.
+    - Demarquay, G.
+    - Meunier, D.
+    - Lévêque, Y.
+    - Hannoun, S.
+    - Bidet-Caulet, A.
+    - Caclin, A.
+  year: 2021
+  title: Is Migraine Associated to Brain Anatomical Alterations? New Data and Coordinate-Based Meta-analysis
+  container: Brain Topography
+  volume: "34"
+  issue: "3"
+  pages: 384-401
+  doi: 10.1007/s10548-021-00824-6
+  source: crossref
+- id: wang2020
+  type: article
+  authors:
+    - Wang, H. Z.
+    - Wang, W. H.
+    - Shi, H. C.
+    - Yuan, C. H.
+  year: 2020
+  title: Is there a reliable brain morphological signature for migraine?
+  container: The Journal of Headache and Pain
+  volume: "21"
+  issue: "1"
+  pages: "89"
+  doi: 10.1186/s10194-020-01158-7
+  source: crossref
+- id: dasilva2007
+  type: article
+  authors:
+    - DaSilva, A. F. M.
+    - Granziera, C.
+    - Snyder, J.
+    - Hadjikhani, N.
+  year: 2007
+  title: Thickening in the somatosensory cortex of patients with migraine
+  container: Neurology
+  volume: "69"
+  issue: "21"
+  pages: 1990-1995
+  doi: 10.1212/01.wnl.0000291618.32247.2d
+  source: crossref
+- id: jia2017
+  type: article
+  authors:
+    - Jia, Z.
+    - Yu, S.
+  year: 2017
+  title: "Grey matter alterations in migraine: A systematic review and meta-analysis"
+  container: "NeuroImage: Clinical"
+  volume: "14"
+  pages: 130-140
+  doi: 10.1016/j.nicl.2017.01.019
+  source: crossref
+- id: fumal2006
+  type: article
+  authors:
+    - Fumal, A.
+    - Laureys, S.
+    - Di Clemente, L.
+    - Boly, M.
+    - Bohotin, V.
+    - Vandenheede, M.
+    - Coppola, G.
+    - Salmon, E.
+    - Kupers, R.
+    - Schoenen, J.
+  year: 2006
+  title: Orbitofrontal cortex involvement in chronic analgesic-overuse headache evolving from episodic migraine
+  container: Brain
+  volume: "129"
+  issue: "2"
+  pages: 543-550
+  doi: 10.1093/brain/awh691
+  source: crossref
+- id: riederer2013
+  type: article
+  authors:
+    - Riederer, F.
+    - Gantenbein, A. R.
+    - Marti, M.
+    - Luechinger, R.
+    - Kollias, S.
+    - Sándor, P. S.
+  year: 2013
+  title: "Decrease of Gray Matter Volume in the Midbrain is Associated with Treatment Response in Medication-Overuse Headache: Possible Influence of Orbitofrontal Cortex"
+  container: The Journal of Neuroscience
+  volume: "33"
+  issue: "39"
+  pages: 15343-15349
+  doi: 10.1523/jneurosci.3804-12.2013
+  source: crossref
+- id: beckmann2018
+  type: article
+  authors:
+    - Beckmann, Y.
+    - Gökçe, S.
+    - Zorlu, N.
+    - Türe, H. S.
+    - Gelal, F.
+  year: 2018
+  title: Longitudinal assessment of gray matter volumes and white matter integrity in patients with medication-overuse headache
+  container: The Neuroradiology Journal
+  volume: "31"
+  issue: "2"
+  pages: 150-156
+  doi: 10.1177/1971400918756374
+  source: crossref
+- id: chen2022
+  type: article
+  authors:
+    - Chen, W.
+    - Li, H.
+    - Hou, X.
+    - Jia, X.
+  year: 2022
+  title: "Gray matter alteration in medication overuse headache: a coordinates-based activation likelihood estimation meta-analysis"
+  container: Brain Imaging and Behavior
+  volume: "16"
+  issue: "5"
+  pages: 2307-2319
+  doi: 10.1007/s11682-022-00634-9
+  source: crossref
+- id: tillisch2011
+  type: article
+  authors:
+    - Tillisch, K.
+    - Mayer, E. A.
+    - Labus, J. S.
+  year: 2011
+  title: Quantitative Meta-analysis Identifies Brain Regions Activated During Rectal Distension in Irritable Bowel Syndrome
+  container: Gastroenterology
+  volume: "140"
+  issue: "1"
+  pages: 91-100
+  doi: 10.1053/j.gastro.2010.07.053
+  source: crossref
+- id: silverman1997
+  type: article
+  authors:
+    - Silverman, D.
+    - Munakata, J.
+    - Ennes, H.
+    - Mandelkern, M.
+    - Hoh, C.
+    - Mayer, E.
+  year: 1997
+  title: Regional cerebral activity in normal and pathological perception of visceral pain
+  container: Gastroenterology
+  volume: "112"
+  issue: "1"
+  pages: 64-72
+  doi: 10.1016/s0016-5085(97)70220-8
+  source: crossref
+- id: mertz2000
+  type: article
+  authors:
+    - Mertz, H.
+    - Morgan, V.
+    - Tanner, G.
+    - Pickens, D.
+    - Price, R.
+    - Shyr, Y.
+    - Kessler, R.
+  year: 2000
+  title: Regional cerebral activation in irritable bowel syndrome and control subjects with painful and nonpainful rectal distention
+  container: Gastroenterology
+  volume: "118"
+  issue: "5"
+  pages: 842-848
+  doi: 10.1016/s0016-5085(00)70170-3
+  source: crossref
+- id: kutch2017
+  type: article
+  authors:
+    - Kutch, J. J.
+    - Labus, J. S.
+    - Harris, R. E.
+    - Martucci, K. T.
+    - Farmer, M. A.
+    - Fenske, S.
+    - Fling, C.
+    - Ichesco, E.
+    - Peltier, S.
+    - Petre, B.
+    - Guo, W.
+    - Hou, X.
+    - Stephens, A. J.
+    - Mullins, C.
+    - Clauw, D. J.
+    - Mackey, S. C.
+    - Apkarian, A. V.
+    - Landis, J. R.
+    - Mayer, E. A.
+    - for the MAPP Research Network
+  year: 2017
+  title: "Resting-state functional connectivity predicts longitudinal pain symptom change in urologic chronic pelvic pain syndrome: a MAPP network study"
+  container: Pain
+  volume: "158"
+  issue: "6"
+  pages: 1069-1082
+  doi: 10.1097/j.pain.0000000000000886
+  source: crossref
+- id: kairys2015
+  type: article
+  authors:
+    - Kairys, A. E.
+    - Schmidt-Wilcke, T.
+    - Puiu, T.
+    - Ichesco, E.
+    - Labus, J. S.
+    - Martucci, K.
+    - Farmer, M. A.
+    - Ness, T. J.
+    - Deutsch, G.
+    - Mayer, E. A.
+    - Mackey, S.
+    - Apkarian, A. V.
+    - Maravilla, K.
+    - Clauw, D. J.
+    - Harris, R. E.
+  year: 2015
+  title: Increased Brain Gray Matter in the Primary Somatosensory Cortex is Associated with Increased Pain and Mood Disturbance in Patients with Interstitial Cystitis/Painful Bladder Syndrome
+  container: Journal of Urology
+  volume: "193"
+  issue: "1"
+  pages: 131-137
+  doi: 10.1016/j.juro.2014.08.042
+  source: crossref
+- id: assanie2012
+  type: article
+  authors:
+    - As-Sanie, S.
+    - Harris, R. E.
+    - Napadow, V.
+    - Kim, J.
+    - Neshewat, G.
+    - Kairys, A.
+    - Williams, D.
+    - Clauw, D. J.
+    - Schmidt-Wilcke, T.
+  year: 2012
+  title: "Changes in regional gray matter volume in women with chronic pelvic pain: A voxel-based morphometry study"
+  container: Pain
+  volume: "153"
+  issue: "5"
+  pages: 1006-1014
+  doi: 10.1016/j.pain.2012.01.032
+  source: crossref
