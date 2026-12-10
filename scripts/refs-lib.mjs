@@ -19,7 +19,12 @@ export function toEntryFromCrossref(m) {
   const e = {
     type: typeMap[m.type] ?? 'other',
     authors,
-    year: m.issued?.['date-parts']?.[0]?.[0] ?? m.published?.['date-parts']?.[0]?.[0],
+    // Print-issue year when Crossref has one (issued = the earlier of online and print).
+    year:
+      m['published-print']?.['date-parts']?.[0]?.[0] ??
+      m['journal-issue']?.['published-print']?.['date-parts']?.[0]?.[0] ??
+      m.issued?.['date-parts']?.[0]?.[0] ??
+      m.published?.['date-parts']?.[0]?.[0],
     title: sentenceTitle(clean(m.title?.[0] ?? '')),
     container: clean(m['container-title']?.[0]),
     volume: m.volume,
