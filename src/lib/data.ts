@@ -13,6 +13,10 @@ const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 /** Prefix an internal path with the site base (configured in astro.config.mjs). */
 export const url = (path = '') => BASE + path.replace(/^\//, '');
 
+/** Imaging findings: studies in patients are listed on /conditions/imaging/, acute pain in healthy volunteers on /biology/imaging/. */
+export const imagingFindingUrl = (f: { id: string; data: { population: string } }) =>
+  url(`${f.data.population === 'clinical' ? 'conditions' : 'biology'}/imaging/#f-${f.id}`);
+
 /** Theories in chronological order; with lang 'fr', text fields come from the French translations. */
 export async function getTheories(lang: Lang = contentLang()) {
   const all = await getCollection('theories');

@@ -1,0 +1,85 @@
+---
+/**
+ * Timeline of imaging findings (cards with id f-<id>, the anchors that KeyStudies and other pages link to).
+ * Used on /biology/imaging/ (acute pain in healthy volunteers) and /conditions/imaging/ (chronic pain).
+ */
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, getEntries } from '../lib/content';
+import { cite, url, type Reference } from '../lib/data';
+import { getLang, tr, vocab } from '../i18n';
+import { FINDING_EVIDENCE_FR, FINDING_KINDS_FR } from '../i18n/vocab/biology';
+interface Props { list: CollectionEntry<'imagingFindings'>[] }
+const { list } = Astro.props;
+const lang = getLang(Astro);
+const T = tr(lang);
+const methods = new Map((await getCollection('imagingMethods')).map((m) => [m.id, m.data.short]));
+const stations = new Map((await getCollection('circuitStations')).map((s) => [s.id, s.data.short]));
+const theories = new Map((await getCollection('theories')).map((t) => [t.id, t.data.shortTitle ?? t.data.title]));
+const conditions = new Map((await getCollection('conditions')).map((c) => [c.id, c.data.title]));
+const refIds = [...new Set(list.flatMap((f) => f.data.refs.map((r) => r.id)))];
+const refs = new Map(((await getEntries(refIds.map((id) => ({ collection: 'references' as const, id })))) as Reference[]).map((r) => [r.id, r]));
+const L = (id: string) => { const r = refs.get(id)!; return { label: cite(r), href: r.data.doi ? `https://doi.org/${r.data.doi}` : url(`references/#${id}`), title: r.data.title }; };
+const EVIDENCE = vocab(lang, { robust: { label: 'Replicated' }, debated: { label: 'Debated' }, 'single-study': { label: 'Single study' } }, FINDING_EVIDENCE_FR);
+// English shows the kind key itself; French gets a label.
+const kindLabel = (k: string) => (lang === 'fr' ? FINDING_KINDS_FR[k]?.label ?? k : k);
+const sorted = [...list].sort((a, b) => a.data.year - b.data.year);
+---
+<div class="tl-filter" role="group" aria-label={T('Filter by method', 'Filtrer par méthode')} data-pagefind-ignore>
+  <button type="button" class="chip" data-m="" aria-pressed="true">{T('All', 'Toutes')}</button>
+  {[...new Set(sorted.map((f) => f.data.method))].map((m) => <button type="button" class="chip" data-m={m} aria-pressed="false">{methods.get(m)}</button>)}
+</div>
+<ol class="tl">
+  {sorted.map((f) => (
+    <li class="tl-item" id={`f-${f.id}`} data-m={f.data.method}>
+      <span class="tl-year">{f.data.year}</span>
+      <div class="card tl-card">
+        <h3>{f.data.title}</h3>
+        <p class="tl-meta"><span class="tag">{methods.get(f.data.method)}</span> <span class="tag">{kindLabel(f.data.kind)}</span> <span class={`tag ev-${f.data.evidence}`}>{EVIDENCE(f.data.evidence).label}</span></p>
+        <p>{f.data.finding}</p>
+        <p class="tl-sig"><strong>{T('Why it matters.', 'Pourquoi c’est important.')}</strong> {f.data.significance}</p>
+        <p class="tl-links">
+          {f.data.conditions.map((c) => <a class="co" href={url(`conditions/${c.id}/`)}>{conditions.get(c.id)}</a>)}
+          {f.data.stations.map((s) => <a href={url(`biology/?station=${s.id}`)}>{stations.get(s.id)}</a>)}
+          {f.data.theories.map((t) => <a class="th" href={url(`theories/${t.id}/`)}>{theories.get(t.id)}</a>)}
+        </p>
+        <p class="refs">{f.data.refs.map((r, i) => { const l = L(r.id); return <>{i > 0 && ' · '}<a href={l.href} title={l.title}>{l.label}</a></>; })}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .tag { display: inline-block; font: 600 .68rem var(--font); text-transform: uppercase; letter-spacing: .05em; padding: .12rem .45rem; border-radius: 6px; border: 1px solid var(--line-strong); color: var(--ink-3); }
+  .ev-robust { border-color: var(--ev-support); color: var(--ev-support); }
+  .ev-debated { border-color: var(--ev-mixed); color: var(--ev-mixed); }
+  .refs { font-size: .8rem; color: var(--ink-3); margin: .5rem 0 0; }
+  .refs a, .tl-links a { text-decoration: none; }
+  .chip { font: 500 .84rem var(--font); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: .28rem .7rem; cursor: pointer; }
+  .chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .tl-filter { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+  .tl { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--line-strong); display: grid; gap: .9rem; }
+  .tl-item { position: relative; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: .8rem; align-items: start; scroll-margin-top: 130px; }
+  .tl-item::before { content: ''; position: absolute; left: calc(-1rem - 6px); top: .55rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }
+  .tl-item[hidden] { display: none; }
+  .tl-year { font: 700 1rem var(--serif); color: var(--ink-2); padding-top: .25rem; }
+  .tl-card { padding: .8rem 1rem; }
+  .tl-card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+  .tl-card p { margin: .3rem 0; font-size: .9rem; }
+  .tl-meta { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .tl-sig { color: var(--ink-2); }
+  .tl-links { display: flex; flex-wrap: wrap; gap: .3rem .8rem; font-size: .82rem; }
+  .tl-links a::before { content: '◆ '; color: var(--ink-3); font-size: .7em; }
+  .tl-links a.th::before { content: '◇ '; }
+  .tl-links a.co::before { content: '● '; }
+  @media (max-width: 560px) { .tl-item { grid-template-columns: 1fr; gap: .2rem; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.tl-filter').forEach((g) => {
+    const items = [...(g.nextElementSibling?.querySelectorAll<HTMLElement>('.tl-item') ?? [])];
+    g.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.addEventListener('click', () => {
+      g.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((i) => (i.hidden = !!b.dataset.m && i.dataset.m !== b.dataset.m));
+    }));
+  });
+</script>

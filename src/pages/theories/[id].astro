@@ -6,7 +6,7 @@ import Notice from '../../components/Notice.astro';
 import EvidenceTable from '../../components/EvidenceTable.astro';
 import TheoryDiagram from '../../components/TheoryDiagram.astro';
 import { computeMetrics, fmt, CITATION_DATE } from '../../lib/metrics';
-import { getTheories, url, cite, formatReference, resolveRefs, type Theory, type Mechanism } from '../../lib/data';
+import { getTheories, url, imagingFindingUrl, cite, formatReference, resolveRefs, type Theory, type Mechanism } from '../../lib/data';
 import { KINDS, LEVELS, QUESTIONS, PAIN_TYPES, STATUSES, RELATIONS } from '../../data/taxonomy';
 import { getLang, tr, t as ui, vocab, fmtNum } from '../../i18n';
 import { localizer } from '../../lib/translate';
@@ -180,7 +180,7 @@ const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.dra
       {imagingFindings.length > 0 && (
         <section class="card">
           <h2>{T('Imaging findings', 'Résultats en imagerie')}</h2>
-          <ul>{imagingFindings.map((f) => <li><a href={url(`biology/imaging/#f-${f.id}`)}>{f.data.year} · {f.data.title}</a></li>)}</ul>
+          <ul>{imagingFindings.map((f) => <li><a href={imagingFindingUrl(f)}>{f.data.year} · {f.data.title}</a></li>)}</ul>
         </section>
       )}
       {conditions.length > 0 && (

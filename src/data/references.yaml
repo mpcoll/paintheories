@@ -19975,3 +19975,199 @@
   pages: 1006-1014
   doi: 10.1016/j.pain.2012.01.032
   source: crossref
+- id: geha2007
+  type: article
+  authors:
+    - Geha, P. Y.
+    - Baliki, M. N.
+    - Chialvo, D. R.
+    - Harden, R. N.
+    - Paice, J. A.
+    - Apkarian, A. V.
+  year: 2007
+  title: Brain activity for spontaneous pain of postherpetic neuralgia and its modulation by lidocaine patch therapy
+  container: Pain
+  volume: "128"
+  issue: "1"
+  pages: 88-100
+  doi: 10.1016/j.pain.2006.09.014
+  source: crossref
+- id: segerdahl2018
+  type: article
+  authors:
+    - Segerdahl, A. R.
+    - Themistocleous, A. C.
+    - Fido, D.
+    - Bennett, D. L.
+    - Tracey, I.
+  year: 2018
+  title: A brain-based pain facilitation mechanism contributes to painful diabetic polyneuropathy
+  container: Brain
+  volume: "141"
+  issue: "2"
+  pages: 357-364
+  doi: 10.1093/brain/awx337
+  source: crossref
+- id: selvarajah2023
+  type: article
+  authors:
+    - Selvarajah, D.
+    - Sloan, G.
+    - Teh, K.
+    - Wilkinson, I. D.
+    - Heiberg-Gibbons, F.
+    - Awadh, M.
+    - Kelsall, A.
+    - Grieg, M.
+    - Shillo, P.
+    - Tesfaye, S.
+  year: 2023
+  title: Structural Brain Alterations in Key Somatosensory and Nociceptive Regions in Diabetic Peripheral Neuropathy
+  container: Diabetes Care
+  volume: "46"
+  issue: "4"
+  pages: 777-785
+  doi: 10.2337/dc22-1123
+  source: crossref
+- id: mancini2019
+  type: article
+  authors:
+    - Mancini, F.
+    - Wang, A. P.
+    - Schira, M. M.
+    - Isherwood, Z. J.
+    - McAuley, J. H.
+    - Iannetti, G. D.
+    - Sereno, M. I.
+    - Moseley, G. L.
+    - Rae, C. D.
+  year: 2019
+  title: Fine-Grained Mapping of Cortical Somatotopies in Chronic Complex Regional Pain Syndrome
+  container: The Journal of Neuroscience
+  volume: "39"
+  issue: "46"
+  pages: 9185-9196
+  doi: 10.1523/jneurosci.2005-18.2019
+  source: crossref
+- id: wrigley2009
+  type: article
+  authors:
+    - Wrigley, P. J.
+    - Press, S. R.
+    - Gustin, S. M.
+    - Macefield, V. G.
+    - Gandevia, S. C.
+    - Cousins, M. J.
+    - Middleton, J. W.
+    - Henderson, L. A.
+    - Siddall, P. J.
+  year: 2009
+  title: Neuropathic pain and primary somatosensory cortex reorganization following spinal cord injury
+  container: Pain
+  volume: "141"
+  issue: "1"
+  pages: 52-59
+  doi: 10.1016/j.pain.2008.10.007
+  source: crossref
+- id: jutzeler2015
+  type: article
+  authors:
+    - Jutzeler, C. R.
+    - Freund, P.
+    - Huber, E.
+    - Curt, A.
+    - Kramer, J. L. K.
+  year: 2015
+  title: Neuropathic Pain and Functional Reorganization in the Primary Sensorimotor Cortex After Spinal Cord Injury
+  container: The Journal of Pain
+  volume: "16"
+  issue: "12"
+  pages: 1256-1267
+  doi: 10.1016/j.jpain.2015.08.008
+  source: crossref
+- id: desouza2014
+  type: article
+  authors:
+    - DeSouza, D. D.
+    - Hodaie, M.
+    - Davis, K. D.
+  year: 2014
+  title: Abnormal trigeminal nerve microstructure and brain white matter in idiopathic trigeminal neuralgia
+  container: Pain
+  volume: "155"
+  issue: "1"
+  pages: 37-44
+  doi: 10.1016/j.pain.2013.08.029
+  source: crossref
+- id: desouza2015
+  type: article
+  authors:
+    - DeSouza, D. D.
+    - Davis, K. D.
+    - Hodaie, M.
+  year: 2015
+  title: Reversal of insular and microstructural nerve abnormalities following effective surgical treatment for trigeminal neuralgia
+  container: Pain
+  volume: "156"
+  issue: "6"
+  pages: 1112-1123
+  doi: 10.1097/j.pain.0000000000000156
+  source: crossref
+- id: maarbjerg2015
+  type: article
+  authors:
+    - Maarbjerg, S.
+    - Wolfram, F.
+    - Gozalov, A.
+    - Olesen, J.
+    - Bendtsen, L.
+  year: 2015
+  title: Significance of neurovascular contact in classical trigeminal neuralgia
+  container: Brain
+  volume: "138"
+  issue: "2"
+  pages: 311-319
+  doi: 10.1093/brain/awu349
+  source: crossref
+- id: vartiainen2016
+  type: article
+  authors:
+    - Vartiainen, N.
+    - Perchet, C.
+    - Magnin, M.
+    - Creac’h, C.
+    - Convers, P.
+    - Nighoghossian, N.
+    - Mauguière, F.
+    - Peyron, R.
+    - Garcia-Larrea, L.
+  year: 2016
+  title: "Thalamic pain: anatomical and physiological indices of prediction"
+  container: Brain
+  volume: "139"
+  issue: "3"
+  pages: 708-722
+  doi: 10.1093/brain/awv389
+  source: crossref
+- id: krause2012
+  type: article
+  authors:
+    - Krause, T.
+    - Brunecker, P.
+    - Pittl, S.
+    - Taskin, B.
+    - Laubisch, D.
+    - Winter, B.
+    - Lentza, M. E.
+    - Malzahn, U.
+    - Villringer, K.
+    - Villringer, A.
+    - Jungehulsing, G. J.
+  year: 2012
+  title: "Thalamic sensory strokes with and without pain: differences in lesion patterns in the ventral posterior thalamus"
+  container: Journal of Neurology, Neurosurgery &amp; Psychiatry
+  volume: "83"
+  issue: "8"
+  pages: 776-784
+  doi: 10.1136/jnnp-2011-301936
+  source: crossref

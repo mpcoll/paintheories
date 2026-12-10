@@ -540,3 +540,267 @@
   conditions: [chronic-low-back-pain]
   stations: [s1, pgacc]
   refs: [mano2018, davis2017]
+
+# ---------- Chronic pain by condition: Neuropathic pain (population: clinical) ----------
+# neuropathic pain, trigeminal neuralgia, spinal cord injury, central post-stroke pain).
+# Uses kind `structure` (requested in A-findings.yaml for the schema).
+
+# ---------- Phantom limb pain: the cortical reorganisation debate ----------
+- id: flor1995
+  title: S1 reorganisation after arm amputation correlated with phantom limb pain
+  year: 1995
+  method: meg
+  kind: mapping
+  population: clinical
+  finding: "Neuromagnetic source imaging measured reorganisation of primary somatosensory cortex in arm amputees. The amount of reorganisation correlated very strongly with the magnitude of phantom limb pain (r = 0.93) but not with non-painful phantom phenomena. In a follow-up, brachial plexus anaesthesia virtually eliminated phantom pain in 3 of 6 patients, and their reorganisation rapidly disappeared; it was unchanged where pain persisted and in 4 pain-free amputees."
+  significance: "A basis of the maladaptive plasticity account of phantom pain and of treatments that aim to reverse reorganisation. The anaesthesia study had six patients with pain. Later imaging found more phantom pain with a better preserved hand representation, and a longitudinal study concluded that amputation does not trigger large-scale reorganisation."
+  evidence: debated
+  theories: [maladaptive-cortical-plasticity]
+  conditions: [phantom-limb-pain]
+  stations: [s1]
+  refs: [flor1995, birbaumer1997, makin2013, schone2025]
+
+- id: makin2013
+  title: More phantom pain went with a better preserved former hand area, not more remapping
+  year: 2013
+  method: fmri
+  kind: mapping
+  population: clinical
+  finding: "MRI in 18 arm amputees, 11 people born without one hand and 22 two-handed controls. Moving the phantom hand activated the former hand area of sensorimotor cortex much as controls' hand movements did. Amputees with more chronic phantom pain had more activity there (r = 0.67), more grey matter (r = 0.60) and weaker resting connectivity between the two hand areas (r = −0.62). Lip-movement activity in the hand area did not differ from controls or correlate with pain."
+  significance: "Makin et al. propose that persistent pain maintains the old representation, reversing the causal story of the maladaptive model; the data are cross-sectional. Three people scanned before and up to 5 years after amputation showed stable hand and lip maps. A joint review by Makin and Flor treats preserved representation as possibly complementary to remapping."
+  evidence: debated
+  theories: [maladaptive-cortical-plasticity]
+  conditions: [phantom-limb-pain]
+  stations: [s1]
+  refs: [makin2013, schone2025, makin2020]
+
+# ---------- Complex regional pain syndrome ----------
+- id: maihofner2003
+  title: Shrunken S1 hand map in CRPS tracked pain and reversed with recovery
+  year: 2003
+  method: meg
+  kind: mapping
+  population: clinical
+  finding: "Magnetoencephalography in 12 patients mapped digits 1 and 5 relative to the lower lip. The S1 hand representation was smaller on the CRPS-affected side and its centre shifted towards the lip; this reorganisation correlated with CRPS pain (r = 0.792) and mechanical hyperalgesia (r = 0.860). In 10 patients followed for a year or more, the reorganisation reversed as they improved, and pain reduction correlated with its recovery."
+  significance: "Long accepted as evidence of S1 reorganisation in CRPS and a rationale for treatments that aim to restore body maps. A systematic review of 15 studies found a smaller affected-hand representation in only a few studies, no difference in activation, disinhibition or latency, and a high risk of bias. High-resolution fMRI later found the finger map largely preserved."
+  evidence: debated
+  theories: [maladaptive-cortical-plasticity]
+  conditions: [complex-regional-pain-syndrome]
+  stations: [s1]
+  refs: [maihofner2003, maihofner2004, dipietro2013, mancini2019]
+
+- id: mancini2019
+  title: High-resolution fMRI found the S1 finger map largely preserved in chronic CRPS
+  year: 2019
+  method: fmri
+  kind: mapping
+  population: clinical
+  finding: "Phase-encoded fMRI mapped the fingertips of both hands in people with unilateral upper-limb CRPS (18 analysed) and matched healthy controls (17 analysed). The area, location and geometry of the S1 map of the CRPS hand were largely comparable with those of the unaffected hand and of controls. Map measures showed no differential relation to pain severity, upper-limb disability or disease duration."
+  significance: "Challenges the evidence, mostly from lower-resolution EEG and MEG, that CRPS shrinks the hand map, and the rationale for treatments meant to restore it. It is one cross-sectional study of chronic CRPS; the authors note an earlier fMRI study in which the affected-hand map was smaller than the other hand's but similar to controls'."
+  evidence: debated
+  theories: [maladaptive-cortical-plasticity]
+  conditions: [complex-regional-pain-syndrome]
+  stations: [s1]
+  refs: [mancini2019, dipietro2013]
+
+# ---------- Peripheral neuropathic pain ----------
+- id: geha2007
+  title: Spontaneous pain of postherpetic neuralgia engaged sensory and emotion-related regions
+  year: 2007
+  method: fmri
+  kind: mapping
+  population: clinical
+  finding: "11 patients continuously rated fluctuations of their spontaneous pain during fMRI, before and after 6 hours and 2 weeks of 5% lidocaine patches. Pain-related activity involved thalamus, S1, S2, insula and anterior cingulate, and also ventral striatum, amygdala, orbitofrontal cortex and ventral tegmental area. Sensory and affective activations fell after 6 hours; ventral striatum and amygdala activity fell mainly after 2 weeks and best reflected changes in Neuropathic Pain Scale scores."
+  significance: "An early imaging study of spontaneous, rather than evoked, neuropathic pain, linking clinical change to emotion- and reward-related regions. With 11 patients and no placebo condition described, changes across sessions cannot be attributed to lidocaine alone."
+  evidence: single-study
+  theories: []
+  conditions: [postherpetic-neuralgia]
+  stations: [s1, operculum, anterior-insula, cingulate, amygdala]
+  refs: [geha2007]
+
+- id: segerdahl2018
+  title: PAG connectivity distinguished painful from painless diabetic polyneuropathy
+  year: 2018
+  method: fmri
+  kind: connectivity
+  population: clinical
+  finding: "26 people with diabetic polyneuropathy, with or without neuropathic pain and matched on most sensory tests, had resting fMRI and arterial spin labelling during tonic heat (44 °C) to the feet. Ventrolateral PAG connectivity with regions including thalamus, amygdala and rostral ACC tracked spontaneous pain more strongly in those with pain. In them, PAG–rostral ACC connectivity correlated with heat pain (r = 0.531) and with heat-evoked perfusion in insula and S2."
+  significance: "The authors read this as brain-based facilitation of pain through the descending modulatory system, contributing to why some patients have pain. It is a small cross-sectional study. In 277 people with diabetes, thinner S1 and motor cortex and smaller ventrobasal thalamic nuclei were found in both painful and painless neuropathy."
+  evidence: single-study
+  theories: [endogenous-modulation-model]
+  conditions: [painful-diabetic-neuropathy]
+  stations: [pag, posterior-insula, operculum]
+  refs: [segerdahl2018, selvarajah2023]
+
+# ---------- Trigeminal neuralgia ----------
+- id: desouza2014
+  title: Abnormal diffusion in the trigeminal root and brain white matter in trigeminal neuralgia
+  year: 2014
+  method: structural
+  kind: structure
+  population: clinical
+  finding: "Diffusion tensor imaging in 18 patients with right-sided idiopathic trigeminal neuralgia and 18 controls (retrospective). At the root entry zone the affected nerve had lower fractional anisotropy, and diffusivities were higher bilaterally. Brain white matter had lower anisotropy and higher diffusivities in tracts including corpus callosum, cingulum and superior longitudinal fasciculus. In 25 patients rescanned after surgery or radiosurgery, effective treatment reversed the nerve abnormalities."
+  significance: "Shows nerve changes that conventional imaging may miss; a thinner ventral anterior insula also normalised after effective treatment. Both studies come from one group. In 135 patients, vessel–nerve contact was common on the painless side too (78% vs 89%), but severe contact that displaces or atrophies the nerve tracked the painful side (53% vs 13%)."
+  evidence: single-study
+  theories: []
+  conditions: [trigeminal-neuralgia]
+  stations: [anterior-insula]
+  refs: [desouza2014, desouza2015, maarbjerg2015]
+
+# ---------- Central neuropathic pain ----------
+- id: wrigley2009
+  title: "S1 reorganisation after spinal cord injury: linked to pain in one study, not another"
+  year: 2009
+  method: fmri
+  kind: mapping
+  population: clinical
+  finding: "fMRI mapped S1 during light brushing of the little finger, thumb and lip in 20 people with complete spinal cord injury (10 with neuropathic pain) and 21 controls. The little-finger representation had moved medially, towards the region that normally represents the legs, and the amount of reorganisation correlated with ongoing pain intensity. A later fMRI study (31 controls) found lateral shifts in S1 and M1 after injury; among those with pain, the M1 shift was smaller the more intense the pain."
+  significance: "Wrigley et al. extended the phantom limb model to central neuropathic pain and proposed reversing reorganisation as a treatment target. Jutzeler et al. found M1 reorganisation limited to people without neuropathic pain and concluded that the influence of pain on plasticity remains controversial. Both samples were small."
+  evidence: debated
+  theories: [maladaptive-cortical-plasticity]
+  conditions: [spinal-cord-injury-pain]
+  stations: [s1]
+  refs: [wrigley2009, jutzeler2015]
+
+- id: vartiainen2016
+  title: "Pain after thalamic stroke: spinothalamic targets lesioned, but which nucleus is disputed"
+  year: 2016
+  method: structural
+  kind: structure
+  population: clinical
+  finding: "Atlas-based lesion mapping, sensory testing and laser-evoked potentials in 42 people after thalamic stroke, 31 with thalamic pain. Lesions converged on the anterior pulvinar in pain patients and on the ventral posterior lateral nucleus (VPL) in pain-free patients. Anterior pulvinar involvement and spinothalamic dysfunction were associated with pain; combined, they gave 93% sensitivity and 87% positive predictive value."
+  significance: "Supports damage to spinothalamic input to the posterior thalamus as decisive for central post-stroke pain. An earlier lesion study (30 patients, 18 with pain) instead placed the critical damage in the posterior, inferior and lateral VPL, also a spinothalamic terminal zone, and found mainly anterior pulvinar lesions in only 3 pain patients."
+  evidence: debated
+  theories: []
+  conditions: [central-post-stroke-pain]
+  stations: [lateral-thalamus]
+  refs: [vartiainen2016, krause2012]
+
+# ---------- Chronic pain by condition: Headache and visceral/pelvic pain (population: clinical) ----------
+# ---------- Headache ----------
+- id: weiller1995
+  title: Brainstem activation in migraine attacks persists after sumatriptan relief
+  year: 1995
+  method: pet
+  kind: mapping
+  population: clinical
+  finding: "PET of regional cerebral blood flow during spontaneous migraine attacks showed increased flow in the cingulate, auditory and visual association cortices and in the brainstem. Only the brainstem activation persisted after sumatriptan had relieved the headache, phonophobia and photophobia. In a later PET study of attacks triggered with glyceryl trinitrate (24 patients, 8 controls), dorsal lateral pontine activation was on the side of one-sided headache and again persisted after sumatriptan."
+  significance: "Weiller et al. related migraine to an imbalance between brainstem nuclei that regulate antinociception and vascular control; Afridi et al. read the laterality as lateralised brain dysfunction. The region came to be called the 'migraine generator', a concept Schulte and May describe as not undisputed."
+  evidence: robust
+  theories: []
+  conditions: [migraine]
+  stations: [cingulate]
+  refs: [weiller1995, afridi2005, schulte2016]
+
+- id: maniyar2014
+  title: Hypothalamus and brainstem activate in the premonitory phase, before migraine pain
+  year: 2014
+  method: pet
+  kind: mapping
+  population: clinical
+  finding: "Eight patients with episodic migraine without aura who habitually had premonitory symptoms received glyceryl trinitrate to trigger attacks and had H2(15)O PET at baseline, in the premonitory phase without pain and during headache. Compared with baseline, premonitory scans showed activation in the posterolateral hypothalamus, midbrain tegmental area, periaqueductal grey, dorsal pons and occipital, temporal and prefrontal cortex."
+  significance: "The authors propose that hypothalamic activity can explain premonitory symptoms and why changes in homeostasis commonly trigger migraine. The sample was small and attacks were drug-triggered; daily fMRI of spontaneous attacks by another group also found hypothalamic activation in the 48 hours before headache onset."
+  evidence: robust
+  theories: []
+  conditions: [migraine]
+  stations: [hypothalamus, pag]
+  refs: [maniyar2014, schulte2020]
+
+- id: schulte2016
+  title: Daily fMRI across the migraine cycle shows hypothalamic changes before headache
+  year: 2016
+  method: fmri
+  kind: timing
+  population: clinical
+  finding: "One patient was scanned every morning for 30 days, covering three untreated spontaneous attacks. Hypothalamic responses to trigeminal nociceptive stimulation increased over the 24 h before pain onset, and hypothalamic coupling with the spinal trigeminal nuclei and dorsal rostral pons changed on the preictal day and during pain. In a follow-up (9 patients scanned daily for at least 30 days, 7 analysed, 27 attacks), hypothalamic activation appeared within 48 h before headache, not earlier."
+  significance: "Schulte and May suggest that the driver of attacks may be altered hypothalamo-brainstem connectivity rather than a brainstem 'generator', and propose 48 hours as the length of the premonitory phase. The samples are very small (one patient, then seven), so the interpretation rests on very few patients."
+  evidence: debated
+  theories: []
+  conditions: [migraine]
+  stations: [hypothalamus]
+  refs: [schulte2016, schulte2020]
+
+- id: masson2021
+  title: Meta-analyses find no consistent grey matter signature of migraine between attacks
+  year: 2021
+  method: structural
+  kind: structure
+  population: clinical
+  finding: "In 19 patients with migraine without aura and 19 controls, grey matter volume, cortical thickness and tract integrity did not differ; only left superior longitudinal fasciculus white matter volume was lower. Across published studies, 72% reported grey matter changes, but their location and direction were highly inconsistent, and an SDM-PSI meta-analysis found none. A separate SDM-PSI meta-analysis of 32 VBM studies (1252 patients, 1025 controls) was also negative."
+  significance: "Earlier positive reports, such as a thicker somatosensory cortex in 24 patients and an ALE meta-analysis of 8 studies with frontal and cingulate grey matter decreases, were not borne out by these pooled analyses. Wang et al. list underpowered samples, clinical heterogeneity and differences in scanners, protocols and analysis pipelines as possible causes."
+  evidence: debated
+  theories: []
+  conditions: [migraine]
+  stations: []
+  refs: [masson2021, wang2020, dasilva2007, jia2017]
+
+- id: fumal2006
+  title: "Medication overuse headache: metabolic changes reverse after withdrawal, except in OFC"
+  year: 2006
+  method: pet
+  kind: mapping
+  population: clinical
+  finding: "18-FDG PET in 16 people with chronic migraine and analgesic overuse, before and 3 weeks after withdrawal, compared with 68 controls. Before withdrawal, bilateral thalamus, orbitofrontal cortex, anterior cingulate, insula/ventral striatum and right inferior parietal lobule were hypometabolic and the cerebellar vermis hypermetabolic. All recovered to almost normal after withdrawal except orbitofrontal cortex, where metabolism fell further."
+  significance: "Most changes behaved like those of other chronic pain disorders and reversed, while orbitofrontal hypofunction persisted; the authors note it is known in drug dependence and could predispose some migraineurs to overuse. Most of the orbitofrontal effect came from 8 patients overusing combination analgesics or ergotamine-caffeine. A single small study."
+  evidence: single-study
+  theories: []
+  conditions: [medication-overuse-headache, migraine]
+  stations: [cingulate]
+  refs: [fumal2006]
+
+- id: riederer2013
+  title: "Medication overuse headache: midbrain grey matter fell after withdrawal in responders"
+  year: 2013
+  method: structural
+  kind: structure
+  population: clinical
+  finding: "Longitudinal voxel-based morphometry in patients with medication overuse headache, before and after withdrawal of the overused medication. Only patients with significant clinical improvement showed a decrease of previously increased grey matter in the midbrain, including periaqueductal grey and nucleus cuneiformis. Patients without a treatment response had less orbitofrontal grey matter, and treatment response correlated with the amount of orbitofrontal grey matter."
+  significance: "The authors read the midbrain change as plasticity in the pain modulatory system and low orbitofrontal grey matter as a possible predictor of poor response. Another longitudinal study (27 patients, 27 controls) found no structural differences before or 6 months after withdrawal; an ALE meta-analysis of 5 VBM studies reported midbrain increases and orbitofrontal decreases."
+  evidence: debated
+  theories: []
+  conditions: [medication-overuse-headache]
+  stations: [pag]
+  refs: [riederer2013, beckmann2018, chen2022]
+
+# ---------- Visceral and pelvic pain ----------
+- id: tillisch2011
+  title: "IBS: rectal distension engages emotional-arousal regions and midbrain more consistently"
+  year: 2011
+  method: fmri
+  kind: mapping
+  population: clinical
+  finding: "An activation likelihood estimation meta-analysis pooled within-group foci from 18 PET and fMRI studies of supraliminal rectal distension (13 IBS and 12 control contrasts). Both groups consistently activated thalamus, insula and anterior midcingulate cortex, with differences in extent and location. Patients showed more consistent activation of pregenual anterior cingulate, amygdala and a midbrain cluster; controls, of medial and lateral prefrontal cortex."
+  significance: "Early studies disagreed: in a 12-person PET study the anterior cingulate failed to respond in IBS, whereas fMRI in 18 patients and 16 controls found greater anterior cingulate activation in IBS. The authors note that most studies could not separate anticipation from distension or control for psychiatric and pain comorbidity."
+  evidence: debated
+  theories: []
+  conditions: [irritable-bowel-syndrome]
+  stations: [cingulate, pgacc, amygdala]
+  refs: [tillisch2011, silverman1997, mertz2000]
+
+- id: kutch2017
+  title: "Urologic pelvic pain: resting connectivity predicted pain reduction at 3 months"
+  year: 2017
+  method: fmri
+  kind: prognosis
+  population: clinical
+  finding: "In the MAPP Research Network, 52 people with urologic chronic pelvic pain syndrome (34 women, 18 men) had resting-state fMRI and then reported symptoms every 2 weeks for a year. Baseline functional connectivity predicted pain reduction at 3 months with 73.1% accuracy (69.2% sensitivity, 75.0% precision), with the largest contributions from left frontoparietal network regions; it was less informative about change at 6 or 12 months."
+  significance: "Early evidence that brain networks relate to future symptom change in established chronic pain; the abstract reports no independent validation cohort. In structural MAPP data, 33 women with interstitial cystitis had more right primary somatosensory grey matter than 33 controls, related to pain, anxiety and urinary symptoms."
+  evidence: single-study
+  theories: []
+  conditions: [bladder-pain-syndrome]
+  stations: [s1]
+  refs: [kutch2017, kairys2015]
+
+- id: assanie2012
+  title: Lower thalamic grey matter with chronic pelvic pain, not with painless endometriosis
+  year: 2012
+  method: structural
+  kind: structure
+  population: clinical
+  finding: "Voxel-based morphometry in 17 women with endometriosis and chronic pelvic pain, 15 with endometriosis without pain, 6 with chronic pelvic pain without endometriosis and 23 controls; all diagnoses surgically confirmed. Versus controls, endometriosis-associated pain went with lower grey matter volume in left thalamus, left cingulate gyrus, right putamen and right insula, and pain without endometriosis with lower left thalamic volume. Endometriosis without pain showed no such decreases."
+  significance: "The authors conclude that changes in the central pain system contribute to chronic pelvic pain whether or not endometriosis is present. Groups were small (6 in one) and the design is cross-sectional, so it cannot show whether the differences preceded or followed the pain."
+  evidence: single-study
+  theories: []
+  conditions: [endometriosis]
+  stations: [cingulate]
+  refs: [assanie2012]

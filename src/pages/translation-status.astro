@@ -23,6 +23,7 @@ const T = tr(lang);
 const REPO = 'https://github.com/mpcoll/paintheories';
 
 type Group = { col: string; en: string; fr: string; href: (id: string) => string };
+const clinicalFindings = new Set((await getCollection('imagingFindings')).filter((f) => f.data.population === 'clinical').map((f) => f.id.toLowerCase()));
 const GROUPS: Group[] = [
   { col: 'theories', en: 'Theories', fr: 'Théories', href: (id) => url(`theories/${id}/`) },
   { col: 'mechanisms', en: 'Mechanisms', fr: 'Mécanismes', href: (id) => url(`mechanisms/${id}/`) },
@@ -38,7 +39,7 @@ const GROUPS: Group[] = [
   { col: 'transducers', en: 'Transducers', fr: 'Transducteurs', href: () => url('biology/periphery/') },
   { col: 'inflammatoryMediators', en: 'Inflammatory mediators', fr: 'Médiateurs inflammatoires', href: () => url('biology/sensitization/') },
   { col: 'imagingMethods', en: 'Imaging methods', fr: 'Méthodes d’imagerie', href: () => url('biology/imaging/') },
-  { col: 'imagingFindings', en: 'Imaging findings', fr: 'Résultats d’imagerie', href: (id) => url(`biology/imaging/#f-${id}`) },
+  { col: 'imagingFindings', en: 'Imaging findings', fr: 'Résultats d’imagerie', href: (id) => url(`${clinicalFindings.has(id) ? 'conditions' : 'biology'}/imaging/#f-${id}`) },
   { col: 'painSignatures', en: 'Pain signatures', fr: 'Signatures de la douleur', href: (id) => url(`biology/imaging/#sig-${id}`) },
   { col: 'debates', en: 'Philosophical debates', fr: 'Débats philosophiques', href: debateUrl },
   { col: 'philCases', en: 'Cases', fr: 'Cas', href: caseUrl },

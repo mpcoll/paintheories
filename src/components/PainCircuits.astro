@@ -6,7 +6,7 @@
  */
 import { getCollection, getEntries } from '../lib/content';
 import type { CollectionEntry } from 'astro:content';
-import { cite, url, type Reference } from '../lib/data';
+import { cite, url, imagingFindingUrl, type Reference } from '../lib/data';
 import { planumLink, planumTourLink } from '../lib/planum';
 import { getLang, tr, vocab } from '../i18n';
 import { CIRCUIT_BANDS_FR, PATHWAY_KINDS_FR, PATHWAY_LEGEND_FR } from '../i18n/vocab/biology';
@@ -149,7 +149,7 @@ const payload = Object.fromEntries(
       planum: planumLink(s.data.planum),
       embed: planumLink(s.data.planum, { embed: true }),
       connections: connections(s.id),
-      imaging: imaging.filter((f) => f.data.stations.some((x) => x.id === s.id)).map((f) => ({ name: `${f.data.year} · ${f.data.title}`, href: url(`biology/imaging/#f-${f.id}`) })),
+      imaging: imaging.filter((f) => f.data.stations.some((x) => x.id === s.id)).map((f) => ({ name: `${f.data.year} · ${f.data.title}`, href: imagingFindingUrl(f) })),
     },
   ]),
 );

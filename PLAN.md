@@ -81,7 +81,7 @@ without a DOI are marked `source: manual`.
   descending) with 14 stations, each shown in 3D through embedded Planum views.
 - `/biology/periphery/`: nociceptor classes (skin → DRG → laminae), gate-control simulator, stimulus–response functions (heat, force), transduction by modality (mechanical, thermal, chemical, encoding).
 - `/biology/sensitization/`: allodynia vs hyperalgesia (stimulus–response shift), primary vs secondary hyperalgesia zones by test stimulus, inflammatory soup and neurogenic inflammation.
-- `/biology/imaging/`: neuroimaging of acute experimental pain: methods chart, Neurosynth maps via Planum (pain, painful, noxious, touch, salience, placebo, comparisons), reverse-inference demo, LEP figure, signatures (NPS, SIIPS1, ToPS, gamma ERS), 20 acute findings, plus a Chronic pain section (22 patient studies: structure and reversibility, activity and connectivity, subacute-to-chronic back pain, receptor and TSPO PET, biomarkers and replication) and a timeline filterable by method and population; condition pages link their imaging studies.
+- `/biology/imaging/`: neuroimaging of acute experimental pain: methods chart, Neurosynth maps via Planum (pain, painful, noxious, touch, salience, placebo, comparisons), reverse-inference demo, LEP figure, signatures (NPS, SIIPS1, ToPS, gamma ERS), 20 acute findings, and a timeline; chronic pain moved to `/conditions/imaging/` (40 patient studies: structure and reversibility, activity and connectivity, subacute-to-chronic back pain, receptor and TSPO PET, biomarkers, then nerve pain, headache and visceral/pelvic pain); condition pages link their imaging studies.
 - Next: station pages; deeper cellular level (nociceptor types, dorsal horn laminae and
   interneurons, receptors/channels); more circuits (trigeminal, spinoreticular);
   propose pain tours to Planum (descending PAG–RVM, spinoparabrachial).
@@ -102,6 +102,7 @@ without a DOI are marked `source: manual`.
 - `/conditions/prevalence/`: ranked prevalence chart (general population vs people with an underlying condition, never mixed).
 - `/conditions/classification/`: ICD-11 chronic pain tree (WHO 2026-01), primary vs secondary, extension codes, worked example, history.
 - `/conditions/descriptors/`: nociceptive / neuropathic / nociplastic, grading flowcharts (Finnerup 2016; Kosek 2021 simplified), mixed pain, condition matrix, debates.
+- `/conditions/imaging/`: brain imaging in chronic pain (moved from Biology): cross-condition themes with sourced synthesis paragraphs, then nerve pain, headache and orofacial, visceral and pelvic; all 40 patient studies as cards.
 - `/conditions/crosswalk/`: alluvial strands family → ICD-11 → descriptor, plus category × descriptor matrix.
 - Decisions (owner, 2026-11-27): chronic conditions only; ICD-11 only (no ICD-10); no AAPT lens; prevalence included; treatment left for the Pain Treatments module; body map included.
 - Next: owner review of all condition entries (review: draft); more conditions on request.

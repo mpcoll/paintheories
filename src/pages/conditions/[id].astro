@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Notice from '../../components/Notice.astro';
 import BodyMap from '../../components/BodyMap.astro';
 import DescriptorPills from '../../components/DescriptorPills.astro';
-import { url, cite, formatReference, resolveRefs, type Mechanism, type Theory } from '../../lib/data';
+import { url, imagingFindingUrl, cite, formatReference, resolveRefs, type Mechanism, type Theory } from '../../lib/data';
 import { getConditions, conditionUrl, DESC_ORDER, ROLE_ORDER, type Condition } from '../../lib/conditions';
 import { getTreatments, treatmentsForCondition, treatmentUrl } from '../../lib/treatments';
 import { getInstruments, instrumentsFor, instrumentUrl } from '../../lib/assessment';
@@ -152,8 +152,8 @@ const reviewLabel = { stub: ui(lang, 'review.stub'), draft: ui(lang, 'review.dra
       {imagingHere.length > 0 && (
         <section class="card">
           <h2>{T('Brain imaging', 'Imagerie cérébrale')}</h2>
-          <ul>{imagingHere.map((f) => <li><a href={url(`biology/imaging/#f-${f.id}`)}>{f.data.year} · {f.data.title}</a></li>)}</ul>
-          <a class="more" href={url('biology/imaging/#chronic')}>{T('Imaging chronic pain →', 'Imagerie de la douleur chronique →')}</a>
+          <ul>{imagingHere.map((f) => <li><a href={imagingFindingUrl(f)}>{f.data.year} · {f.data.title}</a></li>)}</ul>
+          <a class="more" href={url('conditions/imaging/')}>{T('Brain imaging in chronic pain →', 'Imagerie cérébrale de la douleur chronique →')}</a>
         </section>
       )}
       {related.length > 0 && (

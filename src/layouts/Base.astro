@@ -93,10 +93,11 @@ const philosophySub: [string, string, boolean][] = [
   ['philosophy/reading/', L('sub.reading'), is('philosophy/reading/')],
 ];
 const conditionsSub: [string, string, boolean][] = [
-  ['conditions/', L('sub.overview'), inConditions && !['prevalence', 'classification', 'descriptors', 'crosswalk'].some((p) => is(`conditions/${p}/`))],
+  ['conditions/', L('sub.overview'), inConditions && !['prevalence', 'classification', 'descriptors', 'imaging', 'crosswalk'].some((p) => is(`conditions/${p}/`))],
   ['conditions/prevalence/', L('sub.prevalence'), is('conditions/prevalence/')],
   ['conditions/classification/', L('sub.icd'), is('conditions/classification/')],
   ['conditions/descriptors/', L('sub.mechanisms'), is('conditions/descriptors/')],
+  ['conditions/imaging/', L('sub.brainImaging'), is('conditions/imaging/')],
   ['conditions/crosswalk/', L('sub.crosswalk'), is('conditions/crosswalk/')],
 ];
 const inBiology = is('biology/') || is('mechanisms/');
