@@ -20524,3 +20524,233 @@
   pages: 255-266
   doi: 10.1016/j.neuroimage.2016.09.065
   source: crossref
+- id: torta2012
+  type: article
+  authors:
+    - Torta, D. M.
+    - Liang, M.
+    - Valentini, E.
+    - Mouraux, A.
+    - Iannetti, G. D.
+  year: 2012
+  title: "Dishabituation of laser-evoked EEG responses: dissecting the effect of certain and uncertain changes in stimulus spatial location"
+  container: Experimental Brain Research
+  volume: "218"
+  issue: "3"
+  pages: 361-372
+  doi: 10.1007/s00221-012-3019-6
+  source: crossref
+- id: ronga2013
+  type: article
+  authors:
+    - Ronga, I.
+    - Valentini, E.
+    - Mouraux, A.
+    - Iannetti, G. D.
+  year: 2013
+  title: "Novelty is not enough: laser-evoked potentials are determined by stimulus saliency, not absolute novelty"
+  container: Journal of Neurophysiology
+  volume: "109"
+  issue: "3"
+  pages: 692-701
+  doi: 10.1152/jn.00464.2012
+  source: crossref
+- id: mancini2018
+  type: article
+  authors:
+    - Mancini, F.
+    - Pepe, A.
+    - Bernacchia, A.
+    - Di Stefano, G.
+    - Mouraux, A.
+    - Iannetti, G. D.
+  year: 2018
+  title: Characterizing the Short-Term Habituation of Event-Related Evoked Potentials
+  container: eneuro
+  volume: "5"
+  issue: "5"
+  pages: ENEURO.0014-18.2018
+  doi: 10.1523/eneuro.0014-18.2018
+  source: crossref
+- id: somervail2021
+  type: article
+  authors:
+    - Somervail, R.
+    - Zhang, F.
+    - Novembre, G.
+    - Bufacchi, R. J.
+    - Guo, Y.
+    - Crepaldi, M.
+    - Hu, L.
+    - Iannetti, G. D.
+  year: 2021
+  title: "Waves of Change: Brain Sensitivity to Differential, not Absolute, Stimulus Intensity is Conserved Across Humans and Rats"
+  container: Cerebral Cortex
+  volume: "31"
+  issue: "2"
+  pages: 949-960
+  doi: 10.1093/cercor/bhaa267
+  source: crossref
+- id: pohle2025
+  type: article
+  authors:
+    - Pohle, L. M. G.
+    - Nickel, M. M.
+    - Nierula, B.
+    - Ploner, M.
+    - Horn, U.
+    - Eippert, F.
+  year: 2025
+  title: Expectation effects on repetition suppression in nociception
+  container: Journal of Neurophysiology
+  volume: "134"
+  issue: "4"
+  pages: 1244-1256
+  doi: 10.1152/jn.00359.2025
+  source: crossref
+- id: nickel2022
+  type: article
+  authors:
+    - Nickel, M. M.
+    - Tiemann, L.
+    - Hohn, V. D.
+    - May, E. S.
+    - Gil Ávila, C.
+    - Eippert, F.
+    - Ploner, M.
+  year: 2022
+  title: Temporal–spectral signaling of sensory information and expectations in the cerebral processing of pain
+  container: Proceedings of the National Academy of Sciences
+  volume: "119"
+  issue: "1"
+  pages: e2116616119
+  doi: 10.1073/pnas.2116616119
+  source: crossref
+- id: bott2023
+  type: article
+  authors:
+    - Bott, F. S.
+    - Nickel, M. M.
+    - Hohn, V. D.
+    - May, E. S.
+    - Gil Ávila, C.
+    - Tiemann, L.
+    - Gross, J.
+    - Ploner, M.
+  year: 2023
+  title: Local brain oscillations and interregional connectivity differentially serve sensory and expectation effects on pain
+  container: Science Advances
+  volume: "9"
+  issue: "16"
+  pages: eadd7572
+  doi: 10.1126/sciadv.add7572
+  source: crossref
+- id: tiemann2015
+  type: article
+  authors:
+    - Tiemann, L.
+    - May, E. S.
+    - Postorino, M.
+    - Schulz, E.
+    - Nickel, M. M.
+    - Bingel, U.
+    - Ploner, M.
+  year: 2015
+  title: Differential neurophysiological correlates of bottom-up and top-down modulations of pain
+  container: Pain
+  volume: "156"
+  issue: "2"
+  pages: 289-296
+  doi: 10.1097/01.j.pain.0000460309.94442.44
+  source: crossref
+- id: zhang2022
+  type: article
+  authors:
+    - Zhang, L. B.
+    - Lu, X. J.
+    - Huang, G.
+    - Zhang, H. J.
+    - Tu, Y. H.
+    - Kong, Y. Z.
+    - Hu, L.
+  year: 2022
+  title: Selective and replicable neuroimaging-based indicators of pain discriminability
+  container: Cell Reports Medicine
+  volume: "3"
+  issue: "12"
+  pages: "100846"
+  doi: 10.1016/j.xcrm.2022.100846
+  source: crossref
+- id: zhang2025
+  type: article
+  authors:
+    - Zhang, L. B.
+    - Geng, X. Y.
+    - Hu, L.
+  year: 2025
+  title: Neural variability reliably encodes interindividual differences in the perception of pain intensity
+  container: PLOS Biology
+  volume: "23"
+  issue: "10"
+  pages: e3003470
+  doi: 10.1371/journal.pbio.3003470
+  source: crossref
+- id: zhuang2026
+  type: article
+  authors:
+    - Zhuang, Y.
+    - Zhang, L.
+    - Yu, Y.
+    - Liu, X.
+    - Geng, X.
+    - Hu, L.
+  year: 2026
+  title: "From normative values to pain assessment models: A large-scale study of laser-evoked brain responses"
+  container: NeuroImage
+  volume: "341"
+  pages: "122251"
+  doi: 10.1016/j.neuroimage.2026.122251
+  source: crossref
+- id: valeriani2003
+  type: article
+  authors:
+    - Valeriani, M.
+    - de Tommaso, M.
+    - Restuccia, D.
+    - Le Pera, D.
+    - Guido, M.
+    - Iannetti, D. G.
+    - Libro, G.
+    - Truini, A.
+    - Di Trapani, G.
+    - Puca, F.
+    - Tonali, P.
+    - Cruccu, G.
+  year: 2003
+  title: "Reduced habituation to experimental pain in migraine patients: a CO2 laser evoked potential study"
+  container: Pain
+  volume: "105"
+  issue: "1"
+  pages: 57-64
+  doi: 10.1016/s0304-3959(03)00137-4
+  source: crossref
+- id: zhang2024
+  type: article
+  authors:
+    - Zhang, L. B.
+    - Chen, Y. X.
+    - Li, Z. J.
+    - Geng, X. Y.
+    - Zhao, X. Y.
+    - Zhang, F. R.
+    - Bi, Y. Z.
+    - Lu, X. J.
+    - Hu, L.
+  year: 2024
+  title: Advances and challenges in neuroimaging-based pain biomarkers
+  container: Cell Reports Medicine
+  volume: "5"
+  issue: "10"
+  pages: "101784"
+  doi: 10.1016/j.xcrm.2024.101784
+  source: crossref
