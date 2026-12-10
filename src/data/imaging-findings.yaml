@@ -255,7 +255,7 @@
   kind: structure
   population: clinical
   finding: "MRI of 26 people with chronic back pain was compared with matched controls. Patients had 5–11% less neocortical grey matter volume, and the decrease was related to pain duration (1.3 cm³ per year of chronic pain in this sample). Voxel-based morphometry in 17 patients showed lower grey matter density in bilateral dorsolateral prefrontal cortex and right thalamus, related to pain characteristics in a pattern that differed between neuropathic and non-neuropathic back pain."
-  significance: "An early, influential report that chronic pain is accompanied by structural brain differences. It is small and cross-sectional, so it cannot show whether pain caused them. A later systematic review of chronic low back pain found conflicting evidence on global grey matter (both increases and decreases reported) and moderate evidence for regional changes."
+  significance: "An early, influential report that chronic pain is accompanied by structural brain differences. It is small and cross-sectional, so it cannot show whether pain caused them."
   evidence: debated
   evidenceNote: "Later studies disagree on global grey matter loss: a systematic review of chronic low back pain found conflicting evidence, with both increases and decreases reported."
   theories: []
@@ -270,7 +270,7 @@
   kind: structure
   population: clinical
   finding: "A coordinate-based meta-analysis of voxel-based morphometry studies found 12 clusters of lower grey matter volume in chronic pain patients than in controls, in regions linked to pain perception and in many that are not; right hippocampus and parahippocampal gyrus were the only regions with higher volume. A network-based meta-analysis found shared and condition-specific changes, the shared ones in prefrontal cortex, anterior insula, cingulate, basal ganglia, thalamus and PAG."
-  significance: "Pooled studies show that grey matter differences recur across conditions but overlap only partly, and both decreases and increases occur. Smallwood et al. propose that many regions relate to comorbidities such as fatigue and cognitive and emotional impairment; Cauda et al. note continuing controversy over the direction of change and the role of psychiatric comorbidity."
+  significance: "Shows that grey matter differences recur across many chronic pain conditions, with some changes shared and others specific to a condition."
   evidence: debated
   evidenceNote: "The pooled regions overlap only partly, both decreases and increases occur, and whether the changes reflect pain or comorbidities such as mood, fatigue and psychiatric conditions is unresolved."
   theories: []
@@ -355,7 +355,7 @@
   kind: prognosis
   population: clinical
   finding: "In subacute back pain followed for more than a year, diffusion tensor imaging at entry showed fractional anisotropy differences between patients whose pain persisted (n = 12) and those who recovered (n = 12). These differences predicted persistence, were validated in a second cohort (11 and 11) and did not change over the year. Tractography linked them to differential connectivity with medial vs lateral prefrontal cortex."
-  significance: "Because the differences were present early and stable, the authors propose that they predate the back pain and predispose to chronification. Samples were small and from one centre; a later multisite study found a right-hemisphere predictor, whereas the predictive tracts reported here were on the left."
+  significance: "Because the differences were present early and stable over the year, the authors propose that they predate the back pain and predispose to chronification."
   evidence: debated
   evidenceNote: "Small single-centre samples, and a later multisite study found a predictive tract in the right hemisphere, whereas those reported here were on the left."
   theories: [corticolimbic-learning-theory]
@@ -370,7 +370,7 @@
   kind: prognosis
   population: clinical
   finding: "Subacute back pain patients were followed for 3 years as they recovered or developed chronic pain. Corticolimbic, but not pain-related, white matter connections predisposed to chronic pain. More white matter and functional connections within a dorsal medial prefrontal–amygdala–accumbens circuit and smaller amygdala volume were independent risk factors, together accounting for 60% of the variance in persistence; hippocampal volume was also reported as a risk factor."
-  significance: "Supports the idea that pre-existing brain properties confer risk; negative mood and opioid gene variants acted indirectly through them. The cohort is from one centre. A UK Biobank analysis found no region consistent with predisposition, and another cohort found no amygdala or hippocampal volume difference between back pain patients and controls."
+  significance: "Supports the idea that pre-existing brain properties confer risk; negative mood and opioid gene variants acted indirectly through them. The cohort is from one centre."
   evidence: debated
   evidenceNote: "The predisposition reading is contested: a UK Biobank analysis found no region consistent with predisposition, and another cohort found no amygdala or hippocampal volume difference."
   theories: [corticolimbic-learning-theory]
@@ -385,7 +385,7 @@
   kind: prognosis
   population: clinical
   finding: "Left nucleus accumbens volume was smaller in subacute and chronic low back pain than in healthy controls (Cohen's d = 0.70). Among 35 subacute patients followed for a median of 59.5 weeks, it was already smaller at entry in the 16 whose pain persisted and did not change at follow-up. Amygdala and hippocampal volumes did not differ from controls. Loss of slow-5 power in accumbens resting activity appeared only in the chronic phase."
-  significance: "Support from an independent group for limbic anatomy as a risk factor, but for the accumbens rather than the amygdala or hippocampus. The volume effect depended on the segmentation method: with FreeSurfer the overall group effect was not significant."
+  significance: "Support from an independent group for limbic anatomy as a risk factor in back pain, alongside a change in accumbens resting activity that appeared only once pain was chronic."
   evidence: debated
   evidenceNote: "It points to the nucleus accumbens rather than the amygdala or hippocampus proposed by another cohort, and the volume effect depended on the segmentation method."
   theories: [corticolimbic-learning-theory]
@@ -427,7 +427,7 @@
   kind: mapping
   population: clinical
   finding: A preregistered meta-analysis of 37 fMRI experiments (29 articles; 511 patients, 433 controls) found no significant whole-brain differences between people with chronic pain and controls in responses to noxious stimuli; exploratory analyses limited to the pain network suggested subtle, spatially diffuse differences. An earlier meta-analysis of 266 studies found a similar activation pattern in chronic pain and controls.
-  significance: Single studies report heterogeneous results, and their reported differences did not converge at the preregistered threshold. The earlier meta-analysis found only focal differences when the most painful body site was stimulated (left putamen, left frontal gyrus, right insula). Conditions and stimuli varied across the pooled studies.
+  significance: "The earlier meta-analysis found only focal differences when the most painful body site was stimulated (left putamen, left frontal gyrus, right insula). Conditions and stimuli varied across the pooled studies."
   evidence: debated
   evidenceNote: "It sits uneasily with the many single studies reporting group differences; exploratory analyses restricted to the pain network did suggest subtle, diffuse differences."
   theories: [central-sensitization]
@@ -467,7 +467,7 @@
   kind: connectivity
   population: clinical
   finding: Resting-state fMRI in 18 people with fibromyalgia and 18 controls showed greater connectivity within the default mode and right executive attention networks, and between the default mode network and insula, in patients; greater spontaneous pain correlated with greater insula connectivity to both networks. A later study in chronic back pain, CRPS and knee osteoarthritis found increased mPFC–insula connectivity in proportion to pain intensity.
-  significance: Links ongoing clinical pain to how intrinsic networks interact rather than to one region. Samples were small and the design correlational, and a 2026 systematic review describes resting-state findings in fibromyalgia as highly heterogeneous, with contradictory default mode and insula connectivity changes.
+  significance: "Links ongoing clinical pain to how intrinsic networks interact rather than to one region. Samples were small and the design correlational."
   evidence: debated
   evidenceNote: "Resting-state findings in fibromyalgia are heterogeneous: a 2026 systematic review reports contradictory default mode and insula connectivity changes."
   theories: [dynamic-pain-connectome]
@@ -481,7 +481,7 @@
   kind: connectivity
   population: clinical
   finding: Resting-state fMRI in 17 people with temporomandibular disorder and 17 matched controls showed enhanced connectivity of the mPFC with other default mode regions (posterior cingulate/precuneus, retrosplenial cortex) in patients. In patients only, pain rumination correlated positively with mPFC connectivity to these regions and to the medial thalamus and periaqueductal/periventricular grey.
-  significance: Ties a default mode hub to a psychological feature of chronic pain and to descending modulatory regions. The direction is not consistent across studies; another group found decreased mPFC connectivity with posterior default mode regions in back pain, CRPS and knee osteoarthritis.
+  significance: "Ties a default mode hub to a psychological feature of chronic pain and to descending modulatory regions."
   evidence: debated
   evidenceNote: "The direction is inconsistent: another group found decreased, not increased, medial prefrontal connectivity with posterior default mode regions in other chronic pain conditions."
   theories: [dynamic-pain-connectome]
@@ -508,7 +508,7 @@
   kind: molecular
   population: clinical
   finding: PET-MRI with [11C]PBR28, which binds the glial marker TSPO, in 9 patients with chronic low back pain and 9 controls matched for TSPO genotype, age and sex showed higher signal in patients in thalamus and putative S1 representations of the lumbar spine and leg. Thalamic TSPO correlated negatively with clinical pain and IL-6. The thalamic elevation was replicated by the same group in a new cohort (15 patients, 18 controls).
-  significance: In vivo evidence consistent with glial activation in human chronic pain. Its meaning is debated. Human microglia do not raise TSPO when activated in vitro, so it may reflect cell density, and across disorders reference-region methods (like the ratio here) give larger effects than V_T. Samples are small.
+  significance: "In vivo evidence consistent with glial activation in human chronic pain, with a thalamic signal related to clinical pain and IL-6. Samples are small."
   evidence: debated
   evidenceNote: "What the TSPO signal means is disputed: it may reflect cell density rather than glial activation, and the quantification method changes the size of the effect."
   theories: [neuroimmune-theory]
@@ -567,7 +567,7 @@
   kind: mapping
   population: clinical
   finding: "Neuromagnetic source imaging measured reorganisation of primary somatosensory cortex in arm amputees. The amount of reorganisation correlated very strongly with the magnitude of phantom limb pain (r = 0.93) but not with non-painful phantom phenomena. In a follow-up, brachial plexus anaesthesia virtually eliminated phantom pain in 3 of 6 patients, and their reorganisation rapidly disappeared; it was unchanged where pain persisted and in 4 pain-free amputees."
-  significance: "A basis of the maladaptive plasticity account of phantom pain and of treatments that aim to reverse reorganisation. The anaesthesia study had six patients with pain. Later imaging found more phantom pain with a better preserved hand representation, and a longitudinal study concluded that amputation does not trigger large-scale reorganisation."
+  significance: "A basis of the maladaptive plasticity account of phantom pain and of treatments that aim to reverse reorganisation. The anaesthesia study had six patients with pain."
   evidence: debated
   evidenceNote: "Later imaging found more phantom pain with a better preserved hand representation, and a longitudinal study found no large-scale reorganisation after amputation."
   theories: [maladaptive-cortical-plasticity]
@@ -582,7 +582,7 @@
   kind: mapping
   population: clinical
   finding: "MRI in 18 arm amputees, 11 people born without one hand and 22 two-handed controls. Moving the phantom hand activated the former hand area of sensorimotor cortex much as controls' hand movements did. Amputees with more chronic phantom pain had more activity there (r = 0.67), more grey matter (r = 0.60) and weaker resting connectivity between the two hand areas (r = −0.62). Lip-movement activity in the hand area did not differ from controls or correlate with pain."
-  significance: "Makin et al. propose that persistent pain maintains the old representation, reversing the causal story of the maladaptive model; the data are cross-sectional. Three people scanned before and up to 5 years after amputation showed stable hand and lip maps. A joint review by Makin and Flor treats preserved representation as possibly complementary to remapping."
+  significance: "Makin et al. propose that persistent pain maintains the old representation. In three people scanned before and up to 5 years after amputation, hand and lip maps stayed stable."
   evidence: debated
   evidenceNote: "It reverses the causal story of the maladaptive plasticity model on cross-sectional data; Makin and Flor later wrote that the two accounts may be complementary."
   theories: [maladaptive-cortical-plasticity]
@@ -598,7 +598,7 @@
   kind: mapping
   population: clinical
   finding: "Magnetoencephalography in 12 patients mapped digits 1 and 5 relative to the lower lip. The S1 hand representation was smaller on the CRPS-affected side and its centre shifted towards the lip; this reorganisation correlated with CRPS pain (r = 0.792) and mechanical hyperalgesia (r = 0.860). In 10 patients followed for a year or more, the reorganisation reversed as they improved, and pain reduction correlated with its recovery."
-  significance: "Long accepted as evidence of S1 reorganisation in CRPS and a rationale for treatments that aim to restore body maps. A systematic review of 15 studies found a smaller affected-hand representation in only a few studies, no difference in activation, disinhibition or latency, and a high risk of bias. High-resolution fMRI later found the finger map largely preserved."
+  significance: "Long accepted as evidence of S1 reorganisation in CRPS and a rationale for treatments that aim to restore body maps. The systematic review (15 studies) also found no difference in activation, disinhibition or latency."
   evidence: debated
   evidenceNote: "A systematic review found a smaller hand map in only a few studies, with high risk of bias, and high-resolution fMRI later found the map largely preserved."
   theories: [maladaptive-cortical-plasticity]
@@ -613,7 +613,7 @@
   kind: mapping
   population: clinical
   finding: "Phase-encoded fMRI mapped the fingertips of both hands in people with unilateral upper-limb CRPS (18 analysed) and matched healthy controls (17 analysed). The area, location and geometry of the S1 map of the CRPS hand were largely comparable with those of the unaffected hand and of controls. Map measures showed no differential relation to pain severity, upper-limb disability or disease duration."
-  significance: "Challenges the evidence, mostly from lower-resolution EEG and MEG, that CRPS shrinks the hand map, and the rationale for treatments meant to restore it. It is one cross-sectional study of chronic CRPS; the authors note an earlier fMRI study in which the affected-hand map was smaller than the other hand's but similar to controls'."
+  significance: "Questions the rationale for treatments meant to restore the hand map. The authors note an earlier fMRI study in which the affected-hand map was smaller than the other hand's but similar to controls'."
   evidence: debated
   evidenceNote: "It contradicts earlier, mostly EEG and MEG, reports of a shrunken hand map, and it is a single cross-sectional study."
   theories: [maladaptive-cortical-plasticity]
@@ -673,7 +673,7 @@
   kind: mapping
   population: clinical
   finding: "fMRI mapped S1 during light brushing of the little finger, thumb and lip in 20 people with complete spinal cord injury (10 with neuropathic pain) and 21 controls. The little-finger representation had moved medially, towards the region that normally represents the legs, and the amount of reorganisation correlated with ongoing pain intensity. A later fMRI study (31 controls) found lateral shifts in S1 and M1 after injury; among those with pain, the M1 shift was smaller the more intense the pain."
-  significance: "Wrigley et al. extended the phantom limb model to central neuropathic pain and proposed reversing reorganisation as a treatment target. Jutzeler et al. found M1 reorganisation limited to people without neuropathic pain and concluded that the influence of pain on plasticity remains controversial. Both samples were small."
+  significance: "Wrigley et al. extended the phantom limb model to central neuropathic pain and proposed reversing reorganisation as a treatment target. Both samples were small."
   evidence: debated
   evidenceNote: "Another fMRI study found reorganisation only in people without neuropathic pain and judged the influence of pain on plasticity controversial."
   theories: [maladaptive-cortical-plasticity]
@@ -688,7 +688,7 @@
   kind: structure
   population: clinical
   finding: "Atlas-based lesion mapping, sensory testing and laser-evoked potentials in 42 people after thalamic stroke, 31 with thalamic pain. Lesions converged on the anterior pulvinar in pain patients and on the ventral posterior lateral nucleus (VPL) in pain-free patients. Anterior pulvinar involvement and spinothalamic dysfunction were associated with pain; combined, they gave 93% sensitivity and 87% positive predictive value."
-  significance: "Supports damage to spinothalamic input to the posterior thalamus as decisive for central post-stroke pain. An earlier lesion study (30 patients, 18 with pain) instead placed the critical damage in the posterior, inferior and lateral VPL, also a spinothalamic terminal zone, and found mainly anterior pulvinar lesions in only 3 pain patients."
+  significance: "Supports damage to spinothalamic input to the posterior thalamus as decisive for central post-stroke pain. The earlier study (30 patients, 18 with pain) found mainly anterior pulvinar lesions in only 3 pain patients."
   evidence: debated
   evidenceNote: "Lesion studies disagree on the critical nucleus: an earlier study placed it in the posterior, inferior and lateral VPL rather than the anterior pulvinar."
   theories: []
@@ -733,7 +733,7 @@
   kind: timing
   population: clinical
   finding: "One patient was scanned every morning for 30 days, covering three untreated spontaneous attacks. Hypothalamic responses to trigeminal nociceptive stimulation increased over the 24 h before pain onset, and hypothalamic coupling with the spinal trigeminal nuclei and dorsal rostral pons changed on the preictal day and during pain. In a follow-up (9 patients scanned daily for at least 30 days, 7 analysed, 27 attacks), hypothalamic activation appeared within 48 h before headache, not earlier."
-  significance: "Schulte and May suggest that the driver of attacks may be altered hypothalamo-brainstem connectivity rather than a brainstem 'generator', and propose 48 hours as the length of the premonitory phase. The samples are very small (one patient, then seven), so the interpretation rests on very few patients."
+  significance: "Schulte and May suggest that the driver of attacks may be altered hypothalamo-brainstem connectivity, and propose 48 hours as the length of the premonitory phase."
   evidence: debated
   evidenceNote: "It challenges the brainstem ‘migraine generator’ view, which Schulte and May call not undisputed, on data from very few patients (one, then seven)."
   theories: []
@@ -748,7 +748,7 @@
   kind: structure
   population: clinical
   finding: "In 19 patients with migraine without aura and 19 controls, grey matter volume, cortical thickness and tract integrity did not differ; only left superior longitudinal fasciculus white matter volume was lower. Across published studies, 72% reported grey matter changes, but their location and direction were highly inconsistent, and an SDM-PSI meta-analysis found none. A separate SDM-PSI meta-analysis of 32 VBM studies (1252 patients, 1025 controls) was also negative."
-  significance: "Earlier positive reports, such as a thicker somatosensory cortex in 24 patients and an ALE meta-analysis of 8 studies with frontal and cingulate grey matter decreases, were not borne out by these pooled analyses. Wang et al. list underpowered samples, clinical heterogeneity and differences in scanners, protocols and analysis pipelines as possible causes."
+  significance: "The earlier positive reports include a thicker somatosensory cortex in 24 patients and an ALE meta-analysis of 8 studies with frontal and cingulate grey matter decreases. Wang et al. list underpowered samples, clinical heterogeneity and differences in scanners, protocols and analysis pipelines as possible causes."
   evidence: debated
   evidenceNote: "Earlier studies and an earlier meta-analysis reported grey matter changes in migraine that these pooled analyses did not confirm."
   theories: []
@@ -777,7 +777,7 @@
   kind: structure
   population: clinical
   finding: "Longitudinal voxel-based morphometry in patients with medication overuse headache, before and after withdrawal of the overused medication. Only patients with significant clinical improvement showed a decrease of previously increased grey matter in the midbrain, including periaqueductal grey and nucleus cuneiformis. Patients without a treatment response had less orbitofrontal grey matter, and treatment response correlated with the amount of orbitofrontal grey matter."
-  significance: "The authors read the midbrain change as plasticity in the pain modulatory system and low orbitofrontal grey matter as a possible predictor of poor response. Another longitudinal study (27 patients, 27 controls) found no structural differences before or 6 months after withdrawal; an ALE meta-analysis of 5 VBM studies reported midbrain increases and orbitofrontal decreases."
+  significance: "The authors read the midbrain change as plasticity in the pain modulatory system and low orbitofrontal grey matter as a possible predictor of poor response. An ALE meta-analysis of 5 VBM studies reported midbrain increases and orbitofrontal decreases."
   evidence: debated
   evidenceNote: "Another longitudinal study found no structural differences from controls before or 6 months after withdrawal."
   theories: []
@@ -793,7 +793,7 @@
   kind: mapping
   population: clinical
   finding: "An activation likelihood estimation meta-analysis pooled within-group foci from 18 PET and fMRI studies of supraliminal rectal distension (13 IBS and 12 control contrasts). Both groups consistently activated thalamus, insula and anterior midcingulate cortex, with differences in extent and location. Patients showed more consistent activation of pregenual anterior cingulate, amygdala and a midbrain cluster; controls, of medial and lateral prefrontal cortex."
-  significance: "Early studies disagreed: in a 12-person PET study the anterior cingulate failed to respond in IBS, whereas fMRI in 18 patients and 16 controls found greater anterior cingulate activation in IBS. The authors note that most studies could not separate anticipation from distension or control for psychiatric and pain comorbidity."
+  significance: "The early studies were a 12-person PET study in which the anterior cingulate failed to respond in IBS and an fMRI study of 18 patients and 16 controls with greater anterior cingulate activation in IBS."
   evidence: debated
   evidenceNote: "Early studies disagreed on the direction of anterior cingulate responses, and most studies could not separate anticipation from distension or control for comorbidity."
   theories: []

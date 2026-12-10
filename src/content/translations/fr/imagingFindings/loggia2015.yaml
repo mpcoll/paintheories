@@ -1,8 +1,8 @@
 review: draft
 sourceUpdated: 2026-12-10
-sourceHash: "bc5372810fb6"
+sourceHash: "c1f159db0987"
 data:
   title: "La TEP de la TSPO suggère une activation gliale dans le thalamus dans la lombalgie chronique"
   finding: "La TEP-IRM au [11C]PBR28, qui se lie au marqueur glial TSPO, chez 9 patients ayant une lombalgie chronique et 9 témoins appariés pour le génotype de la TSPO, l’âge et le sexe a montré un signal plus élevé chez les patients dans le thalamus et dans les représentations présumées de la colonne lombaire et de la jambe dans S1. La TSPO thalamique était corrélée négativement à la douleur clinique et à l’IL-6. L’élévation thalamique a été reproduite par le même groupe dans une nouvelle cohorte (15 patients, 18 témoins)."
-  significance: "Des données in vivo compatibles avec une activation gliale dans la douleur chronique humaine. Leur signification est débattue. Les microglies humaines n’augmentent pas la TSPO lorsqu’elles sont activées in vitro, de sorte que le signal pourrait refléter la densité cellulaire, et, tous troubles confondus, les méthodes à région de référence (comme le ratio utilisé ici) donnent des effets plus grands que le V_T. Les échantillons sont petits."
+  significance: "Des données in vivo compatibles avec une activation gliale dans la douleur chronique humaine, avec un signal thalamique lié à la douleur clinique et à l’IL-6. Les échantillons sont petits."
   evidenceNote: "La signification du signal de la TSPO est contestée : il pourrait refléter la densité cellulaire plutôt que l’activation gliale, et la méthode de quantification modifie l’ampleur de l’effet."
